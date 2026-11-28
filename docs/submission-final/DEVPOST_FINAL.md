@@ -23,6 +23,10 @@ typescript, vite, firebase, firebase-ai-logic, gemini-nano, gemini-api, chrome-p
 
 ---
 
+## About the video
+
+Recorded on 2026-11-26, before Hybrid masking was added on 2026-11-28. Where the video says Hybrid sends the text read off the screen, Hybrid now masks names after a label, dates, long numbers and e-mails first; other details can still be sent. Its counts (30 runs, 132 tests) are those of that day; this page has the current ones.
+
 ## Inspiration
 
 A lecturer points at a chart and says "as you can see". A listener who cannot see the screen loses the numbers. Audio description fixes that, but it is paid, manual work, and cloud tools ask you to upload the whole video, which a school, a clinic or a family often cannot do. For public bodies it is also a duty: WCAG 1.2.5 asks for audio description of prerecorded video. The EU applies it through EN 301 549, and the US ADA Title II rule applies it to state and local governments from April 26, 2027 (April 26, 2028 for smaller ones). Gemini Nano in Chrome made a different design possible: describe the pictures where they already are.
@@ -58,10 +62,11 @@ TypeScript and Vite on Firebase: AI Logic, App Check (reCAPTCHA Enterprise), Rem
 
 The same JSON Schema constrains the on-device answer (`responseConstraint`) and the cloud answer (`responseJsonSchema`). The ledger reads `response.inferenceSource`. Scene cuts and pauses are plain signal processing, no AI. 138 automated tests pass. Built with Claude Code as a coding assistant.
 
-**How we checked it.** We drove the live site in Google Chrome 158 over the Chrome DevTools Protocol, which records every network request outside the page. There are 30 recorded runs:
+**How we checked it.** We drove the live site in Google Chrome 158 over the Chrome DevTools Protocol, which records every network request outside the page. There are 32 recorded runs:
 
-- **Gemini Nano 4** ("Gemma 4 for Built-in AI") in 5 of them, including 2 offline.
-- **Chrome's default Gemini Nano** in an 18-run benchmark of all three modes on six clips.
+- **Gemini Nano 4** ("Gemma 4 for Built-in AI") in 7 of them: 3 online, 2 offline and 2 masking checks.
+- **Chrome's default Gemini Nano (v3)** in 22: an 18-run benchmark of all three modes on six clips (its Cloud runs use no Nano) and 4 checks of the fixed build.
+- **No usable Nano** in 3: the refusal, and the consent declined and given.
 
 In every run, the app's ledger matched the captured traffic.
 
@@ -80,7 +85,7 @@ Measured, one run per clip and mode, on one machine (4 GB GTX 1050):
 
 - **Hybrid with Gemini Nano sent 0 frames.** It made one text-only cloud request per video.
 - **Hybrid sent 96.4% less data to the inference service than Cloud** (24,945 against 684,150 bytes over six clips), at an estimated 76.0% lower inference cost (paid-tier prices; the runs used the free tier).
-- **Masking checked on the real request.** On the fictional record, Hybrid with Gemini Nano 4 sent no name, date of birth or account number (captured with the Chrome DevTools Protocol). It masked 6 values and restored them on the device.
+- **Masking checked on the real request.** On the fictional record, Hybrid with Gemini Nano 4 sent no name, date of birth or account number (captured with the Chrome DevTools Protocol). It masked 6 values. The cloud line came back without the tokens, so the finished line is less detailed ("patient details") instead of restoring them.
 - **Private made no request to the cloud inference service**, including on a fictional medical record.
 - **Offline:** with the page and the model already loaded, Private and Hybrid finished a video with the network disconnected.
 - **Quality:** no line ran over its pause, and no number was invented on the synthetic clips. On the clip where speech was measured independently, no line overlapped it.
@@ -93,14 +98,15 @@ Hybrid inference works best when each feature picks its own mode, and when the a
 ## What's next
 
 - Several frames for scenes with motion.
-- Masking of personal data in the text Hybrid sends to the cloud.
+- Detecting more personal data (names without a label) before Hybrid sends text.
 - An offline-installable page.
 - A Chrome extension for videos on the web.
 - Sessions with blind and low-vision viewers.
 
 ## Limits we state plainly
 
-- **Hybrid sends text, not pixels.** Names after a label, dates, long numbers and e-mails are masked on the device first and restored locally. Other personal details in that text, such as a name without a label, may still reach the cloud. Use Private for sensitive footage.
+- **Hybrid sends text, not pixels, and its masking is partial.** Names after a label, dates, numbers of 7+ digits and e-mails are masked on the device; a value reappears in the finished line only if the model keeps its token. It is not anonymisation: a name without a label or other details can still reach the cloud. Use Private for sensitive footage.
+- **Inference is not the only data path.** In Hybrid and Cloud, saving a track stores its text, timings and file name in Firestore under an anonymous account, and playback may use a browser network voice, which sends each line to that voice's service. Private uses neither: tracks stay in the browser and only voices installed on the computer speak.
 - **Hybrid is slower.** On the tested hardware it was 2.6 times slower than Cloud.
 - **One key frame per scene**, so motion inside a scene is not described.
 - **A small benchmark:** one machine and one run per clip and mode. Coverage is scored with regular expressions.
@@ -144,8 +150,8 @@ More:
 
 | Claim | Source |
 | --- | --- |
-| 132 tests | `npm test`; CI on GitHub Actions |
-| 30 recorded runs | `scripts/benchmark/results/`: `nano-a1bb738` (18), `nano-223c141` (4), `no-nano-223c141` (3), `gemma4-223c141` (3), `offline-223c141` (2) |
+| 138 tests | `npm test`; CI on GitHub Actions |
+| 32 recorded runs | `scripts/benchmark/results/`: Nano v3 setup `nano-a1bb738` (18) and `nano-223c141` (4); Gemini Nano 4 `gemma4-223c141` (3), `offline-223c141` (2) and `mask-gemma4` (2); no usable Nano `no-nano-223c141` (3) |
 | Ledger matches the capture | `node scripts/benchmark/cdp/stats.mjs <folder>` on each folder |
 | 0 frames in Hybrid, 1 text request per video | `nano-a1bb738/hybrid-*.json`, `gemma4-223c141/hybrid-*.json` (`cdpNetwork`) |
 | 96.4% less data | 24,945 bytes (Hybrid) against 684,150 bytes (Cloud), delivered AI requests in `nano-a1bb738` |
