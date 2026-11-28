@@ -150,6 +150,52 @@ export function detectScenes(
   }));
 }
 
+/** A frame must differ from the previous key frame by this much more than the default one to replace it. */
+const NOVELTY_MARGIN = 0.01;
+
+/**
+ * Long shots are split every `maxSceneSec`, and slides often change in ways too
+ * small to count as a cut (a new diagram under the same title). The default key
+ * frame, one second in, then shows the same picture as the previous scene and
+ * the new content is never described. For each scene after the first, this
+ * picks the sampled frame that differs most from the previous scene's key
+ * frame, when it differs clearly more than the default one does.
+ */
+export function refineKeyframes(scenes: readonly Scene[], signatures: readonly FrameSignature[]): Scene[] {
+  if (signatures.length === 0) return [...scenes];
+  const nearest = (t: number) =>
+    signatures.reduce((best, s) => (Math.abs(s.time - t) < Math.abs(best.time - t) ? s : best), signatures[0]);
+  const out: Scene[] = [];
+  let previousKey: FrameSignature | null = null;
+  for (const scene of scenes) {
+    const defaultKey = nearest(scene.keyframeTime);
+    let chosen = scene;
+    let key = defaultKey;
+    if (previousKey) {
+      const ref = previousKey;
+      // Stay clear of the cut itself and of the very end, where a dissolve may start.
+      const inside = signatures.filter((s) => s.time >= scene.start + 0.5 && s.time <= scene.end - 1);
+      const defaultDistance = frameDistance(ref, defaultKey);
+      let best = defaultKey;
+      let bestDistance = defaultDistance;
+      for (const s of inside) {
+        const d = frameDistance(ref, s);
+        if (d > bestDistance) {
+          best = s;
+          bestDistance = d;
+        }
+      }
+      if (best !== defaultKey && bestDistance > defaultDistance + NOVELTY_MARGIN) {
+        key = best;
+        chosen = { ...scene, keyframeTime: round3(best.time) };
+      }
+    }
+    out.push(chosen);
+    previousKey = key;
+  }
+  return out;
+}
+
 /** Sample one second in (or the middle of short scenes) to avoid dissolves at the cut. */
 export function keyframeFor(start: number, end: number): number {
   const len = end - start;
