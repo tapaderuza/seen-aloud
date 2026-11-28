@@ -68,6 +68,23 @@ describe("hybrid requests that may reach the cloud", () => {
     expect(e.ledger.masked).toBe(3);
   });
 
+  it("counts a value masked twice in one video once, and counts what came back", async () => {
+    const e = new DescriptionEngine(provider, { mode: "hybrid", language: "en", frameMaxWords: 30 });
+    await e.startVideo();
+    await e.writeTrack(plans, notes);
+    await e.fit(`${RECORD} and more words to force a rewrite of this long line`, 4);
+    expect(e.ledger.masked).toBe(3);
+    expect(e.ledger.maskedRestored).toBe(3);
+  });
+
+  it("separates a word glued to on-screen capitals", async () => {
+    const glued: ModelProvider = { ...provider, model: (task) => ({ generate: async () => (task === "script" ? { text: "{\"cues\":[{\"id\":\"s1\",\"text\":\"A bar graph withVENTAS +42%\"}]}", source: "in_cloud" as const } : { text: "{\"text\":\"x\"}", source: "on_device" as const }) }) };
+    const e = new DescriptionEngine(glued, { mode: "hybrid", language: "en", frameMaxWords: 30 });
+    await e.startVideo();
+    const cues = await e.writeTrack(plans, new Map([["s1", { sceneId: "s1", visual: "A bar chart.", onScreenText: "VENTAS +42%", source: "on_device" }]]));
+    expect(cues[0].text).toBe("A bar graph with VENTAS +42%");
+  });
+
   it("masks nothing in private mode, where no request leaves the device", async () => {
     const e = new DescriptionEngine(provider, { mode: "private", language: "en", frameMaxWords: 30 });
     await e.startVideo();

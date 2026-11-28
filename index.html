@@ -68,6 +68,12 @@
               <input id="file" type="file" accept="video/*" class="sr-only" />
             </label>
             <button id="sample" class="button ghost" type="button">Try built-in sample video (45s)</button>
+            <button id="sample-recorded" class="button ghost" type="button" aria-describedby="sample-recorded-hint">
+              Hear a recorded description (no AI download)
+            </button>
+            <p id="sample-recorded-hint" class="hint">
+              Plays the sample with a track Gemini Nano 4 wrote on 2026-11-26. It is a recording, not a live run.
+            </p>
             <label class="button ghost">
               Add captions (optional)
               <input id="captions" type="file" accept=".vtt,.srt,text/vtt" class="sr-only" />

@@ -23,6 +23,20 @@ typescript, vite, firebase, firebase-ai-logic, gemini-nano, gemini-api, chrome-p
 
 ---
 
+## Measured accessibility benefit
+
+Audio description should be judged by the visual information it makes available, not only by inference speed. In two synthetic benchmark clips, the soundtrack alone carried **4 of 13** annotated visual facts. The soundtrack plus the descriptions Seen Aloud recorded in Hybrid mode carried **10 of 13**.
+
+- **Conversation clip** (dialogue in Spanish): 4 of 7 facts with audio alone, 7 of 7 with the descriptions. They added the blue card, the orange card, and that the chart is a bar chart (the dialogue only says "chart"). No description overlapped the dialogue, which was timed independently.
+- **Silent clip with moving shapes:** 0 of 6, then 3 of 6. The two shapes and THE END were described; both movements and the green text colour were not.
+
+**What this is:** a content-coverage benchmark on synthetic clips.
+
+- **Audio alone:** counted from the dialogue script in `scripts/benchmark/make-videos.ps1`.
+- **Descriptions:** Gemini Nano v3 runs of 2026-11-26, one run each, with facts matched by regular expressions.
+
+**What it is not:** a user study. It does not measure comprehension.
+
 ## About the video
 
 Recorded on 2026-11-26, before Hybrid masking was added on 2026-11-28. Where the video says Hybrid sends the text read off the screen, Hybrid now masks names after a label, dates, long numbers and e-mails first; other details can still be sent. Its counts (30 runs, 132 tests) are those of that day; this page has the current ones.
@@ -118,6 +132,10 @@ Hybrid inference works best when each feature picks its own mode, and when the a
 Everything; the repository was created for #BuildHybridAI 2026. Third-party code: the Firebase JS SDK (Apache 2.0). Open source under Apache 2.0. Not affiliated with seenaloud.com, an unrelated commercial service.
 
 ## Testing instructions
+
+Fastest, with no AI download: open https://seen-aloud.web.app and press **Hear a recorded description**. It plays the sample with a track Gemini Nano 4 wrote on 2026-11-26. It is a recording, not a live run, and it is not counted in the ledger.
+
+To run it live:
 
 1. Open https://seen-aloud.web.app in desktop Google Chrome 148 or later.
 2. Press **Try built-in sample video (45s)**, then **Describe this video**. Without Gemini Nano, the app asks before using the cloud for frames: choose **Use the cloud for this video**.

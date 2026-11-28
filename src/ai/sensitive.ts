@@ -55,9 +55,20 @@ export class SensitiveMasker {
     return result + out.slice(last);
   }
 
+  private readonly restored = new Set<number>();
+
+  /** How many distinct masked values came back in an answer and were put back. */
+  get restoredCount(): number {
+    return this.restored.size;
+  }
+
   /** Puts the masked values back; a token the model did not keep simply stays out of the line. */
   restore(text: string): string {
-    return text.replace(TOKEN, (whole, _kind: string, n: string) => this.values[Number(n) - 1] ?? whole);
+    return text.replace(TOKEN, (whole, _kind: string, n: string) => {
+      const value = this.values[Number(n) - 1];
+      if (value !== undefined) this.restored.add(Number(n));
+      return value ?? whole;
+    });
   }
 }
 

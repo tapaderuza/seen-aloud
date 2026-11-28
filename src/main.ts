@@ -270,6 +270,34 @@ function bindEvents(): void {
   });
 
   // One click for judges and visitors without a video at hand: a 45-second explainer bundled with the site.
+  // Instant before/after for judges and visitors: the sample with a track recorded from a real
+  // Hybrid run (Gemini Nano 4, 2026-11-26). Nothing runs now, so the ledger stays at zero.
+  const recordedButton = document.getElementById('sample-recorded') as HTMLButtonElement | null;
+  recordedButton?.addEventListener('click', async () => {
+    recordedButton.disabled = true;
+    try {
+      const base = import.meta.env.BASE_URL;
+      const [video, track] = await Promise.all([
+        fetch(`${base}samples/sample-explainer-45s.mp4`).then((r) => (r.ok ? r.blob() : Promise.reject(new Error(`HTTP ${r.status}`)))),
+        fetch(`${base}samples/sample-explainer-45s.recorded-track.json`).then((r) =>
+          r.ok ? (r.json() as Promise<{ note: string; cues: Cue[] }>) : Promise.reject(new Error(`HTTP ${r.status}`)),
+        ),
+      ]);
+      openVideo(new File([video], 'sample-explainer-45s.mp4', { type: 'video/mp4' }));
+      state.cues = track.cues.map((c) => ({ ...c }));
+      state.scenes = track.cues.map((c, i) => ({ id: c.sceneId, index: i, start: c.start, end: c.end, keyframeTime: c.start }));
+      renderCues();
+      ui.progress.hidden = false;
+      ui.progressText.classList.remove('error');
+      ui.progressText.textContent = track.note;
+    } catch (error) {
+      ui.progress.hidden = false;
+      ui.progressText.textContent = `Could not load the recorded track: ${messageOf(error)}`;
+    } finally {
+      recordedButton.disabled = false;
+    }
+  });
+
   const sampleButton = document.getElementById('sample') as HTMLButtonElement | null;
   sampleButton?.addEventListener('click', async () => {
     sampleButton.disabled = true;
@@ -719,7 +747,7 @@ function renderLedger(ledger: Ledger): void {
         : `${ledger.framesInCloud} frame${ledger.framesInCloud === 1 ? ' was' : 's were'} described in the cloud.`;
   if (ledger.masked > 0) {
     // State what masking covers and what it does not: it is pattern-based, not perfect.
-    ui.ledgerNote.textContent += ` ${ledger.masked} personal-looking value${ledger.masked === 1 ? ' was' : 's were'} masked before text left this computer (names after a label, dates, long numbers, e-mails) and restored here; names without a label are not detected.`;
+    ui.ledgerNote.textContent += ` ${ledger.masked} distinct personal-looking value${ledger.masked === 1 ? ' was' : 's were'} masked before text left this computer (names after a label, dates, long numbers, e-mails); ${ledger.maskedRestored} came back in the answer and ${ledger.maskedRestored === 1 ? 'was' : 'were'} restored here. Partial masking, not anonymisation: names without a label are not detected.`;
   }
   if (ledger.retries > 0) {
     // One inference can be several network requests; say so rather than hide it.

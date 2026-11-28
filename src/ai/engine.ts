@@ -113,8 +113,10 @@ export interface Ledger {
   retries: number;
   /** Inferences that ended in an error after every retry and fallback. */
   failures: number;
-  /** Values that looked like personal data, masked before a text request that may reach the cloud. */
+  /** Distinct values that looked like personal data, masked before text requests that may reach the cloud (per video). */
   masked: number;
+  /** Of those, how many came back in an answer and were put back on the device. */
+  maskedRestored: number;
   events: LedgerEvent[];
 }
 
@@ -129,6 +131,7 @@ export function emptyLedger(): Ledger {
     retries: 0,
     failures: 0,
     masked: 0,
+    maskedRestored: 0,
     events: [],
   };
 }
@@ -159,6 +162,8 @@ export class DescriptionEngine {
   readonly ledger: Ledger = emptyLedger();
   private cloudFramesAllowed: boolean | null = null;
   private availability: DeviceAvailability | null = null;
+  /** One masker per video: the same value keeps one token, and the ledger counts it once. */
+  private masker = new SensitiveMasker();
 
   constructor(
     private readonly provider: ModelProvider,
@@ -182,6 +187,7 @@ export class DescriptionEngine {
    */
   async startVideo(): Promise<DeviceAvailability> {
     this.cloudFramesAllowed = null;
+    this.masker = new SensitiveMasker();
     Object.assign(this.ledger, emptyLedger());
     this.options.onLedgerChange?.(this.ledger);
     return this.refreshAvailability();
@@ -259,7 +265,7 @@ export class DescriptionEngine {
     if (this.options.mode !== 'private' && scriptable.length > 0) {
       // Text read off the frames or the captions may hold personal data. It is masked before this
       // request (which may reach the cloud) and put back on this computer in each finished line.
-      const masker = new SensitiveMasker();
+      const masker = this.masker;
       const inputs: ScriptSceneInput[] = scriptable.map((p) => {
         const note = notes.get(p.sceneId)!;
         const lines = dialogue.get(p.sceneId);
@@ -287,6 +293,7 @@ export class DescriptionEngine {
           scriptable.map((p) => p.sceneId),
         );
         for (const [id, line] of scripted ?? []) scripted!.set(id, masker.restore(line));
+        this.countRestored();
         scriptSource = result.source;
       } catch (error) {
         this.note('script', `script pass failed (${errorName(error)}), finishing scene by scene`);
@@ -322,7 +329,8 @@ export class DescriptionEngine {
         text = fitted.text;
         source = fitted.source ?? source;
       }
-      cues.push({ ...plan, text, source });
+      // Small models sometimes glue a word to on-screen capitals ("withVENTAS"); a voice then mispronounces it.
+      cues.push({ ...plan, text: text.replace(/(\p{Ll}{2})(\p{Lu}{2,})/gu, '$1 $2'), source });
       if (text) previous = text;
     }
     return cues;
@@ -338,7 +346,7 @@ export class DescriptionEngine {
     const deviceReady = this.availability === 'available';
     if (this.options.mode === 'private' && !deviceReady) return { text: trimToBudget(text, budgetWords) };
     // A rewrite may reach the cloud outside Private mode: mask personal-looking data first.
-    const masker = new SensitiveMasker();
+    const masker = this.masker;
     const mask = (s: string | undefined) => (this.options.mode === 'private' || s === undefined ? s : masker.mask(s));
     const prompt = fitPrompt({ text: mask(text)!, budgetWords, language: this.options.language, previousText: mask(previousText) });
     this.countMasked('fit', masker.count);
@@ -349,6 +357,7 @@ export class DescriptionEngine {
         { carriesImage: false, deviceReady },
       );
       const rewritten = masker.restore(parseFit(result.text));
+      this.countRestored();
       return { text: trimToBudget(rewritten, budgetWords), source: result.source };
     } catch {
       return { text: trimToBudget(text, budgetWords) };
@@ -440,10 +449,18 @@ export class DescriptionEngine {
     this.pushEvent({ task, source, ms: Math.round(ms), note });
   }
 
-  private countMasked(task: Task, n: number): void {
-    if (n === 0) return;
-    this.ledger.masked += n;
-    this.pushEvent({ task, source: null, ms: 0, note: `${n} personal-looking value${n === 1 ? '' : 's'} masked before the request` });
+  /** `unique` is the per-video masker's count of distinct values: a value masked again is not counted twice. */
+  private countMasked(task: Task, unique: number): void {
+    const added = unique - this.ledger.masked;
+    if (added <= 0) return;
+    this.ledger.masked = unique;
+    this.pushEvent({ task, source: null, ms: 0, note: `${added} new personal-looking value${added === 1 ? '' : 's'} masked before the request` });
+  }
+
+  private countRestored(): void {
+    if (this.ledger.maskedRestored === this.masker.restoredCount) return;
+    this.ledger.maskedRestored = this.masker.restoredCount;
+    this.options.onLedgerChange?.(this.ledger);
   }
 
   private note(task: Task, note: string): void {

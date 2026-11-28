@@ -1,0 +1,50 @@
+{
+ "note": "Recorded track, not generated now: written on 2026-11-26 by Gemini Nano 4 on the device (frames) and Gemini in the cloud (script, text only) in Hybrid mode; stored in the repository under scripts/benchmark/results/gemma4-223c141. Press play to hear it, or Describe this video for a live run.",
+ "cues": [
+  {
+   "sceneId": "s1",
+   "start": 0,
+   "end": 8.5,
+   "budgetWords": 18,
+   "extended": true,
+   "text": "Dark screen shows model fitting budget details, nine GiB over budget.",
+   "source": "on_device"
+  },
+  {
+   "sceneId": "s2",
+   "start": 8.5,
+   "end": 17,
+   "budgetWords": 18,
+   "extended": true,
+   "text": "A bar chart compares weights and cache, showing a total of 6.18 GiB.",
+   "source": "in_cloud"
+  },
+  {
+   "sceneId": "s3",
+   "start": 17,
+   "end": 25.5,
+   "budgetWords": 18,
+   "extended": true,
+   "text": "The bar chart updates to show a total of 9.00 GiB.",
+   "source": "in_cloud"
+  },
+  {
+   "sceneId": "s4",
+   "start": 25.5,
+   "end": 35.27,
+   "budgetWords": 18,
+   "extended": true,
+   "text": "Three labeled boxes break down the memory bill into weights, cache, and reserve.",
+   "source": "in_cloud"
+  },
+  {
+   "sceneId": "s5",
+   "start": 35.27,
+   "end": 45.03,
+   "budgetWords": 18,
+   "extended": true,
+   "text": "",
+   "source": "manual"
+  }
+ ]
+}
