@@ -228,7 +228,7 @@ Without a terminal, the same runner works from the DevTools console ([BENCHMARK.
 
 ## 11. Hybrid masking (2026-11-28)
 
-Before a text request that may reach the cloud (the script, and fitting a line), Hybrid and Cloud now replace personal-looking values with tokens () and restore them locally in the answer:
+Before a text request that may reach the cloud (the script, and fitting a line), Hybrid and Cloud now replace personal-looking values with tokens (`src/ai/sensitive.ts`) and restore them locally in the answer:
 
 - names after a label such as "Patient:";
 - dates;
@@ -237,7 +237,7 @@ Before a text request that may reach the cloud (the script, and fitting a line),
 
 Private sends no request, so it masks nothing.
 
-**Real run on the fictional record** (Gemini Nano 4, build , ):
+**Real run on the fictional record** (Gemini Nano 4, build `index-DprL0wz8.js`, `scripts/benchmark/results/mask-gemma4/`):
 
 - **Hybrid:** 1 text request, no image. None of "Jane Example", "01/02/1980" or "0000-1111" was in any request; on 26 Nov (Gemini Nano v3, before masking) all three were in the script request. 6 values were masked.
 - **Private:** no request.
