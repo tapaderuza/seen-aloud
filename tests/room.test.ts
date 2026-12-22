@@ -1,5 +1,6 @@
 import { expect, it } from 'vitest';
 import { filmedPart } from '../src/edu/changes';
+import { withoutFurniture } from '../src/edu/furniture';
 import { withoutRoom } from '../src/edu/room';
 import type { FrameReading } from '../src/edu/types';
 
@@ -27,4 +28,10 @@ it('tells a filmed person from a slide by how much keeps moving', () => {
   // slide on the left, lecturer on the right
   const both = Array.from({ length: 12 }, (_, i) => ({ time: i / 2, luma: Uint8Array.from({ length: W * H }, (_, k) => (k % W < 80 ? 250 : ((k % W) * 7 + Math.floor(k / W) * 13) % 200 + (i % 2 ? 30 : 0))) }));
   expect(filmedPart(both, W, H, 0, 6, 3)).toEqual({ x0: 0.5, y0: 0, x1: 1, y1: 1 });
+});
+
+it('leaves out the logo of a channel and the clock of a telephone, however they are read', () => {
+  const at = (texts: Array<[string, number, number]>): FrameReading => ({ width: 1280, height: 720, flatness: 0.5, shapes: [], unread: [], phrases: texts.map(([text, x, y]) => ({ text, conf: 80, box: { x0: x, y0: y, x1: x + 90, y1: y + 40 } })) });
+  const out = withoutFurniture([at([['UOC', 1180, 5], ['Uno', 300, 300]]), at([['U0C', 1180, 5], ['Dos', 300, 300]]), at([['0oC', 1180, 5], ['5:18', 700, 90]]), at([['u 5:19', 700, 90], ['Tres', 300, 300]]), at([['05:19', 700, 90], ['x = 4', 300, 300]])]);
+  expect(out.map((r) => r.phrases.map((p) => p.text))).toEqual([['Uno'], ['Dos'], [], ['Tres'], ['x = 4']]);
 });

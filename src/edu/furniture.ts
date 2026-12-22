@@ -1,5 +1,6 @@
 import type { Box, FrameReading, Phrase } from './types';
 
+const CLOCK = /^\D{0,3}[0 ]{0,2}\d{1,2}:\d{2}$/u;
 const LOGO = /^[\p{L}0]{1,4}\.?$/u;
 
 /**
@@ -15,7 +16,9 @@ export function withoutFurniture(readings: readonly FrameReading[]): FrameReadin
     const everywhere = (p: Phrase) => readings.filter((o) => o.phrases.some((q) => sameplace(p.box, q.box) && (/^\d+$/u.test(p.text) ? /^\d+$/u.test(q.text) : alike(p.text, q.text)))).length >= need;
     // The logo of a channel over the picture: a few letters in a corner, read in a different way each time.
     const logo = (p: Phrase) => LOGO.test(p.text) && readings.filter((o) => o.phrases.some((q) => LOGO.test(q.text) && sameplace(p.box, q.box))).length >= Math.max(3, readings.length / 5);
-    const phrases = r.phrases.filter((p) => !(edge(p.box) && (logo(p) || everywhere(p))));
+    // The clock of a telephone or a desktop being shown.
+    const clock = (p: Phrase) => CLOCK.test(p.text) && readings.filter((o) => o.phrases.some((q) => CLOCK.test(q.text) && sameplace(p.box, q.box))).length >= 3;
+    const phrases = r.phrases.filter((p) => !clock(p) && !(edge(p.box) && (logo(p) || everywhere(p))));
     const marks = (b: Box) => edge(b) && readings.filter((o) => o.unread.some((q) => sameplace(b, q))).length >= need;
     // The drawing of the template does not have to be near an edge: the same one in the same place says enough.
     const pictures = r.pictures?.filter((b) => readings.filter((o) => o.pictures?.some((q) => sameplace(b, q))).length < need);
