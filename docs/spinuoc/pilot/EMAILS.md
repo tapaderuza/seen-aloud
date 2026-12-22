@@ -1,5 +1,7 @@
 # Correos (borradores, sin enviar)
 
+> **Sustituidos** por correos personalizados que están fuera del repositorio. Se conservan como plantilla del estudio formal. No prometer pagos: hoy no hay presupuesto.
+
 *Rellenar los corchetes y adjuntar solo lo que exista. Son peticiones de ayuda, no de apoyo comercial.*
 
 ## 1. ONCE (servicio de educación o centro de tiflotecnología)
@@ -12,7 +14,7 @@ Soy [nombre], ingeniería informática en la UOC. He desarrollado un prototipo q
 
 Funciona con clases de prueba y todavía falla a menudo con clases reales: por eso aprueba siempre una persona. Todavía no lo ha usado ninguna persona ciega o con baja visión, y no quiero avanzar sin ese criterio.
 
-Os pido 30 minutos con alguien de educación o tiflotecnología para tres preguntas: si el problema es como lo veo, qué haríais distinto y cómo se debe invitar a estudiantes a una prueba pagada y con aprobación ética.
+Os pido 30 minutos con alguien de educación o tiflotecnología para tres preguntas: si el problema es como lo veo, qué haríais distinto y cómo se debe invitar a estudiantes a una prueba voluntaria y con aprobación ética.
 
 [Enlace a la demostración: 3 minutos, sin instalar nada. Está hecha con una clase ficticia.]
 
@@ -42,13 +44,13 @@ Gracias,
 
 ## 3. Asociaciones de personas con discapacidad visual
 
-**Asunto:** Buscamos vuestra opinión, pagada, sobre clases grabadas
+**Asunto:** Buscamos vuestra opinión sobre clases grabadas
 
 Hola:
 
 Me llamo [nombre]. Estoy desarrollando una herramienta para que las clases grabadas digan lo que ahora solo enseñan. Antes de seguir quiero que la critique quien la necesita.
 
-Estoy preparando sesiones de 75 minutos, en remoto, compensadas con 40 €. Aún no tienen fecha: primero han de pasar por un comité de ética.
+Estoy preparando sesiones de 75 minutos, en remoto y voluntarias. Aún no tienen fecha: primero han de pasar por un comité de ética.
 
 ¿Os parecería bien que os escribiera cuando esté aprobado, para que lo difundáis si os convence? Si preferís decirme antes qué estoy haciendo mal, mejor todavía.
 

@@ -1,6 +1,6 @@
 # Protocolo de validación con estudiantes
 
-**Estado: preparado, no iniciado. No se ha contactado con nadie.** Materiales en [`pilot/`](pilot/).
+**Estado: preparado, no iniciado. No se ha contactado con nadie.** Materiales en [`pilot/`](pilot/). Este es el **estudio formal**. La prueba de uso con dos personas, sin datos que identifiquen, está en [PILOT_READY](PILOT_READY.md) y [USER_RECRUITMENT](USER_RECRUITMENT.md).
 
 ## Pregunta
 
@@ -11,9 +11,9 @@
 - **Participantes:** de 10 a 20 personas adultas, ciegas o con baja visión, que estudien o hayan estudiado después de secundaria y no usen la pantalla para seguir la clase.
 - **Comparación con uno mismo:** cada persona sigue dos clases de 6 a 8 minutos y dificultad parecida, una con descripción y otra sin ella. Se reparte al azar qué clase lleva descripción y en qué orden (4 combinaciones).
 - **Clases:** reales, de un docente que lo autorice, sobre temas que no exijan conocimientos previos. Si no hay a tiempo, sintéticas, y se dice.
-- **Con baja visión:** no se tapa la pantalla. Se anota qué ayudas usa y se analiza aparte.
+- **Con baja visión:** no se tapa la pantalla. La aplicación solo pregunta si la imagen se ha visto o no, sin preguntar por qué, y se analiza aparte.
 - **Duración:** unos 75 minutos, en remoto o presencial, con su propio lector de pantalla.
-- **Compensación:** 40 € por sesión, también si la persona lo deja a medias.
+- **Compensación:** debería pagarse el tiempo, también si la persona lo deja a medias. **Hoy no hay presupuesto y no se promete:** depende de un premio o una ayuda.
 
 ## Medidas
 
@@ -48,12 +48,13 @@ La documentación de la fase 1 se entrega hasta ese día, y el criterio C no pas
 
 - **5 conversaciones con estudiantes ciegos o con baja visión** que prueben la demostración con su lector de pantalla, con la parte de estudiantes de la guía de entrevista.
 - **3 conversaciones con docentes** que revisen una clase propia, y **2 con responsables** de accesibilidad de universidades.
-- Se cuentan como lo que son: entrevistas y pruebas de uso, no eficacia. Con consentimiento, compensación y sin guardar nombres ni datos de salud junto a las respuestas.
-- Antes de la primera, preguntar por escrito a la UOC si también necesitan aprobación ética.
+- Se cuentan como lo que son: entrevistas y pruebas de uso, no eficacia. Voluntarias, sin grabar y sin guardar nombres ni datos de salud.
+- Antes de la primera hace falta la respuesta por escrito de la UOC sobre la aprobación ética. La pregunta está redactada en [HUBBIK_EMAIL](HUBBIK_EMAIL.md), sin enviar.
 
 ## Calendario del estudio: 8 semanas
 
-1. Aprobación ética y acuerdo con la universidad (2–4 semanas).
+0. Aprobación del comité de ética: **entre 1 y 3 meses**, según [su página](https://www.uoc.edu/es/investigacion/apoyo/comite-etica). No cuenta en las ocho semanas.
+1. Acuerdo con la universidad y vídeos con permiso (2–4 semanas).
 2. Prueba previa con 2 personas para corregir el protocolo. No cuentan en el resultado.
 3. Sesiones (2 semanas).
 4. Corrección, análisis y devolución de resultados a los participantes (2 semanas).
@@ -61,7 +62,7 @@ La documentación de la fase 1 se entrega hasta ese día, y el criterio C no pas
 ## Ética y datos
 
 - Hace falta el visto bueno de un comité de ética, como el de la UOC. **Sin él no se empieza.**
-- La discapacidad visual es un dato de salud (artículo 9 del RGPD): solo se guarda un código, el grupo (ciega o baja visión) y las respuestas. No se piden diagnóstico, porcentaje ni número de afiliación.
+- La discapacidad visual es un dato de salud (artículo 9 del RGPD): la aplicación no la pregunta ni la guarda. Queda un código al azar, si la imagen se vio o no, y las respuestas. No se piden diagnóstico, porcentaje, edad ni número de afiliación. Aun así, haber participado en este estudio ya dice algo de la persona: por eso hacen falta consentimiento explícito y protocolo de datos.
 - No se graba audio ni vídeo salvo permiso aparte. La lista que une nombre y código está separada y cifrada, y se borra al acabar.
 - La hoja de consentimiento es un borrador: debe revisarla la persona delegada de protección de datos.
 

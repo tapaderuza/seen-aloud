@@ -1,19 +1,19 @@
 # Hoja de información y consentimiento (borrador)
 
-*Debe revisarla el comité de ética y la persona delegada de protección de datos antes de usarse. Se entrega en texto accesible y se lee en voz alta si se prefiere.*
+*Para el **estudio formal**. La UOC tiene plantilla propia: hay que pasar este texto a la suya. Debe revisarla el comité de ética y la persona delegada de protección de datos antes de usarse. Se entrega en texto accesible y se lee en voz alta si se prefiere.*
 
 **Qué estudiamos.** Si las clases grabadas se entienden mejor con descripciones de lo que sale en la pantalla.
 
 **Qué harás.** Escuchar dos clases cortas, contestar preguntas sobre ellas y contarnos tu opinión. Unos 75 minutos. Evaluamos la aplicación, no a ti.
 
-**Compensación.** 40 €, también si lo dejas a medias.
+**Compensación.** [Lo que haya de verdad. Hoy no hay presupuesto; si no se paga, se dice aquí.]
 
 **Es voluntario.** Puedes parar cuando quieras, sin dar motivos y sin consecuencias en tus estudios.
 
 **Riesgos.** Cansancio. La aplicación puede equivocarse: al terminar te diremos si alguna descripción era falsa.
 
 **Tus datos.**
-- Guardamos: un código, si eres una persona ciega o con baja visión, las ayudas técnicas que usas y tus respuestas.
+- Guardamos: un código al azar, si has visto la imagen o no, y tus respuestas. No preguntamos por qué.
 - No guardamos junto a ellas tu nombre, ni pedimos diagnóstico, porcentaje o número de afiliación.
 - Responsable: [nombre y contacto]. Base legal: tu consentimiento explícito (artículos 6.1.a y 9.2.a del RGPD).
 - Conservación: la lista con nombres se borra al terminar el estudio; las respuestas sin nombre, a los [plazo].

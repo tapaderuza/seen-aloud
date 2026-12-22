@@ -39,7 +39,7 @@ Se publicarán también los resultados malos.
 ## Compromisos
 
 1. El estudiante no paga nunca.
-2. Las personas ciegas que prueben cobran por su tiempo y deciden prioridades; no son figurantes.
+2. Las personas ciegas que prueben deciden prioridades; no son figurantes. Pagarles su tiempo es el primer gasto en cuanto haya dinero; hoy no lo hay y no se promete.
 3. El coste marginal casi nulo permite licencias gratuitas a asociaciones sin recursos.
 4. Nada se publica como verificado sin que lo esté.
 5. La aplicación no sustituye a los audiodescriptores profesionales: les quita la parte mecánica y les compra la revisión de lo difícil.

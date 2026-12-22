@@ -55,7 +55,7 @@
 
 - Mide el tiempo de revisión en la misma página, sin enviarlo, y lo descarga en JSON.
 - Cuenta aprobaciones, aprobaciones con avisos, aprobaciones en grupo y descartes.
-- Falta el modo de *cuadro vacío* para la condición manual. Mientras tanto, se puede borrar cada propuesta antes de la sesión y guardar el proyecto.
+- **Modo de prueba completo** en `#/evaluar`: condición manual con el cuadro vacío, condición asistida, orden compensado, un error puesto a propósito y el informe que separa tiempo, calidad y facilidad. Con vídeos sintéticos cortos: sirve para la prueba de 15–20 minutos, no para este estudio de 12 personas, que pide clases de 6 minutos.
 
 ## Antes de empezar
 

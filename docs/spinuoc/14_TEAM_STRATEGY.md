@@ -17,8 +17,8 @@ El equipo es **una persona**. Las bases puntúan el equipo de 1 a 4 (anexo I, cr
 
 | | Quién | Qué aporta | Qué se le ofrece |
 | --- | --- | --- | --- |
-| **1. Antes del 17 de enero** | Negocio: ha vendido a universidades o administración pública | Criterios C y D; las entrevistas con responsables | Participación con permanencia; nada de "consejero" sin horas |
-| **2. Antes del 7 de febrero** | Accesibilidad, a ser posible una persona ciega o con baja visión que haya estudiado una carrera | Que el producto no se diseñe sin quien lo usa | Pago por horas desde el primer día y opción de entrar como socia |
+| **1. Antes del 17 de enero** | Negocio: ha vendido a universidades o administración pública | Criterios C y D; las entrevistas con responsables | Cuatro semanas de prueba, sin compromisos ([MARKETING_PARTNER](MARKETING_PARTNER.md)). Lo económico se habla después; nada de "consejero" sin horas |
+| **2. Antes del 7 de febrero** | Accesibilidad, a ser posible una persona ciega o con baja visión que haya estudiado una carrera | Que el producto no se diseñe sin quien lo usa | Pago por horas en cuanto haya presupuesto, y voz en las prioridades |
 | **3. En primavera** | Profesorado o investigación de la UOC en accesibilidad o aprendizaje | Criterio A y diseño del estudio | Datos, publicación conjunta |
 
 **Dónde buscar:** Hubbik y sus sesiones, Alumni UOC, estudiantes de másteres de la UOC relacionados con accesibilidad o negocio, comunidades de usuarios de lectores de pantalla.
@@ -37,7 +37,7 @@ El jurado preguntará cuántas horas. Hay que decidirlo antes y decir la verdad.
 
 ## Acuerdo mínimo entre socios
 
-Por escrito antes de presentar el equipo: porcentajes, permanencia de 4 años con uno de carencia, propiedad del código, horas, y qué pasa si alguien se va.
+Antes de presentar el equipo: funciones y horas reales, por escrito. Antes de crear una empresa, y con asesoría: reparto, permanencia, propiedad del código, gastos y qué pasa si alguien se va.
 
 ## Si nadie se incorpora
 

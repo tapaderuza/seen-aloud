@@ -1,16 +1,16 @@
 {
- "date": "2026-12-22T20:47:12.869Z",
+ "date": "2026-12-22T22:43:53.613Z",
  "axe": "4.14.1",
  "note": "Automated checks find only part of the barriers. They do not prove conformance.",
  "states": [
   {
-   "state": "evaluation, none open",
+   "state": "home es-ES light",
    "violations": [],
    "passes": 37,
    "incomplete": []
   },
   {
-   "state": "home es-ES light",
+   "state": "evaluation, none open",
    "violations": [],
    "passes": 37,
    "incomplete": []
@@ -36,18 +36,18 @@
    ]
   },
   {
-   "state": "home en-GB dark",
-   "violations": [],
-   "passes": 37,
-   "incomplete": []
-  },
-  {
    "state": "examples",
    "violations": [],
    "passes": 53,
    "incomplete": [
     "video-caption"
    ]
+  },
+  {
+   "state": "home en-GB dark",
+   "violations": [],
+   "passes": 37,
+   "incomplete": []
   },
   {
    "state": "demo, question en-GB dark",
@@ -90,29 +90,23 @@
    "incomplete": []
   },
   {
+   "state": "evaluation, questions",
+   "violations": [],
+   "passes": 36,
+   "incomplete": []
+  },
+  {
    "state": "evaluation, from the proposal",
-   "violations": [
-    {
-     "id": "color-contrast",
-     "impact": "serious",
-     "nodes": [
-      "article[aria-labelledby=\"scene-1-title\"] > .work > div:nth-child(2) > .actions > .button:nth-child(1)",
-      "article[aria-labelledby=\"scene-2-title\"] > .work > div:nth-child(2) > .actions > .button:nth-child(1)",
-      "article[aria-labelledby=\"scene-3-title\"] > .work > div:nth-child(2) > .actions > .button:nth-child(1)",
-      "article[aria-labelledby=\"scene-4-title\"] > .work > div:nth-child(2) > .actions > .button:nth-child(1)",
-      "article[aria-labelledby=\"scene-5-title\"] > .work > div:nth-child(2) > .actions > .button:nth-child(1)"
-     ]
-    }
-   ],
+   "violations": [],
    "passes": 47,
    "incomplete": [
     "video-caption"
    ]
   },
   {
-   "state": "evaluation, questions",
+   "state": "evaluation, report",
    "violations": [],
-   "passes": 36,
+   "passes": 42,
    "incomplete": []
   },
   {

@@ -8,6 +8,7 @@
 | --- | --- | --- |
 | Leer texto y cifras | **PP-OCRv6 small** en el navegador (Apache-2.0) | 97 % de las cifras en diapositivas reales, frente al 74 % de Tesseract |
 | Si falla la carga | Tesseract.js, que ya estaba | La app sigue funcionando |
+| Leer fórmulas de más de un renglón | **Pix2Text-MFR** de 8 bits en el navegador (MIT, 41 MB), solo cuando hay una | Pasó de no publicar ninguna sola a acertar las que publica. Ver abajo |
 | Relacionar etiqueta y valor | Medición de píxeles y reglas propias | Se puede comprobar; un modelo pequeño se equivoca sin avisar |
 | Segunda lectura, opcional | Qwen3.5-0.8B en un servicio local (Apache-2.0) | Lee fracciones y gráficos que la app deja sin leer. Su texto es un borrador que se verifica y aprueba una persona |
 | Saber si algo ya se ha dicho | Reglas | Los modelos de similitud confunden «sube» con «baja» |
@@ -80,6 +81,51 @@ Se integra **small**: las cifras son lo que se compara, y base las estropea. Lic
 | Modelos ajustados de AD4Edu | Licencia de los adaptadores sin confirmar |
 | Florence-2-base, SmolVLM, moondream2 | Solo inglés, según sus fichas |
 | DePlot, MatCha | De 2023; solo gráficos y en inglés |
+
+## Fórmulas (tercera ronda)
+
+El lector de texto lee renglones; una fracción, una raíz o un sumatorio tienen varios pisos. Faltaba un lector que devolviera la estructura.
+
+| Modelo | Licencia | Descarga | Resultado |
+| --- | --- | ---: | --- |
+| **Pix2Text-MFR, 8 bits** | MIT | 41 MB | **Integrado.** Unos 2 s por diapositiva aquí |
+| Pix2Text-MFR, sin comprimir | MIT | 117 MB | Mismo modelo, tres veces más descarga |
+| Pix2Text-MFR 1.5 | MIT | 119 MB | **No evaluado correctamente**: no conseguimos una salida válida con la preparación publicada. No se puede decir que sea peor |
+| PP-FormulaNet_plus-S / -M | Apache-2.0 | 257 / 594 MB | Demasiada descarga para un navegador |
+| Qwen3.5-0.8B, ya medido arriba | Apache-2.0 | 716 MB | 8 de 9 borradores bien, 17–49 s por imagen, 4,5 GB de memoria |
+| PDFluent | AGPL | – | La licencia obligaría a abrir todo el producto |
+| Nougat | CC-BY-NC | – | No permite uso comercial |
+
+**Dos lecturas que se vigilan.** El lector de fórmulas propone; los símbolos que vio el lector de texto tienen que estar en la fórmula, y al revés. Si no coinciden, la fórmula espera a una persona.
+
+40 fórmulas dibujadas que no se habían usado, una sola ejecución: 30 bien leídas. De las 20 que salieron sin aviso, **2 habían perdido un símbolo**. Tras corregirlo, 37 bien y 20 de 20 sin aviso correctas, ya no a ciegas. Son fórmulas impresas y limpias: no dice nada de pizarras ni de letra manuscrita.
+
+## ¿Puede un segundo modelo dar el visto bueno?
+
+**No por su cuenta.** Puede proponer y puede discrepar, pero que dos modelos coincidan no es una prueba:
+
+- Los dos leen los mismos píxeles y comparten fallos. Si la imagen es mala, coinciden en el error.
+- Qwen inventó valores en los cinco gráficos sin cifras. Un segundo modelo que «ve» un gráfico así confirmaría un dato que no está.
+- En el gráfico circular acertó las cuatro cifras y las cambió de sitio. Una segunda opinión sobre «¿aparece 39 %?» habría dicho que sí.
+
+Por eso el segundo lector **solo puede añadir dudas**: si discrepa, la frase espera; si coincide, no quita ningún aviso. Lo que sí confirma es una comprobación de otra naturaleza: la altura de la barra contra la cifra, la suma de los sectores, los símbolos de la fórmula.
+
+## Combinación actual
+
+| Paso | Quién | Si falla |
+| --- | --- | --- |
+| Leer el texto | PP-OCRv6 | Tesseract |
+| Leer fórmulas | Pix2Text-MFR | Se avisa: no leída |
+| Medir formas y unirlas a sus etiquetas | Análisis propio de píxeles | Se avisa: sin relación |
+| Fotografías | **Nadie**: se avisa de que hay una y no se describe | El docente la describe |
+| Lo que dice el docente | Subtítulos, o Whisper small en local | Se analiza sin saber qué falta |
+| Segunda lectura | Qwen3.5-0.8B, opcional | Se sigue sin ella |
+| Comprobar la frase | Reglas propias | Se avisa |
+| Publicar | Una persona | No se publica |
+
+**Fotografías.** No se ha integrado ningún modelo. Los pequeños que describen en español ocupan más de 700 MB y ya hemos visto que inventan; una foto no tiene un número con el que contrastar. Avisar de que hay una foto es menos vistoso y más honesto.
+
+**Alineación de la transcripción.** Se usan las marcas de tiempo por frase que da Whisper. No se ha medido ni su error ni el del texto.
 
 ## Similitud de frases
 

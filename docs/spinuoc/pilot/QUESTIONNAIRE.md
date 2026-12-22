@@ -1,5 +1,7 @@
 # Cuestionario
 
+> Para el estudio formal. La versión corta, ya programada, está en la propia aplicación (`#/evaluar`) y no hace las preguntas 1 y 2.
+
 *Se puede contestar de palabra o en un formulario probado con lector de pantalla. Sin escalas visuales, sin límite de tiempo y con "prefiero no contestar" en todo.*
 
 ## Antes

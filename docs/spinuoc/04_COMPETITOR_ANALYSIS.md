@@ -46,11 +46,11 @@ En España no hemos encontrado ninguna empresa con audiodescripción automática
 
 ## Nombre
 
-"Seen Aloud" choca con SeenAloud.com, que presta el mismo servicio. **Hay que cambiarlo antes de vender.** La app en producción lo mantiene hasta que el fundador decida.
+"Seen Aloud" choca con SeenAloud.com, que presta el mismo servicio. **Hay que cambiarlo antes de vender.** La investigación actual, con 32 nombres, está en [BRANDING_RESEARCH](BRANDING_RESEARCH.md) y recomienda **Narraula**. La tabla de abajo es la primera búsqueda y se conserva como registro.
 
 | Alternativa | A favor | En contra | Coincidencias en búsqueda web |
 | --- | --- | --- | --- |
-| **Veravoz** (recomendada) | "Voz verdadera": dice lo que nos diferencia. Se lee igual en español, catalán y portugués | Hay marcas parecidas en voz (Vozy, Zerovoz) | Ninguna exacta |
+| Veravoz (descartada: .com registrado) | "Voz verdadera": dice lo que nos diferencia. Se lee igual en español, catalán y portugués | Hay marcas parecidas en voz (Vozy, Zerovoz) | Ninguna exacta |
 | HearFrame | Claro en inglés | Difícil de decir en español; cerca de HearApp y HeardThat | Ninguna exacta |
 | Dictavista | Une dictar y vista | Sugiere dictado | Ninguna exacta |
 | Pizarra Sonora | Se entiende al instante | Solo español, muy descriptiva | Ninguna exacta |

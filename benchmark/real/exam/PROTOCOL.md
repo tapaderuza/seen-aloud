@@ -4,7 +4,7 @@ Written on 22/12/2026, before any of the fifteen videos was opened. They were se
 
 ## What is frozen
 
-- **Code:** the commit that adds this file. Nothing in `src/` changes between it and the run. If the run breaks, the crash is reported as a result; only the tool that runs it may be mended.
+- **Code:** commit `1bcd3f8`. (This file came in `16ed2db`; one rule was changed after it, still before any video was opened: a closing card with only social accounts is not read.) Nothing in `src/` changes between it and the run. If the run breaks, the crash is reported as a result; only the tool that runs it may be mended.
 - **Videos:** `3106fce8 3f69688c 57ce5bee 657a2555 65cb6863 732ebc23 7bf99ba4 7c35fc2e 7eb71fe1 83fd2476 9ea5328a a1dfe23e c377fca4 cc56b257 cf8bf9ac`: final-degree presentations and teaching videos in Spanish or Catalan from the UOC open repository. They stay out of this repository, and so do their pictures and their text: here there are only identifiers, times, counts and verdicts.
 - **Input:** the video alone. No captions, as most of these come without them. So everything on the screen counts as unsaid, and what this measures is reading and wording, **not** whether the app knows what the voice has said.
 
