@@ -139,3 +139,36 @@ describe('the closing card', () => {
     expect(say(['Los decoradores @property y @staticmethod cambian cómo se llama a un método']).status).not.toBe('silent');
   });
 });
+
+describe('what the reserved lessons showed', () => {
+  const cues = (readings: FrameReading[]) => { const o = options(); return buildCues(buildScenes(readings.map((r, n) => at(r, n)), o), o); };
+  const flat = (phrases: Phrase[], flatness = 0.95) => ({ ...reading(phrases), flatness });
+  it('a title in two lines is one title, and comes before the author beside it', () => {
+    const [cue] = cues([flat([phrase('Elasticsearch:', 53, 115, 61), phrase('Iraitz', 819, 112, 36), phrase('tutorial', 52, 194, 61)])]);
+    expect(cue.text).toMatch(/^Elasticsearch: tutorial\. /u);
+    const [cover] = cues([flat([phrase('Trabajo de Fin de Grado', 490, 70, 25), phrase('PRODUCCIÓN VIRTUAL CON', 360, 119, 50), phrase('UNREAL ENGINE', 470, 185, 48), phrase('Autor de la grabación', 180, 581, 22), phrase('Grado en Técnicas', 180, 612, 20), phrase('Curso 2025-2026', 180, 642, 20)])]);
+    expect(cover.text).toMatch(/PRODUCCIÓN VIRTUAL CON UNREAL ENGINE/u);
+  });
+  it('points as large as the title are not swallowed by it', () => {
+    const [cue] = cues([flat([phrase('Bases de datos', 100, 60, 40), phrase('Hadoop', 100, 110, 40), phrase('Spark', 100, 160, 40), phrase('Kafka', 100, 210, 40), phrase('Nifi', 100, 260, 40)])]);
+    expect(cue.text).toMatch(/Bases de datos\. Hadoop/u);
+  });
+  it('the empty template with the name of the house is not read aloud, and a slide with something on it is', () => {
+    const house = [phrase('Universitat Oberta', 52, 613, 26), phrase('de Catalunya', 150, 641, 26)];
+    expect(cues([flat(house)])[0]).toMatchObject({ status: 'silent', silentReason: 'farewell' });
+    expect(cues([flat([phrase('Capas de la arquitectura', 142, 123, 60), ...house])])[0].status).not.toBe('silent');
+    expect(cues([flat([phrase('Fuente: elaboración propia', 52, 613, 26)])])[0].status).not.toBe('silent');
+  });
+  it('a line cut short by the camera of the lecturer is not news, and a new line is', () => {
+    const slide = (points: string[]) => flat([phrase('Marco teórico', 100, 60, 40), ...points.map((p, i) => phrase(p, 100, 160 + i * 60))]);
+    const [, cut, more] = cues([slide(['Calidad del programa formativo', 'Pertinencia de la información']), slide(['Calidad del programa', 'Pertinencia de la información']), slide(['Calidad del programa formativo', 'Eficacia de los sistemas'])]);
+    expect(cut.status).toBe('silent');
+    expect(more.text).toBe('Eficacia de los sistemas.');
+  });
+  it('a name on a strip in front of a filmed set is not a diagram', () => {
+    const strip = (x: number, y: number, w: number): Shape => ({ box: box(x, y, w, 90), color: [30, 30, 30], fill: 1, area: w * 90 }) as unknown as Shape;
+    const phrases = [phrase('Universitat Oberta', 340, 230), phrase('Interfaz web de control', 80, 570), phrase('Uso de Unreal Engine', 700, 570)];
+    const shapes = [strip(320, 200, 460), strip(60, 540, 400), strip(680, 540, 400)];
+    expect(cues([{ ...reading(phrases, shapes), flatness: 0.16 }])[0].text).not.toMatch(/Diagrama/u);
+  });
+});

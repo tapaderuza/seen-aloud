@@ -209,7 +209,9 @@ function classify(reading: FrameReading, language: DescriptionLanguage): Extract
     return { kind: 'interface', reasons: ['menu-words', `count:${menuWords.size}`], facts };
   }
 
-  const drawn = diagramBoxes(reading, rest);
+  // A name on a strip and a logo behind a person are not the boxes of a diagram: no drawing covers a filmed picture.
+  const filmed = reading.camera || (reading.flatness < 0.35 && !reading.arrows?.length);
+  const drawn = filmed ? null : diagramBoxes(reading, rest);
   if (drawn) {
     const path = followArrows(drawn, reading.arrows ?? []);
     const boxes = path?.steps ?? drawn;
@@ -270,11 +272,20 @@ function findTitle(phrases: readonly Phrase[], reading: FrameReading): Phrase[] 
   const first = tallest && boxHeight(top[0].box) >= 0.8 * boxHeight(tallest.box) ? top[0] : tallest;
   if (!first) return null;
   const lines = [first];
-  for (const p of top) {
+  const tall = boxHeight(first.box);
+  const alike = (p: Phrase) => Math.abs(boxHeight(p.box) - tall) < 0.3 * tall;
+  // What is not as large as the title. A page with nothing else is a cover, and there large means large on the page.
+  const others = phrases.filter((p) => !alike(p)).map((p) => boxHeight(p.box)).sort((a, b) => a - b);
+  const large = others.length ? tall >= 1.3 * others[Math.floor(others.length / 2)] : tall >= 0.055 * reading.height;
+  const few = phrases.filter(alike).length <= 4;
+  for (const p of readingOrder(phrases.filter((q) => centerY(q.box) < at(reading, /^\p{Ll}/u.test(q.text) ? 0.6 : 0.45) && /\p{L}{2}/u.test(q.text)))) {
     const last = lines[lines.length - 1];
     const gap = p.box.y0 - last.box.y1;
-    const alike = Math.abs(boxHeight(p.box) - boxHeight(first.box)) < 0.3 * boxHeight(first.box);
-    if (p !== last && gap >= -2 && gap < 0.8 * boxHeight(first.box) && alike && boxHeight(first.box) >= 1.15 * median && /^\p{Ll}/u.test(p.text)) lines.push(p);
+    if (p === last || gap < -2 || gap >= 0.8 * tall || !alike(p)) continue;
+    const aligned = Math.abs(p.box.x0 - last.box.x0) < 0.5 * tall || Math.abs(centerX(p.box) - centerX(last.box)) < 0.5 * tall;
+    const goesOn = /^\p{Ll}/u.test(p.text) && (tall >= 1.15 * median || (large && aligned && few));
+    // "PRODUCCIÓN VIRTUAL CON" over "UNREAL ENGINE": one title in two lines, and not two things.
+    if (goesOn || (large && aligned && few && !/[.?!]$/u.test(last.text))) lines.push(p);
   }
   return lines;
 }

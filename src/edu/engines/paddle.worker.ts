@@ -1,5 +1,6 @@
 import * as ort from 'onnxruntime-web/wasm';
 import { decode, detectorInput, REC_HEIGHT, regions, usable, type Piece, type Region } from './ctc';
+import { lumaOf, Remembered } from './remember';
 
 /** PP-OCRv6 small (Apache-2.0, PaddlePaddle), run by ONNX Runtime (MIT) in WebAssembly, off the page's own thread. */
 type Ask =
@@ -16,6 +17,7 @@ let detector: ort.InferenceSession;
 let recogniser: ort.InferenceSession;
 let dictionary: string[] = [];
 let allowed: Uint8Array;
+const remembered = new Remembered<ReadLine>();
 
 async function open(base: string): Promise<void> {
   ort.env.wasm.wasmPaths = base;
@@ -55,8 +57,15 @@ async function recognise(image: ImageBitmap, boxes: readonly Region[]): Promise<
     const width = Math.max(16, Math.round(((vertical ? bh / bw : bw / bh) * REC_HEIGHT) / 8) * 8);
     return { box, at, vertical, width: Math.min(width, 3200) };
   });
-  const order = [...jobs].sort((a, b) => a.width - b.width);
   const lines: ReadLine[] = new Array(boxes.length);
+  const page = surface(image.width, image.height);
+  page.drawImage(image, 0, 0);
+  const luma = lumaOf(page.getImageData(0, 0, image.width, image.height).data, image.width, image.height);
+  const order = jobs.filter((job) => {
+    const known = remembered.find(luma, job.box);
+    if (known) lines[job.at] = known;
+    return !known;
+  }).sort((a, b) => a.width - b.width);
   for (let i = 0; i < order.length; ) {
     // Lines of a similar length go together; padding costs time.
     const batch = [order[i++]];
@@ -87,6 +96,7 @@ async function recognise(image: ImageBitmap, boxes: readonly Region[]): Promise<
     const scores = out.data as Float32Array;
     batch.forEach((job, b) => {
       lines[job.at] = { box: job.box, vertical: job.vertical, pieces: decode(scores.subarray(b * steps * classes, (b + 1) * steps * classes), steps, classes, dictionary, job.width / w, allowed) };
+      remembered.keep(luma, job.box, lines[job.at]);
     });
   }
   return lines;

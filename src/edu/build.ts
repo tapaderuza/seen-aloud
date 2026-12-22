@@ -98,6 +98,8 @@ function addEdits(facts: Fact[], before: { lines: string[]; facts: Fact[] }, now
 
 const factKey = (f: Fact) => `${f.kind === 'title' ? 'text' : f.kind}|${f.label.toLowerCase()}|${f.quantities.map((q) => q.value + q.unit).join(',')}`;
 
+const squashed = (label: string) => label.toLowerCase().replace(/[^\p{L}\p{N}%€$.,=<>+-]|[.,]$/gu, '');
+
 /** The same bullet read twice can differ by a letter; the same number cannot. */
 function alreadyTold(fact: Fact, told: readonly Fact[]): boolean {
   if (fact.kind === 'structure') return true; // never a reason to speak on its own
@@ -115,7 +117,11 @@ function alreadyTold(fact: Fact, told: readonly Fact[]): boolean {
 export function buildCues(scenes: readonly EduScene[], options: BuildOptions): EduCue[] {
   const told: Fact[] = [];
   return scenes.map((scene) => {
-    const fresh = scene.facts.filter((f) => !alreadyTold(f, told));
+    const news = scene.facts.filter((f) => !alreadyTold(f, told));
+    // All that is left is something told before, read again with a blank lost or cut short by what moves over it.
+    const scrap = (f: Fact) => f.kind === 'text' && squashed(f.label).length >= 8 && told.some((o) => o.kind !== 'code' && squashed(o.label).includes(squashed(f.label)) && squashed(f.label).length >= 0.5 * squashed(o.label).length);
+    const leftovers = !scene.changeUnread && news.every((f) => f.kind === 'structure' || scrap(f));
+    const fresh = leftovers ? news.filter((f) => f.kind === 'structure') : news;
     const worthy = fresh.filter((f) => scene.gap.status[f.id] !== 'spoken');
     const worth = new Set(worthy.map((f) => f.id));
     const levels = compose({
@@ -125,7 +131,7 @@ export function buildCues(scenes: readonly EduScene[], options: BuildOptions): E
       language: options.language,
       modelVisual: scene.modelVisual,
     });
-    told.push(...fresh.filter((f) => f.kind !== 'structure'));
+    told.push(...news.filter((f) => f.kind !== 'structure'));
     let silentReason: SilentReason | undefined;
     if (!levels.academic) {
       const content = scene.facts.filter((f) => f.kind !== 'structure');
@@ -133,9 +139,17 @@ export function buildCues(scenes: readonly EduScene[], options: BuildOptions): E
       // A chart whose values cannot be read is not "nothing": a person has to look at it.
       if (scene.facts.some((f) => f.doubts.includes('no-values'))) silentReason = undefined;
     }
-    if (levels.academic && isFarewell(scene.facts)) silentReason = 'farewell';
+    if (levels.academic && (isFarewell(scene.facts) || isPlate(scene))) silentReason = 'farewell';
     return placeCue(scene, levels, silentReason, options);
   });
+}
+
+/** The empty template that opens and closes a video: the name of the house at the foot of a blank page. */
+export function isPlate({ facts, reading: r }: Pick<EduScene, 'facts' | 'reading'>): boolean {
+  const said = facts.filter((f) => f.kind !== 'structure');
+  const words = said.reduce((n, f) => n + f.label.split(/\s+/u).length, 0);
+  return said.length > 0 && words <= 8 && !r.pictures?.length && !r.unread.length && r.flatness > 0.85
+    && said.every((f) => ['text', 'title'].includes(f.kind) && !f.quantities.length && !/^(?:fuente|source|nota|note)\b/iu.test(f.label) && f.boxes.every((b) => b.y0 > 0.8 * r.height));
 }
 
 /** The card with the accounts of the house that closes a video: several "@name", and nothing that is a sentence. */

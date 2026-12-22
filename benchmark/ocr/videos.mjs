@@ -15,7 +15,10 @@ const browser = await chromium.launch();
 await Promise.all(Array.from({ length: Number(workers) }, async () => {
   const page = await browser.newPage();
   await page.goto(`${url}/benchmark.html`);
+  let now = '';
+  const watch = process.env.PROGRESS && setInterval(async () => console.log(new Date().toISOString().slice(11, 19), now, await page.title().catch(() => '')), 30000);
   for (let f = todo.shift(); f; f = todo.shift()) {
+    now = f;
     try {
       const { track, milliseconds, ledger } = await page.evaluate((v) => window.analyzeClip(v, null, 'es'), `/${encodeURIComponent(f)}`);
       const memory = await page.evaluate(() => performance.memory?.usedJSHeapSize ?? 0);
@@ -24,6 +27,7 @@ await Promise.all(Array.from({ length: Number(workers) }, async () => {
       console.log(f, `${Math.round(track.duration)} s, ${track.scenes.length} scenes, ${Math.round(milliseconds / 1000)} s`);
     } catch (e) { console.log(f, 'FAILED', e.message.split('\n')[0]); }
   }
+  clearInterval(watch);
 }));
 await browser.close();
 close();

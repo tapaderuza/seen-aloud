@@ -59,7 +59,7 @@ async function run(video: string, captionsUrl: string | null, language: Descript
   const captions: CaptionCue[] = captionsUrl ? parseCaptions(await (await fetch(captionsUrl)).text()) : [];
   const result = await analyzeLecture(
     blob,
-    { title: video, fileName: video, language, level: 'academic', captions },
+    { title: video, fileName: video, language, level: 'academic', captions, onStage: (stage, share) => { document.title = `${stage} ${share.toFixed(3)}`; } },
     reader,
   );
   return { track: result.track, ledger: result.ledger, milliseconds: result.milliseconds };
