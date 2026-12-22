@@ -69,6 +69,20 @@ describe('after the exam', () => {
     expect(e.facts.find((f) => f.label.includes('½'))?.doubts).toContain('low-ocr');
   });
 
+  it('holds one formula among sentences, but not a figure with its name', () => {
+    const doubts = (line: string) => extract(page([p('Revisión del método', 60, 40, 40), p('Queremos la derivada de este término', 60, 150), p(line, 60, 210), p('El resultado se usa más adelante', 60, 270)]), 'es').facts.find((f) => f.label === line)?.doubts;
+    expect(doubts('∇φ Eq(z)[f(z)] = Eq(z)[f(z) ∇φ log q(z)]')).toContain('formula');
+    expect(doubts('max Eqφ(z)[f(z)]')).toContain('formula');
+    expect(doubts('N = 45 alumnos')).toEqual([]);
+  });
+
+  it('holds a table with joined cells that could not be put together', () => {
+    const at = [80, 360, 700];
+    const rows = [['Cara', 'Borde', 'Abertura'], ['Lateral', '', 'Fisura maxilar'], ['Medial', 'Lámina', 'Agujero'], ['Superior', 'Ala mayor', 'Fisura orbital'], ['Inferior', 'Apófisis', 'Conducto'], ['', 'Maxilar', '']].flatMap((r, i) => r.flatMap((s, c) => (s ? [p(s, at[c], 200 + i * 45)] : [])));
+    const e = extract(page([p('Fosa', 80, 40, 40), ...rows]), 'es');
+    expect(e.facts.some((f) => f.doubts.includes('unread-cell'))).toBe(true);
+  });
+
   it('knows units of the laboratory', () => {
     expect(quantitiesIn('578 mg/L, 21 mmol/l, 120 mmHg, 9,8 m/s² y 40 m²', 'es').map((q) => q.unit)).toEqual(['mg/L', 'mmol/l', 'mmHg', 'm/s²', 'm²']);
   });

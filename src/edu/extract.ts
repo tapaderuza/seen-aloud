@@ -224,6 +224,9 @@ function classify(reading: FrameReading, language: DescriptionLanguage): Extract
   }
 
   otherText(byBlocks(rest), facts, language);
+  // One formula among sentences is still a formula: symbols are what the reader gets wrong, and it does not know.
+  for (const f of facts) if (f.kind === 'text' && isMathLine(f.label)) f.doubts.push('formula');
+  if (hasColumns(rest)) facts.push({ id: 'columns', kind: 'structure', label: '', quantities: [], boxes: [union(rest.map((p) => p.box))], doubts: ['unread-cell'] });
   // "59 %. 57 %. Bayes. Árbol.": true, and of no use to anybody who cannot see which goes with which.
   const loose = facts.filter((f) => f.kind === 'text' && f.quantities.length && !/\p{L}{2}/u.test(f.label.replace(f.quantities[0].unit, '')));
   if (loose.length >= 2) for (const f of loose) f.doubts.push('loose-figures');
@@ -758,6 +761,29 @@ function isFormula(p: Phrase): boolean {
   return long <= 1;
 }
 
+function isMathLine(text: string): boolean {
+  if (/[∑∫√∇∂∀∃∥]/u.test(text) || (/[Α-Ωα-ω]/u.test(text) && /[()[\]=]/u.test(text))) return true;
+  // "N = 45" is a figure with its name.
+  return isFormula({ text } as Phrase) && !/^[\p{L}\s.]+=\s*[\d.,]+\s*[\p{L}%€$]{0,12}$/u.test(text);
+}
+
+/** Three columns or more, with rows across them, that did not make a table: told in a row, nobody could tell which goes with which. */
+function hasColumns(phrases: readonly Phrase[]): boolean {
+  const columns: Phrase[][] = [];
+  for (const p of phrases) {
+    const column = columns.find((c) => Math.abs(c[0].box.x0 - p.box.x0) < 0.8 * boxHeight(p.box));
+    if (column) column.push(p);
+    else columns.push([p]);
+  }
+  const long = columns.filter((c) => c.length >= 4);
+  if (long.length < 3) return false;
+  const across = long[0].filter((p) => long.slice(1).filter((c) => c.some((q) => Math.abs(centerY(q.box) - centerY(p.box)) < 0.5 * boxHeight(p.box))).length >= 2);
+  if (across.length < 3) return false;
+  // Cards side by side also line up, but their lines go on downwards.
+  const next = long.flatMap((c) => c.sort((a, b) => a.box.y0 - b.box.y0).slice(1));
+  return next.filter((p) => /^\p{Ll}/u.test(p.text)).length < 0.4 * next.length;
+}
+
 const MENU = new Set(
   'archivo editar edicion ver insertar formato herramientas ventana ayuda guardar cancelar aceptar buscar configuracion file edit view insert format tools window help save cancel ok search settings'.split(' '),
 );
@@ -805,6 +831,8 @@ function diagramBoxes(reading: FrameReading, phrases: readonly Phrase[]): Array<
   const unique = single.filter((b, i) => !single.slice(0, i).some((o) => o.phrases[0] === b.phrases[0]));
   const inside = new Set(unique.flatMap((b) => b.phrases)).size;
   // Two boxes and no arrow: a title on a panel, with its text beside it.
+  // Names written on a photograph: "sky", "water", "grass".
+  if (unique.length && unique.every((b) => reading.pictures?.some((q) => contains(q, b.shape.box)))) return null;
   if (unique.length < 2 || (unique.length === 2 && !reading.arrows?.length) || inside < 0.6 * phrases.length) return null;
   return readingOrder(unique.map((b) => ({ ...b, box: b.shape.box })));
 }

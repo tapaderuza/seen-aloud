@@ -39,3 +39,11 @@ Added on 2026-12-22 after the fourth run, whose results led to changes (cards re
 
 - **Code:** the commit that adds this paragraph.
 - **Sample:** 60 moments of the training split, seed 2031, with stills that are in no earlier sample. Run once.
+
+## Sixth sample
+
+Added on 2026-12-22 after the fifth run, whose results led to two more rules (one formula among sentences is held; so is a table that could not be put together). The fifth sample is a development sample from then on.
+
+- **Code:** the commit that adds this paragraph. `src/edu` does not change after it.
+- **Sample:** 60 moments of the training split, seed 2032, with stills that are in no earlier sample. Run once, and reported whatever it says.
+- A second reading of 21 recorded lessons from the UOC repository that were set apart and never opened: the first six by identifier are run.
