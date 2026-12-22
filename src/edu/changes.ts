@@ -31,8 +31,10 @@ function changedCells(a: Uint8Array, b: Uint8Array, width: number, height: numbe
 }
 
 export interface StableScene extends TimeRange {
-  /** The last sample before the next change: a slide that builds up is then complete. */
+  /** The last moment of the scene with nothing moving: a slide that builds up is then complete. */
   keyframeTime: number;
+  /** Another still moment of the same picture, far from the first, for a second look. */
+  secondTime?: number;
 }
 
 /**
@@ -115,6 +117,14 @@ export function stableScenes(
     windows.set(w, found);
     return found;
   };
+  /** Cells that changed between two samples, out of what does not move all the time. */
+  const stir = (i: number, step = PIXEL_STEP) => {
+    const { moving } = around(Math.min(i, steps.length - 1));
+    const s = step === PIXEL_STEP ? steps[i] : changedCells(samples[i].luma, samples[i + 1].luma, width, height, step);
+    let n = 0;
+    for (let c = 0; c < cells; c++) if (!moving[c] && s[c] >= 3) n++;
+    return n;
+  };
   const starts = [0];
   for (let i = 0; i < steps.length; i++) {
     const { moving, still } = around(i);
@@ -134,12 +144,36 @@ export function stableScenes(
     if (time - last < minSceneSec && starts.length > 1) starts[starts.length - 1] = last;
     else if (time - last >= minSceneSec) starts.push(time);
   }
-  return starts.map((start, i) => {
+  const scenes: StableScene[] = [];
+  starts.forEach((start, i) => {
     const end = starts[i + 1] ?? duration;
-    const inside = samples.filter((s) => s.time >= start && s.time <= end - 0.25);
-    const key = inside.length ? inside[inside.length - 1].time : (start + end) / 2;
-    return { start: round(start), end: round(end), keyframeTime: round(Math.min(key, end - 0.1)) };
+    const inside = samples.flatMap((s, k) => (s.time >= start && s.time <= end - 0.25 ? [k] : []));
+    if (!inside.length) return void scenes.push({ start: round(start), end: round(end), keyframeTime: round(Math.min((start + end) / 2, end - 0.1)) });
+    // A fade moves many pixels a little: a finer eye than the one that finds the changes, towards the sample before and,
+    // unless it is already the next scene, the one after. A pointer or a blinking cursor is a few cells.
+    const few = Math.max(4, 0.01 * cells);
+    const last = inside[inside.length - 1];
+    const calm = (k: number) => (k === 0 || k === inside[0] || stir(k - 1, 10) <= few) && (k >= last || stir(k, 10) <= few);
+    let at = last;
+    for (let back = inside.length - 1; back >= 0; back--) if (calm(inside[back])) { at = inside[back]; break; }
+    const still = calm(at);
+    const before = scenes.at(-1);
+    // Two or three seconds that never settle are the passage from one slide to the next, and not a slide.
+    if (!still && end - start <= 3 && inside.length > 1 && i < starts.length - 1 && before) return void (before.end = round(end));
+    // The farthest calm sample with the same picture, to read the same writing from other compressed pixels.
+    let second: number | undefined;
+    for (const k of inside) {
+      if (samples[at].time - samples[k].time < 1) break;
+      if (!calm(k)) continue;
+      const { moving } = around(Math.min(k, steps.length - 1));
+      const d = changedCells(samples[k].luma, samples[at].luma, width, height);
+      let n = 0;
+      for (let c = 0; c < cells; c++) if (!moving[c] && d[c] >= 2) n++;
+      if (n <= 2) { second = samples[k].time; break; }
+    }
+    scenes.push({ start: round(start), end: round(end), keyframeTime: round(Math.min(samples[at].time, end - 0.1)), ...(second !== undefined && { secondTime: round(second) }) });
   });
+  return scenes;
 }
 
 const round = (n: number) => Math.round(n * 1000) / 1000;
@@ -158,6 +192,9 @@ export function filmedPart(samples: readonly GraySample[], width: number, height
   const calm = all.filter((s) => s.reduce((n, c) => n + Number(c >= 3), 0) < 0.35 * s.length);
   const steps = calm.length >= 0.75 * all.length ? calm : all;
   if (steps.length < 2) return null;
+  // A camera never holds completely still. When a third of the steps do, what moved was one slide turning into another.
+  const quiet = steps.filter((x) => x.reduce((n, c) => n + Number(c >= 3), 0) <= 0.01 * x.length).length;
+  if (quiet >= steps.length / 3) return null;
   const cells = steps[0].length;
   const cols = Math.ceil(width / CELL);
   const rows = cells / cols;

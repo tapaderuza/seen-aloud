@@ -34,6 +34,8 @@ export interface Phrase {
   ground?: [number, number, number];
   key?: [number, number, number];
   text: string;
+  /** A whole formula, in LaTeX, put in the place of the scraps that the text reader saw of it. */
+  tex?: string;
   /** Lowest word score in the phrase. */
   conf: number;
   box: Box;
@@ -55,6 +57,11 @@ export interface FrameReading {
   camera?: boolean;
   /** Photographs and detailed drawings nobody has described. */
   pictures?: Box[];
+  /**
+   * Formulas read again from their picture, as LaTeX. `sure`: the text reader, a different program, saw there the
+   * same letters and figures. With no LaTeX, something there looks like a formula and could not be read.
+   */
+  formulas?: Array<{ box: Box; tex: string; sure: boolean }>;
   /** The program that read the text. Projects saved before there were two do not have it. */
   engine?: 'pp-ocrv6' | 'tesseract';
   /** A coarse print of the whole picture, so that another picture with the same words is noticed. */
@@ -91,6 +98,8 @@ export interface Fact {
   /** In a chart with several series, the one this value belongs to. */
   series?: string;
   quantities: Quantity[];
+  /** A formula, in LaTeX; it is said from here and not from the label. */
+  tex?: string;
   /** Where on the frame. Empty for derived facts, which list `from` instead. */
   boxes: Box[];
   /** For derived facts: the facts and the arithmetic they come from. */

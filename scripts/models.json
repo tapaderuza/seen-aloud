@@ -1,9 +1,13 @@
 {
- "note": "Networks fetched once by scripts/copy-ocr.mjs and served with the app. PaddlePaddle PP-OCRv6, Apache-2.0.",
+ "note": "Networks fetched once by scripts/copy-ocr.mjs and served with the app. Text: PaddlePaddle PP-OCRv6, Apache-2.0. Formulas: Pix2Text-MFR by Breezedeus, MIT, in the int8 version with a cache by allahurodrigues, MIT.",
  "source": "https://huggingface.co/PaddlePaddle/{model}_onnx/resolve/main/{file}",
  "files": [
-  { "model": "PP-OCRv6_small_det", "file": "inference.onnx", "as": "pp-det.onnx", "bytes": 9880512, "sha256": "d73e0058b7a8086bbd57f3d10b8bcd4ff95363f67e06e2762b5e814fe9c9410e" },
-  { "model": "PP-OCRv6_small_rec", "file": "inference.onnx", "as": "pp-rec.onnx", "bytes": 21159378, "sha256": "5435fd747c9e0efe15a96d0b378d5bd157e9492ed8fd80edf08f30d02fa24634" },
-  { "model": "PP-OCRv6_small_rec", "file": "inference.yml", "as": "pp-dict.json", "characters": 18708, "sha256": "ab078671bb49f06228eadccd34f1bb501e157f7a047095ffb943ba81512c77d1" }
+  {"model": "PP-OCRv6_small_det", "file": "inference.onnx", "as": "pp-det.onnx", "bytes": 9880512, "sha256": "d73e0058b7a8086bbd57f3d10b8bcd4ff95363f67e06e2762b5e814fe9c9410e"},
+  {"model": "PP-OCRv6_small_rec", "file": "inference.onnx", "as": "pp-rec.onnx", "bytes": 21159378, "sha256": "5435fd747c9e0efe15a96d0b378d5bd157e9492ed8fd80edf08f30d02fa24634"},
+  {"model": "PP-OCRv6_small_rec", "file": "inference.yml", "as": "pp-dict.json", "characters": 18708, "sha256": "ab078671bb49f06228eadccd34f1bb501e157f7a047095ffb943ba81512c77d1"},
+  {"url": "https://huggingface.co/allahurodrigues/pix2text-mfr-int8-kv/resolve/5898078734e94d1a83047245e43fe9c8d66ae202/encoder_model_quantized.onnx", "file": "encoder_model_quantized.onnx", "as": "formula-encoder.onnx", "bytes": 23895824, "sha256": "7a1a0b2152f4b2fc0ab86ca1de47224724e4198ba237f3d75650175427184d12"},
+  {"url": "https://huggingface.co/allahurodrigues/pix2text-mfr-int8-kv/resolve/5898078734e94d1a83047245e43fe9c8d66ae202/decoder_model_quantized.onnx", "file": "decoder_model_quantized.onnx", "as": "formula-first.onnx", "bytes": 9294554, "sha256": "e13b85a47701d8a45754a92109eea0e064d167808f34b64e3ee4a58d672d106d"},
+  {"url": "https://huggingface.co/allahurodrigues/pix2text-mfr-int8-kv/resolve/5898078734e94d1a83047245e43fe9c8d66ae202/decoder_with_past_model_quantized.onnx", "file": "decoder_with_past_model_quantized.onnx", "as": "formula-next.onnx", "bytes": 8021211, "sha256": "8c872acc11d0d8dbb7a07f1da49942456c5cdd5c2fda90fdea2b56c7a35af8e1"},
+  {"url": "https://huggingface.co/allahurodrigues/pix2text-mfr-int8-kv/resolve/5898078734e94d1a83047245e43fe9c8d66ae202/tokenizer.json", "file": "tokenizer.json", "as": "formula-dict.json", "bytes": 39161, "sha256": "3e2ab757277d22639bec28c9d7972e352d3d1dba223051fa674002dc5ab64df3", "vocabulary": 1200}
  ]
 }

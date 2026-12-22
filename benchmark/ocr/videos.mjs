@@ -10,7 +10,7 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 const [folder, out, workers = '2'] = process.argv.slice(2);
 mkdirSync(out, { recursive: true });
 const todo = readdirSync(folder).filter((f) => new RegExp(process.env.ONLY ?? '', 'u').test(f) && !existsSync(join(out, `${f}.json`)));
-const { url, close } = await serve([join(fileURLToPath(new URL('../..', import.meta.url)), 'dist-bench'), folder]);
+const { url, close } = await serve([process.env.DIST ?? join(fileURLToPath(new URL('../..', import.meta.url)), 'dist-bench'), folder]);
 const browser = await chromium.launch();
 await Promise.all(Array.from({ length: Number(workers) }, async () => {
   const page = await browser.newPage();

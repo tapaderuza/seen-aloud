@@ -1,4 +1,5 @@
 import type { DescriptionLanguage } from '../core/types';
+import { parseTex, showTex } from './formula';
 import { entryFor, legendOf, pieValues, pointValues, type LegendEntry } from './charts';
 import { apart } from './pixels';
 import { boxHeight, boxWidth, centerX, centerY, contains, readingOrder, union } from './layout';
@@ -66,7 +67,8 @@ export function extract(source: FrameReading, language: DescriptionLanguage): Ex
   const plot = found.facts.filter((f) => f.kind === 'value');
   const drawn = found.facts.some((f) => f.id === 'pie' || f.id === 'line') && plot.every((f) => !f.doubts.includes('geometry-mismatch'));
   const area = drawn ? union(plot.flatMap((f) => f.boxes)) : null;
-  const unread = reading.unread.filter((b) => !area || !contains(area, b, 0.12 * reading.width));
+  const known = (reading.formulas ?? []).filter((f) => f.sure).map((f) => f.box);
+  const unread = reading.unread.filter((b) => !known.some((k) => contains(k, b, 4))).filter((b) => !area || !contains(area, b, 0.12 * reading.width));
   unread.push(...dropFragments(found));
   if (unread.length && found.facts.length) {
     // In a table, a chart, code or a formula a missing piece changes the meaning, and a slide with more
@@ -188,12 +190,14 @@ function classify(reading: FrameReading, language: DescriptionLanguage): Extract
     return { kind: 'chart', reasons: ['axis-ticks'], facts };
   }
 
-  const formulas = rest.filter(isFormula);
-  if (formulas.length && rest.length - formulas.length <= 4) {
+  const seenFormulas = reading.formulas ?? [];
+  const whole = withFormulas(rest, seenFormulas);
+  const formulas = whole.filter((p) => p.tex || isFormula(p));
+  if (formulas.length && whole.length - formulas.length <= 4) {
     formulas.forEach((p, i) =>
-      facts.push({ id: `formula-${i + 1}`, kind: 'formula', label: p.text, quantities: quantitiesIn(p.text, language), boxes: [p.box], doubts: ['formula'] }),
+      facts.push({ id: `formula-${i + 1}`, kind: 'formula', label: p.text, quantities: p.tex ? figures(p.text) : quantitiesIn(p.text, language), boxes: [p.box], ...(p.tex && { tex: p.tex }), doubts: seenFormulas.some((f) => f.sure && f.tex === p.tex) ? [] : ['formula'] }),
     );
-    otherText(rest.filter((p) => !formulas.includes(p)), facts);
+    otherText(whole.filter((p) => !formulas.includes(p)), facts);
     return { kind: 'formula', reasons: ['equation'], facts };
   }
 
@@ -223,12 +227,15 @@ function classify(reading: FrameReading, language: DescriptionLanguage): Extract
     return { kind: 'diagram', reasons: ['boxes-with-text', `count:${boxes.length}`], facts };
   }
 
-  otherText(byBlocks(rest), facts, language);
+  // Among sentences, only a formula that both programs read alike takes the place of its line.
+  otherText(byBlocks(withFormulas(rest, seenFormulas.filter((f) => f.sure))), facts, language);
   // One formula among sentences is still a formula: symbols are what the reader gets wrong, and it does not know.
-  for (const f of facts) if (f.kind === 'text' && isMathLine(f.label)) f.doubts.push('formula');
+  const unsure = seenFormulas.filter((f) => !f.sure);
+  for (const f of facts) if (f.kind === 'text' && !f.tex && (isMathLine(f.label) || unsure.some((u) => f.boxes.some((b) => contains(u.box, b, 4))))) f.doubts.push('formula');
+  if (unsure.some((u) => !facts.some((f) => f.kind !== 'title' && f.boxes.some((b) => contains(u.box, b, 4))))) facts.push({ id: 'formula-unread', kind: 'structure', label: '', quantities: [], boxes: unsure.map((u) => u.box), doubts: ['formula'] });
   if (hasColumns(rest)) facts.push({ id: 'columns', kind: 'structure', label: '', quantities: [], boxes: [union(rest.map((p) => p.box))], doubts: ['unread-cell'] });
   // "59 %. 57 %. Bayes. Árbol.": true, and of no use to anybody who cannot see which goes with which.
-  const loose = facts.filter((f) => f.kind === 'text' && f.quantities.length && !/\p{L}{2}/u.test(f.label.replace(f.quantities[0].unit, '')));
+  const loose = facts.filter((f) => f.kind === 'text' && !f.tex && f.quantities.length && !/\p{L}{2}/u.test(f.label.replace(f.quantities[0].unit, '')));
   if (loose.length >= 2) for (const f of loose) f.doubts.push('loose-figures');
   const words = phrases.reduce((n, p) => n + p.text.split(/\s+/u).length, 0);
   if (words >= 3 && reading.flatness > 0.3) return { kind: 'slide', reasons: ['flat-background', `count:${words}`], facts };
@@ -276,6 +283,8 @@ function findTitle(phrases: readonly Phrase[], reading: FrameReading): Phrase[] 
 const FRACTION = /[½⅓⅔¼¾⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞]/u;
 
 function textFact(id: string, kind: 'title' | 'text', phrases: readonly Phrase[], language: DescriptionLanguage = 'es'): Fact {
+  const [formula] = phrases;
+  if (formula?.tex) return { id, kind, label: formula.text, tex: formula.tex, quantities: figures(formula.text), boxes: [formula.box], doubts: [] };
   const label = phrases.map((p) => stripBullet(p.text)).join(' ').replace(/-\s+(?=\p{Ll})/gu, '');
   const quantities = quantitiesIn(label, language);
   const conf = Math.min(...phrases.map((p) => p.conf));
@@ -318,12 +327,17 @@ function byBlocks(phrases: readonly Phrase[]): Phrase[] {
 function otherText(phrases: readonly Phrase[], facts: Fact[], language: DescriptionLanguage = 'es'): void {
   const groups: Phrase[][] = [];
   for (const p of phrases) {
+    if (p.tex) {
+      groups.push([p]);
+      continue;
+    }
     if (!/\p{L}{2}|\p{N}/u.test(p.text)) continue;
     if (/^\p{L}{1,2}$/u.test(p.text) && p.conf < 80) continue; // a scrap of a picture
     const last = groups[groups.length - 1];
     const above = last?.[last.length - 1];
     const continues =
       above &&
+      !above.tex &&
       /^[\p{Ll}(]/u.test(p.text) &&
       !/^[eo]\s+\p{Lu}/u.test(p.text) &&
       !/[.:;]$/u.test(above.text) &&
@@ -755,6 +769,20 @@ function codeLanguage(text: string): string {
   if (/\bSELECT\b|\bFROM\b/u.test(text)) return 'SQL';
   return '';
 }
+
+/** Each formula that was read from its picture, whole, where the text reader had left its scraps. */
+function withFormulas(phrases: readonly Phrase[], formulas: NonNullable<FrameReading['formulas']>): Phrase[] {
+  const made = formulas.flatMap(({ box, tex }) => {
+    const tree = parseTex(tex);
+    return tree ? [{ text: showTex(tree), tex, conf: 100, box }] : [];
+  });
+  if (!made.length) return [...phrases];
+  const left = phrases.filter((p) => !made.some((f) => contains(f.box, { x0: centerX(p.box), x1: centerX(p.box), y0: centerY(p.box), y1: centerY(p.box) }, 0)));
+  return [...left, ...made].sort((a, b) => a.box.y0 - b.box.y0);
+}
+
+/** The figures of a formula have no unit, and some are written small beside a letter. */
+const figures = (text: string): Quantity[] => [...text.replace(/²/gu, '^2').replace(/³/gu, '^3').matchAll(/\d+(?:[.,]\d+)*/gu)].map(([raw]) => ({ value: Number(raw.replace(',', '.')), unit: '', raw }));
 
 function isFormula(p: Phrase): boolean {
   if (/[∑∫√]/u.test(p.text)) return true;

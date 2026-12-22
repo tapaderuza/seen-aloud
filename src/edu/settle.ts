@@ -10,11 +10,14 @@ import type { Box, FrameReading } from './types';
  */
 const HALFWAY_SECONDS = 4;
 const LEAVING_SECONDS = 8;
+const GLIMPSE_SECONDS = 4;
 
 export function settle(inputs: readonly SceneInput[]): SceneInput[] {
   const out: SceneInput[] = [];
   // With a generative model, each picture may have its own words even when nothing is written on it.
   if (inputs.some((i) => i.model)) return [...inputs];
+  /** When the last picture kept began, which can be long after the scene it closes. */
+  let since = 0;
   const readings = withoutRoom(withoutFurniture(inputs.map((i) => i.reading)));
   for (const now of inputs.map((i, k) => ({ ...i, reading: readings[k] }))) {
     const before = out.at(-1);
@@ -23,8 +26,11 @@ export function settle(inputs: readonly SceneInput[]): SceneInput[] {
     // The last picture is the finished one: bars grow after their names.
     else if (before && span && sameWriting(before.reading, now.reading)) out[out.length - 1] = { ...now, range: span };
     else if (before && span && before.range.end - before.range.start <= HALFWAY_SECONDS && appearing(before.reading, now.reading)) out[out.length - 1] = { ...now, range: span };
+    // Someone typing or moving through a program: a state shown for a moment and nearly the same as the next is a step on the way.
+    else if (before && span && before.range.end - since < GLIMPSE_SECONDS && nearlySame(before.reading, now.reading)) out[out.length - 1] = { ...now, range: span };
     else if (before && span && now.range.end - now.range.start <= LEAVING_SECONDS && leaving(before.reading, now.reading)) out[out.length - 1] = { ...before, range: { ...before.range, end: now.range.end } };
     else out.push(now);
+    if (out.at(-1)!.reading === now.reading) since = now.range.start;
   }
   return out;
 }
@@ -41,6 +47,12 @@ function sameWriting(a: FrameReading, b: FrameReading): boolean {
   return x.every((p) => has(y, p.text)) && y.every((p) => has(x, p.text));
 }
 
+/** Four lines out of five are the same, in a screen with enough of them to tell. */
+function nearlySame(a: FrameReading, b: FrameReading): boolean {
+  const [x, y] = [written(a).map((p) => flat(p.text)), written(b).map((p) => flat(p.text))];
+  return x.length >= 5 && x.filter((t) => y.includes(t)).length >= 0.8 * x.length;
+}
+
 /** Letters that fall or fade out: less of the same writing, no figure and nothing drawn that was not there. */
 function leaving(a: FrameReading, b: FrameReading): boolean {
   const size = (r: FrameReading) => written(r).reduce((n, p) => n + flat(p.text).length, 0);
@@ -48,20 +60,28 @@ function leaving(a: FrameReading, b: FrameReading): boolean {
   return b.shapes.length <= a.shapes.length && (b.pictures?.length ?? 0) <= (a.pictures?.length ?? 0) && appearing(b, a);
 }
 
+/**
+ * Most of what is written in the first is in the second. Pairs of letters are not enough: any two Spanish
+ * sentences share most of them, and a short slide after a long one was taken for the end of the long one and
+ * lost in silence. Runs of four letters are only shared by the same words.
+ */
 function appearing(a: FrameReading, b: FrameReading): boolean {
-  const pairs = (r: FrameReading) => {
+  const runs = (r: FrameReading, n: number) => {
     const t = flat(r.phrases.map((p) => p.text).join('')).replace(/[^\p{L}\p{N}]/gu, '');
-    return Array.from({ length: Math.max(0, t.length - 1) }, (_, i) => t.slice(i, i + 2));
+    return Array.from({ length: Math.max(0, t.length - n + 1) }, (_, i) => t.slice(i, i + n));
   };
-  const [x, y] = [pairs(a), pairs(b)];
-  if (!x.length || y.length < x.length) return false;
-  const left = [...y];
-  let shared = 0;
-  for (const p of x) {
-    const i = left.indexOf(p);
-    if (i >= 0) (shared += 1), left.splice(i, 1);
-  }
-  return shared / x.length >= 0.6;
+  const shared = (n: number) => {
+    const [x, left] = [runs(a, n), runs(b, n)];
+    if (!x.length) return 1;
+    let found = 0;
+    for (const p of x) {
+      const i = left.indexOf(p);
+      if (i >= 0) (found += 1), left.splice(i, 1);
+    }
+    return found / x.length;
+  };
+  if (!runs(a, 2).length || runs(b, 2).length < runs(a, 2).length) return false;
+  return shared(2) >= 0.6 && shared(4) >= 0.4;
 }
 
 /** Ink nobody could read that was not already there, and is not part of a photograph. */

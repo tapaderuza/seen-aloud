@@ -148,7 +148,7 @@ export function issuesFor(text: string, scene: EduScene, language: DescriptionLa
       fact.doubts.includes('no-values') ||
       (fact.kind === 'structure' && lowered.length > 0) ||
       (fact.label.length > 1 && lowered.includes(fact.label.toLowerCase().slice(0, 40))) ||
-      (fact.kind === 'formula' && lowered.length > 0) ||
+      ((fact.kind === 'formula' || fact.tex !== undefined) && lowered.length > 0) ||
       fact.quantities.some((q) => text.includes(q.raw));
     if (!used) continue;
     for (const code of fact.doubts) {

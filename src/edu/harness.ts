@@ -5,7 +5,9 @@ import type { CaptionCue, DescriptionLanguage } from '../core/types';
 import { parseCaptions } from '../track/vtt';
 import { analyzeLecture } from './analyze';
 import { buildCues, buildScenes, editCue, type BuildOptions, type SceneInput } from './build';
-import { FrameReader, READ_WIDTH, type EngineChoice } from './reader';
+import { filmedPart, movingRegions, stableScenes } from './changes';
+import { openFrames } from './frames';
+import { FrameReader, READ_WIDTH, sampleGray, type EngineChoice } from './reader';
 
 /**
  * Entry point for the reproducible benchmark (benchmark/edu/run.mjs): the same
@@ -96,4 +98,12 @@ async function runPrevious(video: string, captionsUrl: string | null, language: 
   return { cues: result.cues, milliseconds: Math.round(performance.now() - started) };
 }
 
-Object.assign(globalThis, { describeStill, describeDeck, checkTexts, analyzeClip: run, analyzeClipPrevious: runPrevious });
+/** Only when the screen changes and which moments would be read: seconds instead of minutes. */
+async function whenItChanges(video: string, interval = 0.5) {
+  const source = await openFrames(await (await fetch(video)).blob());
+  const { samples, width, height } = await sampleGray(source, interval);
+  source.close();
+  return stableScenes(samples, width, height, source.duration).map((s) => ({ ...s, filmed: filmedPart(samples, width, height, s.start, s.end, s.keyframeTime), moving: movingRegions(samples, width, height, s.start, s.end) }));
+}
+
+Object.assign(globalThis, { whenItChanges, describeStill, describeDeck, checkTexts, analyzeClip: run, analyzeClipPrevious: runPrevious });

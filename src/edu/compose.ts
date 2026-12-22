@@ -1,5 +1,6 @@
 import type { DescriptionLanguage } from '../core/types';
 import { isOrdered } from './extract';
+import { parseTex, sayTex } from './formula';
 import { formatNumber, formatQuantity } from './numbers';
 import type { ContentKind, DetailLevel, Fact, Quantity } from './types';
 
@@ -187,7 +188,7 @@ export function compose(input: ComposeInput): Record<DetailLevel, string> {
   if (input.kind === 'formula') {
     const formulas = is('formula');
     if (!formulas.length && !texts.length) return levels(newTitle, newTitle, newTitle);
-    const read = formulas.map((f) => sayFormula(f.label, L)).join('; ');
+    const read = formulas.map((f) => spoken(f, L)).join('; ');
     const main = read ? `${prefix(newTitle)}${W.formula[L]}: ${read}` : '';
     return levels(main, main, `${main}. ${others}`);
   }
@@ -209,7 +210,7 @@ export function compose(input: ComposeInput): Record<DetailLevel, string> {
   }
 
   // Slides, interfaces and scenes with some text.
-  const items = texts.map((f) => f.label);
+  const items = texts.map((f) => spoken(f, L));
   if (!items.length && !newTitle) return levels(visual, visual, visual);
   const start = newTitle ? prefix(newTitle) : '';
   const brief = `${start}${items.slice(0, 2).join('. ')}`;
@@ -234,6 +235,12 @@ function amount(q: Quantity, language: DescriptionLanguage): string {
   const n = formatNumber(q.value, language);
   if (q.value === 1) return language === 'es' ? '1 punto porcentual' : '1 percentage point';
   return `${n} ${W.points[language]}`;
+}
+
+/** A formula is said from its structure when it was read whole, and from its line of text when it was not. */
+function spoken(f: Fact, language: DescriptionLanguage): string {
+  const tree = f.tex && parseTex(f.tex);
+  return tree ? sayTex(tree, language) : f.kind === 'formula' ? sayFormula(f.label, language) : f.label;
 }
 
 /** Reads common symbols aloud. It never fills in what the recogniser could not read. */

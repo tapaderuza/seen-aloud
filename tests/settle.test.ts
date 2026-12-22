@@ -26,3 +26,14 @@ it('only counts as new the ink that was not there', () => {
   expect(newUnread(frame([], { unread: [mark] }), frame([]))).toHaveLength(1);
   expect(newUnread(frame([], { unread: [mark], pictures: [{ x0: 500, y0: 200, x1: 900, y1: 500 }] }), frame([]))).toEqual([]);
 });
+it('never loses a short slide because the one before was longer', () => {
+  const long = frame(['Objetivo del proyecto', 'Plantear una solución para la reserva online de pistas deportivas y espacios comunes de una urbanización', 'Esta solución permitirá ahorrar a una comunidad de propietarios la parte de gestión de reservas']);
+  const short = frame(['Contenido', 'Plan de trabajo', 'Análisis y especificación', 'Diseño', 'Resultados', 'Conclusiones']);
+  expect(settle([at(0, 12, long), at(12, 18, short)])).toHaveLength(2);
+  expect(settle([at(0, 12, long), at(12, 15, frame(['Objetivo del proy', 'Plantear una solución para la reserva onl']))])).toHaveLength(1); // the same, fading out
+});
+it('joins the quick steps of someone typing and keeps a state that stays', () => {
+  const screen = (last: string) => frame(['Archivo', 'Editar', 'Ver', 'Usuarios', 'Nombre', last]);
+  expect(settle([at(0, 2.5, screen('Ma')), at(2.5, 5, screen('Mar')), at(5, 30, screen('María'))]).map((s) => s.reading.phrases[5].text)).toEqual(['María']);
+  expect(settle([at(0, 9, screen('Alta')), at(9, 30, screen('Baja'))])).toHaveLength(2);
+});

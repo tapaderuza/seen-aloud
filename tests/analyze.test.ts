@@ -3,7 +3,7 @@ import { DescriptionEngine, type DeviceAvailability, type ModelProvider } from '
 import type { FrameReading } from '../src/edu/types';
 
 // The video, the text reader and the soundtrack are replaced; the analysis, the engine and its privacy rules are the real ones.
-const canvas = { width: 640, height: 360, toDataURL: () => 'data:image/jpeg;base64,AAAA' };
+const canvas = { width: 640, height: 360, toDataURL: () => 'data:image/jpeg;base64,AAAA', getContext: () => ({ getImageData: () => ({ data: new Uint8ClampedArray(640 * 360 * 4) }) }) };
 vi.mock('../src/edu/frames', () => ({
   openFrames: async () => ({ duration: 30, at: async function* (times: number[]) { for (const _ of times) yield canvas; }, close: () => undefined }),
 }));

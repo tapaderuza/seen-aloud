@@ -18,3 +18,6 @@ samples/*.webm
 public/ocr/
 dist-bench/
 __pycache__/
+
+# Commercial drafts, contacts and follow-up: never in the public repository.
+/privado/

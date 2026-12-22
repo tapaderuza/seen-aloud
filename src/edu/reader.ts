@@ -2,9 +2,12 @@ import type { DescriptionLanguage } from '../core/types';
 import type { FrameSource } from './frames';
 import type { GraySample } from './changes';
 import { PaddleEngine } from './engines/paddle';
+import { FormulaEngine } from './engines/formula';
 import { TesseractEngine } from './engines/tesseract';
 import type { TextEngine } from './engines/types';
-import { findFractions } from './fractions';
+import { isStatement, parseTex, sameMarks, unseenSigns } from './formula';
+import { lookOf } from './continuity';
+import { findFractions, formulaAreas } from './fractions';
 import { cleanWords, droppedBeside, toPhrases, union } from './layout';
 import { coloursAt, findShapes, scaleShapes, slideArea, unreadInk, findArrows, findPictures } from './pixels';
 import type { Box, FrameReading, OcrWord } from './types';
@@ -12,6 +15,9 @@ import type { Box, FrameReading, OcrWord } from './types';
 const SAMPLE_WIDTH = 320;
 export const READ_WIDTH = 1280;
 const SHAPE_WIDTH = 480;
+
+/** Below this, at its least certain step, the formula reader is not believed even when the letters match. */
+const SURE = 0.5;
 
 export type EngineChoice = 'auto' | TextEngine['id'];
 
@@ -22,6 +28,8 @@ export type EngineChoice = 'auto' | TextEngine['id'];
 export class FrameReader {
   private engine: TextEngine | null = null;
   private broken = false;
+  private formulas: FormulaEngine | null = null;
+  private withoutFormulas = false;
 
   constructor(private readonly choice: EngineChoice = 'auto') {}
 
@@ -46,6 +54,11 @@ export class FrameReader {
 
   /** `moving`: parts that never stand still (a webcam), as fractions. They are covered before reading. */
   async read(frame: HTMLCanvasElement, language: DescriptionLanguage, moving: readonly Box[] = []): Promise<FrameReading> {
+    const reading = await this.readWords(frame, language, moving);
+    return { ...reading, look: lookOf(frame) };
+  }
+
+  private async readWords(frame: HTMLCanvasElement, language: DescriptionLanguage, moving: readonly Box[]): Promise<FrameReading> {
     const engine = await this.open(language);
     let canvas = frame;
     const factor = canvas.width / Math.min(SHAPE_WIDTH, canvas.width);
@@ -82,18 +95,51 @@ export class FrameReader {
     const frameOf: Frame = { canvas, small: { pixels, width: small.width, height: small.height }, factor, found, shapes, page };
     if (engine instanceof TesseractEngine) return { ...withColours(canvas, await readWithTesseract(engine, frameOf)), engine: 'tesseract' };
     try {
-      return { ...withColours(canvas, await readDirectly(engine, frameOf)), engine: engine.id };
+      return await this.withFormulas(canvas, { ...withColours(canvas, await readDirectly(engine, frameOf)), engine: engine.id });
     } catch (error) {
       if (this.choice !== 'auto') throw error;
       console.warn('The neural text reader stopped; going on with Tesseract.', error);
       await engine.close();
       this.engine = null;
       this.broken = true;
-      return this.read(frame, language, moving);
+      return this.readWords(frame, language, moving);
     }
   }
 
+  /** Formulas are read a second time, by a program made for them. Without it a person confirms every one, as before. */
+  private async withFormulas(canvas: HTMLCanvasElement, reading: FrameReading): Promise<FrameReading> {
+    if (this.withoutFormulas) return reading;
+    const { data } = canvas.getContext('2d', { willReadFrequently: true })!.getImageData(0, 0, canvas.width, canvas.height);
+    const formulas: NonNullable<FrameReading['formulas']> = [];
+    // "a / b = c / d" in small letters may not be read at all: ink with nothing read in it is tried as well.
+    const heights = reading.phrases.map((p) => p.box.y1 - p.box.y0).sort((a, b) => a - b);
+    const usual = heights[heights.length >> 1] ?? 0;
+    const blank = reading.unread.length <= 6 && !reading.camera ? reading.unread.filter((b) => b.y1 - b.y0 > 0.4 * usual && b.y1 - b.y0 < 5 * usual && b.x1 - b.x0 < 0.6 * canvas.width) : [];
+    const lines = [...reading.phrases, ...blank.map((box) => ({ text: '=', conf: 0, box }))];
+    for (const { box, dark } of formulaAreas(data, canvas.width, canvas.height, lines, usual)) {
+      try {
+        this.formulas ??= new FormulaEngine();
+        const { tex, low } = await this.formulas.read(canvas, box, dark);
+        const tree = parseTex(tex);
+        const read = reading.phrases.filter((p) => within(p.box, box)).map((p) => p.text).join(' ');
+        // With no text at all there, a drawing can be taken for a formula: only a clear equation counts, and as a draft.
+        if (!read && !(tree && low >= 0.8 && isStatement(tree))) continue;
+        if (!tree) formulas.push({ box, tex: '', sure: false });
+        else formulas.push({ box, tex, sure: low >= (unseenSigns(tree, read).length ? 0.9 : SURE) && sameMarks(tree, read) });
+      } catch (error) {
+        console.warn('The formula reader is not available; a person will confirm the formulas.', error);
+        this.formulas?.close();
+        this.formulas = null;
+        this.withoutFormulas = true;
+        break;
+      }
+    }
+    return formulas.length ? { ...reading, formulas } : reading;
+  }
+
   async close(): Promise<void> {
+    this.formulas?.close();
+    this.formulas = null;
     const old = this.engine;
     this.engine = null;
     await old?.close();
@@ -291,6 +337,9 @@ async function closeUp(engine: TesseractEngine, canvas: HTMLCanvasElement, b: Bo
       },
     }));
 }
+
+/** Its middle is inside. */
+export const within = (a: Box, b: Box) => (a.x0 + a.x1) / 2 > b.x0 && (a.x0 + a.x1) / 2 < b.x1 && (a.y0 + a.y1) / 2 > b.y0 && (a.y0 + a.y1) / 2 < b.y1;
 
 function beside(a: Box, b: Box): boolean {
   return Math.abs(a.y0 + a.y1 - b.y0 - b.y1) < a.y1 - a.y0 + 20 && Math.max(a.x0, b.x0) - Math.min(a.x1, b.x1) < 24;

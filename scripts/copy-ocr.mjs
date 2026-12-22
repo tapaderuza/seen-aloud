@@ -1,6 +1,6 @@
 // Puts the text recognisers next to the app (public/ocr/), so that reading a frame never contacts another host.
-// Runs before `dev` and `build`. Tesseract comes with npm. The PP-OCRv6 networks are downloaded the first time and
-// checked against their hash; without them the app still works, with Tesseract alone.
+// Runs before `dev` and `build`. Tesseract comes with npm. The networks (PP-OCRv6 for text, Pix2Text-MFR for formulas) are downloaded the first time and
+// checked against their hash; without them the app still works, with Tesseract and a person for the formulas.
 import { createHash } from 'node:crypto';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 const out = new URL('../public/ocr/', import.meta.url);
@@ -33,7 +33,7 @@ for (const n of networks) {
   const kept = new URL(`${n.sha256.slice(0, 16)}-${n.file}`, cache);
   try {
     if (!existsSync(kept) || sha(readFileSync(kept)) !== n.sha256) {
-      const response = await fetch(source.replace('{model}', n.model).replace('{file}', n.file));
+      const response = await fetch(n.url ?? source.replace('{model}', n.model).replace('{file}', n.file));
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const bytes = Buffer.from(await response.arrayBuffer());
       if (sha(bytes) !== n.sha256) throw new Error('the file is not the one that was tested');
@@ -43,10 +43,15 @@ for (const n of networks) {
       const list = characters(readFileSync(kept, 'utf8'));
       if (list.length !== n.characters) throw new Error(`${list.length} characters`);
       writeFileSync(new URL(n.as, out), JSON.stringify(list));
+    } else if (n.vocabulary) {
+      const { vocab } = JSON.parse(readFileSync(kept, 'utf8')).model;
+      const list = Object.keys(vocab).sort((a, b) => vocab[a] - vocab[b]);
+      if (list.length !== n.vocabulary) throw new Error(`${list.length} pieces`);
+      writeFileSync(new URL(n.as, out), JSON.stringify(list));
     } else copyFileSync(kept, new URL(n.as, out));
     ready++;
   } catch (e) {
-    console.warn(`${n.as} is not available (${e.message}). The app will read with Tesseract.`);
+    console.warn(`${n.as} is not available (${e.message}). ${n.as.startsWith('formula') ? 'A person will confirm every formula.' : 'The app will read with Tesseract.'}`);
   }
 }
 console.log(`OCR files ready in public/ocr (${files.length} + ${ready} of ${networks.length})`);

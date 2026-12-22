@@ -6,6 +6,7 @@ import { gapsFromCaptions } from '../media/gaps';
 import { decodeSoundtrack } from '../media/video';
 import { buildCues, buildScenes, type BuildOptions, type ModelNote, type SceneInput } from './build';
 import { filmedPart, movingRegions, stableScenes } from './changes';
+import { clearest, doubtful, greyOf, samePixels, withoutLabels, withoutWindow, type Grey } from './continuity';
 import { emptyPrivacyLedger, type PrivacyLedger } from './ledger';
 import { openFrames } from './frames';
 import { FrameReader, READ_WIDTH, sampleGray } from './reader';
@@ -76,6 +77,7 @@ export async function analyzeLecture(file: Blob, options: AnalyzeOptions, reader
     let previous: string | undefined;
     stage('read', 0);
     let i = -1;
+    let last: { grey: Grey; reading: FrameReading } | undefined;
     for await (const canvas of source.at(ranges.map((r) => r.keyframeTime), READ_WIDTH)) {
       const range = ranges[++i];
       signal?.throwIfAborted();
@@ -84,11 +86,29 @@ export async function analyzeLecture(file: Blob, options: AnalyzeOptions, reader
       const filmed = filmedPart(samples, width, height, range.start, range.end, range.keyframeTime);
       const whole = filmed !== null && filmed.x1 - filmed.x0 === 1;
       const moving = movingRegions(samples, width, height, range.start, range.end);
-      const reading: FrameReading = await reader.read(canvas, options.language, filmed && !whole ? [...moving, filmed] : moving);
+      const covered = filmed && !whole ? [...moving, filmed] : moving;
+      const picture = canvas.toDataURL('image/jpeg', 0.8);
+      let reading: FrameReading = await reader.read(canvas, options.language, covered);
       if (whole) reading.camera = true;
       ledger.framesRead++;
       ledger.localRequests++;
-      frames.set(`s${i + 1}`, canvas.toDataURL('image/jpeg', 0.8));
+      frames.set(`s${i + 1}`, picture);
+      const grey = greyOf(canvas);
+      // What has not changed since the last scene was already read once, perhaps better.
+      if (last && !whole) {
+        const before = last;
+        reading = clearest(reading, before.reading, (b) => samePixels(grey, before.grey, b));
+      }
+      if (range.secondTime !== undefined && doubtful(reading)) {
+        for await (const again of source.at([range.secondTime], READ_WIDTH)) {
+          const other = greyOf(again);
+          reading = clearest(reading, await reader.read(again, options.language, covered), (b) => samePixels(grey, other, b));
+          ledger.framesRead++;
+          ledger.localRequests++;
+        }
+      }
+      last = { grey, reading };
+      reading = withoutLabels(withoutWindow(reading));
       let model: ModelNote | undefined;
       if (engine) {
         try {
