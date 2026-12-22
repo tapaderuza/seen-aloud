@@ -307,10 +307,10 @@ export function reviewPanel({ track, set, frames, build, onListen, onVoiceError 
 
   // ---------------------------------------------------------------- progress
   const heading = h('h2', { tabindex: '-1' }, t('Revisa las descripciones', 'Review the descriptions'));
-  const minutes = Math.round(track().duration / 60);
+  const length = Math.round(track().duration / 60);
   const doubtful = track().cues.filter((c) => c.status === 'review').length;
-  const screencast = doubtful >= 15 && doubtful > 2 * minutes
-    ? t(`Hay ${doubtful} escenas con avisos en ${minutes} minutos. Suele pasar cuando se graba un programa en uso, y para eso esta aplicación todavía no sirve bien. Puede compensar que lo cuentes tú de viva voz o que describas solo los pasos importantes.`, `There are ${doubtful} scenes with warnings in ${minutes} minutes. It often happens with recordings of a program in use, and this app is not good at those yet. It may be better to tell it in your own voice, or to describe only the steps that matter.`)
+  const screencast = doubtful >= 15 && doubtful > 2 * length
+    ? t(`Hay ${doubtful} escenas con avisos en ${length} minutos. Suele pasar cuando se graba un programa en uso, y para eso esta aplicación todavía no sirve bien. Puede compensar que lo cuentes tú de viva voz o que describas solo los pasos importantes.`, `There are ${doubtful} scenes with warnings in ${length} minutes. It often happens with recordings of a program in use, and this app is not good at those yet. It may be better to tell it in your own voice, or to describe only the steps that matter.`)
     : '';
   const summary = h('p', { role: 'status', className: 'summary' });
   const bar = h('progress', { max: '1', value: '0', 'aria-hidden': 'true' });
