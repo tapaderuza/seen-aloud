@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import type { CaptionCue } from '../src/core/types';
-import { buildCues, buildScenes, changeLevel, editCue, publishable, timing, type BuildOptions } from '../src/edu/build';
+import { buildCues, buildScenes, changeLevel, editCue, timing, type BuildOptions } from '../src/edu/build';
 import { movingRegions, stableScenes, type GraySample } from '../src/edu/changes';
 import { sayFormula } from '../src/edu/compose';
 import { extract, geometryMismatches } from '../src/edu/extract';
 import { compareWithSpeech } from '../src/edu/gap';
+import { approve, publishable } from '../src/edu/review';
 import { toPhrases } from '../src/edu/layout';
 import { otherHosts } from '../src/edu/ledger';
 import { formatNumber, numbersSaid, parseWritten, quantitiesIn } from '../src/edu/numbers';
@@ -61,11 +62,11 @@ describe('the chart of the brief', () => {
     expect(scene.gap.pointers.length).toBeGreaterThan(0);
   });
   it('waits for a person when a number does not match the height of its bar', () => {
-    const { cue: line } = one(precision('19 %'));
+    const { cue: line, scene } = one(precision('19 %'));
     expect(line.status).toBe('review');
     expect(line.issues.map((i) => i.code)).toContain('geometry-mismatch');
-    expect(publishable(line)).toBe(false);
-    expect(publishable({ ...line, review: 'approved' })).toBe(true);
+    expect(publishable(line, scene)).toBe(false);
+    expect(publishable(approve(line, scene), scene)).toBe(true);
   });
   it('stays silent when the teacher already said both values', () => {
     const { cue: line } = one(precision(), { captions: [cue(0, 5, 'Sube del sesenta y dos por ciento antes al noventa y uno por ciento después en la precisión del modelo.')] });
@@ -81,7 +82,7 @@ describe('the chart of the brief', () => {
     const { cue: line, scene } = one(precision());
     const wrong = editCue(line, 'La precisión sube del 62 % al 95 %.', scene, 'es');
     expect(wrong.issues).toEqual([expect.objectContaining({ code: 'number-unsupported', excerpt: expect.stringContaining('95') })]);
-    expect(publishable(wrong)).toBe(false);
+    expect(publishable(wrong, scene)).toBe(false);
     expect(editCue(line, 'La precisión sube 29 puntos porcentuales.', scene, 'es').status).toBe('supported');
   });
   it('offers four levels and re-times the line', () => {

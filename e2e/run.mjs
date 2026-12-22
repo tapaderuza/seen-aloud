@@ -61,6 +61,10 @@ const save = async (page, name) => {
   await file.saveAs(path);
   return path;
 };
+const approveTogether = async (page, n) => {
+  await page.getByRole('button', { name: `Leer y aprobar juntas las ${n}` }).click();
+  await page.getByRole('button', { name: `Las he leído: aprobar ${n}` }).click();
+};
 const probe = (file, ...args) => execFileSync('ffprobe', ['-v', 'error', ...args, '-of', 'json', file]).toString();
 
 const tests = {
@@ -120,13 +124,15 @@ const tests = {
     await axe(page, 'teacher, results');
     await page.fill('#scene-1-text', 'La precisión sube del 62 % al 97 %.');
     await page.locator('#scene-1-issues').getByText('97').waitFor();
-    assert.match(await page.locator('.summary').textContent(), /0 descripciones listas\. 3 por revisar/u);
+    assert.match(await page.locator('.summary').textContent(), /0 de 3 aprobadas\. Quedan 3: 1 con avisos/u);
     await page.getByRole('button', { name: 'Vídeo con audiodescripción' }).click();
-    await page.getByText('No hay ninguna descripción lista').waitFor();
+    await page.getByText('No hay ninguna descripción aprobada').waitFor();
     await page.fill('#scene-1-text', 'La precisión sube del 62 % al 91 %, 29 puntos porcentuales más.');
-    await page.getByText('Editada por ti y comprobada').waitFor();
-    await page.getByRole('button', { name: 'He leído las 2 sin avisos' }).click();
-    assert.match(await page.locator('.summary').textContent(), /3 descripciones listas\. Nada pendiente/u);
+    await page.getByText('Editada por ti. Falta aprobarla').waitFor();
+    await page.getByRole('button', { name: 'Vídeo con audiodescripción' }).click();
+    await page.getByText('No hay ninguna descripción aprobada').waitFor();
+    await approveTogether(page, 3);
+    assert.match(await page.locator('.summary').textContent(), /3 de 3 aprobadas\. Nada pendiente/u);
     assert.equal(await page.evaluate(() => document.activeElement.textContent), 'Revisa las descripciones', 'focus is not lost with the button');
     const video = await save(page, 'Vídeo con audiodescripción');
     const info = JSON.parse(probe(video, '-show_entries', 'format=duration:stream=codec_type'));
@@ -140,12 +146,19 @@ const tests = {
   async 'teacher: unread content waits, and stays out of the exports until approved'() {
     const page = await open('/#/profesor', { acceptDownloads: true });
     await analyse(page, 'en');
-    assert.match(await page.locator('.summary').textContent(), /0 descripciones listas\. 3 por revisar/u);
-    await page.getByRole('button', { name: 'He leído las 2 sin avisos' }).click();
-    assert.match(await page.locator('.summary').textContent(), /2 descripciones listas\. 1 por revisar/u);
+    assert.match(await page.locator('.summary').textContent(), /0 de 3 aprobadas\. Quedan 3: 1 con avisos/u);
+    await page.getByRole('button', { name: /Leer y aprobar juntas las 2/u }).click();
+    assert.match(await page.locator('dialog').innerText(), /Queda una con avisos/u);
+    await axe(page, 'teacher, approving several');
+    await page.getByRole('button', { name: 'Las he leído: aprobar 2' }).click();
+    assert.match(await page.locator('.summary').textContent(), /2 de 3 aprobadas\. Quedan 1: 1 con avisos/u);
+    assert.match(await page.evaluate(() => document.activeElement.textContent), /Escena 3/u, 'focus goes to the line that waits');
     assert.doesNotMatch(readFileSync(await save(page, 'Pista de descripciones'), 'utf8'), /print/u);
     await page.fill('#scene-3-text', 'Python code. The model is loaded and evaluated, and the score is printed.');
-    await page.waitForFunction(() => /3 descripciones listas/u.test(document.querySelector('.summary').textContent));
+    await page.waitForTimeout(500);
+    assert.doesNotMatch(readFileSync(await save(page, 'Pista de descripciones'), 'utf8'), /score is printed/u, 'writing is not approving');
+    await page.locator('#scene-3-text').press('Control+Enter');
+    await page.waitForFunction(() => /3 de 3 aprobadas/u.test(document.querySelector('.summary').textContent));
     assert.match(readFileSync(await save(page, 'Pista de descripciones'), 'utf8'), /score is printed/u);
     const project = await save(page, 'Proyecto editable');
     assert.doesNotMatch(readFileSync(project, 'utf8'), /data:image/u, 'the project has no pictures');
@@ -158,6 +171,81 @@ const tests = {
     await page.setInputFiles('#st-track', project);
     await page.getByRole('button', { name: 'Abrir la clase' }).click();
     await page.getByText('score is printed').first().waitFor();
+    clean(page);
+  },
+  async 'teacher: an export pressed while typing never carries text nobody approved'() {
+    const page = await open('/#/profesor', { acceptDownloads: true });
+    await analyse(page);
+    // One space and an immediate export: the bug the audit found, and the 350 ms in which the page had not caught up.
+    await page.locator('#scene-1-text').press('End');
+    await page.keyboard.type(' ');
+    await page.waitForTimeout(500);
+    await page.getByRole('button', { name: 'Pista de descripciones' }).click();
+    await page.getByText('No hay ninguna descripción aprobada').waitFor();
+    await approveTogether(page, 3);
+    const press = (id, value, button) => page.evaluate(([i, v, b]) => {
+      const box = document.querySelector(i);
+      box.value = v;
+      box.dispatchEvent(new Event('input', { bubbles: true }));
+      [...document.querySelectorAll('button')].find((x) => x.textContent === b).click(); // same task: no timer can run in between
+    }, [id, value, button]);
+    const [track] = await Promise.all([page.waitForEvent('download'), press('#scene-1-text', 'La precisión sube al 97 %.', 'Pista de descripciones (WebVTT)')]);
+    await track.saveAs(join(out, 'race.vtt'));
+    const written = readFileSync(join(out, 'race.vtt'), 'utf8');
+    assert.doesNotMatch(written, /97/u, 'the new words are not approved');
+    assert.doesNotMatch(written, /62/u, 'and the old ones are no longer there');
+    const [draft] = await Promise.all([page.waitForEvent('download'), press('#scene-2-text', 'Texto recién escrito.', 'Proyecto editable')]);
+    assert.match(draft.suggestedFilename(), /-borrador\.seenaloud\.json$/u);
+    await draft.saveAs(join(out, 'race.json'));
+    const saved = JSON.parse(readFileSync(join(out, 'race.json'), 'utf8'));
+    assert.deepEqual(saved.cues.map((c) => c.review), ['outdated', 'outdated', 'approved']);
+    assert.equal(saved.cues[1].text, 'Texto recién escrito.');
+    // Approving words whose warnings are not on the page yet shows the warnings instead.
+    await page.evaluate(() => {
+      const box = document.querySelector('#scene-3-text');
+      box.value = 'Son 999 casos.';
+      box.dispatchEvent(new Event('input', { bubbles: true }));
+      document.querySelectorAll('.scene')[2].querySelector('.actions button').click();
+    });
+    await page.locator('#scene-3-issues').getByText('999').waitFor();
+    assert.match(await page.locator('.scene').nth(2).locator('.state').textContent(), /Apruébala otra vez/u);
+    clean(page);
+  },
+  async 'teacher: review from the keyboard, undo, and a review kept after the page closes'() {
+    const page = await open('/#/profesor', { acceptDownloads: true });
+    await analyse(page);
+    const summary = () => page.locator('.summary').textContent();
+    const state = (n) => page.locator('.scene').nth(n - 1).locator('.state').textContent();
+    await page.getByRole('button', { name: 'Ir a la primera pendiente' }).click();
+    assert.match(await page.evaluate(() => document.activeElement.textContent), /Escena 1/u);
+    await page.keyboard.press('a');
+    assert.match(await page.evaluate(() => document.activeElement.textContent), /Escena 2/u, 'goes on to the next one');
+    await page.keyboard.press('x');
+    assert.match(await state(2), /Descartada/u);
+    await page.keyboard.press('z');
+    assert.match(await state(2), /Compárala con la imagen/u);
+    assert.match(await summary(), /1 de 3 aprobadas/u);
+    await page.keyboard.press('z');
+    assert.match(await summary(), /0 de 3 aprobadas/u);
+    await page.getByRole('button', { name: 'Rehacer' }).click();
+    assert.match(await summary(), /1 de 3 aprobadas/u);
+    await page.fill('#scene-2-text', 'Texto mío.');
+    await page.getByText('Texto de la aplicación:').waitFor();
+    await page.getByRole('button', { name: 'Volver a este texto' }).click();
+    assert.notEqual(await page.inputValue('#scene-2-text'), 'Texto mío.');
+    await page.getByLabel('Ver primero las que tienen avisos').check();
+    await page.fill('#scene-2-text', 'Texto que se recupera.');
+    await page.waitForTimeout(1400);
+    await page.context().newPage().then(async (other) => {
+      await other.goto(`${url}/#/profesor`);
+      await other.getByRole('heading', { name: 'Tienes una revisión sin terminar' }).waitFor();
+      await axe(other, 'teacher, unfinished review');
+      await other.getByRole('button', { name: 'Seguir con ella' }).click();
+      await other.locator('.scene').first().waitFor();
+      assert.equal(await other.inputValue('#scene-2-text'), 'Texto que se recupera.');
+      assert.match(await other.locator('.summary').textContent(), /1 de 3 aprobadas/u, 'what was approved still is, and nothing else');
+    });
+    assert.match(await page.locator('.effort').textContent(), /Tiempo de revisión hasta ahora: \d+ s/u);
     clean(page);
   },
   async 'teacher: without captions the app says it cannot compare'() {

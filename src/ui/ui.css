@@ -152,6 +152,19 @@ th, td { text-align: start; vertical-align: top; padding: .45rem .8rem .45rem 0;
 .state[data-state='silent'] { color: var(--soft); font-weight: 400; }
 .work { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr)); gap: 1rem 2rem; align-items: start; }
 .work .frame { margin: .5rem 0; }
+.scene h3:focus { outline: none; }
+.scene:focus-within { border-top-color: var(--blue); border-top-width: 3px; }
+.scene { scroll-margin-top: 1rem; }
+.scene[data-state='approved'] .frame, .scene[data-state='rejected'] .frame { max-width: 18rem; }
+.closeup { display: block; max-height: 9rem; margin-block: .4rem .6rem; border: 2px solid var(--stop); background: #fff; }
+.frame-picture .doubtful { stroke: #a3210f; stroke-width: 4; }
+.issues li + li { margin-top: .5rem; }
+.several { max-height: 85vh; overflow: auto; }
+.several li { margin-block: .6rem; }
+.kept { border: 2px solid var(--line); border-radius: 8px; padding: .25rem 1.25rem; margin-block: 1rem 2rem; }
+.kept h2 { margin-top: .75rem; }
+.effort { border-top: 1px solid var(--line); padding-top: 1rem; }
+.button:disabled { cursor: default; }
 .exports ul { list-style: none; padding: 0; }
 .exports li { padding-block: .6rem; max-width: 46rem; }
 .exports .help { margin: .3rem 0 0; }

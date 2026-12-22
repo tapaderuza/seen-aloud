@@ -1,14 +1,14 @@
 import type { Cue } from '../core/types';
-import { publishable } from '../edu/build';
+import { publishable, reconcile, sceneOf } from '../edu/review';
 import type { EduCue, EduTrack } from '../edu/types';
 
-/** What leaves the app as a finished description: read by a person, nothing else. */
+/** What leaves the app as a finished description: approved by a person as it stands, nothing else. */
 export function finalCues(track: EduTrack): EduCue[] {
-  return track.cues.filter(publishable).sort((a, b) => a.start - b.start);
+  return track.cues.filter((c) => publishable(c, sceneOf(track, c))).sort((a, b) => a.start - b.start);
 }
 
 export function pendingCount(track: EduTrack): number {
-  return track.cues.filter((c) => c.review !== 'rejected' && !publishable(c) && (c.status === 'review' || Boolean(c.text.trim()))).length;
+  return track.cues.filter((c) => c.review !== 'rejected' && !publishable(c, sceneOf(track, c)) && (c.status === 'review' || Boolean(c.text.trim()))).length;
 }
 
 /** The shape the hackathon's WebVTT and script writers take. */
@@ -20,7 +20,7 @@ export function toCues(track: EduTrack): Cue[] {
     end: c.end,
     text: c.text,
     extended: c.extended,
-    source: c.review === 'edited' ? 'manual' as const : 'on_device' as const,
+    source: c.text === c.levels[c.level] ? 'on_device' as const : 'manual' as const,
   }));
 }
 
@@ -38,7 +38,7 @@ export function parseProject(source: string): EduTrack {
   }
   const ok =
     data?.format === 'seen-aloud-edu' &&
-    data.version === 1 &&
+    ((data.version as number) === 1 || data.version === 2) &&
     typeof data.duration === 'number' &&
     (data.language === 'es' || data.language === 'en') &&
     Array.isArray(data.scenes) &&
@@ -50,7 +50,8 @@ export function parseProject(source: string): EduTrack {
     ) &&
     data.scenes.every((s) => Array.isArray(s?.facts) && Array.isArray(s.reading?.phrases) && Array.isArray(s.reading.shapes) && Array.isArray(s.kindReasons) && Boolean(s.gap?.status));
   if (!ok) throw new Error('not-a-project');
-  return data as EduTrack;
+  // Version 1 let an edit pass for an approval, so nothing it calls finished is taken as such.
+  return reconcile(data as EduTrack);
 }
 
 export function baseName(fileName: string): string {

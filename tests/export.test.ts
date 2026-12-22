@@ -60,11 +60,11 @@ describe('project files', () => {
     expect(parseProject(serializeProject(t))).toEqual(t);
   });
   it('are refused when they are something else', () => {
-    for (const bad of ['', '{}', '[]', 'null', '{"format":"seen-aloud-edu","version":1}', serializeProject(track()).replace('"version": 1', '"version": 9')]) {
+    for (const bad of ['', '{}', '[]', 'null', '{"format":"seen-aloud-edu","version":1}', serializeProject(track()).replace('"version": 2', '"version": 9')]) {
       expect(() => parseProject(bad)).toThrow('not-a-project');
     }
   });
-  it('publish only what is checked or approved', () => {
+  it('publish only what is approved', () => {
     const t = track();
     t.cues[0] = { ...t.cues[0], status: 'review', review: 'pending' };
     expect(pendingCount(t)).toBe(1);

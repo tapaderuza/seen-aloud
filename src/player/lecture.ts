@@ -1,5 +1,5 @@
 import type { DetailLevel, EduCue, EduTrack } from '../edu/types';
-import { publishable } from '../edu/build';
+import { approvedText, publishable, sceneOf } from '../edu/review';
 import type { Speaker } from '../voice/speaker';
 
 export interface LectureOptions {
@@ -20,17 +20,17 @@ export const DEFAULT_LECTURE_OPTIONS: LectureOptions = { on: true, level: 'auto'
 const DUCKED = 0.25;
 
 /**
- * The words to say for a cue at the level a listener asked for. Levels were
- * written by the same rules and checked against the same facts, but a line a
- * person edited or approved is only ever said as they left it.
+ * The words to say for a cue at the level a listener asked for. Once a person has touched a line, only
+ * their words are said, and more detail only when they approved the longer version as well.
  */
 export function lineFor(cue: EduCue, level: DetailLevel | 'auto'): string {
-  if (level === 'auto' || cue.review === 'edited' || cue.review === 'approved') return cue.text;
+  if (cue.review !== 'pending') return approvedText(cue, level);
+  if (level === 'auto') return cue.text;
   return cue.levels[level] || cue.text;
 }
 
 export function audible(track: EduTrack, includePending: boolean): EduCue[] {
-  return track.cues.filter((c) => c.text.trim() && c.review !== 'rejected' && (includePending || publishable(c))).sort((a, b) => a.start - b.start);
+  return track.cues.filter((c) => c.text.trim() && c.review !== 'rejected' && (includePending || publishable(c, sceneOf(track, c)))).sort((a, b) => a.start - b.start);
 }
 
 /** The cue to say between two playback positions, or null after a jump. */
@@ -90,7 +90,7 @@ export class LecturePlayer {
     const cue = this.current ?? this.lastBefore(this.video.currentTime);
     if (!cue) return;
     const resume = !this.video.paused || this.holding;
-    await this.say(cue, level ? cue.levels[level] || cue.text : lineFor(cue, this.options.level), true, resume);
+    await this.say(cue, lineFor(cue, level ?? this.options.level), true, resume);
   }
 
   lastBefore(time: number): EduCue | null {

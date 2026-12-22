@@ -1,5 +1,6 @@
+import { approve } from '../edu/review';
 import type { EduTrack } from '../edu/types';
-import { parseProject } from '../export/project';
+import { finalCues, parseProject } from '../export/project';
 import { parseCaptions } from '../track/vtt';
 import type { View } from './app';
 import { loadRecorded } from './demo';
@@ -11,9 +12,9 @@ import { lecturePanel, type LecturePanel } from './lecturePanel';
 export function trackFromVtt(source: string, fileName: string, language: 'es' | 'en'): EduTrack {
   const cues = parseCaptions(source);
   if (!cues.length) throw new Error('empty');
-  return {
+  const track: EduTrack = {
     format: 'seen-aloud-edu',
-    version: 1,
+    version: 2,
     title: fileName,
     fileName,
     duration: cues[cues.length - 1].end,
@@ -45,9 +46,10 @@ export function trackFromVtt(source: string, fileName: string, language: 'es' | 
       text: c.text,
       status: 'supported',
       issues: [],
-      review: 'approved',
+      review: 'pending',
     })),
   };
+  return { ...track, cues: track.cues.map((c, i) => approve(c, track.scenes[i])) };
 }
 
 export function studentView(): View {
@@ -80,6 +82,11 @@ export function studentView(): View {
     try {
       const source = await file.text();
       const tr = file.name.toLowerCase().endsWith('.vtt') ? trackFromVtt(source, video.name, lang) : parseProject(source);
+      if (!finalCues(tr).length) {
+        error.textContent = t('Ese proyecto no tiene ninguna descripción aprobada por el profesor. Pídele el fichero terminado.', 'That project has no description approved by the teacher. Ask for the finished file.');
+        trackInput.focus();
+        return;
+      }
       if (url) URL.revokeObjectURL(url);
       url = URL.createObjectURL(video);
       show(url, tr);

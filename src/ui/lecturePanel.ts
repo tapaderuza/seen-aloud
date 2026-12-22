@@ -81,8 +81,14 @@ export function lecturePanel(src: string, track: () => EduTrack | null, start: P
     video.currentTime = target.start + 0.01;
     announce(`${target.name}, ${clock(target.start)}`);
   };
+  /** Offered only when a longer version may be said: the student never hears words nobody approved. */
+  const hasMore = () => {
+    const tr = track();
+    return Boolean(tr) && audible(tr!, options.includePending).some((c) => lineFor(c, 'extended') !== c.text);
+  };
   const button = (label: string, act: () => void) => h('button', { type: 'button', className: 'button', onclick: act }, label);
 
+  const more = button(t('Más detalle', 'More detail'), () => again('extended'));
   /** Scenes with something to describe; the others only lengthen the list. */
   const scenes = () => {
     const tr = track();
@@ -94,7 +100,8 @@ export function lecturePanel(src: string, track: () => EduTrack | null, start: P
   };
   const titleOf = (title?: string) => (title ? `: ${title}` : '');
   const list = h('ol', { className: 'scene-list' });
-  const drawList = () =>
+  const drawList = () => {
+    more.hidden = levelField.hidden = !hasMore();
     replace(
       list,
       scenes().map((s) =>
@@ -106,6 +113,7 @@ export function lecturePanel(src: string, track: () => EduTrack | null, start: P
         ),
       ),
     );
+  };
   const markCurrent = () => {
     const now = player.current?.sceneId;
     for (const li of list.children) {
@@ -160,6 +168,7 @@ export function lecturePanel(src: string, track: () => EduTrack | null, start: P
     },
     ['auto', ...DETAIL_LEVELS].map((l) => option(l, levelName(l), l === options.level)),
   );
+  const levelField = field(t('Nivel de detalle', 'Level of detail'), level);
   const check = (name: string, checked: boolean, act: (on: boolean) => void) => {
     const input = h('input', { type: 'checkbox', checked, onchange: () => act(input.checked) });
     return h('label', { className: 'check' }, input, name);
@@ -187,7 +196,7 @@ export function lecturePanel(src: string, track: () => EduTrack | null, start: P
       { className: 'bar', role: 'group', 'aria-label': t('Controles de la descripción', 'Description controls') },
       toggle,
       button(t('Repetir', 'Repeat'), () => again()),
-      button(t('Más detalle', 'More detail'), () => again('extended')),
+      more,
       button(t('Escena anterior', 'Previous scene'), () => jump(-1)),
       button(t('Escena siguiente', 'Next scene'), () => jump(1)),
     ),
@@ -198,7 +207,7 @@ export function lecturePanel(src: string, track: () => EduTrack | null, start: P
       h(
         'div',
         { className: 'fields' },
-        field(t('Nivel de detalle', 'Level of detail'), level),
+        levelField,
         field(t('Quién lee las descripciones', 'Who reads the descriptions'), voiceSelect),
         range(t('Velocidad de la voz', 'Voice speed'), 0.7, 2, 0.1, options.rate, (v) => `${v.toFixed(1).replace('.', t(',', '.'))}×`, (rate) => set({ rate })),
         range(t('Volumen de la voz', 'Voice volume'), 0.2, 1.6, 0.1, options.volume, (v) => `${Math.round(v * 100)} %`, (volume) => set({ volume })),

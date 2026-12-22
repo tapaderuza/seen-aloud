@@ -137,7 +137,19 @@ export interface Issue {
  * - `silent`: nothing to say (already explained, already described, or nothing legible).
  */
 export type SupportStatus = 'supported' | 'review' | 'silent';
-export type HumanReview = 'pending' | 'approved' | 'edited' | 'rejected';
+export type HumanReview = 'pending' | 'edited' | 'approved' | 'rejected' | 'outdated';
+
+/** One exact text, approved by a person against one exact reading of the picture. See review.ts. */
+export interface Approval {
+  text: string;
+  level: DetailLevel;
+  evidence: string;
+  at: string;
+  /** Warnings that were on the page when it was approved. */
+  warnings: IssueCode[];
+  /** The longer version for listeners who ask for more, when it was approved too. */
+  longer?: string;
+}
 
 export type SilentReason = 'already-spoken' | 'already-described' | 'nothing-legible';
 
@@ -168,19 +180,20 @@ export interface EduCue extends TimeRange {
   silentReason?: SilentReason;
   issues: Issue[];
   review: HumanReview;
+  approval?: Approval;
 }
 
 export interface EduTrack {
   format: 'seen-aloud-edu';
-  version: 1;
+  version: 2;
   title: string;
   fileName: string;
   duration: number;
   language: DescriptionLanguage;
   createdAt: string;
-  /** Whether the times of speech came from captions, the soundtrack, or could not be measured. */
   /** Stretches without speech, so a project opened again can still place edited lines and export a video. */
   gaps?: TimeRange[];
+  /** Whether the times of speech came from captions, the soundtrack, or could not be measured. */
   speechFrom: 'captions' | 'audio' | 'silent' | 'unknown';
   scenes: EduScene[];
   cues: EduCue[];

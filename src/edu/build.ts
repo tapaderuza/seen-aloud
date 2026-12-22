@@ -16,6 +16,7 @@ import {
   type Issue,
   type SilentReason,
 } from './types';
+import { changed, sameWords } from './review';
 import { disagreement, verifyLine } from './verify';
 
 /** What a generative model added for a scene, when one was allowed to run. */
@@ -192,26 +193,18 @@ export function spokenSeconds(text: string, wordsPerSecond: number): number {
   return speechSeconds(text, wordsPerSecond) + (digits + symbols * 1.5) / wordsPerSecond;
 }
 
-/** Applies a person's edit and checks the new words at once. */
+/** Applies a person's edit and checks the new words at once. Writing a line is not approving it. */
 export function editCue(cue: EduCue, text: string, scene: EduScene, language: DescriptionLanguage): EduCue {
-  const issues = text.trim() ? verifyLine(text, scene.facts, scene.reading, language) : [];
-  return { ...cue, text, issues, status: text.trim() ? statusOf(issues) : 'silent', review: 'edited' };
+  if (sameWords(text, cue.text)) return cue;
+  const issues = text.trim() ? issuesFor(text, scene, language) : [];
+  return { ...changed(cue, 'person'), text, issues, status: text.trim() ? statusOf(issues) : 'silent' };
 }
 
 export function changeLevel(cue: EduCue, level: DetailLevel, scene: EduScene, options: BuildOptions): EduCue {
   const text = cue.levels[level];
+  if (level === cue.level || !text) return cue;
   const issues = issuesFor(text, scene, options.language);
-  if (!text) return { ...cue, level };
-  return { ...cue, level, text, ...timing(scene, text, options), issues, status: statusOf(issues) };
-}
-
-/**
- * Lines that may be published: a person approved them, or wrote them and no check complains. "Supported" alone
- * is not enough: on recorded lectures the recogniser misreads words with a high score (benchmark/real).
- */
-export function publishable(cue: EduCue): boolean {
-  if (!cue.text.trim()) return false;
-  return cue.review === 'approved' || (cue.review === 'edited' && cue.status === 'supported');
+  return { ...changed(cue, 'app'), level, text, ...timing(scene, text, options), issues, status: statusOf(issues) };
 }
 
 export function levelsDiffer(cue: EduCue): boolean {

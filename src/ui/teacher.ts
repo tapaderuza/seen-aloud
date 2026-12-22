@@ -1,19 +1,19 @@
 import type { AppMode } from '../ai/engine';
 import type { AnalyzeResult } from '../edu/analyze';
-import { changeLevel, editCue, publishable, timing, type BuildOptions } from '../edu/build';
+import type { BuildOptions } from '../edu/build';
 import type { PrivacyLedger } from '../edu/ledger';
 import { DETAIL_LEVELS, type DetailLevel, type EduCue, type EduTrack } from '../edu/types';
-import { parseProject, pendingCount } from '../export/project';
+import { parseProject } from '../export/project';
 import { readFirebaseEnv } from '../firebase/env';
 import { parseCaptions } from '../track/vtt';
-import { speakerFor, wakeAudio } from '../voice/speaker';
 import type { View } from './app';
-import { announce, clock, h, replace } from './dom';
-import { frameWithBoxes, provenance, saidAndSeen } from './evidence';
+import { announce, h, replace } from './dom';
 import { exportSection } from './exports';
-import { issueText, kindName, lang, levelName, silentText, t } from './i18n';
+import { lang, levelName, t } from './i18n';
 import { lecturePanel, type LecturePanel } from './lecturePanel';
 import { modeHelp, modeName, privacyReport } from './privacy';
+import { forget, keep, kept } from './recovery';
+import { reviewPanel, type ReviewPanel } from './review';
 
 const unsaved = (on: boolean) => (document.body.dataset.unsaved = on ? 'yes' : 'no');
 
@@ -142,7 +142,9 @@ export function teacherView(): View {
       ({ track, build, frames, ledger } = result);
       video = file;
       unsaved(true);
+      replace(recovery);
       show();
+      keep(result.track);
     } catch (e) {
       if (abort.signal.aborted) announce(t('Análisis cancelado', 'Analysis cancelled'));
       else {
@@ -162,19 +164,21 @@ export function teacherView(): View {
     if (!file) return;
     if (!leaveWork()) return;
     try {
-      const opened = parseProject(await file.text());
-      clear();
-      track = opened;
-      language.value = opened.language;
-      video = videoInput.files?.[0] ?? null;
-      build = { language: opened.language, level: 'academic', captions: [], gaps: opened.gaps ?? [], wordsPerSecond: 2.6 };
-      ledger = null;
-      frames = new Map();
-      unsaved(false);
-      show();
+      openTrack(parseProject(await file.text()));
     } catch {
       fail(t('Ese fichero no es un proyecto de Seen Aloud.', 'That file is not a Seen Aloud project.'), projectInput);
     }
+  }
+  function openTrack(opened: EduTrack) {
+    clear();
+    track = opened;
+    language.value = opened.language;
+    video = videoInput.files?.[0] ?? null;
+    build = { language: opened.language, level: 'academic', captions: [], gaps: opened.gaps ?? [], wordsPerSecond: 2.6 };
+    ledger = null;
+    frames = new Map();
+    unsaved(false);
+    show();
   }
   projectInput.addEventListener('change', () => void openProject());
 
@@ -184,167 +188,97 @@ export function teacherView(): View {
     if (url) URL.revokeObjectURL(url);
     url = null;
     track = null;
+    review = null;
+    clearTimeout(safety);
     replace(results);
   }
 
-  const summary = h('p', { role: 'status', className: 'summary' });
   const exportsBox = h('div', {});
-  const redraw: Array<() => void> = [];
-  const clearLine = (c: EduCue) => c.status === 'supported' && c.review === 'pending' && Boolean(c.text.trim());
-  const approveAll = h('button', { type: 'button', className: 'button', onclick: () => {
+  let review: ReviewPanel | null = null;
+  let safety: ReturnType<typeof setTimeout>;
+  const set = (cues: EduCue[]) => {
     if (!track) return;
-    const count = track.cues.filter(clearLine).length;
-    track.cues = track.cues.map((c) => (clearLine(c) ? { ...c, review: 'approved' } : c));
+    track = { ...track, cues };
     unsaved(true);
-    redraw.forEach((draw) => draw());
-    refresh();
-    announce(t(`${count} aprobadas`, `${count} approved`));
-    results.querySelector('h2')?.focus(); // the button is gone
-  } });
-  const bulk = h('div', {}, h('p', {}, t('Sin avisos no quiere decir sin errores: léelas y compáralas con la imagen antes de aprobarlas.', 'No warnings does not mean no mistakes: read them and compare them with the picture before you approve them.')), h('p', {}, approveAll));
-  function refresh() {
-    if (!track) return;
-    const pending = pendingCount(track);
-    const ready = track.cues.filter(publishable).length;
-    summary.textContent = `${t(`${ready} ${ready === 1 ? 'descripción lista' : 'descripciones listas'}`, `${ready} ${ready === 1 ? 'description' : 'descriptions'} ready`)}. ${pending ? t(`${pending} por revisar: no se publicarán hasta que las apruebes.`, `${pending} to review: they will not be published until you approve them.`) : t('Nada pendiente de revisar.', 'Nothing left to review.')}`;
-    const clean = track.cues.filter(clearLine).length;
-    bulk.hidden = !clean;
-    approveAll.textContent = t(`He leído las ${clean} sin avisos: aprobar`, `I have read the ${clean} without warnings: approve`);
     panel?.refresh();
-  }
+    clearTimeout(safety);
+    safety = setTimeout(() => track && keep(track), 800);
+  };
 
   function show() {
-    if (!track) return;
-    const heading = h('h2', { tabindex: '-1' }, t('Revisa las descripciones', 'Review the descriptions'));
+    if (!track || !build) return;
     if (video) {
       url = URL.createObjectURL(video);
       panel = lecturePanel(url, () => track, { includePending: true });
     }
-    redraw.length = 0;
-    const list = h('div', { className: 'scenes' }, track.cues.map((_, i) => sceneEditor(i)));
+    review = reviewPanel({
+      track: () => track!,
+      set,
+      frames,
+      build,
+      onListen: () => panel?.video.pause(),
+      onVoiceError: () => fail(t('La voz incluida no ha podido cargarse.', 'The included voice could not be loaded.')),
+    });
     replace(
       exportsBox,
       exportSection({
-        track: () => track!,
+        // What was typed a moment ago is taken in first, so the file never holds something else than the page.
+        track: () => (review?.commit(), track!),
         video: () => video ?? videoInput.files?.[0] ?? null,
-        saved: () => unsaved(false),
+        saved: () => {
+          unsaved(false);
+          forget();
+        },
       }),
     );
     replace(
       results,
-      heading,
-      summary,
-      bulk,
       track.speechFrom === 'unknown' ? h('p', { className: 'note' }, t('No se ha podido medir dónde habla el profesor. Las descripciones pararán el vídeo.', 'It was not possible to measure when the teacher speaks. Descriptions will pause the video.')) : null,
-      list,
+      review.element,
       panel ? h('section', {}, h('h2', {}, t('Escúchala como un estudiante', 'Listen to it as a student')), h('p', { className: 'help' }, t('Aquí suenan también las descripciones pendientes, para que puedas juzgarlas.', 'Descriptions still to review are also played here, so you can judge them.')), panel.element) : null,
       h('section', {}, h('h2', {}, t('Descárgala', 'Download it')), exportsBox),
       ledger ? h('section', {}, h('h2', {}, t('Qué ha salido de este ordenador', 'What left this computer')), privacyReport(ledger, mode, true)) : null,
     );
-    refresh();
-    heading.focus();
+    review.heading.focus();
   }
 
-  function sceneEditor(i: number): HTMLElement {
-    const scene = track!.scenes[i];
-    const id = `scene-${i + 1}`;
-    const get = () => track!.cues[i];
-    const status = h('p', { className: 'state' });
-    const issues = h('div', { className: 'issues', id: `${id}-issues`, role: 'status' });
-    const text = h('textarea', { id: `${id}-text`, rows: 3, lang: track!.language, 'aria-describedby': `${id}-issues` });
-    text.value = get().text;
-    const update = (next: EduCue, quiet = false) => {
-      track!.cues[i] = next;
-      unsaved(true);
-      draw();
-      if (!quiet) refresh();
-    };
-    const retimed = (c: EduCue): EduCue => (build && c.text.trim() ? { ...c, ...timing(scene, c.text, build) } : c);
-    const approve = h('button', { type: 'button', className: 'button', onclick: () => {
-      const c = get();
-      update({ ...c, review: c.review === 'approved' ? 'pending' : 'approved' });
-      announce(get().review === 'approved' ? t(`Escena ${i + 1} aprobada`, `Scene ${i + 1} approved`) : t(`Escena ${i + 1} sin aprobar`, `Scene ${i + 1} not approved`));
-    } });
-    const reject = h('button', { type: 'button', className: 'button', onclick: () => {
-      const c = get();
-      update({ ...c, review: c.review === 'rejected' ? 'pending' : 'rejected' });
-      announce(get().review === 'rejected' ? t(`Escena ${i + 1} descartada`, `Scene ${i + 1} left out`) : t(`Escena ${i + 1} recuperada`, `Scene ${i + 1} brought back`));
-    } });
-    const levels = h('select', { id: `${id}-level`, onchange: () => {
-      const c = changeLevel({ ...get(), review: 'pending' }, levels.value as DetailLevel, scene, build!);
-      text.value = c.text;
-      update(c);
-    } }, DETAIL_LEVELS.filter((l) => get().levels[l]).map((l) => h('option', { value: l, selected: l === get().level }, levelName(l))));
-    const draw = () => {
-      const c = get();
-      const approved = c.review === 'approved';
-      const out = c.review === 'rejected';
-      status.dataset.state = out ? 'out' : publishable(c) ? 'ready' : c.text.trim() || c.status === 'review' ? 'review' : 'silent';
-      status.textContent = out
-        ? t('Descartada: no se publicará.', 'Left out: it will not be published.')
-        : approved
-          ? t('Aprobada por ti.', 'Approved by you.')
-          : c.status === 'silent' || (!c.text.trim() && c.status !== 'review')
-            ? silentText(c.silentReason)
-            : c.status === 'review'
-              ? t('Necesita tu revisión.', 'It needs your review.')
-              : c.review === 'edited'
-                ? t('Editada por ti y comprobada.', 'Edited by you and checked.')
-                : t('Sin avisos. Compárala con la imagen y apruébala.', 'No warnings. Compare it with the picture and approve it.');
-      replace(issues, c.issues.length && !out ? h('ul', {}, c.issues.map((x) => h('li', {}, issueText(x)))) : null);
-      approve.textContent = approved ? t('Quitar la aprobación', 'Withdraw approval') : t('Aprobar', 'Approve');
-      reject.textContent = out ? t('Recuperar', 'Bring back') : t('Descartar', 'Leave out');
-      // A line the person wrote and no check complains about needs no approval, and an empty one has nothing to approve.
-      approve.hidden = out || !c.text.trim() || (c.review === 'edited' && c.status === 'supported');
-      reject.hidden = !c.text.trim();
-      place.textContent = c.text.trim() ? (c.extended ? t(`Se dirá en ${clock(c.start)}, con el vídeo parado.`, `It will be said at ${clock(c.start)}, with the video paused.`) : t(`Se dirá en ${clock(c.start)}, en una pausa de la voz.`, `It will be said at ${clock(c.start)}, in a pause of the voice.`)) : '';
-    };
-    const place = h('p', { className: 'help' });
-    let timer: ReturnType<typeof setTimeout>;
-    text.addEventListener('input', () => {
-      clearTimeout(timer);
-      timer = setTimeout(() => update(retimed(editCue(get(), text.value, scene, track!.language))), 350);
-    });
-    const speaker = speakerFor('included', track!.language);
-    draw();
-    redraw.push(draw);
-    return h(
-      'article',
-      { className: 'scene', 'aria-labelledby': `${id}-title` },
-      h('h3', { id: `${id}-title` }, t(`Escena ${i + 1}: ${kindName(scene.kind)}`, `Scene ${i + 1}: ${kindName(scene.kind)}`), h('span', { className: 'time' }, ` ${clock(scene.start)}–${clock(scene.end)}`)),
-      status,
+  const recovery = h('div', {});
+  const offerKept = () => {
+    const last = kept();
+    if (!last) return replace(recovery);
+    const when = new Date(last.at).toLocaleString(lang === 'es' ? 'es' : 'en-GB', { dateStyle: 'medium', timeStyle: 'short' });
+    replace(
+      recovery,
       h(
-        'div',
-        { className: 'work' },
-        frameWithBoxes(scene, frames.get(scene.id)),
+        'section',
+        { className: 'kept', 'aria-labelledby': 'kept-title' },
+        h('h2', { id: 'kept-title' }, t('Tienes una revisión sin terminar', 'You have an unfinished review')),
+        h('p', {}, t(`«${last.track.title}», del ${when}. Está guardada solo en este navegador, sin imágenes.`, `“${last.track.title}”, from ${when}. It is kept only in this browser, without pictures.`)),
         h(
-          'div',
-          {},
-          h('div', { className: 'field wide' }, h('label', { for: text.id }, t('Descripción', 'Description')), text),
-          issues,
-          place,
-          h(
-            'div',
-            { className: 'actions' },
-            approve,
-            reject,
-            h('button', { type: 'button', className: 'button', onclick: () => {
-              wakeAudio();
-              panel?.video.pause();
-              if (text.value.trim()) void speaker.speak(text.value, { rate: 1, volume: 1 }).catch(() => fail(t('La voz incluida no ha podido cargarse.', 'The included voice could not be loaded.')));
-            } }, t('Escuchar', 'Listen')),
-          ),
-          levels.options.length > 1 ? h('div', { className: 'field' }, h('label', { for: levels.id }, t('Nivel de detalle', 'Level of detail')), levels) : null,
+          'p',
+          { className: 'actions' },
+          h('button', { type: 'button', className: 'button', onclick: () => {
+            replace(recovery);
+            openTrack(last.track);
+            unsaved(true);
+          } }, t('Seguir con ella', 'Go on with it')),
+          h('button', { type: 'button', className: 'button', onclick: () => {
+            forget();
+            replace(recovery);
+            announce(t('Borrada', 'Deleted'));
+            videoInput.focus();
+          } }, t('Borrarla', 'Delete it')),
         ),
       ),
-      h('details', {}, h('summary', {}, t('Por qué dice esto', 'Why it says this')), saidAndSeen(scene, track!.language), provenance(scene, track!.language)),
     );
-  }
+  };
+  offerKept();
 
   const element = h(
     'div',
     { className: 'teacher' },
     h('h1', { tabindex: '-1' }, t('Describir una clase', 'Describe a lecture')),
+    recovery,
     h(
       'form',
       { className: 'setup', onsubmit: (e: Event) => e.preventDefault() },

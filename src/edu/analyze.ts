@@ -130,7 +130,7 @@ export async function analyzeLecture(file: Blob, options: AnalyzeOptions, reader
     return {
       track: {
         format: 'seen-aloud-edu',
-        version: 1,
+        version: 2,
         title: options.title,
         fileName: options.fileName,
         duration,

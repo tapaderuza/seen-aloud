@@ -6,7 +6,7 @@ import { kindName, reasons, t } from './i18n';
 const NS = 'http://www.w3.org/2000/svg';
 
 /** The key frame with a mark on everything the description uses. */
-export function frameWithBoxes(scene: EduScene, src: string | undefined): HTMLElement {
+export function frameWithBoxes(scene: EduScene, src: string | undefined, doubtful: readonly Box[] = []): HTMLElement {
   const { width, height } = scene.reading;
   const svg = document.createElementNS(NS, 'svg');
   svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
@@ -25,6 +25,7 @@ export function frameWithBoxes(scene: EduScene, src: string | undefined): HTMLEl
     }
   }
   for (const b of scene.reading.unread) mark(b, 'unread');
+  for (const b of doubtful) mark(b, 'doubtful');
   return h(
     'figure',
     { className: 'frame' },
