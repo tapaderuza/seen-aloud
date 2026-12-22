@@ -34,8 +34,10 @@ interface Bars {
 export function extract(reading: FrameReading, language: DescriptionLanguage): Extraction {
   const found = classify(reading, language);
   if (reading.unread.length && found.facts.length) {
-    // In a table, a chart, code or a formula a missing piece changes the meaning, so a person must look.
-    const strict = ['table', 'chart', 'code', 'formula'].includes(found.kind);
+    // In a table, a chart, code or a formula a missing piece changes the meaning, and a slide with more
+    // unread than read is not understood. A person must look.
+    const read = found.facts.filter((f) => f.kind !== 'title' && f.kind !== 'structure').length;
+    const strict = ['table', 'chart', 'code', 'formula'].includes(found.kind) || reading.unread.length > read;
     found.facts.push({ id: 'unread', kind: 'structure', label: '', quantities: [], boxes: reading.unread, doubts: [strict ? 'unread-cell' : 'unread-area'] });
   }
   return found;
@@ -169,7 +171,7 @@ function textFact(id: string, kind: 'title' | 'text', phrases: readonly Phrase[]
     label,
     quantities,
     boxes: phrases.map((p) => p.box),
-    doubts: !legible || conf < (quantities.length ? LOW_NUMBER : LOW_TEXT) ? ['low-ocr'] : [],
+    doubts: !legible || /^\d$/u.test(label) || conf < (quantities.length ? LOW_NUMBER : LOW_TEXT) ? ['low-ocr'] : [],
   };
 }
 
@@ -529,7 +531,7 @@ function codeFacts(lines: readonly Phrase[], facts: Fact[]): void {
       label: l.text,
       quantities: quantitiesIn(l.text, 'en'),
       boxes: [l.box],
-      doubts: l.conf < LOW_TEXT ? ['low-ocr'] : [],
+      doubts: l.conf < LOW_TEXT || /= =|(\b\w+\b) \1\b/u.test(l.text) ? ['low-ocr'] : [],
     }),
   );
 }

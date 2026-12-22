@@ -1,5 +1,5 @@
 import type { DescriptionLanguage } from '../core/types';
-import { seekTo } from '../media/video';
+import type { FrameSource } from './frames';
 import type { GraySample } from './changes';
 import { cleanWords, toPhrases } from './layout';
 import { findShapes, scaleShapes, unreadInk } from './pixels';
@@ -12,7 +12,7 @@ import type { Box, FrameReading, OcrWord } from './types';
  */
 
 const SAMPLE_WIDTH = 320;
-const READ_WIDTH = 1280;
+export const READ_WIDTH = 1280;
 const SHAPE_WIDTH = 480;
 
 type Tesseract = typeof import('tesseract.js');
@@ -131,13 +131,14 @@ export class FrameReader {
         }
         await worker.setParameters({ tessedit_pageseg_mode: '11' as never });
       } else unread = missing;
-      // A figure read with doubt is read again, larger. Only the same answer twice removes the doubt.
-      const doubtful = kept.filter((w) => w.conf < 80 && /\d/u.test(w.text)).slice(0, 12);
+      // A word or figure read with doubt is read again, larger. Only the same answer twice removes the doubt.
+      const doubtful = kept.filter((w) => w.conf < 85 && /[\p{L}\p{N}]/u.test(w.text)).slice(0, 16);
       if (doubtful.length) {
         await worker.setParameters({ tessedit_pageseg_mode: '7' as never });
         for (const w of doubtful) {
           const again = (await this.closeUp(worker, canvas, w.box, found.background)).map((r) => r.text).join('');
           if (again === w.text) w.conf = 90;
+          else if (again) w.conf = Math.min(w.conf, 50); // two looks, two answers: a person decides
         }
         await worker.setParameters({ tessedit_pageseg_mode: '11' as never });
       }
@@ -191,48 +192,30 @@ function overlaps(a: Box, b: Box): boolean {
   return w > 0 && h > 0 && w * h > 0.3 * Math.min((a.x1 - a.x0) * (a.y1 - a.y0), (b.x1 - b.x0) * (b.y1 - b.y0));
 }
 
-/** The frame at `time`, at the size text recognition works best with. */
-export async function grabFrame(video: HTMLVideoElement, time: number, width = READ_WIDTH): Promise<HTMLCanvasElement> {
-  await seekTo(video, time);
-  const canvas = document.createElement('canvas');
-  const scale = width / Math.max(1, video.videoWidth);
-  canvas.width = Math.round(video.videoWidth * scale);
-  canvas.height = Math.round(video.videoHeight * scale);
-  const ctx = canvas.getContext('2d', { willReadFrequently: true })!;
-  ctx.imageSmoothingQuality = 'high';
-  ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-  return canvas;
-}
-
 export interface GraySamples {
   samples: GraySample[];
   width: number;
   height: number;
 }
 
+/** Small grey copies of the picture at a fixed interval, to find when the screen changes. */
 export async function sampleGray(
-  video: HTMLVideoElement,
+  frames: FrameSource,
   intervalSec: number,
   onProgress?: (fraction: number) => void,
   signal?: AbortSignal,
 ): Promise<GraySamples> {
-  const width = SAMPLE_WIDTH;
-  const height = Math.max(8, Math.round((width * video.videoHeight) / Math.max(1, video.videoWidth)));
-  const canvas = document.createElement('canvas');
-  canvas.width = width;
-  canvas.height = height;
-  const ctx = canvas.getContext('2d', { willReadFrequently: true })!;
+  const times = Array.from({ length: Math.max(1, Math.ceil(frames.duration / intervalSec)) }, (_, i) => i * intervalSec);
   const samples: GraySample[] = [];
-  const steps = Math.max(1, Math.ceil(video.duration / intervalSec));
-  for (let i = 0; i < steps; i++) {
+  let [width, height] = [0, 0];
+  for await (const canvas of frames.at(times, SAMPLE_WIDTH)) {
     signal?.throwIfAborted();
-    await seekTo(video, i * intervalSec);
-    ctx.drawImage(video, 0, 0, width, height);
-    const { data } = ctx.getImageData(0, 0, width, height);
+    ({ width, height } = canvas);
+    const { data } = canvas.getContext('2d', { willReadFrequently: true })!.getImageData(0, 0, width, height);
     const luma = new Uint8Array(width * height);
     for (let p = 0; p < luma.length; p++) luma[p] = (data[p * 4] * 299 + data[p * 4 + 1] * 587 + data[p * 4 + 2] * 114) / 1000;
-    samples.push({ time: i * intervalSec, luma });
-    onProgress?.((i + 1) / steps);
+    samples.push({ time: times[samples.length], luma });
+    onProgress?.(samples.length / times.length);
   }
   return { samples, width, height };
 }

@@ -3,11 +3,12 @@ import { CloudConsentDeclinedError, PrivacyGuardError } from '../ai/engine';
 import { pausesFromSoundtrack, type PausesFrom } from '../app/pipeline';
 import type { CaptionCue, DescriptionLanguage, TimeRange } from '../core/types';
 import { gapsFromCaptions } from '../media/gaps';
-import { decodeSoundtrack, loadVideo } from '../media/video';
+import { decodeSoundtrack } from '../media/video';
 import { buildCues, buildScenes, type BuildOptions, type ModelNote, type SceneInput } from './build';
 import { movingRegions, stableScenes } from './changes';
 import { emptyPrivacyLedger, type PrivacyLedger } from './ledger';
-import { FrameReader, grabFrame, sampleGray } from './reader';
+import { openFrames } from './frames';
+import { FrameReader, READ_WIDTH, sampleGray } from './reader';
 import type { DetailLevel, EduTrack } from './types';
 
 export type EduStage = 'changes' | 'speech' | 'read' | 'write' | 'done';
@@ -42,14 +43,13 @@ export async function analyzeLecture(file: Blob, options: AnalyzeOptions, reader
   const { signal } = options;
   const stage = options.onStage ?? (() => undefined);
   const ledger = emptyPrivacyLedger();
-  const url = URL.createObjectURL(file);
+  const source = await openFrames(file);
   try {
-    const video = await loadVideo(url);
-    const duration = video.duration;
+    const { duration } = source;
     stage('changes', 0);
     // Long lectures are sampled less often, so a one-hour class stays within reach of a laptop.
     const interval = options.sampleIntervalSec ?? (duration > 1800 ? 2 : duration > 600 ? 1 : 0.5);
-    const { samples, width, height } = await sampleGray(video, interval, (f) => stage('changes', f), signal);
+    const { samples, width, height } = await sampleGray(source, interval, (f) => stage('changes', f), signal);
     const ranges = stableScenes(samples, width, height, duration);
     const moving = movingRegions(samples, width, height);
 
@@ -68,10 +68,12 @@ export async function analyzeLecture(file: Blob, options: AnalyzeOptions, reader
     const frames = new Map<string, string>();
     if (options.engine) await options.engine.startVideo();
     let previous: string | undefined;
-    for (const [i, range] of ranges.entries()) {
+    stage('read', 0);
+    let i = -1;
+    for await (const canvas of source.at(ranges.map((r) => r.keyframeTime), READ_WIDTH)) {
+      const range = ranges[++i];
       signal?.throwIfAborted();
       stage('read', i / ranges.length);
-      const canvas = await grabFrame(video, range.keyframeTime);
       const reading = await reader.read(canvas, options.language, moving);
       ledger.framesRead++;
       ledger.localRequests++;
@@ -116,8 +118,6 @@ export async function analyzeLecture(file: Blob, options: AnalyzeOptions, reader
       ledger.localRequests += l.onDevice;
       ledger.remoteRequests = l.inCloud + l.retries + l.framesMaybeInCloud;
     }
-    video.removeAttribute('src');
-    video.load();
     stage('done', 1);
     return {
       track: {
@@ -138,7 +138,7 @@ export async function analyzeLecture(file: Blob, options: AnalyzeOptions, reader
       milliseconds: Math.round(performance.now() - started),
     };
   } finally {
-    URL.revokeObjectURL(url);
+    source.close();
   }
 }
 
