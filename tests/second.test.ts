@@ -17,6 +17,7 @@ describe('the draft of the second reading', () => {
   });
   it('turns the LaTeX of a short formula into words', () => {
     expect(sayFormula(fromLatex(String.raw`$$x = -\frac{b}{2a}$$`), 'es')).toBe('x igual a menos b entre 2a');
+    expect(sayFormula(fromLatex(String.raw`E = mc ^ { 2 }`), 'es')).toBe('E igual a mc al cuadrado');
     expect(sayFormula(fromLatex(String.raw`z = \frac{x - 5}{\sqrt{n}}`), 'es')).toContain('todo entre');
   });
   it('gives nothing for an empty answer', () => expect(draftFrom('', 'chart', seen(), 'es').text).toBe(''));

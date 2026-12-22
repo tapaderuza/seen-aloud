@@ -170,9 +170,12 @@ export function filmedPart(samples: readonly GraySample[], width: number, height
     const tones = new Uint32Array(256);
     for (const v of luma) tones[Math.round(v)]++;
     const most = tones.indexOf(Math.max(...tones));
-    let flat = 0;
-    for (let k = Math.max(0, most - 3); k <= Math.min(255, most + 3); k++) flat += tones[k];
-    if (flat < 0.35 * luma.length) return { x0: 0, y0: 0, x1: 1, y1: 1 };
+    const around = (k: number, reach: number) => tones.subarray(Math.max(0, k - reach), k + reach + 1).reduce((n, x) => n + x, 0);
+    // A hand drawing on a board: nearly everything is the pale board, and what is being drawn is the lesson.
+    let board = 0;
+    for (let k = 0; k < 256; k++) board = Math.max(board, around(k, 24));
+    if (board > 0.8 * luma.length) return null;
+    if (around(most, 3) < 0.35 * luma.length) return { x0: 0, y0: 0, x1: 1, y1: 1 };
   }
   // Slide on one side, lecturer on the other: everything that moves is on one side, all along its width.
   if (moving < 0.06 * cells) return null;

@@ -66,7 +66,7 @@ export function draftFrom(answer: string, task: SecondTask, scene: Pick<EduScene
 
 /** The part of LaTeX that a short formula uses, as the plain text the app already knows how to say. */
 export function fromLatex(tex: string): string {
-  let s = tex.replace(/\\begin\{[^}]*\}|\\end\{[^}]*\}|\$+|\\[()[\]]|\\(?:left|right|displaystyle|quad)(?![A-Za-z])|\\[,;!]|&/gu, ' ');
+  let s = tex.replace(/(?<=\{) +| +(?=\})/gu, '').replace(/\s*\^\s*/gu, '^').replace(/\\begin\{[^}]*\}|\\end\{[^}]*\}|\$+|\\[()[\]]|\\(?:left|right|displaystyle|quad)(?![A-Za-z])|\\[,;!]|&/gu, ' ');
   const group = String.raw`\{((?:[^{}]|\{[^{}]*\})*)\}`;
   const wrap = (x: string) => (/[+\-−=]\s*\S/u.test(x.trim().slice(1)) ? `(${x.trim()})` : x.trim());
   for (let i = 0; i < 4; i++) {

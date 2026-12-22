@@ -12,6 +12,7 @@ for (const lang of ['es', 'en'] as const) {
     expect(issues(code, pick('Ahora i menor que 5 se convierte en i menor que 8.', 'Now i less than 5 turns into i less than 8.'))).toEqual([]);
     expect(issues(code, pick('i menor que 5 pasa a i mayor que 8.', 'i less than 5 becomes i greater than 8.'))).toContain('label-mismatch');
     expect(issues(code, pick('i menor que 8 pasa a i menor que 5.', 'i less than 8 becomes i less than 5.'))).toContain('direction-contradiction');
+    expect(issues(code, pick('i menor que 5 pasa a i menor que 5.', 'i less than 5 becomes i less than 5.'))).toContain('direction-contradiction');
   });
   it(`${lang}: the steps of a diagram in another order are noticed`, () => {
     const [a, b, c] = pick(['evaporación', 'condensación', 'precipitación'], ['evaporation', 'condensation', 'precipitation']);

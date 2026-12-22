@@ -39,7 +39,13 @@ export function checkEdits(text: string, facts: readonly Fact[], add: (i: Relati
       const [l, r] = order === 'told' ? [gone, come] : [come, gone];
       return (l.length > 0 || r.length > 0) && (!l.length || l.some((t) => left.has(t))) && (!r.length || r.some((t) => right.has(t)));
     });
-    if (!fits('told') && fits('turned')) add({ code: 'direction-contradiction', excerpt: clause.slice(0, 60) });
+    // "greater than becomes greater than": after the change it still says what there was before.
+    const stays = edits.some(([a, b]) => {
+      const [x, y] = [tokens(a), tokens(b)];
+      const [gone, come] = [x.filter((t) => !y.includes(t)), y.filter((t) => !x.includes(t))];
+      return come.length > 0 && gone.some((t) => left.has(t) && right.has(t)) && !come.some((t) => right.has(t));
+    });
+    if (stays || (!fits('told') && fits('turned'))) add({ code: 'direction-contradiction', excerpt: clause.slice(0, 60) });
   }
 }
 
