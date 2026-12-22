@@ -247,3 +247,57 @@ export function coloursAt(rgba: Uint8ClampedArray, width: number, height: number
   }
   return { ground };
 }
+
+/**
+ * Photographs and detailed drawings: shades that change little by little from one pixel to the next, over a wide
+ * area. Flat slides, charts and text change all at once or not at all. What is already read does not count.
+ */
+export function findPictures(rgba: Uint8ClampedArray | Uint8Array, width: number, height: number, read: readonly Box[]): Box[] {
+  const cell = Math.max(8, Math.round(width / 80));
+  const [cols, rows] = [Math.floor(width / cell), Math.floor(height / cell)];
+  const luma = (i: number) => 0.3 * rgba[i * 4] + 0.59 * rgba[i * 4 + 1] + 0.11 * rgba[i * 4 + 2];
+  let on = new Uint8Array(cols * rows);
+  for (let r = 0; r < rows; r++)
+    for (let c = 0; c < cols; c++) {
+      const [x0, y0] = [c * cell, r * cell];
+      if (read.some((b) => b.x0 < x0 + cell && b.x1 > x0 && b.y0 < y0 + cell && b.y1 > y0)) continue;
+      let soft = 0;
+      let n = 0;
+      for (let y = y0; y < y0 + cell; y += 2)
+        for (let x = x0; x < x0 + cell; x += 2) {
+          const i = y * width + x;
+          const here = luma(i);
+          const step = Math.max(x + 1 < width ? Math.abs(luma(i + 1) - here) : 0, y + 1 < height ? Math.abs(luma(i + width) - here) : 0);
+          n++;
+          if (step >= 3 && step <= 30) soft++;
+        }
+      if (soft > 0.3 * n) on[r * cols + c] = 1;
+    }
+  // Small gaps inside a picture are part of it.
+  const near = (m: Uint8Array, want: number) => m.map((_, i) => {
+    const [r, c] = [Math.floor(i / cols), i % cols];
+    for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) if (r + dr >= 0 && r + dr < rows && c + dc >= 0 && c + dc < cols && m[(r + dr) * cols + c + dc] === want) return want;
+    return 1 - want;
+  });
+  on = near(near(on, 1), 0);
+  const out: Box[] = [];
+  for (let start = 0; start < on.length; start++) {
+    if (!on[start]) continue;
+    const stack = [start];
+    on[start] = 0;
+    let [x0, y0, x1, y1, n] = [cols, rows, 0, 0, 0];
+    while (stack.length) {
+      const i = stack.pop()!;
+      const [r, c] = [Math.floor(i / cols), i % cols];
+      n++;
+      [x0, y0, x1, y1] = [Math.min(x0, c), Math.min(y0, r), Math.max(x1, c), Math.max(y1, r)];
+      for (const [dr, dc] of [[0, 1], [0, -1], [1, 0], [-1, 0]]) {
+        const j = (r + dr) * cols + c + dc;
+        if (r + dr >= 0 && r + dr < rows && c + dc >= 0 && c + dc < cols && on[j]) (on[j] = 0), stack.push(j);
+      }
+    }
+    const [w, h] = [x1 - x0 + 1, y1 - y0 + 1];
+    if (n > 0.025 * cols * rows && n > 0.55 * w * h && w > 5 && h > 5) out.push({ x0: x0 * cell, y0: y0 * cell, x1: (x1 + 1) * cell, y1: (y1 + 1) * cell });
+  }
+  return out;
+}

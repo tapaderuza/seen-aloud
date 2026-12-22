@@ -73,6 +73,7 @@ export function extract(source: FrameReading, language: DescriptionLanguage): Ex
     const strict = ['table', 'chart', 'code', 'formula'].includes(found.kind) || unread.length > read;
     found.facts.push({ id: 'unread', kind: 'structure', label: '', quantities: [], boxes: unread, doubts: [strict ? 'unread-cell' : 'unread-area'] });
   }
+  if (reading.pictures?.length && found.facts.length) found.facts.push({ id: 'picture', kind: 'structure', label: '', quantities: [], boxes: reading.pictures, doubts: ['picture-untold'] });
   return found;
 }
 
@@ -345,9 +346,11 @@ export function findBars(reading: FrameReading, phrases: readonly Phrase[], lang
   const { width: W, height: H } = reading;
   const solid = reading.shapes.filter((s) => s.fill > 0.72 && boxWidth(s.box) < 0.75 * W && boxHeight(s.box) < 0.85 * H);
   const vertical = largestGroup(solid, (s) => s.box.y1, 0.012 * H, (s) => boxWidth(s.box));
+  // The names of horizontal bars stand beside them. A list on the other side of the slide names something else.
+  const beside = (s: Shape) => phrases.some((p) => p.box.x1 <= s.box.x0 + 0.01 * W && s.box.x0 - p.box.x1 < 5 * boxHeight(p.box) && centerY(p.box) > s.box.y0 - 2 && centerY(p.box) < s.box.y1 + 2);
   const horizontal = largestGroup(solid, (s) => s.box.x0, 0.008 * W, (s) => boxHeight(s.box));
   const v = vertical && measure(vertical, true, phrases, reading, language);
-  const h = horizontal && measure(horizontal, false, phrases, reading, language);
+  const h = horizontal?.some(beside) && measure(horizontal, false, phrases, reading, language);
   const usable = (b: Bars | null | undefined | false): b is Bars => {
     if (!b) return false;
     const values = b.points.filter((p) => p.quantity).length;

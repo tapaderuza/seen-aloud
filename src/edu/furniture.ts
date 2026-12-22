@@ -13,7 +13,9 @@ export function withoutFurniture(readings: readonly FrameReading[]): FrameReadin
     const everywhere = (p: Phrase) => readings.filter((o) => o.phrases.some((q) => sameplace(p.box, q.box) && (/^\d+$/u.test(p.text) ? /^\d+$/u.test(q.text) : alike(p.text, q.text)))).length >= need;
     const phrases = r.phrases.filter((p) => !(edge(p.box) && everywhere(p)));
     const marks = (b: Box) => edge(b) && readings.filter((o) => o.unread.some((q) => sameplace(b, q))).length >= need;
-    return { ...r, phrases, unread: r.unread.filter((b) => !marks(b)) };
+    // The drawing of the template does not have to be near an edge: the same one in the same place says enough.
+    const pictures = r.pictures?.filter((b) => readings.filter((o) => o.pictures?.some((q) => sameplace(b, q))).length < need);
+    return { ...r, phrases, pictures, unread: r.unread.filter((b) => !marks(b)) };
   });
 }
 

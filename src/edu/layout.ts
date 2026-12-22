@@ -24,7 +24,7 @@ export function contains(outer: Box, inner: Box, slack = 0): boolean {
 }
 
 /** Marks that text recognition invents on lines, arrows and borders. */
-const NOISE = /^[^\p{L}\p{N}%€$=+−\-*/^{}()[\]<>∑∫√πλσμΔ]+$/u;
+const NOISE = /^[^\p{L}\p{N}%€$=+−\-*/^{}()[\]<>∑∫√πλσμΔ×÷±≈≤≥→←]+$/u;
 
 export function cleanWords(words: readonly OcrWord[]): OcrWord[] {
   const inLine = new Map<number, number>();

@@ -415,6 +415,7 @@ function stateText(s: ReviewState, c: EduCue): string {
 /** The part of the picture a warning is about, when it is about one. */
 export function regionOf(issue: Issue, scene: EduScene): Box | null {
   if (issue.code === 'unread-cell' || issue.code === 'unread-area' || issue.code === 'change-unread') return scene.reading.unread.length ? union(scene.reading.unread) : null;
+  if (issue.code === 'picture-untold') return scene.reading.pictures?.length ? union(scene.reading.pictures) : null;
   const x = issue.excerpt.toLowerCase();
   if (!x) return null;
   const doubted = scene.facts.filter((f) => f.boxes.length && f.kind !== 'structure' && (f.doubts as string[]).includes(issue.code));

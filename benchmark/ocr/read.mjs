@@ -1,4 +1,5 @@
 // Reads the slides with one engine, inside the app's own code in Chromium. Usage: node benchmark/ocr/read.mjs <folder> <engine> [workers]
+// ONLY=<pattern> reads some of them, to try a change quickly.
 import { createRequire } from 'node:module';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -10,7 +11,7 @@ const slides = JSON.parse(readFileSync(join(folder, 'truth.json'), 'utf8'));
 const { url, close } = await serve([join(fileURLToPath(new URL('../..', import.meta.url)), 'dist-bench'), folder]);
 const browser = await chromium.launch();
 const out = {};
-const todo = [...slides];
+const todo = slides.filter((s) => new RegExp(process.env.ONLY ?? '', 'u').test(s.id));
 await Promise.all(Array.from({ length: Number(workers) }, async () => {
   const page = await browser.newPage();
   await page.goto(`${url}/benchmark.html?engine=${engine}`);

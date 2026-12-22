@@ -125,6 +125,8 @@ export function issueText(issue: Issue): string {
       return t(`El modelo generativo leyó algo distinto (${x}).`, `The generative model read something different (${x}).`);
     case 'arrows-unread':
       return t('Se leen las cajas, pero no hacia dónde van las flechas.', 'The boxes are read, but not where the arrows go.');
+    case 'picture-untold':
+      return t('Hay una foto o un dibujo que la aplicación no describe. Si importa para entender la clase, añade qué muestra.', 'There is a photo or drawing the app does not describe. If it matters for the lesson, add what it shows.');
     case 'unread-area':
       return t('Hay una parte pequeña de la pantalla que no se ha podido leer.', 'A small part of the screen could not be read.');
     case 'unread-cell':

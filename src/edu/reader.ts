@@ -6,7 +6,7 @@ import { TesseractEngine } from './engines/tesseract';
 import type { TextEngine } from './engines/types';
 import { findFractions } from './fractions';
 import { cleanWords, droppedBeside, toPhrases, union } from './layout';
-import { coloursAt, findShapes, scaleShapes, slideArea, unreadInk } from './pixels';
+import { coloursAt, findShapes, scaleShapes, slideArea, unreadInk, findPictures } from './pixels';
 import type { Box, FrameReading, OcrWord } from './types';
 
 const SAMPLE_WIDTH = 320;
@@ -109,7 +109,8 @@ function withColours(canvas: HTMLCanvasElement, reading: FrameReading): FrameRea
     // Two patches one above the other can look like one mark; each line of it needs its own name.
     return beside.length > 0 && b.y1 - b.y0 < 2.2 * beside.reduce((s, p) => s + p.box.y1 - p.box.y0, 0);
   };
-  return { ...reading, phrases, unread: reading.unread.filter((b) => !patch(b)) };
+  const pictures = findPictures(data, canvas.width, canvas.height, phrases.map((p) => p.box));
+  return { ...reading, phrases, ...(pictures.length && { pictures }), unread: reading.unread.filter((b) => !patch(b)) };
 }
 
 interface Frame {

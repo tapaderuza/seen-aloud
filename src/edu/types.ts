@@ -49,6 +49,8 @@ export interface Shape {
 
 /** Everything read from one key frame, on this computer, with no language model. */
 export interface FrameReading {
+  /** Photographs and detailed drawings nobody has described. */
+  pictures?: Box[];
   /** The program that read the text. Projects saved before there were two do not have it. */
   engine?: 'pp-ocrv6' | 'tesseract';
   width: number;
@@ -101,13 +103,14 @@ export type DoubtCode =
   | 'model-only'
   | 'model-disagrees'
   | 'arrows-unread'
+  | 'picture-untold'
   | 'unread-area'
   | 'unread-cell'
   | 'ambiguous-number'
   | 'loose-figures';
 
 /** Things the teacher should know that do not make the line wrong. Every other issue waits for a person. */
-export const NOTICES: ReadonlySet<string> = new Set(['arrows-unread', 'unread-area']);
+export const NOTICES: ReadonlySet<string> = new Set(['arrows-unread', 'unread-area', 'picture-untold']);
 
 export type SpokenStatus = 'spoken' | 'unspoken' | 'unknown';
 
