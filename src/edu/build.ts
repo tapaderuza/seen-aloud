@@ -3,7 +3,7 @@ import { wordOverlap } from '../ai/engine';
 import { speechSeconds } from '../track/budget';
 import { compose } from './compose';
 import { extract } from './extract';
-import { compareWithSpeech, saidDuring } from './gap';
+import { compareWithSpeech, pointsAtScreen, saidDuring } from './gap';
 import type { StableScene } from './changes';
 import {
   DETAIL_LEVELS,
@@ -164,12 +164,18 @@ function placeCue(
 export function timing(
   scene: TimeRange,
   text: string,
-  options: Pick<BuildOptions, 'gaps' | 'captions' | 'wordsPerSecond' | 'level'>,
+  options: Pick<BuildOptions, 'gaps' | 'captions' | 'wordsPerSecond' | 'level'> & { language?: DescriptionLanguage },
 ): { start: number; end: number; extended: boolean } {
   const seconds = spokenSeconds(text, options.wordsPerSecond);
-  const inside = options.gaps
+  const all = options.gaps
     .map((g) => ({ start: Math.max(g.start, scene.start), end: Math.min(g.end, scene.end + 0.3) }))
     .filter((g) => g.end - g.start > 0.25);
+  // "As you can see…" is when a listener needs the screen, so the line goes right after it.
+  const pointer = options.language
+    ? options.captions.find((c) => c.start >= scene.start - 0.3 && c.end < scene.end && pointsAtScreen(c.text, options.language!))
+    : undefined;
+  const after = pointer ? all.filter((g) => g.start >= pointer.end - 0.3) : [];
+  const inside = after.length ? after : all;
   const fit = inside.find((g) => g.end - g.start >= seconds);
   if (fit) return { start: round(fit.start), end: round(fit.start + seconds), extended: false };
   const between = inside.find((g) => g.start > scene.start + 0.5);

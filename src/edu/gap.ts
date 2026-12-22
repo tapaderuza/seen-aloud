@@ -28,6 +28,11 @@ export function saidDuring(range: TimeRange, captions: readonly CaptionCue[]): s
     .join(' ');
 }
 
+/** "As you can see…": the teacher points at the screen instead of saying what is there. */
+export function pointsAtScreen(text: string, language: DescriptionLanguage): boolean {
+  return plain(text).match(POINTERS[language]) !== null;
+}
+
 export function compareWithSpeech(
   facts: readonly Fact[],
   said: string,

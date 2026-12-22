@@ -528,12 +528,17 @@ function codeFacts(lines: readonly Phrase[], facts: Fact[]): void {
     facts.push({
       id: `line-${i + 1}`,
       kind: 'code',
-      label: l.text,
+      label: tightCode(l.text),
       quantities: quantitiesIn(l.text, 'en'),
       boxes: [l.box],
       doubts: l.conf < LOW_TEXT || /= =|(\b\w+\b) \1\b/u.test(l.text) ? ['low-ocr'] : [],
     }),
   );
+}
+
+/** Monospaced type leaves gaps the recogniser takes for spaces: "print (x)", "console. log". */
+function tightCode(text: string): string {
+  return text.replace(/\b(?!(?:if|for|while|return|in|and|or|not|switch|catch|WHERE|IN|VALUES)\b)(\w+) \(/gu, '$1(').replace(/(\w)\. (?=\w)/gu, '$1.');
 }
 
 function codeLanguage(text: string): string {

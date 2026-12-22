@@ -125,7 +125,7 @@ export class FrameReader {
         for (const b of missing) {
           const read = await this.closeUp(worker, canvas, b, found.background);
           // The close-up can catch a neighbour that was already read (an accent, an underline).
-          const fresh = read.filter((w) => !kept.some((k) => overlaps(k.box, w.box)));
+          const fresh = read.filter((w) => !kept.some((k) => overlaps(k.box, w.box) || (k.text === w.text && !/[\p{L}\p{N}]/u.test(w.text) && beside(k.box, w.box))));
           kept.push(...fresh);
           if (!read.length) unread.push(b);
         }
@@ -136,7 +136,8 @@ export class FrameReader {
       if (doubtful.length) {
         await worker.setParameters({ tessedit_pageseg_mode: '7' as never });
         for (const w of doubtful) {
-          const again = (await this.closeUp(worker, canvas, w.box, found.background)).map((r) => r.text).join('');
+          const closer = await this.closeUp(worker, canvas, w.box, found.background);
+          const again = closer.every((r) => r.conf >= 75) ? closer.map((r) => r.text).join('') : '';
           if (again === w.text) w.conf = 90;
           else if (again) w.conf = Math.min(w.conf, 50); // two looks, two answers: a person decides
         }
@@ -159,9 +160,11 @@ export class FrameReader {
     const pad = 4;
     c.drawImage(canvas, b.x0 - pad, b.y0 - pad, b.x1 - b.x0 + 2 * pad, b.y1 - b.y0 + 2 * pad, margin - pad * zoom, margin - pad * zoom, crop.width - 2 * margin + 2 * pad * zoom, crop.height - 2 * margin + 2 * pad * zoom);
     return (await this.words(worker, crop))
-      .filter((w) => w.conf >= 75 && /[\p{L}\p{N}]/u.test(w.text))
+      .filter((w) => w.conf >= 45 && /[\p{L}\p{N}]/u.test(w.text))
       .map((w) => ({
         ...w,
+        // A weak close-up is still shown to the teacher, with a score that sends the line to review.
+        conf: w.conf >= 75 ? w.conf : 50,
         box: {
           x0: b.x0 + (w.box.x0 - margin) / zoom,
           x1: b.x0 + (w.box.x1 - margin) / zoom,
@@ -184,6 +187,10 @@ export class FrameReader {
     this.language = null;
     await old?.then((w) => w.terminate()).catch(() => undefined);
   }
+}
+
+function beside(a: Box, b: Box): boolean {
+  return Math.abs(a.y0 + a.y1 - b.y0 - b.y1) < a.y1 - a.y0 + 20 && Math.max(a.x0, b.x0) - Math.min(a.x1, b.x1) < 24;
 }
 
 function overlaps(a: Box, b: Box): boolean {

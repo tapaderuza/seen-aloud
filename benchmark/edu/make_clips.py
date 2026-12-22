@@ -30,7 +30,7 @@ def speak(text, lang, path):
     a = a[max(0, loud[0] - 400): loud[-1] + 800]
     return a
 
-def build(c):
+def build(c, OUT=OUT, pitch=None):
     import array
     with tempfile.TemporaryDirectory() as tmp:
         pcm = array.array('h', [0] * int(.4 * RATE))
@@ -62,6 +62,8 @@ def build(c):
             cmd += ['-f', 'lavfi', '-i', f'testsrc2=s={W // 6}x{H // 6}:r=10', '-filter_complex', f'[0:v]fps=10[b];[b][2:v]overlay=W-w-20:H-h-60,format=yuv420p[v]', '-map', '[v]', '-map', '1:a']
         else:
             cmd += ['-vf', 'fps=10,format=yuv420p']
+        if pitch:
+            cmd += ['-af', f'asetrate={round(RATE * pitch)},aresample=44100,atempo={1 / pitch:.4f},alimiter=limit=0.9']
         cmd += ['-t', f'{duration:.3f}', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '28', '-c:a', 'aac', '-b:a', '48k', '-movflags', '+faststart', f"{OUT}/{c['id']}.mp4"]
         subprocess.run(cmd, check=True)
         with open(f"{OUT}/{c['id']}.vtt", 'w', encoding='utf-8') as f:

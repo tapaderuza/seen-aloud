@@ -138,7 +138,7 @@ export function compose(input: ComposeInput): Record<DetailLevel, string> {
     const lines = is('code');
     if (!lines.length) return levels('', '', '');
     const shape = facts.find((f) => f.id === 'code')!;
-    const what = `${W.code[L]}${shape.label ? ` ${shape.label}` : ''}`;
+    const what = !shape.label ? W.code[L] : L === 'es' ? `Código ${shape.label}` : `${shape.label} code`;
     const names = [...new Set(lines.flatMap((f) => [...f.label.matchAll(/\b(?:def|function|class)\s+(\w+)/gu)].map((m) => m[1])))];
     const size = `${prefix(newTitle)}${what}, ${lines.length} ${W.lines[L]}`;
     const brief = `${size}${names.length ? `. ${W.defines[L]} ${list(names)}` : `: ${lines[0].label}`}`;
