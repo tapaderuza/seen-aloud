@@ -83,6 +83,11 @@ describe('after the exam', () => {
     expect(e.facts.some((f) => f.doubts.includes('unread-cell'))).toBe(true);
   });
 
+  it('does not call the names of a drawing a table', () => {
+    const rows = ['y', 'θ', 'x'].flatMap((n, i) => [1, 2, 3, 4].map((k, c) => p(`${n}${k}`, 100 + c * 150, 300 + i * 60)));
+    expect(extract(page([p('Campos aleatorios', 80, 40, 40), ...rows]), 'es').kind).not.toBe('table');
+  });
+
   it('knows units of the laboratory', () => {
     expect(quantitiesIn('578 mg/L, 21 mmol/l, 120 mmHg, 9,8 m/s² y 40 m²', 'es').map((q) => q.unit)).toEqual(['mg/L', 'mmol/l', 'mmHg', 'm/s²', 'm²']);
   });

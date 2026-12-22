@@ -655,6 +655,8 @@ function findTable(phrases: readonly Phrase[], reading: FrameReading, language: 
     if (Math.min(spread((b) => b.x0), spread(centerX), spread((b) => b.x1)) > 0.04 * reading.width) return null;
   }
   if (isColumnsOfText(table)) return null;
+  // "y1, y2, y3" over "x1, x2, x3": the names of a drawing, in rows. Neither words nor figures.
+  if (!table.flat().some((p) => /\p{L}{3}|^\d+(?:[.,]\d+)?\s*\S?$/u.test(p.text))) return null;
   const hasNumbers = table.flat().filter((p) => quantitiesIn(p.text, language).length).length >= table.length - 1;
   return hasNumbers || columns >= 3 ? table : null;
 }
@@ -762,7 +764,7 @@ function isFormula(p: Phrase): boolean {
 }
 
 function isMathLine(text: string): boolean {
-  if (/[∑∫√∇∂∀∃∥]/u.test(text) || (/[Α-Ωα-ω]/u.test(text) && /[()[\]=]/u.test(text))) return true;
+  if (/[∑∫√∇∂∀∃∥]/u.test(text) || (/[Α-Ωα-ω]/u.test(text) && /[=[\]]|\p{L}\([\p{L}\d|,;]{1,6}\)/u.test(text))) return true;
   // "N = 45" is a figure with its name.
   return isFormula({ text } as Phrase) && !/^[\p{L}\s.]+=\s*[\d.,]+\s*[\p{L}%€$]{0,12}$/u.test(text);
 }
