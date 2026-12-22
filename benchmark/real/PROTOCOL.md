@@ -23,3 +23,12 @@ Added on 2026-12-22 after the second run, whose results led to more changes: the
 
 - **Sample:** 60 moments of the training split, seed 2029, with stills that are in no earlier sample. The dataset has no lectures left that were not used, so they come from the lectures of the second sample. It is a weaker test than the second one.
 - Committed before drawing, and run once.
+
+## Fourth sample
+
+Added on 2026-12-22 for the V2 code, before drawing it.
+
+- **Code:** frozen at `65cbf91`. Nothing in `src/` changes between that commit and this run.
+- **Sample:** 60 moments of the training split, seed 2030, with stills that are in no earlier sample. As with the third, the lectures were already used.
+- **Same moments, two versions:** the third sample is also run again with the frozen code, to compare with what the previous version did on it. The V2 work was not tuned on any of the four samples, but its author had seen the first three.
+- Run once; the first run is the one reported.
