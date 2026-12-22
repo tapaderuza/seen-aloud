@@ -20,11 +20,11 @@ const MOVING_SHARE = 0.35;
 /** Steps looked at around each moment to tell what moves: 20 s at the usual pace of two pictures a second. */
 const WINDOW = 40;
 
-function changedCells(a: Uint8Array, b: Uint8Array, width: number, height: number): Uint16Array {
+function changedCells(a: Uint8Array, b: Uint8Array, width: number, height: number, step = PIXEL_STEP): Uint16Array {
   const cols = Math.ceil(width / CELL);
   const out = new Uint16Array(cols * Math.ceil(height / CELL));
   for (let i = 0; i < a.length; i++) {
-    if (Math.abs(a[i] - b[i]) < PIXEL_STEP) continue;
+    if (Math.abs(a[i] - b[i]) < step) continue;
     out[Math.floor(Math.floor(i / width) / CELL) * cols + Math.floor((i % width) / CELL)]++;
   }
   return out;
@@ -143,3 +143,24 @@ export function stableScenes(
 }
 
 const round = (n: number) => Math.round(n * 1000) / 1000;
+
+/**
+ * A person or a room filmed, not a screen. In twenty recorded lessons (233 moments) at least 15 % of the picture
+ * kept moving in every camera shot and at most 1 % in every slide; a slide with a small webcam keeps its flat page.
+ */
+export function isFilmed(samples: readonly GraySample[], width: number, height: number, from: number, to: number): boolean {
+  const inside = samples.filter((s) => s.time >= from && s.time <= to);
+  // The cut itself changes everything and says nothing about movement.
+  const steps = inside.slice(1).map((s, i) => changedCells(inside[i].luma, s.luma, width, height, 12)).filter((s) => s.reduce((n, c) => n + Number(c >= 3), 0) < 0.35 * s.length);
+  if (steps.length < 2) return false;
+  let moving = 0;
+  for (let c = 0; c < steps[0].length; c++) if (steps.filter((s) => s[c] >= 3).length > 0.2 * steps.length) moving++;
+  if (moving < 0.12 * steps[0].length) return false;
+  const { luma } = inside[inside.length >> 1];
+  const tones = new Uint32Array(256);
+  for (const v of luma) tones[Math.round(v)]++;
+  const most = tones.indexOf(Math.max(...tones));
+  let flat = 0;
+  for (let k = Math.max(0, most - 3); k <= Math.min(255, most + 3); k++) flat += tones[k];
+  return flat < 0.35 * luma.length;
+}

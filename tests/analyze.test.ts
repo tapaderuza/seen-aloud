@@ -9,6 +9,7 @@ vi.mock('../src/edu/frames', () => ({
 }));
 vi.mock('../src/edu/reader', () => ({ FrameReader: class {}, READ_WIDTH: 1280, sampleGray: async () => ({ samples: [], width: 1, height: 1 }) }));
 vi.mock('../src/edu/changes', () => ({
+  isFilmed: () => false,
   movingRegions: () => [],
   stableScenes: () => [0, 10, 20].map((start) => ({ start, end: start + 10, keyframeTime: start + 5 })),
 }));

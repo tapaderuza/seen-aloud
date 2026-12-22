@@ -386,36 +386,3 @@ export function findArrows(rgba: Uint8ClampedArray | Uint8Array, width: number, 
   }
   return out;
 }
-
-/**
- * A person or a room filmed, not a screen: soft shades nearly everywhere and hardly any area of one flat tone.
- * Measured on recorded lessons (0.21 flat, 0.5 soft) and on slides (0.6–0.9 flat, 0.1–0.4 soft).
- */
-export function isCamera(rgba: Uint8ClampedArray | Uint8Array, width: number, height: number): boolean {
-  const cell = Math.max(6, Math.round(width / 80));
-  const tones = new Uint32Array(256);
-  const luma = (i: number) => 0.3 * rgba[i * 4] + 0.59 * rgba[i * 4 + 1] + 0.11 * rgba[i * 4 + 2];
-  const reach = Math.max(1, Math.round(width / 960));
-  let [soft, cells, pixels] = [0, 0, 0];
-  for (let y0 = 0; y0 + cell + reach < height; y0 += cell)
-    for (let x0 = 0; x0 + cell + reach < width; x0 += cell) {
-      let [n, all] = [0, 0];
-      for (let y = y0; y < y0 + cell; y += 2)
-        for (let x = x0; x < x0 + cell; x += 2) {
-          const i = y * width + x;
-          const here = luma(i);
-          tones[Math.round(here)]++;
-          pixels++;
-          all++;
-          const step = Math.max(Math.abs(luma(i + reach) - here), Math.abs(luma(i + reach * width) - here));
-          if (step >= 1.5 && step <= 30) n++;
-        }
-      cells++;
-      if (n > 0.25 * all) soft++;
-    }
-  if (!cells) return false;
-  const most = tones.indexOf(Math.max(...tones));
-  let flat = 0;
-  for (let k = Math.max(0, most - 3); k <= Math.min(255, most + 3); k++) flat += tones[k];
-  return soft > 0.3 * cells && flat < 0.32 * pixels;
-}

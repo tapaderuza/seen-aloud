@@ -1,0 +1,28 @@
+import { expect, it } from 'vitest';
+import { isFilmed } from '../src/edu/changes';
+import { withoutRoom } from '../src/edu/room';
+import type { FrameReading } from '../src/edu/types';
+
+const shot = (texts: Array<[string, number]>, camera = true): FrameReading => ({ width: 1280, height: 720, flatness: 0.2, camera, shapes: [], unread: [{ x0: 0, y0: 0, x1: 50, y1: 50 }], phrases: texts.map(([text, conf], i) => ({ text, conf, box: { x0: 100, y0: 100 + i * 60, x1: 500, y1: 140 + i * 60 } })) });
+const left = (r: FrameReading[]) => withoutRoom(r).map((x) => x.phrases.map((p) => p.text));
+
+it('drops what a camera reads off the furniture, and a board seen again', () => {
+  expect(left([shot([['EL PROCESO', 95], ['CREATIVO', 90], ['TNG s 9305', 20]]), shot([['EL PROCESO', 95], ['CREATIUO', 66]]), shot([['EL PRO', 98], ['CREATI', 98]])])).toEqual([['EL PROCESO', 'CREATIVO'], [], []]);
+});
+it('keeps new writing on the board, for a person to check', () => {
+  const [, now] = withoutRoom([shot([['EL PROCESO', 95]]), shot([['EL PROCESO', 95], ['Incubación', 92]])]);
+  expect(now.phrases.map((p) => [p.text, p.conf])).toEqual([['Incubación', 50]]);
+});
+it('leaves alone a board full of writing and anything that is a screen', () => {
+  const board = shot([['x + 3 = 7', 90], ['x = 7 - 3', 90], ['x = 4', 90], ['4 + 3 = 7', 90]]);
+  const slide = shot([['x = 4', 20]], false);
+  expect(withoutRoom([board, slide])).toEqual([board, slide]);
+});
+
+it('tells a filmed person from a slide by how much keeps moving', () => {
+  const [W, H] = [160, 96];
+  const film = (moving: number, page: number) => Array.from({ length: 12 }, (_, i) => ({ time: i / 2, luma: Uint8Array.from({ length: W * H }, (_, k) => (k / (W * H) < page ? 250 : ((k % W) * 7 + Math.floor(k / W) * 13) % 200 + (k / (W * H) > 1 - moving && i % 2 ? 30 : 0))) }));
+  expect(isFilmed(film(0.4, 0), W, H, 0, 6)).toBe(true);
+  expect(isFilmed(film(0, 0), W, H, 0, 6)).toBe(false); // a photograph
+  expect(isFilmed(film(0.4, 0.55), W, H, 0, 6)).toBe(false); // half slide, half camera
+});

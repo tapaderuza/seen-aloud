@@ -1,4 +1,5 @@
 import type { SceneInput } from './build';
+import { withoutRoom } from './room';
 import type { Box, FrameReading } from './types';
 
 /**
@@ -12,7 +13,8 @@ export function settle(inputs: readonly SceneInput[]): SceneInput[] {
   const out: SceneInput[] = [];
   // With a generative model, each picture may have its own words even when nothing is written on it.
   if (inputs.some((i) => i.model)) return [...inputs];
-  for (const now of inputs) {
+  const readings = withoutRoom(inputs.map((i) => i.reading));
+  for (const now of inputs.map((i, k) => ({ ...i, reading: readings[k] }))) {
     const before = out.at(-1);
     const span = before && { ...now.range, start: before.range.start };
     if (before && span && blank(before.reading) && blank(now.reading)) out[out.length - 1] = { ...before, range: { ...before.range, end: now.range.end } };

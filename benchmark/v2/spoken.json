@@ -1,0 +1,338 @@
+[
+ {
+  "screen": "Ventajas: menor coste y mayor rapidez",
+  "said": "Sale más barato y además se hace antes.",
+  "spoken": true,
+  "kind": "paraphrase",
+  "part": "dev"
+ },
+ {
+  "screen": "Ventajas: menor coste y mayor rapidez",
+  "said": "Tiene varias ventajas que veis aquí.",
+  "spoken": false,
+  "kind": "pointer",
+  "part": "dev"
+ },
+ {
+  "screen": "Aumento del desempleo juvenil",
+  "said": "Cada vez hay más jóvenes sin trabajo.",
+  "spoken": true,
+  "kind": "paraphrase",
+  "part": "test"
+ },
+ {
+  "screen": "Aumento del desempleo juvenil",
+  "said": "Vamos a hablar del mercado de trabajo.",
+  "spoken": false,
+  "kind": "topic",
+  "part": "test"
+ },
+ {
+  "screen": "Reducir el consumo de agua",
+  "said": "Se trata de gastar menos agua.",
+  "spoken": true,
+  "kind": "paraphrase",
+  "part": "dev"
+ },
+ {
+  "screen": "Reducir el consumo de agua",
+  "said": "El agua es un recurso muy importante.",
+  "spoken": false,
+  "kind": "topic",
+  "part": "dev"
+ },
+ {
+  "screen": "La célula vegetal tiene pared celular",
+  "said": "A diferencia de la animal, la de las plantas lleva una pared alrededor.",
+  "spoken": true,
+  "kind": "paraphrase",
+  "part": "test"
+ },
+ {
+  "screen": "La célula vegetal tiene pared celular",
+  "said": "Esta es la célula vegetal, fijaos en lo que tiene.",
+  "spoken": false,
+  "kind": "pointer",
+  "part": "test"
+ },
+ {
+  "screen": "Entrega del trabajo: viernes",
+  "said": "Tenéis que mandarme el ejercicio el viernes.",
+  "spoken": true,
+  "kind": "paraphrase",
+  "part": "dev"
+ },
+ {
+  "screen": "Entrega del trabajo: viernes",
+  "said": "La fecha de entrega la tenéis en pantalla.",
+  "spoken": false,
+  "kind": "pointer",
+  "part": "dev"
+ },
+ {
+  "screen": "El corazón bombea la sangre",
+  "said": "Es el órgano que impulsa la sangre por todo el cuerpo.",
+  "spoken": true,
+  "kind": "paraphrase",
+  "part": "test"
+ },
+ {
+  "screen": "El corazón bombea la sangre",
+  "said": "Hoy empezamos con el aparato circulatorio.",
+  "spoken": false,
+  "kind": "topic",
+  "part": "test"
+ },
+ {
+  "screen": "Prohibido fumar en el laboratorio",
+  "said": "En el laboratorio no se puede fumar.",
+  "spoken": true,
+  "kind": "paraphrase",
+  "part": "dev"
+ },
+ {
+  "screen": "Prohibido fumar en el laboratorio",
+  "said": "En el laboratorio hay unas normas que debéis leer.",
+  "spoken": false,
+  "kind": "pointer",
+  "part": "dev"
+ },
+ {
+  "screen": "Las ventas bajan en verano",
+  "said": "En julio y agosto vendemos menos.",
+  "spoken": true,
+  "kind": "paraphrase",
+  "part": "test"
+ },
+ {
+  "screen": "Las ventas bajan en verano",
+  "said": "Las ventas suben en verano.",
+  "spoken": false,
+  "kind": "opposite",
+  "part": "test"
+ },
+ {
+  "screen": "Causas de la guerra: crisis económica",
+  "said": "Todo empezó porque la economía se hundió.",
+  "spoken": true,
+  "kind": "paraphrase",
+  "part": "dev"
+ },
+ {
+  "screen": "Causas de la guerra: crisis económica",
+  "said": "Las causas de la guerra son varias, las tenéis ahí.",
+  "spoken": false,
+  "kind": "pointer",
+  "part": "dev"
+ },
+ {
+  "screen": "Guardar una copia de seguridad",
+  "said": "Haced siempre un duplicado de los datos por si acaso.",
+  "spoken": true,
+  "kind": "paraphrase",
+  "part": "test"
+ },
+ {
+  "screen": "Guardar una copia de seguridad",
+  "said": "La seguridad informática es fundamental.",
+  "spoken": false,
+  "kind": "topic",
+  "part": "test"
+ },
+ {
+  "screen": "Los mamíferos son vertebrados",
+  "said": "Los mamíferos tienen columna vertebral.",
+  "spoken": true,
+  "kind": "paraphrase",
+  "part": "dev"
+ },
+ {
+  "screen": "Los mamíferos son vertebrados",
+  "said": "Los insectos son invertebrados.",
+  "spoken": false,
+  "kind": "opposite",
+  "part": "dev"
+ },
+ {
+  "screen": "Fase 2: recogida de datos",
+  "said": "En la segunda etapa reunimos la información.",
+  "spoken": true,
+  "kind": "paraphrase",
+  "part": "test"
+ },
+ {
+  "screen": "Fase 2: recogida de datos",
+  "said": "Pasamos a la fase siguiente, que es esta.",
+  "spoken": false,
+  "kind": "pointer",
+  "part": "test"
+ },
+ {
+  "screen": "Hipótesis rechazada",
+  "said": "Al final la hipótesis no se sostiene.",
+  "spoken": true,
+  "kind": "paraphrase",
+  "part": "dev"
+ },
+ {
+  "screen": "Hipótesis rechazada",
+  "said": "La hipótesis queda confirmada.",
+  "spoken": false,
+  "kind": "opposite",
+  "part": "dev"
+ },
+ {
+  "screen": "El software libre se puede modificar",
+  "said": "Cualquiera puede cambiar el programa si es libre.",
+  "spoken": true,
+  "kind": "paraphrase",
+  "part": "test"
+ },
+ {
+  "screen": "El software libre se puede modificar",
+  "said": "El software libre no es lo mismo que gratis.",
+  "spoken": false,
+  "kind": "topic",
+  "part": "test"
+ },
+ {
+  "screen": "Mejorar la comunicación con las familias",
+  "said": "Conviene hablar más y mejor con los padres.",
+  "spoken": true,
+  "kind": "paraphrase",
+  "part": "dev"
+ },
+ {
+  "screen": "Mejorar la comunicación con las familias",
+  "said": "Este es uno de los objetivos del centro.",
+  "spoken": false,
+  "kind": "topic",
+  "part": "dev"
+ },
+ {
+  "screen": "Temperatura media estable",
+  "said": "La media de temperatura apenas cambia.",
+  "spoken": true,
+  "kind": "paraphrase",
+  "part": "test"
+ },
+ {
+  "screen": "Temperatura media estable",
+  "said": "La temperatura media no deja de subir.",
+  "spoken": false,
+  "kind": "opposite",
+  "part": "test"
+ },
+ {
+  "screen": "Autora: María Zambrano",
+  "said": "El texto lo escribió María Zambrano.",
+  "spoken": true,
+  "kind": "paraphrase",
+  "part": "dev"
+ },
+ {
+  "screen": "Autora: María Zambrano",
+  "said": "La autora la tenéis debajo del título.",
+  "spoken": false,
+  "kind": "pointer",
+  "part": "dev"
+ },
+ {
+  "screen": "El paciente mejora sin medicación",
+  "said": "Se recupera aunque no tome ningún fármaco.",
+  "spoken": true,
+  "kind": "paraphrase",
+  "part": "test"
+ },
+ {
+  "screen": "El paciente mejora sin medicación",
+  "said": "El paciente mejora gracias a la medicación.",
+  "spoken": false,
+  "kind": "opposite",
+  "part": "test"
+ },
+ {
+  "screen": "Evaluación continua y examen final",
+  "said": "Contará lo que hagáis durante el curso y la prueba del final.",
+  "spoken": true,
+  "kind": "paraphrase",
+  "part": "dev"
+ },
+ {
+  "screen": "Evaluación continua y examen final",
+  "said": "La evaluación es así, como veis.",
+  "spoken": false,
+  "kind": "pointer",
+  "part": "dev"
+ },
+ {
+  "screen": "Riesgo alto de incendio",
+  "said": "Es muy probable que haya fuego.",
+  "spoken": true,
+  "kind": "paraphrase",
+  "part": "test"
+ },
+ {
+  "screen": "Riesgo alto de incendio",
+  "said": "El riesgo de incendio es bajo.",
+  "spoken": false,
+  "kind": "opposite",
+  "part": "test"
+ },
+ {
+  "screen": "Migración del campo a la ciudad",
+  "said": "Mucha gente dejó los pueblos y se fue a vivir a zonas urbanas.",
+  "spoken": true,
+  "kind": "paraphrase",
+  "part": "dev"
+ },
+ {
+  "screen": "Migración del campo a la ciudad",
+  "said": "La población cambió mucho en ese siglo.",
+  "spoken": false,
+  "kind": "topic",
+  "part": "dev"
+ },
+ {
+  "screen": "Usar guantes y gafas",
+  "said": "Protegeos las manos y los ojos.",
+  "spoken": true,
+  "kind": "paraphrase",
+  "part": "test"
+ },
+ {
+  "screen": "Usar guantes y gafas",
+  "said": "No olvidéis el material de protección.",
+  "spoken": false,
+  "kind": "topic",
+  "part": "test"
+ },
+ {
+  "screen": "El precio depende de la demanda",
+  "said": "Si más gente lo quiere, cuesta más.",
+  "spoken": true,
+  "kind": "paraphrase",
+  "part": "dev"
+ },
+ {
+  "screen": "El precio depende de la demanda",
+  "said": "El precio no depende de la demanda.",
+  "spoken": false,
+  "kind": "opposite",
+  "part": "dev"
+ },
+ {
+  "screen": "Idioma oficial: portugués",
+  "said": "Allí se habla oficialmente portugués.",
+  "spoken": true,
+  "kind": "paraphrase",
+  "part": "test"
+ },
+ {
+  "screen": "Idioma oficial: portugués",
+  "said": "El idioma oficial es el que pone aquí.",
+  "spoken": false,
+  "kind": "pointer",
+  "part": "test"
+ }
+]
