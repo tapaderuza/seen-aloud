@@ -1,12 +1,24 @@
 {
- "date": "2026-12-22T16:44:34.192Z",
+ "date": "2026-12-22T20:47:12.869Z",
  "axe": "4.14.1",
  "note": "Automated checks find only part of the barriers. They do not prove conformance.",
  "states": [
   {
+   "state": "evaluation, none open",
+   "violations": [],
+   "passes": 37,
+   "incomplete": []
+  },
+  {
    "state": "home es-ES light",
    "violations": [],
    "passes": 37,
+   "incomplete": []
+  },
+  {
+   "state": "evaluation, consent",
+   "violations": [],
+   "passes": 38,
    "incomplete": []
   },
   {
@@ -30,15 +42,89 @@
    "incomplete": []
   },
   {
+   "state": "examples",
+   "violations": [],
+   "passes": 53,
+   "incomplete": [
+    "video-caption"
+   ]
+  },
+  {
    "state": "demo, question en-GB dark",
    "violations": [],
    "passes": 38,
    "incomplete": []
   },
   {
+   "state": "limits",
+   "violations": [],
+   "passes": 36,
+   "incomplete": []
+  },
+  {
    "state": "demo en-GB dark",
    "violations": [],
    "passes": 54,
+   "incomplete": [
+    "video-caption"
+   ]
+  },
+  {
+   "state": "evaluation, whoever runs it",
+   "violations": [],
+   "passes": 42,
+   "incomplete": []
+  },
+  {
+   "state": "evaluation, by hand",
+   "violations": [],
+   "passes": 44,
+   "incomplete": [
+    "video-caption"
+   ]
+  },
+  {
+   "state": "evaluation, practice",
+   "violations": [],
+   "passes": 42,
+   "incomplete": []
+  },
+  {
+   "state": "evaluation, from the proposal",
+   "violations": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "nodes": [
+      "article[aria-labelledby=\"scene-1-title\"] > .work > div:nth-child(2) > .actions > .button:nth-child(1)",
+      "article[aria-labelledby=\"scene-2-title\"] > .work > div:nth-child(2) > .actions > .button:nth-child(1)",
+      "article[aria-labelledby=\"scene-3-title\"] > .work > div:nth-child(2) > .actions > .button:nth-child(1)",
+      "article[aria-labelledby=\"scene-4-title\"] > .work > div:nth-child(2) > .actions > .button:nth-child(1)",
+      "article[aria-labelledby=\"scene-5-title\"] > .work > div:nth-child(2) > .actions > .button:nth-child(1)"
+     ]
+    }
+   ],
+   "passes": 47,
+   "incomplete": [
+    "video-caption"
+   ]
+  },
+  {
+   "state": "evaluation, questions",
+   "violations": [],
+   "passes": 36,
+   "incomplete": []
+  },
+  {
+   "state": "evaluation, end",
+   "violations": [],
+   "passes": 39,
+   "incomplete": []
+  },
+  {
+   "state": "examples on a phone (emulated)",
+   "violations": [],
+   "passes": 42,
    "incomplete": [
     "video-caption"
    ]
@@ -62,18 +148,18 @@
    "incomplete": []
   },
   {
+   "state": "teacher, approving several",
+   "violations": [],
+   "passes": 22,
+   "incomplete": []
+  },
+  {
    "state": "teacher, results",
    "violations": [],
    "passes": 55,
    "incomplete": [
     "video-caption"
    ]
-  },
-  {
-   "state": "teacher, approving several",
-   "violations": [],
-   "passes": 22,
-   "incomplete": []
   },
   {
    "state": "demo with a caught mistake",
@@ -92,6 +178,12 @@
    ]
   },
   {
+   "state": "teacher, unfinished review",
+   "violations": [],
+   "passes": 39,
+   "incomplete": []
+  },
+  {
    "state": "student with a lecture",
    "violations": [],
    "passes": 44,
@@ -100,24 +192,18 @@
    ]
   },
   {
-   "state": "teacher, unfinished review",
-   "violations": [],
-   "passes": 39,
-   "incomplete": []
-  },
-  {
-   "state": "hackathon version, start screen",
-   "violations": [],
-   "passes": 46,
-   "incomplete": []
-  },
-  {
    "state": "student, settings open",
    "violations": [],
    "passes": 45,
    "incomplete": [
     "video-caption"
    ]
+  },
+  {
+   "state": "hackathon version, start screen",
+   "violations": [],
+   "passes": 46,
+   "incomplete": []
   }
  ]
 }

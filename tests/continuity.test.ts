@@ -58,6 +58,17 @@ describe('the moment that is read', () => {
     const samples = film([...Array<Uint8Array>(12).fill(a), ...fade, ...Array<Uint8Array>(16).fill(b)]);
     for (const s of stableScenes(samples, w, h, samples.length / 2)) expect(s.keyframeTime <= 5.5 || s.keyframeTime >= 8.5).toBe(true);
   });
+  it('does not take the shots of a camera, nor a title that grows among them, for a passage', () => {
+    const shot = (i: number) => slide(2).map((v, k) => {
+      const x = k % w;
+      return x > 18 && x < 46 ? 40 + ((k * 31 + i * 97) % 170) : (Math.floor(i / 5) % 2 ? 200 - v / 2 : v / 2 + 40) + ((k * 7919 + i * 104729) % 41) - 20;
+    });
+    const title = (i: number) => b.map((v, k) => (k % w > 8 + i * 6 ? 230 : v));
+    const samples = film([...Array.from({ length: 20 }, (_, i) => shot(i)), ...[0, 1, 2, 3].map(title), ...Array.from({ length: 20 }, (_, i) => shot(i + 40))]);
+    const scenes = stableScenes(samples, w, h, samples.length / 2);
+    expect(scenes).toContainEqual(expect.objectContaining({ start: 10, end: 12, keyframeTime: 11.5 }));
+    expect(Math.max(...scenes.map((x) => x.end - x.start))).toBeLessThan(3);
+  });
   it('is not taken for a camera when slides fade often', () => {
     const show = film(Array.from({ length: 40 }, (_, i) => (i % 8 < 2 ? mix(i % 16 < 8 ? a : b, i % 16 < 8 ? b : a, 0.4 + (i % 8) * 0.3) : i % 16 < 8 ? b : a)));
     expect(filmedPart(show, w, h, 0, 20, 10)).toBeNull();

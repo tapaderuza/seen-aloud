@@ -84,6 +84,189 @@ const tests = {
       await page.context().close();
     }
   },
+  async 'first screen: four ways in, and an example is heard with and without description'() {
+    const page = await open('/');
+    for (const name of ['Probar una clase de ejemplo', 'Soy docente', 'Soy estudiante', 'Participar en una evaluación']) assert.equal(await page.getByRole('link', { name }).count(), 1, name);
+    await page.getByRole('link', { name: 'Probar una clase de ejemplo' }).click();
+    await page.waitForSelector('#sample');
+    await page.getByRole('button', { name: 'Escuchar la original' }).click();
+    await page.waitForFunction(() => document.querySelector('.lecture video').currentTime > 0.5);
+    assert.equal(await page.locator('.toggle').getAttribute('aria-pressed'), 'false');
+    await page.getByRole('button', { name: 'Escuchar con audiodescripción' }).click();
+    assert.equal(await page.locator('.toggle').getAttribute('aria-pressed'), 'true');
+    for (const d of await page.locator('details > summary').all()) await d.click();
+    await axe(page, 'examples');
+    for (const [name, words] of [['Un cambio en un programa', /i menor que 5 pasa a i menor que 8/u], ['Una fórmula', /raíz de b al cuadrado menos 4 a c/u]]) {
+      await page.getByRole('button', { name }).click();
+      await page.getByRole('heading', { name }).waitFor();
+      assert.match(await page.locator('.stage').textContent(), words);
+    }
+    await page.getByRole('link', { name: 'Corregirla y aprobarla como docente' }).click();
+    await page.waitForSelector('.scene');
+    assert.match(await page.locator('.summary').textContent(), /0 de 1 aprobadas/u);
+    await page.locator('footer').getByRole('link', { name: /Qué falla/u }).click();
+    await page.getByRole('heading', { name: 'Qué falla y qué se ha medido' }).waitFor();
+    await axe(page, 'limits');
+    clean(page);
+  },
+  async 'evaluation: a student goes through it, nothing is sent, and stopping deletes everything'() {
+    const page = await open('/#/evaluar', { acceptDownloads: true });
+    const kept = () => page.evaluate(() => localStorage.getItem('seen-aloud-study'));
+    await axe(page, 'evaluation, none open');
+    await page.getByRole('button', { name: 'Ensayar la de estudiantes' }).click();
+    await axe(page, 'evaluation, consent');
+    await page.getByRole('button', { name: 'Empezar' }).click();
+    await page.getByText('Para empezar hay que marcar las tres casillas').waitFor();
+    assert.equal(await kept(), null, 'nothing is kept before consent');
+    const begin = async () => {
+      for (const c of await page.locator('main input[type=checkbox]').all()) await c.check();
+      await page.getByLabel('Solo con el sonido').check();
+      await page.getByRole('button', { name: 'Empezar' }).click();
+      await page.getByRole('heading', { name: 'Primero, una prueba' }).waitFor();
+    };
+    await begin();
+    assert.ok(await kept());
+    await page.getByRole('button', { name: 'Dejarlo y borrar mis respuestas' }).click();
+    await page.getByRole('heading', { name: 'Lo has dejado' }).waitFor();
+    assert.equal(await kept(), null, 'stopping deletes');
+    await page.goto(`${url}/#/`);
+    await page.goto(`${url}/#/evaluar`);
+    await page.getByRole('button', { name: 'Ensayar la de estudiantes' }).click();
+    await begin();
+    await page.getByRole('button', { name: 'Escuchar', exact: true }).click();
+    await page.waitForFunction(() => /Martes, 9 h/u.test(document.querySelector('.line').textContent), null, { timeout: 15_000 });
+    assert.equal(await page.locator('.lecture video').isVisible(), false, 'the picture is covered');
+    await page.getByRole('button', { name: 'Saltar esta descripción' }).click();
+    await page.getByRole('button', { name: 'Empezar con la primera clase' }).click();
+    await page.getByText('Falta una pregunta por contestar').waitFor();
+    const all = async (n) => {
+      for (const f of await page.locator('main fieldset').all()) await f.locator('input').nth(n).check();
+    };
+    await all(1);
+    await axe(page, 'evaluation, practice');
+    await page.getByRole('button', { name: 'Empezar con la primera clase' }).click();
+    for (let i = 0; i < 2; i++) {
+      await page.getByRole('heading', { name: `Clase ${i + 1} de 2` }).waitFor();
+      const described = await page.getByText('Esta lleva descripción').count();
+      assert.equal(await page.getByRole('button', { name: 'Repetir' }).count(), described, 'nothing to repeat without description');
+      assert.doesNotMatch(await page.locator('main').innerText(), /45 L|48 min/u, 'the answers are not in writing');
+      await page.getByRole('button', { name: 'Ya está: ir a las preguntas' }).click();
+      if (!i) await axe(page, 'evaluation, questions');
+      await all(2);
+      await page.getByRole('button', { name: 'Seguir' }).click();
+    }
+    await all(1);
+    await page.fill('#study-comments', '=SUMA(1;2)');
+    await page.getByRole('button', { name: 'Terminar' }).click();
+    await page.getByRole('heading', { name: 'Hemos terminado' }).waitFor();
+    await page.getByText('Ver mis resultados').click();
+    await axe(page, 'evaluation, end');
+    const downloads = [];
+    page.on('download', (d) => downloads.push(d));
+    await page.getByRole('button', { name: 'Descargar mis respuestas' }).click();
+    while (downloads.length < 2) await page.waitForTimeout(50);
+    const files = Object.fromEntries(await Promise.all(downloads.map(async (d) => [d.suggestedFilename().split('.').pop(), readFileSync(await d.path(), 'utf8')])));
+    const [data] = JSON.parse(files.json);
+    assert.equal(data.rehearsal, true);
+    assert.deepEqual(data.parts.map((p) => p.clip).sort(), ['a', 'b']);
+    assert.deepEqual(data.parts.map((p) => p.condition).sort(), ['with', 'without']);
+    assert.deepEqual(Object.keys(data).sort(), ['consentText', 'date', 'finished', 'format', 'group', 'id', 'kind', 'opinions', 'parts', 'picture', 'rehearsal', 'version'], 'nothing about the person');
+    assert.match(files.csv, /'=SUMA/u);
+    assert.equal(files.csv.trim().split('\r\n').length, 3);
+    await page.getByRole('button', { name: 'Borrarlas de este navegador' }).click();
+    assert.equal(await kept(), null);
+    clean(page);
+  },
+  async 'evaluation: a teacher works by hand and from the proposal, and the report keeps time and quality apart'() {
+    const page = await open('/#/evaluar');
+    await page.getByText('Dirijo una evaluación').click();
+    await axe(page, 'evaluation, whoever runs it');
+    await page.getByRole('button', { name: 'Crear el enlace' }).click();
+    await page.getByText('Faltan el nombre, el contacto o la fecha').waitFor();
+    await page.selectOption('#lead-kind', 'teacher');
+    await page.fill('#lead-name', 'Persona de prueba');
+    await page.fill('#lead-contact', 'prueba@example.org');
+    await page.fill('#lead-reviewed', '2027-01-20');
+    await page.selectOption('#lead-group', '2');
+    await page.getByRole('button', { name: 'Crear el enlace' }).click();
+    await page.getByText('Confirma antes que se cumplen las condiciones').waitFor();
+    await page.getByLabel(/He consultado si hace falta/u).check();
+    await page.getByRole('button', { name: 'Crear el enlace' }).click();
+    const link = await page.locator('main a[href*=estudio]').getAttribute('href');
+    await page.goto('about:blank');
+    await page.goto(link);
+    await page.getByText('Persona de prueba. Contacto: prueba@example.org').waitFor();
+    for (const c of await page.locator('main input[type=checkbox]').all()) await c.check();
+    await page.getByRole('button', { name: 'Empezar' }).click();
+    await page.getByRole('button', { name: 'Empezar con la primera clase' }).click();
+    const rate = async () => {
+      for (const f of await page.locator('main fieldset').all()) await f.locator('input').nth(2).check();
+      await page.getByRole('button', { name: /Seguir|Terminar/u }).click();
+    };
+    // Group 2: lecture A by hand, then B from the proposal.
+    await page.getByRole('button', { name: 'Añadir una descripción en este momento' }).click();
+    await page.locator('.made textarea').fill('Lo que más gasta es el inodoro, 45 litros.');
+    await axe(page, 'evaluation, by hand');
+    await page.getByRole('button', { name: 'He terminado esta clase' }).click();
+    await rate();
+    await page.waitForSelector('.scene');
+    assert.match(await page.inputValue('#scene-1-text'), /Metro, 38 min/u, 'a mistake put there on purpose');
+    await page.fill('#scene-1-text', 'El metro es lo que más tarda: 48 minutos.');
+    await approveTogether(page, 5);
+    await page.waitForTimeout(300); // the buttons change colour in 150 ms
+    await axe(page, 'evaluation, from the proposal');
+    await page.getByRole('button', { name: 'He terminado esta clase' }).click();
+    await rate();
+    await rate();
+    await page.getByRole('heading', { name: 'Hemos terminado' }).waitFor();
+    const [data] = JSON.parse(await page.evaluate(() => localStorage.getItem('seen-aloud-study')));
+    assert.equal(data.rehearsal, false);
+    const [hand, proposal] = data.parts;
+    assert.deepEqual([hand.condition, hand.momentsComplete, hand.planted], ['without', 1, null]);
+    assert.deepEqual([proposal.condition, proposal.planted, proposal.plantedCaught, proposal.changed, proposal.unchanged], ['with', 2, 1, 1, 4]);
+    assert.ok(proposal.activeSeconds > 0 && proposal.totalSeconds >= proposal.activeSeconds);
+    await page.getByText('Ver mis resultados').click();
+    assert.deepEqual(await page.locator('caption').allInnerTexts(), ['Tiempo', 'Resultado', 'Facilidad y satisfacción, de 1 a 5']);
+    await axe(page, 'evaluation, report');
+    clean(page);
+  },
+  async 'teacher: a project opened with another video loses its approvals, and says so'() {
+    const page = await open('/#/profesor?ejemplo=lecture', { acceptDownloads: true });
+    await page.waitForSelector('.scene');
+    await approveTogether(page, 3);
+    const project = await save(page, /Proyecto/u);
+    for (const [video, approved] of [['lecture-es.mp4', 3], ['lecture-en.mp4', 0]]) {
+      await page.goto('about:blank');
+      await page.goto(`${url}/#/profesor`);
+      await page.waitForSelector('#te-video');
+      await page.setInputFiles('#te-video', join(demo, video));
+      await page.getByText('Seguir con un proyecto guardado').click();
+      await page.setInputFiles('#te-project', project);
+      await page.waitForSelector('.scene');
+      assert.match(await page.locator('.summary').textContent(), new RegExp(`${approved} de 3 aprobadas`, 'u'));
+      assert.equal(await page.getByText('Este vídeo no es el mismo').count(), approved ? 0 : 1);
+    }
+    clean(page);
+  },
+  async 'phone and tablet, emulated: every page fits and an example plays'() {
+    const { devices } = require('playwright');
+    for (const name of ['iPhone 13', 'Pixel 7', 'iPad Mini']) {
+      const { defaultBrowserType: _, ...device } = devices[name];
+      const page = await open('/', device);
+      for (const path of ['/', '/#/ejemplos', '/#/profesor?ejemplo=lecture', '/#/estudiante', '/#/evaluar', '/#/limites']) {
+        await page.goto(url + path);
+        await page.waitForTimeout(400);
+        await noSideScroll(page);
+      }
+      await page.goto(`${url}/#/ejemplos`);
+      await page.waitForSelector('#sample');
+      await page.getByRole('button', { name: 'Escuchar con audiodescripción' }).tap();
+      await page.waitForFunction(() => document.querySelector('.lecture video').currentTime > 0.5);
+      if (name === 'iPhone 13') await axe(page, 'examples on a phone (emulated)');
+      clean(page);
+      await page.context().close();
+    }
+  },
   async 'demo: the figure is missing, then heard, then a false one is caught'() {
     const page = await open('/#/demo');
     await page.waitForSelector('#d1');
@@ -359,7 +542,7 @@ const tests = {
   async 'zoom: 200 % and 400 % need no sideways scrolling, and wider text spacing cuts nothing'() {
     for (const width of [640, 320]) {
       const page = await open('/', { viewport: { width, height: 640 } });
-      for (const path of ['/', '/#/demo', '/#/profesor', '/#/estudiante']) {
+      for (const path of ['/', '/#/demo', '/#/ejemplos', '/#/profesor', '/#/estudiante', '/#/evaluar', '/#/limites']) {
         await page.goto(url + path);
         await page.waitForTimeout(250);
         await noSideScroll(page);

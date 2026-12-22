@@ -144,27 +144,30 @@ export function stableScenes(
     if (time - last < minSceneSec && starts.length > 1) starts[starts.length - 1] = last;
     else if (time - last >= minSceneSec) starts.push(time);
   }
-  const scenes: StableScene[] = [];
-  starts.forEach((start, i) => {
+  // A fade moves many pixels a little: a finer eye than the one that finds the changes, towards the sample before and,
+  // unless it is already the next scene, the one after. A pointer or a blinking cursor is a few cells.
+  const few = Math.max(4, 0.01 * cells);
+  const looked = starts.map((start, i) => {
     const end = starts[i + 1] ?? duration;
     const inside = samples.flatMap((s, k) => (s.time >= start && s.time <= end - 0.25 ? [k] : []));
-    if (!inside.length) return void scenes.push({ start: round(start), end: round(end), keyframeTime: round(Math.min((start + end) / 2, end - 0.1)) });
-    // A fade moves many pixels a little: a finer eye than the one that finds the changes, towards the sample before and,
-    // unless it is already the next scene, the one after. A pointer or a blinking cursor is a few cells.
-    const few = Math.max(4, 0.01 * cells);
     const last = inside[inside.length - 1];
-    const calm = (k: number) => (k === 0 || k === inside[0] || stir(k - 1, 10) <= few) && (k >= last || stir(k, 10) <= few);
-    let at = last;
-    for (let back = inside.length - 1; back >= 0; back--) if (calm(inside[back])) { at = inside[back]; break; }
-    const still = calm(at);
+    const calm = new Set(inside.filter((k) => (k === 0 || k === inside[0] || stir(k - 1, 10) <= few) && (k >= last || stir(k, 10) <= few)));
+    return { start, end, inside, calm };
+  });
+  const quiet = (i: number) => looked[i] !== undefined && looked[i].calm.size >= 0.5 * looked[i].inside.length;
+  const scenes: StableScene[] = [];
+  looked.forEach(({ start, end, inside, calm }, i) => {
+    if (!inside.length) return void scenes.push({ start: round(start), end: round(end), keyframeTime: round(Math.min((start + end) / 2, end - 0.1)) });
+    const at = [...calm].at(-1) ?? inside[inside.length - 1]; // kept in order of time
     const before = scenes.at(-1);
-    // Two or three seconds that never settle are the passage from one slide to the next, and not a slide.
-    if (!still && end - start <= 3 && inside.length > 1 && i < starts.length - 1 && before) return void (before.end = round(end));
+    // Two or three seconds that never settle, between two screens that do, are the passage from one to the other.
+    // Not beside a camera, nor several in a row: there a title that moves is all there is of a slide.
+    if (!calm.size && end - start <= 3 && inside.length > 1 && before && quiet(i - 1) && quiet(i + 1)) return void (before.end = round(end));
     // The farthest calm sample with the same picture, to read the same writing from other compressed pixels.
     let second: number | undefined;
     for (const k of inside) {
       if (samples[at].time - samples[k].time < 1) break;
-      if (!calm(k)) continue;
+      if (!calm.has(k)) continue;
       const { moving } = around(Math.min(k, steps.length - 1));
       const d = changedCells(samples[k].luma, samples[at].luma, width, height);
       let n = 0;
