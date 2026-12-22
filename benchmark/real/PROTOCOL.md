@@ -32,3 +32,10 @@ Added on 2026-12-22 for the V2 code, before drawing it.
 - **Sample:** 60 moments of the training split, seed 2030, with stills that are in no earlier sample. As with the third, the lectures were already used.
 - **Same moments, two versions:** the third sample is also run again with the frozen code, to compare with what the previous version did on it. The V2 work was not tuned on any of the four samples, but its author had seen the first three.
 - Run once; the first run is the one reported.
+
+## Fifth sample
+
+Added on 2026-12-22 after the fourth run, whose results led to changes (cards read as a table, a formula taken for code, scraps of pictures holding a whole page, fractions in one sign). The fourth sample is a development sample from then on.
+
+- **Code:** the commit that adds this paragraph.
+- **Sample:** 60 moments of the training split, seed 2031, with stills that are in no earlier sample. Run once.

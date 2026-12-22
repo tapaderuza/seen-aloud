@@ -79,7 +79,7 @@ export function reviewPanel({ track, set, frames, build, onListen, onVoiceError 
     const id = `scene-${i + 1}`;
     const title = h('h3', { id: `${id}-title`, tabindex: '-1' }, t(`Escena ${i + 1}: ${kindName(scene.kind)}`, `Scene ${i + 1}: ${kindName(scene.kind)}`), h('span', { className: 'time' }, ` ${clock(scene.start)}–${clock(scene.end)}`));
     const status = h('p', { className: 'state' });
-    const issues = h('div', { className: 'issues', id: `${id}-issues`, role: 'status' });
+    const issues = h('div', { className: 'issues', id: `${id}-issues` });
     const place = h('p', { className: 'help' });
     const original = h('p', { className: 'help' });
     const text = h('textarea', { id: `${id}-text`, rows: 3, lang: track().language, 'aria-describedby': `${id}-issues` });
@@ -195,6 +195,8 @@ export function reviewPanel({ track, set, frames, build, onListen, onVoiceError 
       if (key !== shown) {
         shown = key;
         replace(issues, key && found.length ? h('ul', {}, found.map(({ x, box }) => h('li', {}, issueText(x), box ? closeUp(box, scene, frames.get(scene.id)) : null))) : null);
+        // As one sentence and once: with Orca, a list that appeared here was read in pieces and twice.
+        if (document.activeElement === text) announce(found.map(({ x }) => issueText(x)).join(' ') || t('Sin avisos.', 'No warnings.'));
         replace(picture, frameWithBoxes(scene, frames.get(scene.id), found.flatMap(({ box }) => (box ? [box] : []))));
       }
       const warnings = c.issues.length;
@@ -372,7 +374,7 @@ export function reviewPanel({ track, set, frames, build, onListen, onVoiceError 
       'details',
       {},
       h('summary', {}, t('Atajos de teclado', 'Keyboard shortcuts')),
-      h('p', {}, t('Dentro de la lista: N siguiente pendiente, A aprobar y seguir, X descartar, E escribir, Z deshacer. Mientras escribes: Control y Entrar aprueba y sigue.', 'Inside the list: N next one waiting, A approve and go on, X leave out, E write, Z undo. While writing: Control and Enter approves and goes on.')),
+      h('p', {}, t('Dentro de la lista: N siguiente pendiente, A aprobar y seguir, X descartar, E escribir, Z deshacer. Mientras escribes: Control y Entrar aprueba y sigue. Con un lector de pantalla, usa los botones o activa antes su modo de foco.', 'Inside the list: N next one waiting, A approve and go on, X leave out, E write, Z undo. While writing: Control and Enter approves and goes on. With a screen reader, use the buttons or turn on its focus mode first.')),
       h('label', { className: 'check' }, keys, t('Usar los atajos de una tecla', 'Use the single-key shortcuts')),
     ),
     h(

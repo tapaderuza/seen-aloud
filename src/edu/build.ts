@@ -66,7 +66,7 @@ export function buildScenes(inputs: readonly SceneInput[], options: BuildOptions
       reading,
       facts: found.facts,
       gap: compareWithSpeech(found.facts, saidDuring(range, options.captions), hasTranscript, options.language),
-      changeUnread: index > 0 && !reading.camera && reading.flatness > 0.3 && newUnread(reading, readings[index - 1]).length > 0,
+      changeUnread: !reading.camera && reading.flatness > 0.3 && (index > 0 ? newUnread(reading, readings[index - 1]).length : reading.unread.length) > 0,
       producers: [reading.engine ?? 'tesseract', 'pixels', 'rules'],
     };
     if (model?.visual) {

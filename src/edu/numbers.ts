@@ -8,7 +8,7 @@ import type { Quantity } from './types';
  */
 
 const WRITTEN = /[-−]?(?<![\p{L}\d])\d+(?:[.,]\d+)*(?!\d)/gu;
-const UNIT = /^\s?(%|€|\$|°C|ºC|km\/h|kWh|GiB|MiB|GB|MB|kB|TB|MHz|GHz|Hz|ms|min|kg|km|cm|mm|mg|ml|millones|million|puntos|points|[smhgKMWVA])(?![\p{L}\d])/u;
+const UNIT = /^\s?(%|€|\$|°C|ºC|°F|K|km\/h|m\/s²?|(?:mg|µg|μg|g|mmol|mol)\/(?:dL|L|l|mL|ml|m³|kg)|mmHg|kWh|MWh|GWh|kcal|kJ|MJ|kPa|hPa|Pa|bar|dB|rpm|ppm|kW|MW|mV|kV|mA|GiB|MiB|GB|MB|kB|TB|MHz|GHz|Hz|ms|min|kg|km²|km|cm³|cm²|cm|mm|m³|m²|mg|µg|μg|nm|µm|μm|ml|mL|millones|million|puntos|points|[smhgKMWVA])(?![\p{L}\d])/u;
 
 /** Reads "1.250,5" (es) or "1,250.5" (en). A separator that cannot be grouping is a decimal mark. */
 export function parseWritten(raw: string, language: DescriptionLanguage): number {

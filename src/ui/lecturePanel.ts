@@ -217,7 +217,7 @@ export function lecturePanel(src: string, track: () => EduTrack | null, start: P
       h(
         'p',
         {},
-        t('Atajos: K reproducir o parar, D audiodescripción, R repetir, E más detalle, J y L escena anterior y siguiente.', 'Shortcuts: K play or pause, D audio description, R repeat, E more detail, J and L previous and next scene.'),
+        t('Atajos: K reproducir o parar, D audiodescripción, R repetir, E más detalle, J y L escena anterior y siguiente. Con un lector de pantalla, usa los botones o activa antes su modo de foco: en modo de navegación esas letras son suyas.', 'Shortcuts: K play or pause, D audio description, R repeat, E more detail, J and L previous and next scene. With a screen reader, use the buttons or turn on its focus mode first: in browse mode those letters are its own.'),
       ),
     ),
     h('h3', {}, t('Escenas con descripción', 'Scenes with a description')),

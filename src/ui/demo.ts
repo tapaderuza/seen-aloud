@@ -6,7 +6,7 @@ import { serializeDescriptionsVtt } from '../track/vtt';
 import { speakerFor, wakeAudio } from '../voice/speaker';
 import { parseCaptions } from '../track/vtt';
 import type { View } from './app';
-import { announce, download, h, replace } from './dom';
+import { announce, download, h, replace, spoken } from './dom';
 import { frameWithBoxes, provenance, saidAndSeen } from './evidence';
 import { issueText, lang, t } from './i18n';
 import { lecturePanel, type LecturePanel } from './lecturePanel';
@@ -45,13 +45,14 @@ async function loadExamples(language: 'es' | 'en'): Promise<Example[]> {
 }
 
 function exampleView(e: Example): HTMLElement {
-  const result = h('div', { className: 'issues', role: 'status' });
+  const result = h('div', { className: 'issues' });
   const line = h('p', { className: 'told', lang }, e.cue.text);
   const put = (text: string) => {
     line.textContent = text;
     const { issues } = editCue(e.cue, text, e.scene, lang);
     const stops = issues.filter((i) => !NOTICES.has(i.code));
     replace(result, stops.length ? [h('p', { className: 'stop' }, t('No se publicaría sin revisión:', 'It would not be published without review:')), h('ul', {}, stops.map((i) => h('li', {}, issueText(i))))] : text === e.cue.text ? null : h('p', { className: 'ok' }, t('Nada en contra.', 'Nothing against it.')));
+    announce(spoken(result));
   };
   const title = e.id === 'code' ? t('Programación: ¿qué ha cambiado?', 'Programming: what changed?') : t('Un diagrama: ¿en qué orden?', 'A diagram: in what order?');
   const shown = e.id === 'code' ? t('Programa en pantalla', 'Program on screen') : t('Diagrama en pantalla', 'Diagram on screen');
@@ -142,10 +143,11 @@ export async function demoView(): Promise<View> {
 
   // 3. Try to break it.
   const examples = await loadExamples(lang);
-  const issues = h('div', { className: 'issues', role: 'status' });
+  const issues = h('div', { className: 'issues' });
   const edit = h('textarea', { id: 'demo-edit', rows: 3, lang });
   edit.value = cue.text;
-  const verify = () => {
+  // Told in one piece, and not when the page is drawn: a screen reader read this line in the middle of the answer to question 1.
+  const verify = (aloud = true) => {
     replace(approved, null);
     const checked = editCue(cue, edit.value, scene, track.language);
     replace(
@@ -154,11 +156,12 @@ export async function demoView(): Promise<View> {
         ? [h('p', { className: 'stop' }, t('No se publicaría sin revisión:', 'It would not be published without review:')), h('ul', {}, checked.issues.map((i) => h('li', {}, issueText(i))))]
         : h('p', { className: 'ok' }, t('Todas las cifras de la frase están respaldadas por la pantalla.', 'Every figure in the sentence is backed by the screen.')),
     );
+    if (aloud) announce(spoken(issues));
   };
   const approved = h('div', { role: 'status' });
   // The same decision, in small, that the teacher's page asks for: a person approves, and only then there is a file.
   const approveButton = h('button', { type: 'button', className: 'button primary', onclick: () => {
-    verify();
+    verify(false);
     const checked = editCue(cue, edit.value, scene, track.language);
     if (checked.issues.length || !edit.value.trim()) return replace(approved, h('p', {}, t('Corrige antes los avisos. En la zona del profesor también puedes aprobar pese a ellos, y queda anotado.', 'Fix the warnings first. In the teacher area you can also approve despite them, and it is noted.')));
     const line = approve(checked, scene);
@@ -167,9 +170,9 @@ export async function demoView(): Promise<View> {
   let timer: ReturnType<typeof setTimeout>;
   edit.addEventListener('input', () => {
     clearTimeout(timer);
-    timer = setTimeout(verify, 350);
+    timer = setTimeout(() => verify(), 350);
   });
-  verify();
+  verify(false);
   const put = (text: string) => {
     edit.value = text;
     verify();

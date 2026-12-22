@@ -1,0 +1,141 @@
+Orca 46.1, Chromium 159.0.8154.112, 2026-12-22. What Orca sent to the voice; nobody listened to it.
+
+## demo
+
+> open the demo
+  Screen reader on.
+  Seen Aloud. Audiodescripción para clases grabadas - Google Chrome for Testing frame.
+  Finished loading Seen Aloud. Audiodescripción para clases grabadas.
+  banner
+  navigation Principal
+  Demostración link.
+  Demostración. Seen Aloud - Google Chrome for Testing
+  Seen Aloud. Audiodescripción para clases grabadas document web.
+  main content
+  Escucha esta clase sin mirarla heading level 1 clickable.
+
+> H, H: headings
+  h
+  1. ¿Qué diferencia hay entre los dos resultados? heading level 2.
+  h
+  Wrapping to top.
+  Escucha esta clase sin mirarla heading level 1 clickable.
+  h
+  1. ¿Qué diferencia hay entre los dos resultados? heading level 2.
+
+> answer "No se puede saber"
+  Exacto: con el sonido no se puede saber. El dato solo estaba en la pantalla. Escúchalo ahora con audiodescripción.
+
+> listen with descriptions
+  leaving region.
+  region 2. La misma clase, con audiodescripción
+  Escuchar con audiodescripción push button.
+
+> change 91 to 95
+  leaving region.
+  region 4. Intenta colarle un error
+  Cambiar 91 por 95 push button.
+  No se publicaría sin revisión: «95» no aparece en la pantalla ni se deduce de ella. «Después: 95 %» no es lo que hay en pantalla: ahí pone 91 %.
+
+> back to the original
+  Volver al original push button.
+  Todas las cifras de la frase están respaldadas por la pantalla.
+
+> approve
+  Aprobar esta descripción push button.
+  Aprobada. Ya se puede publicar:
+
+## teacher
+
+> open the teacher page
+  leaving region.
+  leaving main content.
+  banner
+  navigation Principal
+  Profesorado link.
+  Describir una clase. Seen Aloud: reproducción de audio - Google Chrome for Testing
+  Describir una clase. Seen Aloud document web.
+
+> analyse without a video
+  form
+  Buscar lo que la voz no cuenta push button.
+  Vídeo de la clase Vídeo de la clase: Ningún archivo seleccionado push button.
+  Elige primero un vídeo.
+
+> analyse
+  Buscar lo que la voz no cuenta push button.
+  5 percent.
+  Buscando cambios en la pantalla…
+  Leyendo la pantalla…
+  leaving form.
+  Revisa las descripciones heading level 2 clickable.
+  0 de 3 aprobadas. Quedan 3: 0 con avisos y 3 sin avisos. No se publican hasta que las apruebes.
+
+> Tab x6 through the results
+  Herramientas de revisión panel.
+  Ir a la primera pendiente push button.
+  Leer y aprobar juntas las 3 sin avisos push button.
+  leaving panel.
+  Ver primero las que tienen avisos check box not checked.
+  Atajos de teclado toggle button collapsed.
+  Focus mode
+  Segunda lectura en este ordenador (opcional, en pruebas) toggle button collapsed.
+  article
+  Descripción entry (Antes) al 91 % (Después), 29 puntos porcentuales más.
+
+> edit a line with a wrong figure
+  La precisión sube del 62 % al 97 %
+  «97» no aparece en la pantalla ni se deduce de ella.
+  0 de 3 aprobadas. Quedan 3: 1 con avisos y 2 sin avisos. No se publican hasta que las apruebes.
+  «97» no aparece en la pantalla ni se deduce de ella.
+
+> leave the field
+  Aprobar pese a un aviso push button.
+  Browse mode
+
+## student
+
+> open the student page
+  leaving main content.
+  banner
+  navigation Principal
+  Estudiantes link.
+  127.0.0.1:36079 dice dialog.
+
+> try the example
+  Probar con la clase de ejemplo push button.
+  Clase de ejemplo heading level 2 clickable.
+  Clase de ejemplo abierta
+
+> choose text for the screen reader
+  region Reproductor con audiodescripción
+  Quién lee las descripciones combo box.
+  Mi lector de pantalla (solo texto)
+  opens menu
+  Focus mode
+
+> next scene
+  Controles de la descripción panel.
+  Escena siguiente push button.
+  Browse mode
+  Tabla: Tiempo por imagen, 0:13
+
+> K in browse mode: Orca keeps the letter
+  k
+  Código, pruebas y resultados link.
+
+> play with the button, until a description
+  Tiempo por imagen. Tabla, 3 filas. Columnas: Modelo, Tiempo, Memoria. Base: tiempo 48 ms, memoria 310 MB. Ajustado: tiempo 52 ms, memoria 325 MB. Reducido: tiempo 19 ms, memoria 120 MB.
+
+> button: descriptions off
+  leaving information.
+  main content
+  region Reproductor con audiodescripción
+  Controles de la descripción panel.
+  Audiodescripción toggle button pressed.
+  not pressed
+  Audiodescripción desactivada
+
+> button: repeat
+  Repetir push button.
+  Tiempo por imagen. Tabla, 3 filas. Columnas: Modelo, Tiempo, Memoria. Base: tiempo 48 ms, memoria 310 MB. Ajustado: tiempo 52 ms, memoria 325 MB. Reducido: tiempo 19 ms, memoria 120 MB.

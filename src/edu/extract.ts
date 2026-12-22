@@ -61,11 +61,13 @@ export function extract(source: FrameReading, language: DescriptionLanguage): Ex
   const found = classify(reading, language);
   // Notation is one for the whole frame: "1.5" beside "1,250" says that the comma groups thousands, and both need a person.
   for (const f of found.facts) if (f.kind !== 'code' && f.quantities.some((q) => isAmbiguous(q.raw, language))) f.doubts.push('ambiguous-number');
+  for (const f of found.facts) if (FRACTION.test(f.label) && !f.doubts.includes('low-ocr')) f.doubts.push('low-ocr');
   // Every name of the chart has its figure and they agree with the drawing: what is left between them is the drawing.
   const plot = found.facts.filter((f) => f.kind === 'value');
   const drawn = found.facts.some((f) => f.id === 'pie' || f.id === 'line') && plot.every((f) => !f.doubts.includes('geometry-mismatch'));
   const area = drawn ? union(plot.flatMap((f) => f.boxes)) : null;
   const unread = reading.unread.filter((b) => !area || !contains(area, b, 0.12 * reading.width));
+  unread.push(...dropFragments(found));
   if (unread.length && found.facts.length) {
     // In a table, a chart, code or a formula a missing piece changes the meaning, and a slide with more
     // unread than read is not understood. A person must look.
@@ -75,6 +77,30 @@ export function extract(source: FrameReading, language: DescriptionLanguage): Ex
   }
   if (reading.pictures?.length && found.facts.length) found.facts.push({ id: 'picture', kind: 'structure', label: '', quantities: [], boxes: reading.pictures, doubts: ['picture-untold'] });
   return found;
+}
+
+/**
+ * "V2", "h5 h6", "M ag n um": letters read inside a picture, on a page whose sentences are clear. They say
+ * nothing aloud, and one of them held the whole page back. They are left out, and the notice of writing that
+ * was not read takes their place. Never with figures that have a unit, nor with signs of a formula.
+ */
+function dropFragments(found: Extraction): Box[] {
+  if (found.kind !== 'slide' && found.kind !== 'diagram') return [];
+  const texts = found.facts.filter((f) => f.kind === 'text' && f.id.startsWith('text-'));
+  const clear = texts.filter((f) => !f.doubts.length && f.label.split(/\s+/u).filter((w) => /\p{L}{3}/u.test(w)).length >= 3);
+  // Small print that was read badly is writing inside a picture or a screenshot; the page is told without it.
+  const tall = (f: Fact) => Math.max(...f.boxes.map(boxHeight));
+  const usual = clear.map(tall).sort((a, b) => a - b)[Math.floor(clear.length / 2)] ?? 0;
+  const scraps = texts.filter(
+    (f) =>
+      f.doubts.length === 1 && f.doubts[0] === 'low-ocr' && !/[=<>≤≥≈∑∫√±×÷^%€$/½⅓⅔¼¾⅛]/u.test(f.label) && !f.quantities.some((q) => q.unit) &&
+      (tall(f) < 0.72 * usual || (f.label.replace(/\s/gu, '').length <= 8 && !/\p{L}{3}/u.test(f.label))),
+  );
+  // Several badly read lines of small print are a table of paths or a screenshot that the page is about.
+  const small = scraps.filter((f) => /\p{L}{3}/u.test(f.label));
+  if (!scraps.length || clear.length < 2 || scraps.length > clear.length || small.length > 2) return [];
+  found.facts = found.facts.filter((f) => !scraps.includes(f));
+  return scraps.flatMap((f) => f.boxes);
 }
 
 function classify(reading: FrameReading, language: DescriptionLanguage): Extraction {
@@ -110,7 +136,8 @@ function classify(reading: FrameReading, language: DescriptionLanguage): Extract
     facts[facts.findIndex((f) => f.id === 'code')].label = 'console';
     return { kind: 'code', reasons: ['prompt', `count:${prompts.length}`], facts };
   }
-  const code = lines.filter((p) => CODE.test(p.text));
+  // "Q(s, a) = r(s, a) + γ": the shape of a call, and mathematics.
+  const code = lines.filter((p) => CODE.test(p.text) && !/[Α-Ωα-ω∑∫√′∈∀∂∇]/u.test(p.text.replace(/(["'`]).*?\1/gu, '')));
   if (code.length >= 2 && code.length >= 0.35 * lines.length) {
     codeFacts(lines, facts);
     return { kind: 'code', reasons: ['code-syntax', `count:${code.length}`], facts };
@@ -228,7 +255,9 @@ function findTitle(phrases: readonly Phrase[], reading: FrameReading): Phrase[] 
   const heights = phrases.map((p) => boxHeight(p.box)).sort((a, b) => a - b);
   const median = heights[Math.floor(heights.length / 2)];
   const top = readingOrder(phrases.filter((p) => centerY(p.box) < at(reading, 0.3) && /\p{L}{2}/u.test(p.text)));
-  const first = top.find((p) => boxHeight(p.box) >= 1.15 * median) ?? (phrases.length > 2 ? top[0] : undefined);
+  const tallest = top.find((p) => boxHeight(p.box) >= 1.15 * median) ?? (phrases.length > 2 ? top[0] : undefined);
+  // A line with "p" and "ş" is a little taller than a title without them: what stands above, almost as tall, comes first.
+  const first = tallest && boxHeight(top[0].box) >= 0.8 * boxHeight(tallest.box) ? top[0] : tallest;
   if (!first) return null;
   const lines = [first];
   for (const p of top) {
@@ -239,6 +268,9 @@ function findTitle(phrases: readonly Phrase[], reading: FrameReading): Phrase[] 
   }
   return lines;
 }
+
+/** "⅓" was read as "½" on a real slide, and with full certainty: in one small sign they look the same. A person must look. */
+const FRACTION = /[½⅓⅔¼¾⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞]/u;
 
 function textFact(id: string, kind: 'title' | 'text', phrases: readonly Phrase[], language: DescriptionLanguage = 'es'): Fact {
   const label = phrases.map((p) => stripBullet(p.text)).join(' ').replace(/-\s+(?=\p{Ll})/gu, '');
@@ -293,7 +325,8 @@ function otherText(phrases: readonly Phrase[], facts: Fact[], language: Descript
       !/^[eo]\s+\p{Lu}/u.test(p.text) &&
       !/[.:;]$/u.test(above.text) &&
       Math.abs(p.box.x0 - last[0].box.x0) < 4 * boxHeight(p.box) &&
-      p.box.y0 - above.box.y1 < 1.2 * boxHeight(p.box) &&
+      // A sentence in small print with airy lines goes on as well: it has several words and no full stop.
+      p.box.y0 - above.box.y1 < (above.text.split(/\s+/u).length >= 3 ? 1.9 : 1.2) * boxHeight(p.box) &&
       p.box.y0 > above.box.y0;
     if (continues) last.push(p);
     else groups.push([p]);
@@ -618,8 +651,27 @@ function findTable(phrases: readonly Phrase[], reading: FrameReading, language: 
     };
     if (Math.min(spread((b) => b.x0), spread(centerX), spread((b) => b.x1)) > 0.04 * reading.width) return null;
   }
+  if (isColumnsOfText(table)) return null;
   const hasNumbers = table.flat().filter((p) => quantitiesIn(p.text, language).length).length >= table.length - 1;
   return hasNumbers || columns >= 3 ? table : null;
+}
+
+/** Cards or lists side by side. Read across, their lines would be mixed: "Build a web app, Keep the books, A system of roles that". */
+function isColumnsOfText(table: Phrase[][]): boolean {
+  let under = 0;
+  let goOn = 0;
+  for (let r = 1; r < table.length; r++) {
+    for (let c = 0; c < table[r].length; c++) {
+      const [above, p] = [table[r - 1][c], table[r][c]];
+      if (p.box.y0 - above.box.y1 > 1.6 * boxHeight(p.box) || above.text.split(/\s+/u).length < 3) continue;
+      under++;
+      if (/^[\p{Ll}(]/u.test(p.text) && !/[.:;]$/u.test(above.text)) goOn++;
+    }
+  }
+  if (under >= table[0].length && goOn >= 0.5 * under) return true;
+  // "01 Introduction ... 06 Design": the numbers go down one column and then down the next.
+  const numbers = table[0].flatMap((_, c) => table.map((row) => Number(/^(\d{1,2})[.)]?\s+\p{L}/u.exec(row[c].text)?.[1] ?? NaN)));
+  return numbers.every((n, i) => n === numbers[0] + i);
 }
 
 function tableFacts(table: Phrase[][], facts: Fact[], language: DescriptionLanguage): void {
@@ -627,7 +679,10 @@ function tableFacts(table: Phrase[][], facts: Fact[], language: DescriptionLangu
   // Years are names of columns when what stands under them is not a year.
   const year = (p: Phrase) => /^(?:19|20)\d\d$/u.test(p.text.trim());
   const years = table[0].some((p, c) => year(p) && !table.slice(1).some((r) => year(r[c])));
-  const header = years || digits(table[0]) < Math.max(...table.slice(1).map(digits)) ? table[0].map((p) => p.text) : null;
+  // "Year 1" over "787 €": a name with a number in it, over a column of plain figures.
+  const plainFigure = (p: Phrase) => quantitiesIn(p.text, language).length === 1 && !/\p{L}{4}/u.test(p.text) && /^[-−+]?[\d.,\s]+/u.test(p.text.trim());
+  const named = table.length > 2 && table[0].every((p, c) => /^\p{L}{2}/u.test(p.text.trim()) || !table.slice(1).every((r) => plainFigure(r[c]))) && table[0].some((p, c) => /^\p{L}{2}/u.test(p.text.trim()) && table.slice(1).every((r) => plainFigure(r[c])));
+  const header = years || named || digits(table[0]) < Math.max(...table.slice(1).map(digits)) ? table[0].map((p) => p.text) : null;
   const body = header ? table.slice(1) : table;
   facts.push({
     id: 'table',
@@ -745,8 +800,11 @@ function diagramBoxes(reading: FrameReading, phrases: readonly Phrase[]): Array<
     .map((shape) => ({ shape, phrases: phrases.filter((p) => contains(shape.box, p.box)) }))
     .filter((b) => b.phrases.length > 0 && b.phrases.length <= 4);
   // A border and its fill are two shapes around the same words: keep the first.
-  const unique = found.filter((b, i) => !found.slice(0, i).some((o) => o.phrases[0] === b.phrases[0]));
+  // A panel around several boxes is not one more of them: its words would be told twice.
+  const single = found.filter((b) => new Set(found.filter((o) => o !== b && o.phrases.length < b.phrases.length && o.phrases.every((p) => b.phrases.includes(p))).map((o) => o.phrases[0])).size < 2);
+  const unique = single.filter((b, i) => !single.slice(0, i).some((o) => o.phrases[0] === b.phrases[0]));
   const inside = new Set(unique.flatMap((b) => b.phrases)).size;
-  if (unique.length < 2 || inside < 0.6 * phrases.length) return null;
+  // Two boxes and no arrow: a title on a panel, with its text beside it.
+  if (unique.length < 2 || (unique.length === 2 && !reading.arrows?.length) || inside < 0.6 * phrases.length) return null;
   return readingOrder(unique.map((b) => ({ ...b, box: b.shape.box })));
 }

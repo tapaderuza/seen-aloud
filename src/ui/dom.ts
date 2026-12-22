@@ -30,6 +30,9 @@ export function announce(text: string): void {
   setTimeout(() => region && (region.textContent = text), 60);
 }
 
+/** The words of a block as one sentence after another, for `announce`. */
+export const spoken = (el: HTMLElement): string => [...el.querySelectorAll('p, li')].map((x) => x.textContent).join(' ');
+
 export function download(blob: Blob, name: string): void {
   const url = URL.createObjectURL(blob);
   const a = h('a', { href: url, download: name });

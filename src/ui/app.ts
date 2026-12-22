@@ -88,8 +88,9 @@ async function open(keepFocus = false): Promise<void> {
   if (keepFocus) document.getElementById('language')?.focus();
   else if (started) {
     // A new view reads from its heading, as a new page would.
-    next.element.querySelector<HTMLElement>('h1')?.focus({ preventScroll: true });
     scrollTo(0, 0);
+    // Not in the same instant in which the page is changed: Orca was still on the link and never said the heading.
+    setTimeout(() => mine === turn && next.element.querySelector<HTMLElement>('h1')?.focus({ preventScroll: true }), 120);
   }
   started = true;
 }

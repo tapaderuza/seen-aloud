@@ -64,6 +64,7 @@ const save = async (page, name) => {
 const approveTogether = async (page, n) => {
   await page.getByRole('button', { name: `Leer y aprobar juntas las ${n}` }).click();
   await page.getByRole('button', { name: `Las he leído: aprobar ${n}` }).click();
+  await page.locator('dialog').waitFor({ state: 'detached' }); // the browser closes it a moment after the click
 };
 const probe = (file, ...args) => execFileSync('ffprobe', ['-v', 'error', ...args, '-of', 'json', file]).toString();
 

@@ -1,5 +1,5 @@
 {
- "date": "2026-12-22T14:57:15.375Z",
+ "date": "2026-12-22T16:04:37.441Z",
  "axe": "4.14.1",
  "note": "Automated checks find only part of the barriers. They do not prove conformance.",
  "states": [
@@ -64,6 +64,12 @@
    ]
   },
   {
+   "state": "teacher, approving several",
+   "violations": [],
+   "passes": 22,
+   "incomplete": []
+  },
+  {
    "state": "demo with a caught mistake",
    "violations": [],
    "passes": 48,
@@ -80,24 +86,18 @@
    ]
   },
   {
-   "state": "teacher, approving several",
-   "violations": [],
-   "passes": 22,
-   "incomplete": []
-  },
-  {
-   "state": "teacher, unfinished review",
-   "violations": [],
-   "passes": 39,
-   "incomplete": []
-  },
-  {
    "state": "student with a lecture",
    "violations": [],
    "passes": 44,
    "incomplete": [
     "video-caption"
    ]
+  },
+  {
+   "state": "teacher, unfinished review",
+   "violations": [],
+   "passes": 39,
+   "incomplete": []
   },
   {
    "state": "student, settings open",
