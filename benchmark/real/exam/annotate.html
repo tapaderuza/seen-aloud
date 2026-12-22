@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revisión independiente</title>
+<style>
+body{font:1.1rem/1.5 system-ui,sans-serif;max-width:60rem;margin:auto;padding:1rem;color:#111;background:#fff}
+img{max-width:100%;border:1px solid #555}textarea{width:100%;font:inherit;box-sizing:border-box}fieldset{margin:1rem 0}label{display:block;padding:.25rem 0}
+button{font:inherit;padding:.6rem 1rem;margin:.5rem .5rem .5rem 0}blockquote{border-left:4px solid #555;margin:1rem 0;padding:.5rem 1rem;background:#f3f3f3}
+</style>
+<main>
+<h1>Revisión independiente de descripciones</h1>
+<p>Primero verás una imagen y escribirás qué enseña. Después verás la frase del programa y dirás si es cierta y si sirve. Todo queda en este navegador; al final se guarda un fichero que solo contiene tus respuestas. Puedes parar y seguir otro día en el mismo navegador.</p>
+<p><label>Elige la carpeta con <code>items.json</code> y <code>pictures</code>: <input type="file" id="folder" webkitdirectory multiple></label></p>
+<div id="app"></div>
+</main>
+<script>
+const KINDS = [['right', 'Correcta: todo lo que dice está en la imagen y dice lo importante'], ['minor', 'Correcta, con una errata que no cambia el sentido'], ['partial', 'Cierta, pero calla algo importante sin avisar'], ['disorder', 'Cierta, pero desordenada: cuesta seguirla'], ['severe', 'Falsa: quien escuche aprendería algo que no es'], ['noise', 'Lee cosas que no son contenido: menús, logotipos, restos'], ['nothing', 'No propone nada']];
+const app = document.getElementById('app');
+const KEY = 'seen-aloud-annotation';
+let items = [], files = new Map(), done = JSON.parse(localStorage.getItem(KEY) || '{}');
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+document.getElementById('folder').onchange = async (e) => {
+  for (const f of e.target.files) files.set(f.name, f);
+  if (!files.has('items.json')) return app.replaceChildren(el('p', { textContent: 'En esa carpeta no está items.json.' }));
+  items = JSON.parse(await files.get('items.json').text()); show();
+};
+function show() {
+  const item = items.find((x) => !done[x.id]);
+  const save = el('button', { textContent: 'Guardar mis respuestas (CSV)', onclick: () => {
+    const q = (s) => `"${String(s ?? '').replaceAll('"', '""')}"`;
+    const csv = ['id,verdict,useful,key,comment', ...Object.entries(done).map(([id, d]) => [id, d.verdict, d.useful, q(d.key), q(d.comment)].join(','))].join('\n');
+    el('a', { href: URL.createObjectURL(new Blob([csv], { type: 'text/csv' })), download: 'annotation.csv' }).click(); } });
+  const heading = el('h2', { tabIndex: -1, textContent: item ? `Imagen ${items.indexOf(item) + 1} de ${items.length}` : 'Has terminado. Gracias.' });
+  app.replaceChildren(heading, save); heading.focus();
+  if (!item) return;
+  const key = el('textarea', { rows: 4, id: 'key' });
+  const next = el('button', { textContent: 'Ver la frase del programa' });
+  app.append(el('img', { src: URL.createObjectURL(files.get(`${item.id}.jpg`)), alt: 'Imagen que hay que revisar' }), el('label', { htmlFor: 'key', textContent: '¿Qué tendría que saber de esta imagen alguien que no la ve? Si no enseña nada, escribe «nada».' }), key, next);
+  next.onclick = () => {
+    if (!key.value.trim()) return key.focus();
+    key.readOnly = true; next.remove();
+    const form = el('form');
+    const group = (name, legend, options) => { const f = el('fieldset', {}, el('legend', { textContent: legend })); for (const [value, text] of options) f.append(el('label', {}, el('input', { type: 'radio', name, value, required: true }), ` ${text}`)); return f; };
+    form.append(el('blockquote', { textContent: item.text || '(El programa no propone nada.)' }), group('verdict', '¿Cómo es la frase?', KINDS), group('useful', '¿Le serviría tal como está?', [['yes', 'Sí'], ['no', 'No'], ['unsure', 'No lo sé']]), el('label', { htmlFor: 'comment', textContent: 'Comentario (opcional)' }), el('textarea', { id: 'comment', rows: 2 }), el('button', { textContent: 'Siguiente' }));
+    form.onsubmit = (e) => { e.preventDefault(); const d = new FormData(form); done[item.id] = { verdict: d.get('verdict'), useful: d.get('useful'), key: key.value, comment: form.querySelector('#comment').value }; localStorage.setItem(KEY, JSON.stringify(done)); show(); };
+    app.append(form); form.querySelector('input').focus();
+  };
+}
+</script>
+</html>

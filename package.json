@@ -10,6 +10,7 @@
     "build": "node scripts/copy-ocr.mjs && tsc --noEmit && vite build",
     "build:bench": "node scripts/copy-ocr.mjs && vite build --config vite.bench.config.ts",
     "preview": "vite preview",
+    "demo": "node scripts/preview.mjs",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
