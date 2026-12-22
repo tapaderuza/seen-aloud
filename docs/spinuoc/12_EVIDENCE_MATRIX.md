@@ -7,12 +7,12 @@ Criterios y escalas de las **bases oficiales de SpinUOC 2027** (2/11/2026), leí
 | Criterio | Versión del hackathon | **Hoy** | Prueba | Qué falta | Prueba que haría falta | Posible el 7/02 |
 | --- | ---: | ---: | --- | --- | --- | ---: |
 | **A. Alineamiento con la UOC** y uso responsable | 3 | **3** | Educación, inclusión, privacidad comprobada, abstención | El 4 exige vínculo con la I+i de la UOC | TFG inscrito o grupo de investigación que lo confirme | 3–4 |
-| **B. Carácter innovador** | 2 | **3** | [06](06_TECHNICAL_INNOVATION.md), [benchmark](BENCHMARK_EDU.md) | Modelo propio, clases reales; hay antecedentes de 2021 | Resultado con clases reales, comparación con Gemini | 3–4 |
+| **B. Carácter innovador** | 2 | **3** | [06](06_TECHNICAL_INNOVATION.md), [benchmark](BENCHMARK_EDU.md), [clases reales](../../benchmark/real/RESULTS.md) | Modelo visual; SeeHere y AD4Edu ya tienen parte. **Puede bajar a 2** si el jurado los conoce | Mejorar en clases reales; comparación con Gemini | 3–4 |
 | **C. Viabilidad y transferibilidad** | 1 | **2** | Estudio de mercado, plan, prototipo que exporta | **Ningún usuario ni cliente** | 10 conversaciones documentadas; una carta de interés | 3 |
 | **D. Equipo promotor** | 1 | **1** | – | **Una sola persona** | Socio de negocio con horas reales | 1–3 |
 | **Media** | **1,75** | **2,25** | | | | **2,5–3,5** |
 
-Se eligen 10 proyectos y, de ellos, hasta 6 finalistas. No se publica la nota de corte, así que no sabemos si 2,25 basta. Con una de cada cuatro notas en el mínimo, lo prudente es pensar que no.
+Se eligen 10 proyectos y, de ellos, hasta 6 finalistas. No se publica la nota de corte, así que no sabemos si 2,25 (2,00 si B baja) basta. Con una de cada cuatro notas en el mínimo, lo prudente es pensar que no.
 
 **El trabajo técnico ha subido la media medio punto. Lo que puede subir el resto no es código.**
 
@@ -43,8 +43,10 @@ Solo para finalistas. "Mejoras **demostrables**" es la definición de impacto de
 
 | Afirmación | Prueba | Límite |
 | --- | --- | --- |
-| Recupera 84 de 98 datos sin revisión | `benchmark/edu/results/holdout-first-run/` | Sintético; autor propio |
+| Recupera 84 de 98 datos en frases sin avisos | `benchmark/edu/results/holdout-first-run/` | Sintético; autor propio |
 | 0 cifras falsas de 101 | Ídem | Cota del 95 %: 3 % en esa prueba |
+| Con clases reales, 10 de 60 momentos bien sin ayuda | `benchmark/real/summary.json` | En inglés, fotogramas; juzgado por quien escribió el código |
+| Nada se publica sin una persona | `tests/real-slides.test.ts`, `e2e/run.mjs` | Aprobar sin leer sigue siendo posible |
 | La clase no sale del ordenador en modo privado | `e2e/run.mjs` | Chromium; sin auditoría |
 | Funciona sin Gemini Nano, y si desaparece | `tests/analyze.test.ts`, `e2e/run.mjs` | Con un sustituto de Nano, no el real |
 | Se entiende la demostración en 30 segundos | – | **Sin probar con personas** |
@@ -60,8 +62,11 @@ Solo para finalistas. "Mejoras **demostrables**" es la definición de impacto de
 | --- | --- | --- |
 | **All-Voiced** (2025) | Público y Ramon Molinas | Más de 600 usuarios en 30 países |
 | **Melvin** (2025) | Finalista | Equipo de varias personas; origen en investigación sobre accesibilidad en entornos virtuales |
+| **Kloosiv** (2026) | Mejor proyecto (10.000 €) y Premio Rural | Tres personas; dos son titulados en Informática de la UOC |
 | **Plastikóre** (2026) | Ramon Molinas y público | Producto físico y equipo, según las notas publicadas |
+| **Observa** (2026) | Finalista | Vídeos de clase con IA para docentes; la lleva un investigador de la UOC. **Posible aliado** |
+| **Authory.tech** (2026) | Finalista | También de un estudiante de Informática: el perfil no es obstáculo |
 
-Patrón: gana quien enseña **usuarios y equipo**. Melvin demuestra que la UOC valora este terreno, y que ya lo ha visto: hay que explicar en qué se diferencia (él adapta la comprensión de textos; nosotros, lo que solo está en la imagen).
+Patrón: gana quien enseña **usuarios y equipo**. La IA aplicada a la educación ya es habitual entre los finalistas: destacar exige impacto y usuarios, no solo tecnología. Melvin demuestra que la UOC valora este terreno, y que ya lo ha visto: hay que explicar en qué se diferencia (él adapta la comprensión de textos; nosotros, lo que solo está en la imagen).
 
 Fuentes: uoc.edu (SpinUOC 2024, 2025 y 2026), https://molinasfoundation.org/all-voiced-recibe-el-premio-ramon-molinas-al-mejor-proyecto-de-impacto-social/, https://www.uoc.edu/en/news/2025/ai-to-make-digital-life-more-accessible.

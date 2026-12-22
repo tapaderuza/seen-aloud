@@ -16,8 +16,8 @@ Cada etapa tiene una condición de salida. Si no se cumple, no se pasa a la sigu
 
 ## Técnica, por orden
 
-1. **Clases reales.** Descubrirán fallos que las sintéticas no enseñan.
-2. **Fórmulas**, con un modelo local de reconocimiento matemático. Hoy: 0 de 6 sin revisión.
+1. **Modelo visual local que proponga, con nuestra comprobación detrás.** Es lo que más mejora clases reales (hoy, 10 de 60 momentos bien sin ayuda) y lo que más refuerza la IA de la candidatura. Primera opción: los modelos de AD4Edu, tras confirmar su licencia; sus textos de referencia son solo para investigación.
+2. **Clases reales en español**, con permiso, y fórmulas con un modelo local de reconocimiento matemático. Hoy: 0 de 6 sin avisos.
 3. **Curvas**: máximo, mínimo y tendencia, con la misma abstención.
 4. **Catalán**: reglas revisadas por alguien que lo hable y una voz local de calidad.
 5. **Fotos y movimiento** con un modelo local, siempre con revisión.

@@ -6,11 +6,11 @@
 
 **Problema.** «Como podéis ver, la diferencia es evidente.» Quien no ve la pantalla se queda sin el dato. En 90 presentaciones estudiadas, el 72 % de los elementos visuales no estaba bien descrito [1]. En la UOC, el 39 % de los estudiantes con discapacidad encuestados ha tenido problemas con la accesibilidad de los recursos y el 6 % ha recibido una adaptación de ellos [2].
 
-**Solución.** Una aplicación web que lee la pantalla de la clase, la compara con lo que dice el docente y propone la audiodescripción que falta, con la prueba de cada dato. El docente revisa lo dudoso y descarga el vídeo ya descrito.
+**Solución.** Una aplicación web que lee la pantalla de la clase, la compara con lo que dice el docente y propone la audiodescripción que falta, con la prueba de cada dato. Señala lo dudoso; el docente aprueba y descarga el vídeo ya descrito.
 
-**Por qué es distinta.** Un modelo generativo puede inventar una cifra y quien no ve no puede comprobarlo. Aquí una red neuronal lee, la visión mide y unas reglas comprueban; lo que no cuadra espera a una persona. En modo privado, la clase no sale del ordenador.
+**Por qué es distinta.** Un modelo generativo puede inventar una cifra y quien no ve no puede comprobarlo. Aquí una red neuronal lee, la visión mide y unas reglas comprueban; lo que no cuadra se señala, y nada se publica sin una persona. En modo privado, la clase no sale del ordenador ni hay que instalar nada.
 
-**Resultados.** Prueba a ciegas con 36 clases sintéticas: 84 de 98 datos visuales recuperados sin revisión humana; ninguna cifra falsa entre 101; 5 de 42 frases, para revisar. **Aún no la ha probado ninguna persona ciega**, y no resuelve fórmulas ni gráficos de líneas.
+**Resultados.** En 36 clases sintéticas, a ciegas: 84 de 98 datos visuales y ninguna cifra falsa entre 101. En 60 momentos de clases reales, solo 10 salieron bien sin ayuda: leer diapositivas reales es el trabajo que queda. **Aún no la ha probado ninguna persona ciega.**
 
 **Mercado y modelo.** Licencia anual para universidades (9.000 €), administraciones y centros. Las públicas españolas ya deben describir su vídeo grabado. Con 9 universidades se mantiene un equipo de 1,5 personas. El estudiante no paga. Precios e ingresos son hipótesis: hoy no hay clientes.
 

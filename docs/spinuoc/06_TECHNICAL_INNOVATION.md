@@ -11,8 +11,8 @@ vídeo ─► fotogramas exactos ─► cambios de pantalla
                                    │
                         hechos con su prueba ◄── subtítulos: ¿se ha dicho ya?
                                    │
-                    frase por reglas ─► verificación ─► publicar
-                                            └────────► preguntar a una persona
+                    frase por reglas ─► verificación ─► sin avisos ─┐
+                                            └─────► con avisos ─┴─► una persona aprueba ─► publicar
 ```
 
 ## ¿Dónde está la IA?
@@ -24,7 +24,7 @@ Es una pregunta legítima en una convocatoria que exige que la IA sea "esencial 
 - **Razonamiento por reglas, propio**: qué tipo de pantalla es, qué hechos hay, cuáles se han dicho, si las cuentas salen. Es IA simbólica, no aprendizaje.
 - **Modelo generativo, opcional**: Gemini Nano en el dispositivo, o Gemini en la nube con permiso, para lo que no es texto ni datos. Su frase espera siempre a una persona.
 
-**Por qué es esencial:** sin la lectura neuronal y la visión no hay ningún hecho que comparar y el producto no existe. **Punto débil:** la red de lectura es de terceros y no hemos entrenado ningún modelo. El siguiente paso de aprendizaje es leer fórmulas y curvas ([13_ROADMAP.md](13_ROADMAP.md)).
+**Por qué es esencial:** sin la lectura neuronal y la visión no hay ningún hecho que comparar y el producto no existe. **Punto débil:** la red de lectura es de terceros y no hemos entrenado ningún modelo. El siguiente paso es un **modelo visual local que proponga** y esta comprobación detrás ([13_ROADMAP.md](13_ROADMAP.md)). Es también lo que más reforzaría la candidatura en este punto.
 
 ## Qué hay de propio y dónde está
 
@@ -45,16 +45,18 @@ No se enseña "93 % de confianza". Se enseña el motivo: "esta cifra no aparece 
 
 ## Resultados
 
-Prueba a ciegas, 36 clips sintéticos, una sola ejecución: 85,7 % de los datos visuales sin revisión humana, 0 cifras erróneas de 101, 5 de 42 líneas para una persona. Primera prueba a ciegas, con clips más difíciles: 60 %. Detalle y fallos: [BENCHMARK_EDU.md](BENCHMARK_EDU.md).
+Prueba a ciegas, 36 clips sintéticos, una sola ejecución: 85,7 % de los datos visuales en frases sin avisos, 0 cifras erróneas de 101, 5 de 42 líneas con avisos. Primera prueba a ciegas, con clips más difíciles: 60 %. Detalle y fallos: [BENCHMARK_EDU.md](BENCHMARK_EDU.md).
+
+**Con diapositivas reales** (60 momentos de clases universitarias en inglés, código actual): 12 frases sin avisos, 2 de ellas mal; 46 para revisar; 2 en silencio. El lector se equivoca aunque puntúe alto, así que las comprobaciones **reducen** errores, no los eliminan. Por eso aprueba siempre una persona. [Resultados](../../benchmark/real/RESULTS.md).
 
 ## Antecedentes
 
-Detectar lo que el ponente no describe ya se hizo en Say It All (2021) y Slidecho (2021). Lo que no hemos encontrado junto en otro sistema es: hechos numéricos con prueba, cuentas comprobadas, abstención con motivo y proceso completo en el navegador, hasta el vídeo exportado. **No es una búsqueda de patentes.**
+Detectar lo que el ponente no describe ya se hizo en Say It All (2021) y Slidecho (2021). En noviembre de 2026, SeeHere juntó esa detección con pruebas y retención de lo dudoso, usando Gemini; AD4Edu (octubre de 2026) publicó modelos ajustados y un reproductor sin conexión para Mac ([04](04_COMPETITOR_ANALYSIS.md)). Lo que no hemos encontrado en otro es la doble medida de los gráficos y el proceso completo en el navegador, sin instalar, hasta el vídeo exportado. **No es una búsqueda de patentes.**
 
 ## Madurez
 
-Prototipo completo probado en laboratorio con datos sintéticos: **TRL 4** a nuestro juicio. El piloto con clases y personas reales es lo que permitiría hablar de TRL 5.
+Prototipo completo probado en laboratorio, con datos sintéticos y fotogramas de clases reales: **TRL 4** a nuestro juicio. El piloto con clases y personas reales es lo que permitiría hablar de TRL 5.
 
 ## No resuelto
 
-Fórmulas (0 de 6 publicadas solas), gráficos de líneas, dirección de las flechas, escritura a mano, fotos, vídeo con movimiento, pizarras, clases reales, idiomas distintos de español e inglés, y el catalán: no hay voz local en catalán en el motor incluido y las reglas no se han escrito ni revisado por alguien que lo hable. En una candidatura a la UOC es una carencia visible.
+Fórmulas (0 de 6 publicadas solas), gráficos de líneas, dirección de las flechas, escritura a mano, fotos, vídeo con movimiento, pizarras, buena parte de las diapositivas reales, idiomas distintos de español e inglés, y el catalán: no hay voz local en catalán en el motor incluido y las reglas no se han escrito ni revisado por alguien que lo hable. En una candidatura a la UOC es una carencia visible.

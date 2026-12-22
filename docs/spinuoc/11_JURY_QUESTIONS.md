@@ -17,7 +17,7 @@ Las dos cosas. Una red neuronal lee y la visión mide; sin eso no hay producto. 
 No lo presentamos así. Entramos por la vía de la IA esencial.
 
 **5. ¿Qué pasa si describe algo falso?**
-Es el peor fallo posible. Por eso retiene lo dudoso. En la prueba a ciegas no publicó cifras falsas, pero sí una etiqueta mal leída: "busto" por "Vidrio". Lo contamos porque volverá a pasar algo parecido, y por eso la revisión del docente sigue siendo necesaria.
+Es el peor fallo posible. Y pasa: con clases reales, 2 de las 12 frases sin avisos estaban mal. Por eso ninguna se publica sin que una persona la apruebe, y cada una enseña de dónde sale para que comprobarla sea rápido.
 
 **6. ¿Y si desaparece Gemini Nano?**
 Nada. Funciona sin él y las pruebas se han hecho sin él. Si se va a mitad de un análisis, el resto sigue en local y el informe lo dice.
@@ -32,7 +32,7 @@ Porque sería inventado. Damos el motivo por el que dudamos.
 Fórmulas, gráficos de líneas, flechas, pizarras, fotos y vídeo con movimiento en modo privado. Y solo español e inglés.
 
 **10. ¿Funciona con clases reales?**
-No lo sabemos. Todas las pruebas son con clases sintéticas. Es lo primero de marzo.
+Todavía mal. En 60 momentos de clases universitarias en inglés, 10 salieron bien sin ayuda, 2 mal y 46 quedaron para revisar. No hemos probado clases en español. El problema es leer diapositivas reales y describir figuras; lo siguiente es un modelo visual local, con nuestra comprobación detrás.
 
 **11. ¿El benchmark no está hecho a vuestra medida?**
 Es la crítica correcta: el mismo autor escribió clips y reglas. Para limitarlo congelamos el código y ejecutamos una sola vez, y publicamos también la primera prueba, del 60 %. Hace falta que lo repita alguien de fuera.
@@ -45,6 +45,9 @@ Todavía no. Falta una voz local y alguien que revise las reglas. Preferimos dec
 
 **14. ¿Y clases de dos horas?**
 Hemos analizado 51 minutos de vídeo en unos tres minutos. No hemos medido la calidad en vídeos largos ni la exportación.
+
+**14 bis. ¿No existe ya? SeeHere, AD4Edu…**
+La idea, sí, y la citamos. SeeHere, un prototipo de hackathon de noviembre, encuentra lo no dicho y retiene lo dudoso, con Gemini en un servidor. AD4Edu, de la Universidad de Zúrich, tiene modelos y evaluación con personas ciegas, y funciona en Mac. Nosotros vamos al sitio donde se publica la clase: un navegador cualquiera, en español, con el docente aprobando y la salida lista para el campus. Nos gustaría construir sobre el trabajo de Zúrich si la licencia lo permite.
 
 ## Impacto
 
@@ -87,7 +90,7 @@ No para crecer: menos de un millón al año aunque compraran todas. Sirve para v
 Nada. Puede describir vídeos mejor que nosotros. No vende a la unidad de accesibilidad una herramienta que enseña la prueba y no recibe el vídeo. Si lo hace, competiremos en integración, confianza y cercanía, y puede que no baste.
 
 **27. ¿Y YuJa, que ya está en universidades?**
-Es el competidor más serio. Su ventaja es la distribución. No hemos encontrado que compruebe cifras ni que trabaje sin enviar el vídeo; no lo hemos probado.
+Es el competidor más serio. Su ventaja es la distribución. No hemos encontrado que compruebe cifras ni que trabaje sin enviar el vídeo; no lo hemos probado. Verbit también lo ofrece a universidades.
 
 **28. ¿Qué barrera tenéis?**
 Hoy, poca. El código es público. La barrera posible es un corpus de clases reales anotadas y la confianza de quienes lo usan.
@@ -113,10 +116,10 @@ Hoy, sí. Es la mayor debilidad y buscamos dos perfiles. *(Actualizar.)*
 [Respuesta real del fundador.]
 
 **35. ¿Por qué debería apoyarlo la UOC?**
-Es la segunda universidad de España en número de estudiantes con discapacidad, enseña por pantalla, y sus estudiantes consideran esencial, más que ninguna otra acción, que los recursos sean accesibles antes de empezar.
+Porque hoy añade audiodescripción cuando alguien la pide, y esto permite hacerlo antes de empezar el curso. Es la segunda universidad de España en número de estudiantes con discapacidad, enseña por pantalla, y sus estudiantes consideran esencial, más que ninguna otra acción, que los recursos sean accesibles antes de empezar.
 
-**36. ¿Qué queda del hackathon?**
-La idea y parte del código. Aquella versión describía vídeos con Gemini. La actual parte de otra pregunta: qué ha dejado de decir el profesor.
+**36. ¿Qué queda del hackathon? ¿Ganasteis?**
+No ganamos. Quedan la idea y parte del código. Aquella versión describía vídeos con Gemini. La actual parte de otra pregunta: qué ha dejado de decir el profesor.
 
 **37. ¿Lo ha programado una IA?**
 Se ha desarrollado con un asistente de programación, y se declara en el repositorio. Las decisiones, y la responsabilidad de entender y defender cada parte, son del fundador.

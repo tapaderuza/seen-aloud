@@ -10,7 +10,7 @@ Hola:
 
 Soy [nombre], ingeniería informática en la UOC. He desarrollado un prototipo que revisa clases grabadas, encuentra lo que el docente enseña en pantalla sin decirlo y propone una audiodescripción con la prueba de cada dato.
 
-Funciona con clases de prueba. Todavía no lo ha usado ninguna persona ciega o con baja visión, y no quiero avanzar sin ese criterio.
+Funciona con clases de prueba y todavía falla a menudo con clases reales: por eso aprueba siempre una persona. Todavía no lo ha usado ninguna persona ciega o con baja visión, y no quiero avanzar sin ese criterio.
 
 Os pido 30 minutos con alguien de educación o tiflotecnología para tres preguntas: si el problema es como lo veo, qué haríais distinto y cómo se debe invitar a estudiantes a una prueba pagada y con aprobación ética.
 
@@ -19,13 +19,15 @@ Os pido 30 minutos con alguien de educación o tiflotecnología para tres pregun
 Gracias,
 [nombre y contacto]
 
-## 2. UOC (accesibilidad, eLearning o Hubbik)
+## 2. UOC (Biblioteca y Servicios de Acompañamiento al Estudiante; copia a Hubbik)
 
 **Asunto:** Propuesta de prueba con dos asignaturas: lo que se ve y no se dice
 
 Hola:
 
 Soy [nombre], estudiante de Ingeniería Informática de la UOC, y preparo una candidatura a SpinUOC 2027. Mi proyecto detecta en las clases grabadas los datos que solo están en la pantalla y prepara su audiodescripción, sin que el vídeo salga del ordenador.
+
+Según vuestra guía audiovisual, la audiodescripción se añade cuando un estudiante o el equipo docente la pide. Me gustaría ver si puede estar lista antes de empezar el curso.
 
 Me gustaría proponeros una prueba pequeña: dos clases de docentes que lo autoricen, revisión con ellos y, si el comité de ética lo aprueba, sesiones con 10 a 20 estudiantes.
 
@@ -35,6 +37,8 @@ Os puedo enviar el protocolo y los resultados técnicos, con los fallos incluido
 
 Gracias,
 [nombre y contacto]
+
+*Antes de enviarlo, confirmar la frase de la guía en guia-audiovisual.uoc.edu: solo la hemos leído en un resumen de búsqueda.*
 
 ## 3. Asociaciones de personas con discapacidad visual
 

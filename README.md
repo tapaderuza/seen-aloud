@@ -25,20 +25,22 @@ npm run dev        # http://localhost:5173, no keys and no account needed
 2. Reads each screen on the computer: text (Tesseract), and shapes measured in the pixels (bars, sectors, boxes).
 3. Turns that into **facts with evidence**: charts, tables, slides, diagrams, code, forms. Bar heights are compared with the figures read on them.
 4. Compares the facts with the captions and keeps what was shown and not said.
-5. Composes the line from rules, checks every number against the picture and the arithmetic, and **holds for a person** whatever it could not read well. It shows reasons, never an invented confidence percentage.
+5. Composes the line from rules, checks every number against the picture and the arithmetic, and flags whatever it could not read well. **Nothing is published until a person approves it.** It shows reasons, never an invented confidence percentage.
 
 No generative model is needed. Gemini Nano, or Gemini in the cloud with your permission, can add what is not text or data; those lines always wait for review.
 
 ## What has been measured
 
-On 36 synthetic clips run once, blind: 84 of 98 visual facts heard without any human review (13 of 98 with the previous pipeline using the same local reader), 0 wrong figures among 101 spoken, 5 of 42 lines held for a person, nothing sent to any server. The first blind run, on harder clips, gave 60 %. Formulas, line charts and the direction of arrows in diagrams are **not** solved. [Full report, with the failures (Spanish)](docs/spinuoc/BENCHMARK_EDU.md).
+On 36 synthetic clips run once, blind: 84 of 98 visual facts in lines without warnings (13 of 98 with the previous pipeline using the same local reader), 0 wrong figures among 101 spoken, 5 of 42 lines flagged, nothing sent to any server. The first blind run, on harder clips, gave 60 %. Formulas, line charts and the direction of arrows in diagrams are **not** solved. [Full report, with the failures (Spanish)](docs/spinuoc/BENCHMARK_EDU.md).
 
-**Not measured yet:** real lectures, a professional describer as reference, review time, and whether blind or low-vision students understand more. No one with a visual impairment has tried it.
+**On stills of real recorded lectures it is far weaker.** With the current code, 12 of 60 moments gave a line without warnings and 2 of those 12 were wrong; earlier versions did worse. The author's assistant judged them, not an independent person. This is why no line is published on its own any more. [Protocol](benchmark/real/PROTOCOL.md) and [results (Spanish)](benchmark/real/RESULTS.md).
+
+**Not measured yet:** real lectures in Spanish, a professional describer as reference, review time, and whether blind or low-vision students understand more. No one with a visual impairment has tried it.
 
 ## Tests
 
 ```bash
-npm test             # 189 unit and integration tests
+npm test             # 196 unit and integration tests
 npm run typecheck
 npm run build && npm run test:e2e   # 13 browser tests, axe on 13 states; needs ffmpeg, python3 and `npx playwright install chromium`
 ```
@@ -55,6 +57,7 @@ src/player/    lecture player; the hackathon player
 src/ui/        demo, teacher and student views
 src/ai, src/media, src/track, src/firebase, src/config    hackathon version, reused where noted
 benchmark/edu/ clips, runner, scorer, raw results
+benchmark/real/ stills of real lectures: protocol, runner, counts
 e2e/           browser tests
 ```
 

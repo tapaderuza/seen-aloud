@@ -23,21 +23,21 @@ Funciona en el navegador. El vídeo no sale del ordenador.
 
 La pregunta importante no es si una inteligencia artificial sabe describir una imagen. Es qué pasa cuando se equivoca. Quien no ve la pantalla no puede comprobarlo.
 
-Por eso la nuestra no adivina. [Panel de pruebas, 10 s] Cada cifra lleva al punto de la imagen del que salió. La altura de la barra tiene que concordar con el número. Voy a poner una cifra falsa: noventa y cinco. [Aviso] La retiene y avisa al profesor.
+Por eso la nuestra no adivina. [Panel de pruebas, 10 s] Cada cifra lleva al punto de la imagen del que salió. La altura de la barra tiene que concordar con el número. Voy a poner una cifra falsa: noventa y cinco. [Aviso] La señala. Y ninguna frase se publica sin que el profesor la apruebe.
 
 No damos porcentajes de confianza. Damos motivos.
 
 **4. Lo que sabemos y lo que no**
 
-Escribimos treinta y seis clases de prueba, congelamos el código y lo ejecutamos una sola vez. Sin ayuda humana recuperó ochenta y cuatro de noventa y ocho datos. El proceso anterior, con el mismo lector, trece. Cifras falsas: ninguna de ciento una.
+Escribimos treinta y seis clases de prueba, congelamos el código y lo ejecutamos una sola vez. Recuperó ochenta y cuatro de noventa y ocho datos, sin una cifra falsa.
 
-También sabemos lo que falla. Las fórmulas no las resuelve. Las curvas, tampoco. Son clases sintéticas. Y falta lo principal: ninguna persona ciega lo ha probado todavía. El protocolo está escrito y es lo primero que haremos.
+Luego hicimos lo incómodo: probarlo con clases reales. De sesenta momentos, solo diez salieron bien sin ayuda. Por eso ahora aprueba siempre una persona, y por eso lo siguiente es un modelo visual que proponga y nuestra comprobación detrás. Falta lo principal: ninguna persona ciega lo ha probado todavía. El protocolo está escrito y es lo primero que haremos.
 
 **5. Quién paga**
 
 Paga la universidad, que en el sector público ya tiene la obligación de hacer accesible su vídeo grabado. Nueve mil euros al año, por debajo del límite general de un contrato menor. Con nueve universidades se mantiene un equipo de persona y media. El estudiante no paga nunca.
 
-Hay competidores grandes. Lo que no hemos encontrado en ninguno es todo junto: enseñar la prueba de cada dato, callar cuando duda y trabajar sin enviar la clase a nadie.
+Hay competidores grandes, y todos los que hemos visto en universidades reciben el vídeo. El nuestro se abre en el navegador, no se lleva la clase y enseña la prueba de cada dato.
 
 **6. Por qué aquí**
 

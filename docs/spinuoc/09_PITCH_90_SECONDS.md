@@ -11,11 +11,11 @@ Ahora, la misma clase. [Audio con descripción] «Gráfico de barras. Precisión
 
 Seen Aloud encuentra lo que el profesor enseña y no dice. Lee la pantalla, lo compara con su voz y propone la frase que falta.
 
-¿Por qué no usar cualquier inteligencia artificial? Porque puede inventarse una cifra, y quien no ve no puede comprobarlo. La nuestra enseña de dónde sale cada dato y, si duda, pregunta al profesor. Y la clase no sale del ordenador.
+¿Por qué no usar cualquier inteligencia artificial? Porque puede inventar una cifra, y quien no ve no puede comprobarlo. La nuestra enseña de dónde sale cada dato y, no publica nada sin el visto bueno del profesor. Y la clase no sale del ordenador.
 
-En treinta y seis clases sintéticas recuperó ochenta y cuatro de noventa y ocho datos sin decir una cifra falsa. Todavía no lo ha probado ningún estudiante ciego.
+En clases de prueba recupera ochenta y cuatro de noventa y ocho datos. En sesenta momentos de clases reales, solo diez salieron bien sin ayuda: ese es el reto. Falta probarlo con estudiantes ciegos.
 
-Eso pedimos: un piloto en la UOC. Después, una licencia anual para universidades y administraciones. Las públicas ya tienen la obligación, aquí y en toda la Unión Europea. El estudiante no paga nunca.
+Eso pedimos: un piloto en la UOC. Después, licencia anual para universidades y administraciones: las públicas europeas ya tienen la obligación. El estudiante no paga nunca.
 
 «Como podéis ver» no debería dejar a nadie fuera.
 <!-- fin -->

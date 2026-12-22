@@ -11,7 +11,10 @@ The version presented to the hackathon is the tag `hackathon-firebase-2026`; its
 - **Three experiences**: demo, teacher, student, in Spanish and English.
 - **Home page says what the AI does.**
 - **Benchmark of 80 synthetic lecture clips** with a blind final run ([report](spinuoc/BENCHMARK_EDU.md)).
-- 144 → 189 unit tests; 13 end-to-end tests with axe on 13 states.
+- **Measured on stills of real lectures** ([results](../benchmark/real/RESULTS.md)): most need a person, and lines without warnings can be wrong.
+- **Nothing is published until a person approves it.** Before, lines without warnings were.
+- **Real slides:** finds the slide beside a camera, reads columns apart, notices lost words, table rows and unread ink.
+- 144 → 196 unit tests; 13 end-to-end tests with axe on 13 states.
 
 ## 2026-11-26: Gemini Nano validation
 

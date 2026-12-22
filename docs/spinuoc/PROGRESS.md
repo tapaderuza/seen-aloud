@@ -12,7 +12,7 @@
 | 4. Privacidad | Hecha en local; Híbrido y Nube sin probar con el Gemini real | [PRIVACY](../PRIVACY.md) |
 | 5. Interfaz | Demo, profesor y estudiante, en español e inglés | `src/ui/` |
 | 6. Accesibilidad | Automática hecha; **manual pendiente de una persona** | [ACCESSIBILITY](../ACCESSIBILITY.md) |
-| 7. Benchmark | 80 clips; sin referencia humana ni clases reales | [BENCHMARK_EDU](BENCHMARK_EDU.md) |
+| 7. Benchmark | 80 clips sintéticos y 168 momentos de clases reales en inglés; sin referencia humana | [BENCHMARK_EDU](BENCHMARK_EDU.md), [reales](../../benchmark/real/RESULTS.md) |
 | 8. Piloto | Preparado, no iniciado | [08](08_VALIDATION_PROTOCOL.md), [pilot/](pilot/) |
 | 9. Negocio | Hecho; precios y clientes son hipótesis | [02](02_BUSINESS_MODEL_CANVAS.md), [03](03_MARKET_RESEARCH.md), [07](07_FINANCIAL_PLAN.md) |
 | 10. Candidatura | Hecha | [01](01_EXECUTIVE_SUMMARY.md) a [15](15_DEMO_SCRIPT.md) y [REGISTRATION](REGISTRATION.md) |
@@ -24,7 +24,7 @@
 
 | | Antes | Ahora |
 | --- | ---: | ---: |
-| Unitarias y de integración | 144 | 189 |
+| Unitarias y de integración | 144 | 196 |
 | De navegador | 0 | 13, con axe en 13 estados |
 
 ## Pendiente, solo lo puede hacer el fundador
@@ -42,6 +42,7 @@
 ## Decisiones
 
 - La cifra buena es la primera ejecución a ciegas, no la posterior a los arreglos.
+- Nada se publica sin que una persona lo apruebe: con clases reales, frases sin avisos resultaron falsas.
 - Sin catalán hasta que alguien que lo hable revise reglas y voz.
 - Sin porcentajes de confianza.
 - El modelo generativo nunca publica solo.
@@ -50,4 +51,4 @@
 
 1. Leer este fichero y [12](12_EVIDENCE_MATRIX.md).
 2. `npm ci && npm test && npm run build && npm run test:e2e`.
-3. Siguiente trabajo técnico, por orden: clases reales, fórmulas, curvas, prueba en Moodle.
+3. Siguiente trabajo técnico, por orden: modelo visual local con la comprobación detrás, clases reales en español, fórmulas, curvas, prueba en Moodle.

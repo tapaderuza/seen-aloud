@@ -2,6 +2,8 @@
 
 Fecha: 22/12/2026. Todo se puede repetir con los scripts de `benchmark/edu/`. **Los vídeos son sintéticos y el mismo autor escribió los clips y las reglas.** Mide cuánta información visual llega a la descripción, no si una persona la entiende.
 
+**Con diapositivas de clases reales el resultado es mucho peor:** ver [los resultados](../../benchmark/real/RESULTS.md). Por eso, desde el mismo 22/12/2026, nada se publica sin que una persona lo apruebe. Donde esta página dice «publicado sin revisión», léase «sin avisos».
+
 ## Resultado principal: una sola ejecución a ciegas
 
 36 clips generados con semilla fija (`holdout.py`, 20270117), congelados junto con el código (commit `eeea9c0`) antes de ejecutarlos una única vez.
@@ -72,7 +74,7 @@ Intel Xeon 2,1 GHz, 4 núcleos, sin GPU, Chromium 159 sin ventana. En los dos v�
 
 1. Referencia escrita por un audiodescriptor profesional (sistema D): no hay ninguna.
 2. Tiempo real de revisión de un docente.
-3. Clases reales, con permiso, y anotadas por alguien ajeno al proyecto.
+3. Clases reales en español, con permiso, y anotadas por alguien ajeno al proyecto.
 4. Comparación con Gemini, YuJa o 3Play sobre los mismos vídeos.
 5. Comprensión de estudiantes ciegos o con baja visión: [08_VALIDATION_PROTOCOL.md](08_VALIDATION_PROTOCOL.md).
 

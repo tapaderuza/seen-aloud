@@ -2,7 +2,7 @@
 
 | Export | Contents | Tried |
 | --- | --- | --- |
-| Description track (`.vtt`) | Checked or approved lines, with their times in the original video | Opened again by the app; not tried in other players |
+| Description track (`.vtt`) | Lines a person approved, or wrote with no warning left, with their times in the original video | Opened again by the app; not tried in other players |
 | Script (`.txt`) | The same lines, to read or send | Yes |
 | Voice only (`.wav`) | The spoken lines at their place in time | Duration checked with ffprobe |
 | Described video (`.webm` or `.mp4`) | The original picture and sound with the descriptions mixed in. Where a line does not fit in a pause the picture is held, so the video gets longer | Rendered and checked with ffprobe in Chromium 159 on Linux |

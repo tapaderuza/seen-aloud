@@ -26,9 +26,9 @@ const shots = [
   { id: '03', who: 'team', text: '¿Cuál es la diferencia? No lo sabéis. Un estudiante ciego, tampoco. Ahora, la misma clase.' },
   { id: '04', who: 'app', card: 'chart', voice: true, text: 'Gráfico de barras. Precisión del modelo: sube del 62 por ciento al 91 por ciento.' },
   { id: '05', who: 'over', card: 'found', text: `${NAME} encuentra lo que el profesor enseña y no dice. Lee la pantalla, lo compara con su voz y propone la frase que falta.` },
-  { id: '06', who: 'over', card: 'caught', text: '¿Por qué no usar cualquier inteligencia artificial? Porque puede inventarse una cifra, y quien no ve no puede comprobarlo. La nuestra enseña de dónde sale cada dato y, si duda, pregunta al profesor. Y la clase no sale del ordenador.' },
-  { id: '07', who: 'over', card: 'result', text: 'En treinta y seis clases sintéticas recuperó ochenta y cuatro de noventa y ocho datos sin decir una cifra falsa. Todavía no lo ha probado ningún estudiante ciego.' },
-  { id: '08', who: 'team', text: 'Eso pedimos: un piloto en la UOC. Después, una licencia anual para universidades y administraciones. Las públicas ya tienen la obligación, aquí y en toda la Unión Europea. El estudiante no paga nunca.' },
+  { id: '06', who: 'over', card: 'caught', text: '¿Por qué no usar cualquier inteligencia artificial? Porque puede inventar una cifra, y quien no ve no puede comprobarlo. La nuestra enseña de dónde sale cada dato y no publica nada sin el visto bueno del profesor. Y la clase no sale del ordenador.' },
+  { id: '07', who: 'over', card: 'result', text: 'En clases de prueba recupera ochenta y cuatro de noventa y ocho datos. En sesenta momentos de clases reales, solo diez salieron bien sin ayuda: ese es el reto. Falta probarlo con estudiantes ciegos.' },
+  { id: '08', who: 'team', text: 'Eso pedimos: un piloto en la UOC. Después, licencia anual para universidades y administraciones: las públicas europeas ya tienen la obligación. El estudiante no paga nunca.' },
   { id: '09', who: 'team', card: 'end', text: '«Como podéis ver» no debería dejar a nadie fuera.' },
 ];
 
@@ -76,16 +76,16 @@ await zoomed.getByRole('button', { name: 'Cambiar 91 por 95' }).click();
 await zoomed.waitForSelector('.stop');
 const caught = await picture(zoomed.locator('section[aria-labelledby=d4]'));
 const chart = `${url}/demo/es-s1.jpg`;
-const css = `*{box-sizing:border-box;margin:0}body{width:1920px;height:1080px;font-family:'Atkinson Hyperlegible',sans-serif;background:#fff;color:#14171c;display:grid;place-items:center;overflow:hidden}
-.dark{background:#14171c;color:#fff}img{max-width:1640px;max-height:880px;object-fit:contain}.big{font-size:84px;font-weight:700;line-height:1.15;max-width:1500px;text-align:center}.small{font-size:40px;margin-top:36px;font-weight:400;color:#4b5563}.dark .small{color:#d1d5db}.num{font-size:240px;font-weight:700;line-height:1}
-.cap{position:absolute;left:0;right:0;bottom:44px;text-align:center}.cap span{background:#14171c;color:#fff;font-size:38px;line-height:1.5;padding:8px 20px;box-decoration-break:clone;-webkit-box-decoration-break:clone}.tag{position:absolute;top:36px;left:48px;background:#ffe04d;color:#14171c;font-size:30px;padding:8px 18px}.up{margin-bottom:150px}`;
+const css = `*{box-sizing:border-box;margin:0}body{width:1920px;height:1080px;font-family:'Atkinson Hyperlegible','DejaVu Sans',sans-serif;background:#fff;color:#14171c;display:grid;place-items:center;overflow:hidden}
+.dark{background:#14171c;color:#fff}img{max-width:1640px;max-height:760px;object-fit:contain}.pair{display:grid;grid-template-columns:1fr 1fr;gap:40px 120px;text-align:center}.pair .num{font-size:170px}.pair .big{font-size:60px;margin-top:20px}.pair .small{grid-column:1/-1}.big{font-size:84px;font-weight:700;line-height:1.15;max-width:1500px;text-align:center}.small{font-size:40px;margin-top:36px;font-weight:400;color:#4b5563}.dark .small{color:#d1d5db}.num{font-size:240px;font-weight:700;line-height:1}
+.cap{position:absolute;left:0;right:0;bottom:44px;text-align:center}.cap span{background:#14171c;color:#fff;font-size:38px;line-height:1.5;padding:8px 20px;box-decoration-break:clone;-webkit-box-decoration-break:clone}.tag{position:absolute;top:0;left:48px;background:#ffe04d;color:#14171c;font-size:30px;padding:8px 18px}.up{margin-bottom:150px}`;
 const cards = {
   team: '<div class="big">Aquí sales tú<div class="small">Plano medio, mirando a cámara</div></div>',
   dark: '<div class="big">Solo sonido<div class="small">Así llega la clase a quien no ve la pantalla</div></div>',
   chart: `<img class="up" src="${chart}">`,
   found: `<img class="up" src="${found}">`,
   caught: `<img class="up" src="${caught}">`,
-  result: '<div style="text-align:center" class="up"><div class="num">84 de 98</div><div class="big">datos visuales recuperados</div><div class="small">36 clases sintéticas, una sola ejecución a ciegas. 0 cifras falsas de 101.<br>Aún sin probar con estudiantes ciegos.</div></div>',
+  result: '<div class="up pair"><div><div class="num">84 de 98</div><div class="big">datos en clases<br>sintéticas</div></div><div><div class="num">10 de 60</div><div class="big">momentos de<br>clases reales</div></div><div class="small">Sin ayuda de una persona. Aún sin probar con estudiantes ciegos.</div></div>',
   end: `<div class="big">«Como podéis ver»<br>no debería dejar a nadie fuera.<div class="small">${NAME}</div></div>`,
 };
 const split = (text, max = 84) => text.split(/(?<=[.?:!»]) /u).flatMap((sentence) => {

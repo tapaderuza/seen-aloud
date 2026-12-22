@@ -151,7 +151,7 @@ export async function demoView(): Promise<View> {
       frameWithBoxes(scene, `demo/${lang}-${scene.id}.jpg`),
       h('p', {}, t('Las cifras se leen en la imagen y se comparan con la altura medida de las barras. La diferencia es una resta.', 'The figures are read in the picture and compared with the measured height of the bars. The difference is a subtraction.')),
       h('details', {}, h('summary', {}, t('Ver el origen de cada dato', 'See the origin of each figure')), provenance(scene, track.language)),
-      held.length ? h('p', {}, t('En esta clase hay una escena que la aplicación no ha podido leer bien. No la publica: espera a que la revise el profesor.', 'In this lecture there is one scene the app could not read well. It does not publish it: it waits for the teacher to review it.')) : null,
+      held.length ? h('p', {}, t('En esta clase hay una escena que la aplicación no ha podido leer bien. La deja señalada para que la revise el profesor.', 'In this lecture there is one scene the app could not read well. It is flagged for the teacher to review.')) : null,
     ),
     h(
       'section',
