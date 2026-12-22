@@ -1,6 +1,8 @@
+import { BRAND } from '../brand';
 import type { AppMode } from '../ai/engine';
 import type { AnalyzeResult, EduStage } from '../edu/analyze';
 import type { BuildOptions } from '../edu/build';
+import { fingerprint, sameVideo, withVideo } from '../edu/fingerprint';
 import type { PrivacyLedger } from '../edu/ledger';
 import { DETAIL_LEVELS, type DetailLevel, type EduCue, type EduTrack } from '../edu/types';
 import { baseName, parseProject } from '../export/project';
@@ -16,6 +18,7 @@ import { localService } from './localService';
 import { modeHelp, modeName, privacyReport } from './privacy';
 import { forget, keep, kept } from './recovery';
 import { reviewPanel, type ReviewPanel } from './review';
+import { isSample, sampleForReview, sampleName } from './samples';
 
 const unsaved = (on: boolean) => (document.body.dataset.unsaved = on ? 'yes' : 'no');
 
@@ -206,17 +209,42 @@ export function teacherView(): View {
     if (!file) return;
     if (!leaveWork()) return;
     try {
-      openTrack(parseProject(await file.text()));
+      await openTrack(parseProject(await file.text()));
     } catch {
-      fail(t('Ese fichero no es un proyecto de Seen Aloud.', 'That file is not a Seen Aloud project.'), projectInput);
+      fail(t(`Ese fichero no es un proyecto de ${BRAND.name}.`, `That file is not a ${BRAND.name} project.`), projectInput);
     }
   }
-  function openTrack(opened: EduTrack) {
+  /** What was approved for one recording says nothing about another, even with the same name. */
+  let otherVideo = '';
+  async function matched(opened: EduTrack, file: File | null): Promise<EduTrack> {
+    otherVideo = '';
+    if (!file) return opened;
+    const print = await fingerprint(file);
+    const same = sameVideo(opened, print);
+    if (same === false) otherVideo = t('Este vídeo no es el mismo con el que se hizo el proyecto. Las descripciones que estaban aprobadas hay que aprobarlas otra vez.', 'This is not the video the project was made with. The descriptions that were approved have to be approved again.');
+    if (same === null) otherVideo = t('Este proyecto no guarda con qué vídeo se hizo. Comprueba que es este.', 'This project does not say which video it was made with. Check that it is this one.');
+    return withVideo(opened, print);
+  }
+  /** The video can also be chosen after the project was opened. */
+  async function adopt() {
+    const file = videoInput.files?.[0];
+    if (!file || !track || video) return;
+    review?.commit();
+    const next = await matched(track, file);
+    clear();
+    track = next;
+    video = file;
+    show();
+  }
+  videoInput.addEventListener('change', () => void adopt());
+  async function openTrack(opened: EduTrack) {
+    const file = videoInput.files?.[0] ?? null;
+    const next = await matched(opened, file);
     clear();
     heard = false;
-    track = opened;
+    track = next;
     language.value = opened.language;
-    video = videoInput.files?.[0] ?? null;
+    video = file;
     build = { language: opened.language, level: 'academic', captions: [], gaps: opened.gaps ?? [], wordsPerSecond: 2.6 };
     ledger = null;
     frames = new Map();
@@ -267,7 +295,7 @@ export function teacherView(): View {
       exportSection({
         // What was typed a moment ago is taken in first, so the file never holds something else than the page.
         track: () => (review?.commit(), track!),
-        video: () => video ?? videoInput.files?.[0] ?? null,
+        video: () => video,
         saved: () => {
           unsaved(false);
           forget();
@@ -276,6 +304,7 @@ export function teacherView(): View {
     );
     replace(
       results,
+      otherVideo ? h('p', { role: 'alert', className: 'error' }, otherVideo) : null,
       track.speechFrom === 'unknown' ? h('p', { className: 'note' }, t('No se ha podido medir dónde habla el profesor. Las descripciones pararán el vídeo.', 'It was not possible to measure when the teacher speaks. Descriptions will pause the video.')) : null,
       heard ? h('div', { className: 'note' },
         h('p', {}, t('Lo que se dice lo ha escrito un programa y puede tener errores, sobre todo en nombres y cifras. Puedes descargarlo como borrador de subtítulos y corregirlo.', 'What is said was written down by a program and may have mistakes, above all in names and figures. You can download it as a draft of captions and correct it.')),
@@ -288,6 +317,29 @@ export function teacherView(): View {
     );
     review.heading.focus();
   }
+
+  async function openSample(name: string | null) {
+    if (!isSample(name)) return;
+    try {
+      const s = await sampleForReview(name, lang);
+      if (abort || track) return;
+      ({ ledger } = s.recorded);
+      track = { ...s.recorded.track, title: sampleName(name), source: await fingerprint(s.file) };
+      language.value = track.language;
+      build = { language: track.language, level: 'academic', captions: s.captions, gaps: track.gaps ?? [], wordsPerSecond: 2.6 };
+      frames = s.frames;
+      video = s.file;
+      otherVideo = '';
+      show();
+    } catch {
+      fail(t('El ejemplo no se ha podido cargar. Comprueba la conexión.', 'The example could not be loaded. Check the connection.'));
+    }
+  }
+  const sampleRow = h('p', { className: 'actions' }, h('button', { type: 'button', className: 'button', onclick: () => {
+    if (!leaveWork()) return;
+    clear();
+    void openSample('lecture');
+  } }, t('No tengo un vídeo a mano: probar con un ejemplo', 'I have no video at hand: try an example')));
 
   const recovery = h('div', {});
   const offerKept = () => {
@@ -306,8 +358,7 @@ export function teacherView(): View {
           { className: 'actions' },
           h('button', { type: 'button', className: 'button', onclick: () => {
             replace(recovery);
-            openTrack(last.track);
-            unsaved(true);
+            void openTrack(last.track).then(() => unsaved(true));
           } }, t('Seguir con ella', 'Go on with it')),
           h('button', { type: 'button', className: 'button', onclick: () => {
             forget();
@@ -320,12 +371,14 @@ export function teacherView(): View {
     );
   };
   offerKept();
+  void openSample(new URLSearchParams(location.hash.split('?')[1] ?? '').get('ejemplo'));
 
   const element = h(
     'div',
     { className: 'teacher' },
     h('h1', { tabindex: '-1' }, t('Describir una clase', 'Describe a lecture')),
     recovery,
+    sampleRow,
     h(
       'form',
       { className: 'setup', onsubmit: (e: Event) => e.preventDefault() },

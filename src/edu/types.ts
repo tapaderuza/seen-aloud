@@ -224,6 +224,8 @@ export interface EduTrack {
   version: 2;
   title: string;
   fileName: string;
+  /** Which video file this was made from; see fingerprint.ts. */
+  source?: string;
   duration: number;
   language: DescriptionLanguage;
   createdAt: string;

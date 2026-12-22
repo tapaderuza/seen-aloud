@@ -186,3 +186,23 @@ dialog::backdrop { background: rgb(0 0 0 / .6); }
 @media (max-width: 30rem) { .hero p { grid-template-columns: 1fr; gap: 0; } }
 @media (prefers-reduced-motion: no-preference) { .button, .line { transition: background-color .15s, border-color .15s; } }
 @media (forced-colors: active) { mark, .line.on { forced-color-adjust: none; } .scene-list li[aria-current] { border-color: Highlight; } }
+
+/* The three ways in, after the main one */
+.entries { list-style: none; padding: 0; margin: 1.75rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); gap: 0 2.5rem; }
+.entries li { border-top: 1px solid var(--line); padding-block: .9rem 1.25rem; }
+.entries a { font-size: 1.25rem; font-weight: 700; display: inline-block; padding-block: .3rem; }
+.entries p { margin: .2rem 0 0; }
+.button[aria-current] { border-color: var(--ink); font-weight: 700; }
+
+/* Evaluation */
+.step { color: var(--soft); margin: 0; }
+.study { max-width: 46rem; }
+.study fieldset { border-top: 1px solid var(--hair); padding-top: 1rem; margin: 1.25rem 0; }
+.study legend { float: left; width: 100%; margin-bottom: .5rem; font-size: 1.1rem; }
+.study legend + * { clear: both; }
+.study .scale { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
+.study .covered video { visibility: hidden; height: 0; }
+.study ol.steps li { margin-block: .4rem; }
+.study .made { list-style: none; padding: 0; }
+.study .made li { border-top: 1px solid var(--hair); padding-block: 1rem; }
+.leave { border-top: 1px solid var(--line); margin-top: 3rem; padding-top: 1rem; }

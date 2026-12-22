@@ -18,9 +18,10 @@ let counter = 0;
 /**
  * The player a student uses, also the teacher's preview. The video keeps the
  * browser's own controls, which work with every screen reader; description
- * controls come after it, in reading order.
+ * controls come after it, in reading order. `plain` is for the evaluation: no list of scenes, which would
+ * give the descriptions in writing, and nothing that turns them on or off.
  */
-export function lecturePanel(src: string, track: () => EduTrack | null, start: Partial<LectureOptions> = {}): LecturePanel {
+export function lecturePanel(src: string, track: () => EduTrack | null, start: Partial<LectureOptions> = {}, plain = false): LecturePanel {
   const id = `lecture-${++counter}`;
   const language = () => track()?.language ?? 'es';
   let options: LectureOptions = { ...DEFAULT_LECTURE_OPTIONS, ...start };
@@ -41,8 +42,8 @@ export function lecturePanel(src: string, track: () => EduTrack | null, start: P
       markCurrent();
     },
     () => {
-      // Without its voice the player still has the words, so it falls back to text a screen reader can read.
-      trouble.textContent = t('La voz incluida no ha podido cargarse. Las descripciones se muestran como texto.', 'The included voice could not be loaded. Descriptions are shown as text.');
+      // Not loaded, or no sound output. Without its voice the player still has the words, so it falls back to text a screen reader can read.
+      trouble.textContent = t('La voz incluida no suena en este ordenador. Las descripciones se muestran como texto.', 'The included voice does not sound on this computer. Descriptions are shown as text.');
       voiceSelect.value = 'text';
       changeVoice('text');
     },
@@ -181,7 +182,7 @@ export function lecturePanel(src: string, track: () => EduTrack | null, start: P
       'aria-label': t('Reproductor con audiodescripción', 'Player with audio description'),
       onkeydown: (e: KeyboardEvent) => {
         const target = e.target as HTMLElement;
-        if (!shortcuts || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|SELECT|TEXTAREA)$/u.test(target.tagName)) return;
+        if (plain || !shortcuts || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|SELECT|TEXTAREA)$/u.test(target.tagName)) return;
         const act = { k: () => (video.paused ? void video.play() : video.pause()), d: () => toggle.click(), r: () => again(), e: () => again('extended'), j: () => jump(-1), l: () => jump(1) }[e.key.toLowerCase()];
         if (!act) return;
         e.preventDefault();
@@ -194,34 +195,34 @@ export function lecturePanel(src: string, track: () => EduTrack | null, start: P
     h(
       'div',
       { className: 'bar', role: 'group', 'aria-label': t('Controles de la descripción', 'Description controls') },
-      toggle,
-      button(t('Repetir', 'Repeat'), () => again()),
-      more,
-      button(t('Escena anterior', 'Previous scene'), () => jump(-1)),
-      button(t('Escena siguiente', 'Next scene'), () => jump(1)),
+      plain ? null : toggle,
+      options.on || !plain ? button(t('Repetir', 'Repeat'), () => again()) : null,
+      plain ? null : more,
+      plain ? null : button(t('Escena anterior', 'Previous scene'), () => jump(-1)),
+      plain ? null : button(t('Escena siguiente', 'Next scene'), () => jump(1)),
     ),
-    h(
+    plain && !options.on ? null : h(
       'details',
       { className: 'settings' },
-      h('summary', {}, t('Voz, velocidad y nivel de detalle', 'Voice, speed and level of detail')),
+      h('summary', {}, plain ? t('Voz y velocidad', 'Voice and speed') : t('Voz, velocidad y nivel de detalle', 'Voice, speed and level of detail')),
       h(
         'div',
         { className: 'fields' },
-        levelField,
+        plain ? null : levelField,
         field(t('Quién lee las descripciones', 'Who reads the descriptions'), voiceSelect),
         range(t('Velocidad de la voz', 'Voice speed'), 0.7, 2, 0.1, options.rate, (v) => `${v.toFixed(1).replace('.', t(',', '.'))}×`, (rate) => set({ rate })),
         range(t('Volumen de la voz', 'Voice volume'), 0.2, 1.6, 0.1, options.volume, (v) => `${Math.round(v * 100)} %`, (volume) => set({ volume })),
         check(t('Parar el vídeo si la descripción no cabe en una pausa', 'Pause the video when a description does not fit in a gap'), options.pauses, (pauses) => set({ pauses })),
-        check(t('Atajos de una tecla dentro del reproductor', 'Single-key shortcuts inside the player'), true, (on) => (shortcuts = on)),
+        plain ? null : check(t('Atajos de una tecla dentro del reproductor', 'Single-key shortcuts inside the player'), true, (on) => (shortcuts = on)),
       ),
-      h(
+      plain ? null : h(
         'p',
         {},
         t('Atajos: K reproducir o parar, D audiodescripción, R repetir, E más detalle, J y L escena anterior y siguiente. Con un lector de pantalla, usa los botones o activa antes su modo de foco: en modo de navegación esas letras son suyas.', 'Shortcuts: K play or pause, D audio description, R repeat, E more detail, J and L previous and next scene. With a screen reader, use the buttons or turn on its focus mode first: in browse mode those letters are its own.'),
       ),
     ),
-    h('h3', {}, t('Escenas con descripción', 'Scenes with a description')),
-    list,
+    plain ? null : h('h3', {}, t('Escenas con descripción', 'Scenes with a description')),
+    plain ? null : list,
   );
   drawList();
   return {

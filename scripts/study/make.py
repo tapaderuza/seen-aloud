@@ -42,26 +42,27 @@ EXAMPLES = {
 
 STUDY = {
  'a': dict(title='El agua que usamos en casa', blocks=[
-   (lambda s: (s.title('Litros por persona y día'), s.bars(['Ducha', 'Inodoro', 'Cocina', 'Lavadora'], [45, 30, 20, 15], ' L')),
+   (lambda s: (s.title('Litros por persona y día'), s.bars(['Ducha', 'Inodoro', 'Cocina', 'Lavadora'], [30, 45, 20, 15], ' L')),
     ['Hoy vamos a ver cuánta agua usamos en casa y en qué se va.', (P, .5), 'Como veis, hay un uso que destaca claramente sobre los demás.', (P, 1.5), 'Los datos salen de contadores instalados en noventa viviendas durante un año.', (P, 1)]),
    (lambda s: (s.title('Tres maneras de lavarse'), s.table(['Opción', 'Duración', 'Agua'], [['Ducha corta', '5 min', '50 L'], ['Ducha larga', '12 min', '120 L'], ['Baño', '20 min', '200 L']], px=24)),
     ['Vamos a comparar tres maneras de lavarse.', (P, 1.2), 'Con estas cifras delante, la conclusión es bastante clara.', (P, 1.5)]),
    (lambda s: (s.title('Consumo con un reductor en el grifo'), s.bars(['Antes', 'Después'], [128, 96], ' L')),
     ['¿Y si ponemos un reductor en el grifo? Cuesta unos seis euros y se enrosca a mano.', (P, .8), 'Este es el resultado. La mejora es evidente.', (P, 1.5)]),
-   (lambda s: (s.title('Del embalse al grifo'), s.flow(['Embalse', 'Depuradora', 'Depósito', 'Grifo'])),
+   (lambda s: (s.title('Del embalse al grifo'), s.flow(['Embalse', 'Filtro', 'Cloro', 'Depósito'])),
     ['Antes de llegar a casa, el agua hace este recorrido.', (P, 1.2), 'Fijaos bien en el orden, porque es importante.', (P, 1.5)]),
-   (lambda s: (s.title('Litros por persona según la estación'), s.bars(['Invierno', 'Primavera', 'Verano', 'Otoño'], [110, 125, 160, 120], ' L')),
+   (lambda s: (s.title('Litros por persona según la estación'), s.bars(['Invierno', 'Primavera', 'Verano', 'Otoño'], [125, 110, 120, 160], ' L')),
     ['Para terminar, el gasto cambia a lo largo del año, como podéis observar.', (P, 1.5), 'Pensad en casa a qué se debe.', (P, 1)])],
+  needs=[['Inodoro', '45'], ['50', '120', '200'], ['128', '96'], ['Embalse', 'Filtro', 'Cloro', 'Depósito'], ['Otoño', '160']],
   questions=[
-   dict(id='v1', about='screen', ask='¿En qué uso se va más agua cada día?', options=['Ducha', 'Inodoro', 'Cocina', 'Lavadora'], right=0),
+   dict(id='v1', about='screen', ask='¿En qué uso se va más agua cada día?', options=['Ducha', 'Inodoro', 'Cocina', 'Lavadora'], right=1),
    dict(id='v2', about='screen', ask='¿Cuánta agua gasta una ducha larga?', options=['50 litros', '90 litros', '120 litros', '200 litros'], right=2),
    dict(id='v3', about='screen', ask='¿Cuánto baja el consumo al poner el reductor?', options=['12 litros', '32 litros', '60 litros', '96 litros'], right=1),
-   dict(id='v4', about='screen', ask='¿Por dónde pasa el agua justo después del embalse?', options=['El depósito', 'El grifo', 'El alcantarillado', 'La depuradora'], right=3),
-   dict(id='v5', about='screen', ask='¿En qué estación se gasta más agua?', options=['Invierno', 'Primavera', 'Verano', 'Otoño'], right=2),
+   dict(id='v4', about='screen', ask='¿Qué viene justo después del filtro?', options=['El depósito', 'El embalse', 'Una lámpara ultravioleta', 'El cloro'], right=3),
+   dict(id='v5', about='screen', ask='¿En qué estación se gasta más agua?', options=['Invierno', 'Primavera', 'Verano', 'Otoño'], right=3),
    dict(id='h1', about='voice', ask='¿De dónde salen los datos?', options=['De una encuesta por teléfono', 'De contadores en viviendas', 'De las facturas', 'De un cálculo'], right=1),
    dict(id='h2', about='voice', ask='¿Cuánto cuesta el reductor?', options=['Unos dos euros', 'Unos seis euros', 'Unos quince euros', 'Es gratis'], right=1)]),
  'b': dict(title='Cómo vamos al trabajo', blocks=[
-   (lambda s: (s.title('Minutos de viaje según el medio'), s.bars(['Coche', 'Autobús', 'Metro', 'Bicicleta'], [35, 48, 27, 22], ' min')),
+   (lambda s: (s.title('Minutos de viaje según el medio'), s.bars(['Coche', 'Autobús', 'Metro', 'Bicicleta'], [35, 27, 48, 22], ' min')),
     ['Hoy vamos a ver cómo va la gente al trabajo y cuánto tarda.', (P, .5), 'Como veis, hay un medio que se queda claramente por detrás de los demás.', (P, 1.5), 'Los datos salen de una encuesta a personas que viven a menos de diez kilómetros.', (P, 1)]),
    (lambda s: (s.title('Tres abonos de transporte'), s.table(['Abono', 'Duración', 'Precio'], [['Mensual', '30 días', '40 €'], ['Trimestral', '90 días', '105 €'], ['Anual', '365 días', '360 €']], px=24)),
     ['Vamos a comparar tres abonos.', (P, 1.2), 'Con estas cifras delante, la elección es bastante clara.', (P, 1.5)]),
@@ -71,8 +72,9 @@ STUDY = {
     ['Para alquilar una bicicleta hay que seguir estos pasos.', (P, 1.2), 'Fijaos bien en el orden, porque es importante.', (P, 1.5)]),
    (lambda s: (s.title('Miles de viajes en bicicleta por estación'), s.bars(['Invierno', 'Primavera', 'Verano', 'Otoño'], [18, 41, 34, 29])),
     ['Para terminar, el uso de la bicicleta cambia a lo largo del año, como podéis observar.', (P, 1.5), 'Pensad en casa a qué se debe.', (P, 1)])],
+  needs=[['Metro', '48'], ['40', '105', '360'], ['14', '9'], ['Registrarse', 'Escanear', 'Pedalear', 'Devolver'], ['Primavera', '41']],
   questions=[
-   dict(id='v1', about='screen', ask='¿Con qué medio se tarda más?', options=['Coche', 'Metro', 'Autobús', 'Bicicleta'], right=2),
+   dict(id='v1', about='screen', ask='¿Con qué medio se tarda más?', options=['Coche', 'Autobús', 'Metro', 'Bicicleta'], right=2),
    dict(id='v2', about='screen', ask='¿Cuánto cuesta el abono trimestral?', options=['40 euros', '105 euros', '180 euros', '360 euros'], right=1),
    dict(id='v3', about='screen', ask='¿Cuánto baja el retraso con el carril propio?', options=['5 minutos', '9 minutos', '14 minutos', '20 minutos'], right=0),
    dict(id='v4', about='screen', ask='¿Qué hay que hacer justo después de registrarse?', options=['Pagar', 'Pedalear', 'Devolver la bicicleta', 'Escanear'], right=3),
@@ -91,5 +93,5 @@ for name, blocks in EXAMPLES.items():
     print(name, clip(name, blocks, name[-2:], 'public/demo')['duration'])
 for name, s in STUDY.items():
     d = clip(name, s['blocks'], 'es', 'public/study')
-    json.dump(dict(id=name, title=s['title'], seconds=d['duration'], moments=d['slides'], questions=s['questions']), open(os.path.join(ROOT, f'public/study/{name}.json'), 'w'), ensure_ascii=False, indent=1)
+    json.dump(dict(id=name, title=s['title'], seconds=d['duration'], moments=d['slides'], needs=s.get('needs', []), questions=s['questions']), open(os.path.join(ROOT, f'public/study/{name}.json'), 'w'), ensure_ascii=False, indent=1)
     print(name, d['duration'], d['slides'])

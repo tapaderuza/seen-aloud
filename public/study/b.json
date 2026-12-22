@@ -9,6 +9,31 @@
   37.235,
   46.425
  ],
+ "needs": [
+  [
+   "Metro",
+   "48"
+  ],
+  [
+   "40",
+   "105",
+   "360"
+  ],
+  [
+   "14",
+   "9"
+  ],
+  [
+   "Registrarse",
+   "Escanear",
+   "Pedalear",
+   "Devolver"
+  ],
+  [
+   "Primavera",
+   "41"
+  ]
+ ],
  "questions": [
   {
    "id": "v1",
@@ -16,8 +41,8 @@
    "ask": "¿Con qué medio se tarda más?",
    "options": [
     "Coche",
-    "Metro",
     "Autobús",
+    "Metro",
     "Bicicleta"
    ],
    "right": 2

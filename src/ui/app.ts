@@ -1,6 +1,7 @@
 import '@fontsource/atkinson-hyperlegible/latin-400.css';
 import '@fontsource/atkinson-hyperlegible/latin-700.css';
 import './ui.css';
+import { BRAND } from '../brand';
 import { h, replace } from './dom';
 import { homeView } from './home';
 import { lang, setLang, t, type Lang } from './i18n';
@@ -15,6 +16,9 @@ export interface View {
 
 const ROUTES: Record<string, () => View | Promise<View>> = {
   '': homeView,
+  ejemplos: () => import('./samplesView').then((m) => m.samplesView()),
+  limites: () => import('./limits').then((m) => m.limitsView()),
+  evaluar: () => import('./study').then((m) => m.studyView()),
   demo: () => import('./demo').then((m) => m.demoView()),
   profesor: () => import('./teacher').then((m) => m.teacherView()),
   estudiante: () => import('./student').then((m) => m.studentView()),
@@ -34,8 +38,8 @@ function frame(): void {
   const other: Lang = lang === 'es' ? 'en' : 'es';
   replace(
     header,
-    h('a', { className: 'brand', href: '#/' }, 'Seen Aloud'),
-    h('nav', { 'aria-label': t('Principal', 'Main') }, link('demo', t('Demostración', 'Demonstration')), link('profesor', t('Profesorado', 'Teachers')), link('estudiante', t('Estudiantes', 'Students'))),
+    h('a', { className: 'brand', href: '#/' }, BRAND.name),
+    h('nav', { 'aria-label': t('Principal', 'Main') }, link('ejemplos', t('Ejemplos', 'Examples')), link('profesor', t('Docentes', 'Teachers')), link('estudiante', t('Estudiantes', 'Students')), link('evaluar', t('Evaluación', 'Evaluation'))),
     h(
       'button',
       {
@@ -59,7 +63,9 @@ function frame(): void {
     h(
       'p',
       {},
-      h('a', { href: 'https://github.com/tapaderuza/seen-aloud' }, t('Código, pruebas y resultados', 'Code, tests and results')),
+      h('a', { href: '#/limites' }, t('Qué falla y qué se ha medido', 'What fails and what was measured')),
+      ' · ',
+      h('a', { href: BRAND.repository }, t('Código, pruebas y resultados', 'Code, tests and results')),
       ' · ',
       h('a', { href: 'classic.html' }, t('Versión presentada en Firebase BuildHybridAI 2026', 'Version presented at Firebase BuildHybridAI 2026')),
     ),
@@ -83,7 +89,7 @@ async function open(keepFocus = false): Promise<void> {
   }
   if (mine !== turn) return next.destroy?.();
   view = next;
-  document.title = route ? `${next.title}. Seen Aloud` : `Seen Aloud. ${next.title}`;
+  document.title = route ? `${next.title}. ${BRAND.name}` : `${BRAND.name}. ${next.title}`;
   replace(main, next.element);
   if (keepFocus) document.getElementById('language')?.focus();
   else if (started) {

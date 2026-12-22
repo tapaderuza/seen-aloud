@@ -1,3 +1,5 @@
+import { BRAND } from '../brand';
+import { fingerprint, sameVideo } from '../edu/fingerprint';
 import { approve } from '../edu/review';
 import type { EduTrack } from '../edu/types';
 import { finalCues, parseProject } from '../export/project';
@@ -61,13 +63,13 @@ export function studentView(): View {
   const videoInput = h('input', { type: 'file', id: 'st-video', accept: 'video/*' });
   const trackInput = h('input', { type: 'file', id: 'st-track', accept: '.json,.vtt,application/json,text/vtt' });
 
-  const show = (src: string, tr: EduTrack, example = false) => {
+  const show = (src: string, tr: EduTrack, example = false, warning = '') => {
     panel?.destroy();
     track = tr;
     // The example is shown as the app wrote it, with nobody's corrections.
     panel = lecturePanel(src, () => track, { includePending: example });
     const heading = h('h2', { tabindex: '-1' }, tr.title);
-    replace(stage, heading, panel.element);
+    replace(stage, heading, warning ? h('p', { className: 'note' }, warning) : null, panel.element);
     heading.focus();
   };
   const open = async () => {
@@ -89,9 +91,11 @@ export function studentView(): View {
       }
       if (url) URL.revokeObjectURL(url);
       url = URL.createObjectURL(video);
-      show(url, tr);
+      // A copy compressed again by the campus is another file too, so this tells and does not stop.
+      const other = sameVideo(tr, await fingerprint(video)) === false;
+      show(url, tr, false, other ? t('Este vídeo no es el mismo fichero con el que trabajó el profesor. Si es una copia comprimida, no pasa nada. Si las descripciones no encajan, pídele el vídeo original.', 'This video is not the same file the teacher worked with. If it is a compressed copy, that is fine. If the descriptions do not fit, ask for the original video.') : '');
     } catch {
-      error.textContent = t('Ese fichero de descripciones no se puede leer. Tiene que ser un proyecto de Seen Aloud (.json) o una pista WebVTT (.vtt).', 'That description file cannot be read. It has to be a Seen Aloud project (.json) or a WebVTT track (.vtt).');
+      error.textContent = t(`Ese fichero de descripciones no se puede leer. Tiene que ser un proyecto de ${BRAND.name} (.json) o una pista WebVTT (.vtt).`, `That description file cannot be read. It has to be a ${BRAND.name} project (.json) or a WebVTT track (.vtt).`);
       trackInput.focus();
     }
   };

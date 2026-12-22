@@ -1,7 +1,6 @@
 import { editCue } from '../edu/build';
-import type { PrivacyLedger } from '../edu/ledger';
 import { approve } from '../edu/review';
-import { NOTICES, type EduCue, type EduScene, type EduTrack } from '../edu/types';
+import { NOTICES, type EduCue, type EduScene } from '../edu/types';
 import { serializeDescriptionsVtt } from '../track/vtt';
 import { speakerFor, wakeAudio } from '../voice/speaker';
 import { parseCaptions } from '../track/vtt';
@@ -11,19 +10,9 @@ import { frameWithBoxes, provenance, saidAndSeen } from './evidence';
 import { issueText, lang, t } from './i18n';
 import { lecturePanel, type LecturePanel } from './lecturePanel';
 import { privacyReport } from './privacy';
+import { loadSample, type Recorded } from './samples';
 
-export interface Recorded {
-  browser: string;
-  milliseconds: number;
-  ledger: PrivacyLedger;
-  track: EduTrack;
-}
-
-export async function loadRecorded(language: 'es' | 'en'): Promise<Recorded> {
-  const response = await fetch(`demo/lecture-${language}.json`);
-  if (!response.ok) throw new Error('demo-missing');
-  return (await response.json()) as Recorded;
-}
+export const loadRecorded = (language: 'es' | 'en'): Promise<Recorded> => loadSample('lecture', language);
 
 interface Example {
   id: 'code' | 'diagram';

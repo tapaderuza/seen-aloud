@@ -1,3 +1,4 @@
+import { fingerprint } from './fingerprint';
 import type { DescriptionEngine } from '../ai/engine';
 import { CloudConsentDeclinedError, PrivacyGuardError } from '../ai/engine';
 import { pausesFromSoundtrack, type PausesFrom } from '../app/pipeline';
@@ -167,6 +168,7 @@ export async function analyzeLecture(file: Blob, options: AnalyzeOptions, reader
         version: 2,
         title: options.title,
         fileName: options.fileName,
+        source: await fingerprint(file),
         duration,
         language: options.language,
         createdAt: new Date().toISOString(),

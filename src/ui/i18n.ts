@@ -116,7 +116,7 @@ export function issueText(issue: Issue): string {
     case 'geometry-mismatch':
       return t(`El número leído${x ? ` en «${x}»` : ''} no concuerda con lo que mide el dibujo.`, `The number read${x ? ` in “${x}”` : ''} does not match the size of the drawing.`);
     case 'formula':
-      return t('Las fórmulas siempre las confirma una persona.', 'A person always confirms formulas.');
+      return t('La lectura de esta fórmula no se ha podido confirmar. Compárala con la imagen, signo a signo.', 'The reading of this formula could not be confirmed. Compare it with the picture, sign by sign.');
     case 'no-values':
       return t('Es un gráfico y no se han podido leer sus valores. Escríbelos tú.', 'This is a chart and its values could not be read. Please write them.');
     case 'model-only':

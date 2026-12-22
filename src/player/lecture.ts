@@ -139,7 +139,9 @@ export class LecturePlayer {
     const track = this.track();
     if (track && this.options.on) {
       const cue = crossed(audible(track, this.options.includePending), this.last, now);
-      if (cue) void this.say(cue, lineFor(cue, this.options.level), cue.extended && this.options.pauses, true);
+      // Going on after a line starts a little before the point where it stopped, so the same line is crossed again:
+      // Firefox stops closer to it than Chrome and said it for ever. Only going back in the video says it twice.
+      if (cue && cue.sceneId !== this.current?.sceneId) void this.say(cue, lineFor(cue, this.options.level), cue.extended && this.options.pauses, true);
     }
     this.last = now;
     if (!this.video.paused) this.frame = requestAnimationFrame(this.tick);
@@ -168,7 +170,11 @@ export class LecturePlayer {
     try {
       await this.speaker.speak(text, { rate: this.options.rate, volume: this.options.volume });
     } catch (error) {
+      if (token !== this.token) return;
+      const failed = this.speaker;
       this.onError(error);
+      // Another voice was put in its place: it says the line, and the lecture goes on after it.
+      if (this.speaker !== failed) return this.say(cue, text, hold, resume);
     }
     if (token !== this.token) return;
     const go = this.holding && resume;

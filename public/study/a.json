@@ -9,6 +9,31 @@
   37.305,
   46.62
  ],
+ "needs": [
+  [
+   "Inodoro",
+   "45"
+  ],
+  [
+   "50",
+   "120",
+   "200"
+  ],
+  [
+   "128",
+   "96"
+  ],
+  [
+   "Embalse",
+   "Filtro",
+   "Cloro",
+   "Depósito"
+  ],
+  [
+   "Otoño",
+   "160"
+  ]
+ ],
  "questions": [
   {
    "id": "v1",
@@ -20,7 +45,7 @@
     "Cocina",
     "Lavadora"
    ],
-   "right": 0
+   "right": 1
   },
   {
    "id": "v2",
@@ -49,12 +74,12 @@
   {
    "id": "v4",
    "about": "screen",
-   "ask": "¿Por dónde pasa el agua justo después del embalse?",
+   "ask": "¿Qué viene justo después del filtro?",
    "options": [
     "El depósito",
-    "El grifo",
-    "El alcantarillado",
-    "La depuradora"
+    "El embalse",
+    "Una lámpara ultravioleta",
+    "El cloro"
    ],
    "right": 3
   },
@@ -68,7 +93,7 @@
     "Verano",
     "Otoño"
    ],
-   "right": 2
+   "right": 3
   },
   {
    "id": "h1",

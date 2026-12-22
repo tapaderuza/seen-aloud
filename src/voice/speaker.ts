@@ -22,6 +22,9 @@ export function wakeAudio(): AudioContext {
   return context;
 }
 
+/** A sound output takes far less than this to start. */
+const SILENT_MS = 3000;
+
 export class IncludedSpeaker implements Speaker {
   private node: AudioBufferSourceNode | null = null;
   private finish: (() => void) | null = null;
@@ -50,11 +53,23 @@ export class IncludedSpeaker implements Speaker {
     gain.gain.value = volume;
     node.connect(gain).connect(audio.destination);
     this.node = node;
-    await new Promise<void>((resolve) => {
-      this.finish = resolve;
-      node.onended = () => resolve();
-      node.start();
-    });
+    const from = audio.currentTime;
+    let silent: ReturnType<typeof setTimeout> | undefined;
+    let late: ReturnType<typeof setTimeout> | undefined;
+    try {
+      await new Promise<void>((resolve, reject) => {
+        this.finish = resolve;
+        node.onended = () => resolve();
+        // On a computer without a sound output the clock of the audio never moves and the end never comes:
+        // the lecture stayed stopped for good. The player then shows the line as text.
+        silent = setTimeout(() => audio.currentTime === from && reject(new Error('no-sound')), SILENT_MS);
+        late = setTimeout(resolve, (samples.length / VOICE_RATE) * 1000 + 5000);
+        node.start();
+      });
+    } finally {
+      clearTimeout(silent);
+      clearTimeout(late);
+    }
   }
 
   stop(): void {
