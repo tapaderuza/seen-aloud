@@ -130,6 +130,18 @@ const tests = {
     await page.getByText('Elige primero un vídeo').waitFor();
     assert.equal(await page.evaluate(() => document.activeElement.id), 'te-video', 'focus goes to the field that is missing');
     await axe(page, 'teacher, error');
+    // Nobody has started the program that writes down the speech: the app says so before the long work, and goes on without it.
+    await page.setInputFiles('#te-video', join(root, 'public/demo/lecture-es.mp4'));
+    await page.getByText('¿No tienes subtítulos?').click();
+    await page.getByLabel('Escribir lo que se dice, en este ordenador').check();
+    await page.fill('#te-speech-address', 'http://127.0.0.1:9');
+    await axe(page, 'teacher, speech option');
+    await page.getByRole('button', { name: 'Buscar lo que la voz no cuenta' }).click();
+    await page.getByText('El programa de este ordenador no responde').waitFor();
+    assert.deepEqual([...new Set(page.outside)], ['http://127.0.0.1:9/v1/status'], 'it asked only this computer');
+    page.outside.splice(0);
+    page.problems.splice(0);
+    await page.getByLabel('Escribir lo que se dice, en este ordenador').uncheck();
     await analyse(page);
     assert.equal(await page.evaluate(() => document.activeElement.textContent), 'Revisa las descripciones', 'focus goes to the results');
     for (const d of await page.locator('details > summary').all()) await d.click();
@@ -166,6 +178,7 @@ const tests = {
     assert.match(await page.locator('dialog').innerText(), /Queda una con avisos/u);
     await axe(page, 'teacher, approving several');
     await page.getByRole('button', { name: 'Las he leído: aprobar 2' }).click();
+    await page.locator('dialog').waitFor({ state: 'detached' });
     assert.match(await page.locator('.summary').textContent(), /2 de 3 aprobadas\. Quedan 1: 1 con avisos/u);
     assert.match(await page.evaluate(() => document.activeElement.textContent), /Escena 3/u, 'focus goes to the line that waits');
     assert.doesNotMatch(readFileSync(await save(page, 'Pista de descripciones'), 'utf8'), /print/u);
