@@ -1,4 +1,5 @@
 import type { SceneInput } from './build';
+import { withoutFurniture } from './furniture';
 import { withoutRoom } from './room';
 import type { Box, FrameReading } from './types';
 
@@ -8,12 +9,13 @@ import type { Box, FrameReading } from './types';
  * that was still appearing gives way to the finished one, and stretches with nothing to read become one.
  */
 const HALFWAY_SECONDS = 4;
+const LEAVING_SECONDS = 8;
 
 export function settle(inputs: readonly SceneInput[]): SceneInput[] {
   const out: SceneInput[] = [];
   // With a generative model, each picture may have its own words even when nothing is written on it.
   if (inputs.some((i) => i.model)) return [...inputs];
-  const readings = withoutRoom(inputs.map((i) => i.reading));
+  const readings = withoutRoom(withoutFurniture(inputs.map((i) => i.reading)));
   for (const now of inputs.map((i, k) => ({ ...i, reading: readings[k] }))) {
     const before = out.at(-1);
     const span = before && { ...now.range, start: before.range.start };
@@ -21,6 +23,7 @@ export function settle(inputs: readonly SceneInput[]): SceneInput[] {
     // The last picture is the finished one: bars grow after their names.
     else if (before && span && sameWriting(before.reading, now.reading)) out[out.length - 1] = { ...now, range: span };
     else if (before && span && before.range.end - before.range.start <= HALFWAY_SECONDS && appearing(before.reading, now.reading)) out[out.length - 1] = { ...now, range: span };
+    else if (before && span && now.range.end - now.range.start <= LEAVING_SECONDS && leaving(before.reading, now.reading)) out[out.length - 1] = { ...before, range: { ...before.range, end: now.range.end } };
     else out.push(now);
   }
   return out;
@@ -36,6 +39,13 @@ function sameWriting(a: FrameReading, b: FrameReading): boolean {
   const has = (list: typeof x, text: string) => list.some((p) => flat(p.text) === flat(text));
   // One symbol can be the news ("x > 0", "x >= 0"), so only an exact match counts.
   return x.every((p) => has(y, p.text)) && y.every((p) => has(x, p.text));
+}
+
+/** Letters that fall or fade out: less of the same writing, no figure and nothing drawn that was not there. */
+function leaving(a: FrameReading, b: FrameReading): boolean {
+  const size = (r: FrameReading) => written(r).reduce((n, p) => n + flat(p.text).length, 0);
+  if (!written(b).length || /\d/u.test(written(b).map((p) => p.text).join('')) || size(b) > size(a)) return false;
+  return b.shapes.length <= a.shapes.length && (b.pictures?.length ?? 0) <= (a.pictures?.length ?? 0) && appearing(b, a);
 }
 
 function appearing(a: FrameReading, b: FrameReading): boolean {

@@ -144,25 +144,48 @@ export function stableScenes(
 
 const round = (n: number) => Math.round(n * 1000) / 1000;
 
+const NEAR_SECONDS = 4;
+
 /**
- * A person or a room filmed, not a screen. In twenty recorded lessons (233 moments) at least 15 % of the picture
- * kept moving in every camera shot and at most 1 % in every slide; a slide with a small webcam keeps its flat page.
+ * The part of the picture that shows a person or a room filmed, and not a screen: all of it, one side beside the
+ * slide, or none. In twenty recorded lessons (233 moments) at least 15 % of the picture kept moving in every camera
+ * shot and at most 1 % in every slide. `at` is the moment that is read; it is judged by the seconds around it.
  */
-export function isFilmed(samples: readonly GraySample[], width: number, height: number, from: number, to: number): boolean {
-  const inside = samples.filter((s) => s.time >= from && s.time <= to);
+export function filmedPart(samples: readonly GraySample[], width: number, height: number, from: number, to: number, at: number): Box | null {
+  const inside = samples.filter((s) => s.time >= Math.max(from, at - NEAR_SECONDS) && s.time <= Math.min(to, at + NEAR_SECONDS));
   const all = inside.slice(1).map((s, i) => changedCells(inside[i].luma, s.luma, width, height, 12));
   // The cut itself changes everything and says nothing about movement; a camera carried by hand changes everything all the time.
   const calm = all.filter((s) => s.reduce((n, c) => n + Number(c >= 3), 0) < 0.35 * s.length);
   const steps = calm.length >= 0.75 * all.length ? calm : all;
-  if (steps.length < 2) return false;
-  let moving = 0;
-  for (let c = 0; c < steps[0].length; c++) if (steps.filter((s) => s[c] >= 3).length > 0.2 * steps.length) moving++;
-  if (moving < 0.12 * steps[0].length) return false;
-  const { luma } = inside[inside.length >> 1];
-  const tones = new Uint32Array(256);
-  for (const v of luma) tones[Math.round(v)]++;
-  const most = tones.indexOf(Math.max(...tones));
-  let flat = 0;
-  for (let k = Math.max(0, most - 3); k <= Math.min(255, most + 3); k++) flat += tones[k];
-  return flat < 0.35 * luma.length;
+  if (steps.length < 2) return null;
+  const cells = steps[0].length;
+  const cols = Math.ceil(width / CELL);
+  const rows = cells / cols;
+  const inColumn = new Uint16Array(cols);
+  for (let c = 0; c < cells; c++) if (steps.filter((s) => s[c] >= 3).length > 0.2 * steps.length) inColumn[c % cols]++;
+  const count = (a: number, b: number) => inColumn.subarray(a, b).reduce((n, x) => n + x, 0);
+  const moving = count(0, cols);
+  if (moving >= 0.12 * cells) {
+    const { luma } = inside[inside.length >> 1];
+    const tones = new Uint32Array(256);
+    for (const v of luma) tones[Math.round(v)]++;
+    const most = tones.indexOf(Math.max(...tones));
+    let flat = 0;
+    for (let k = Math.max(0, most - 3); k <= Math.min(255, most + 3); k++) flat += tones[k];
+    if (flat < 0.35 * luma.length) return { x0: 0, y0: 0, x1: 1, y1: 1 };
+  }
+  // Slide on one side, lecturer on the other: everything that moves is on one side, all along its width.
+  if (moving < 0.06 * cells) return null;
+  let first = 0;
+  while (count(0, first + 1) <= 0.02 * moving) first++;
+  let last = cols;
+  while (count(last - 1, cols) <= 0.02 * moving) last--;
+  const tall = (a: number, b: number) => {
+    let top = 0;
+    for (let y = 0; y < rows; y++) for (let x = a; x < b; x++) if (steps.filter((s) => s[y * cols + x] >= 3).length > 0.2 * steps.length) { top++; break; }
+    return top >= 0.6 * rows;
+  };
+  if (first >= 0.3 * cols && first <= 0.75 * cols && last > 0.85 * cols && tall(first, cols)) return { x0: first / cols, y0: 0, x1: 1, y1: 1 };
+  if (last <= 0.7 * cols && last >= 0.25 * cols && first < 0.15 * cols && tall(0, last)) return { x0: 0, y0: 0, x1: last / cols, y1: 1 };
+  return null;
 }

@@ -5,7 +5,7 @@ import type { CaptionCue, DescriptionLanguage, TimeRange } from '../core/types';
 import { gapsFromCaptions } from '../media/gaps';
 import { decodeSoundtrack } from '../media/video';
 import { buildCues, buildScenes, type BuildOptions, type ModelNote, type SceneInput } from './build';
-import { isFilmed, movingRegions, stableScenes } from './changes';
+import { filmedPart, movingRegions, stableScenes } from './changes';
 import { emptyPrivacyLedger, type PrivacyLedger } from './ledger';
 import { openFrames } from './frames';
 import { FrameReader, READ_WIDTH, sampleGray } from './reader';
@@ -76,8 +76,11 @@ export async function analyzeLecture(file: Blob, options: AnalyzeOptions, reader
       signal?.throwIfAborted();
       stage('read', i / ranges.length);
       // Only what moves during this very scene is left out of the reading.
-      const reading: FrameReading = await reader.read(canvas, options.language, movingRegions(samples, width, height, range.start, range.end));
-      if (isFilmed(samples, width, height, range.start, range.end)) reading.camera = true;
+      const filmed = filmedPart(samples, width, height, range.start, range.end, range.keyframeTime);
+      const whole = filmed !== null && filmed.x1 - filmed.x0 === 1;
+      const moving = movingRegions(samples, width, height, range.start, range.end);
+      const reading: FrameReading = await reader.read(canvas, options.language, filmed && !whole ? [...moving, filmed] : moving);
+      if (whole) reading.camera = true;
       ledger.framesRead++;
       ledger.localRequests++;
       frames.set(`s${i + 1}`, canvas.toDataURL('image/jpeg', 0.8));

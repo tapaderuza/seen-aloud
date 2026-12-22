@@ -1,5 +1,7 @@
 import type { Box, FrameReading, Phrase } from './types';
 
+const LOGO = /^[\p{L}0]{1,4}\.?$/u;
+
 /**
  * Logos, course names and page numbers are on every slide, at the same place. They teach nothing, and read in
  * small print they come out different each time, so each one would look like news. What stays put on half of
@@ -11,7 +13,9 @@ export function withoutFurniture(readings: readonly FrameReading[]): FrameReadin
   return readings.map((r) => {
     const edge = (b: Box) => b.y1 < 0.14 * r.height || b.y0 > 0.86 * r.height || b.x1 < 0.12 * r.width || b.x0 > 0.88 * r.width;
     const everywhere = (p: Phrase) => readings.filter((o) => o.phrases.some((q) => sameplace(p.box, q.box) && (/^\d+$/u.test(p.text) ? /^\d+$/u.test(q.text) : alike(p.text, q.text)))).length >= need;
-    const phrases = r.phrases.filter((p) => !(edge(p.box) && everywhere(p)));
+    // The logo of a channel over the picture: a few letters in a corner, read in a different way each time.
+    const logo = (p: Phrase) => LOGO.test(p.text) && readings.filter((o) => o.phrases.some((q) => LOGO.test(q.text) && sameplace(p.box, q.box))).length >= Math.max(3, readings.length / 5);
+    const phrases = r.phrases.filter((p) => !(edge(p.box) && (logo(p) || everywhere(p))));
     const marks = (b: Box) => edge(b) && readings.filter((o) => o.unread.some((q) => sameplace(b, q))).length >= need;
     // The drawing of the template does not have to be near an edge: the same one in the same place says enough.
     const pictures = r.pictures?.filter((b) => readings.filter((o) => o.pictures?.some((q) => sameplace(b, q))).length < need);

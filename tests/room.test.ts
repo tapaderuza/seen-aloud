@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { isFilmed } from '../src/edu/changes';
+import { filmedPart } from '../src/edu/changes';
 import { withoutRoom } from '../src/edu/room';
 import type { FrameReading } from '../src/edu/types';
 
@@ -22,7 +22,9 @@ it('leaves alone a board full of writing and anything that is a screen', () => {
 it('tells a filmed person from a slide by how much keeps moving', () => {
   const [W, H] = [160, 96];
   const film = (moving: number, page: number) => Array.from({ length: 12 }, (_, i) => ({ time: i / 2, luma: Uint8Array.from({ length: W * H }, (_, k) => (k / (W * H) < page ? 250 : ((k % W) * 7 + Math.floor(k / W) * 13) % 200 + (k / (W * H) > 1 - moving && i % 2 ? 30 : 0))) }));
-  expect(isFilmed(film(0.4, 0), W, H, 0, 6)).toBe(true);
-  expect(isFilmed(film(0, 0), W, H, 0, 6)).toBe(false); // a photograph
-  expect(isFilmed(film(0.4, 0.55), W, H, 0, 6)).toBe(false); // half slide, half camera
+  expect(filmedPart(film(0.4, 0), W, H, 0, 6, 3)).toEqual({ x0: 0, y0: 0, x1: 1, y1: 1 });
+  expect(filmedPart(film(0, 0), W, H, 0, 6, 3)).toBeNull(); // a photograph
+  // slide on the left, lecturer on the right
+  const both = Array.from({ length: 12 }, (_, i) => ({ time: i / 2, luma: Uint8Array.from({ length: W * H }, (_, k) => (k % W < 80 ? 250 : ((k % W) * 7 + Math.floor(k / W) * 13) % 200 + (i % 2 ? 30 : 0))) }));
+  expect(filmedPart(both, W, H, 0, 6, 3)).toEqual({ x0: 0.5, y0: 0, x1: 1, y1: 1 });
 });
