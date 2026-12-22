@@ -47,3 +47,7 @@ Added on 2026-12-22 after the fifth run, whose results led to two more rules (on
 - **Code:** the commit that adds this paragraph. `src/edu` does not change after it.
 - **Sample:** 60 moments of the training split, seed 2032, with stills that are in no earlier sample. Run once, and reported whatever it says.
 - A second reading of 21 recorded lessons from the UOC repository that were set apart and never opened: the first six by identifier are run.
+
+## Correction (22/12/2026, after the runs)
+
+The fourth, fifth and sixth samples were drawn from the file with the 17 lectures of the **first** sample (dentistry, machine learning, mathematics), not from the training split as written above. The moments are new, the lectures are not. The fair comparison for them is the first sample, not the third.
