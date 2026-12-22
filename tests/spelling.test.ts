@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import { withoutFurniture } from '../src/edu/furniture';
-import { plainAccents } from '../src/edu/spelling';
+import { plainAccents, zeroes } from '../src/edu/spelling';
 import type { FrameReading } from '../src/edu/types';
 
 it('takes back an accent Spanish never has in those endings', () => {
@@ -16,4 +16,9 @@ it('leaves out what is on every slide and keeps the titles', () => {
   const out = withoutFurniture(['Objetivos', 'Método seguido', 'Resultados', 'Conclusiones'].map((t, i) => slide(t, ['UOc nivenitat', 'UOC Oberta', 'UOc universitat', 'UOc nivensitat'][i], i + 1)));
   expect(out.map((r) => r.phrases[0].text)).toEqual(['Objetivos', 'Método seguido', 'Resultados', 'Conclusiones']);
   expect(out.flatMap((r) => r.phrases.map((x) => x.text)).filter((t) => /^\d|UOc/u.test(t))).toEqual([]);
+});
+
+it('writes the zeros of old-style figures as zeros, and leaves ordinals and words alone', () => {
+  expect(zeroes('5.ooo empleados, 7o% y 8o %, 6.o00.000 €, 1o5')).toBe('5.000 empleados, 70% y 80 %, 6.000.000 €, 105');
+  expect(zeroes('2o de ESO, 3 o 4, 4oC, H2O, 1ooo')).toBe('2o de ESO, 3 o 4, 4oC, H2O, 1000');
 });

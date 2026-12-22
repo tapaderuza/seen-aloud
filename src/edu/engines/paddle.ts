@@ -1,5 +1,5 @@
 import type { DescriptionLanguage } from '../../core/types';
-import { plainAccents } from '../spelling';
+import { plainAccents, zeroes } from '../spelling';
 import type { Box, OcrWord } from '../types';
 import { base } from './base';
 import type { ReadLine } from './paddle.worker';
@@ -52,7 +52,11 @@ export class PaddleEngine implements TextEngine {
     return (await this.ask({ type: 'lines', image, boxes: [b] }, [image])).filter((l) => !l.vertical).flatMap(toWords).map(({ line: _, ...w }) => this.spell(w));
   }
 
-  private readonly spell = (w: OcrWord): OcrWord => (this.spanish ? { ...w, text: plainAccents(w.text) } : w);
+  private readonly spell = (w: OcrWord): OcrWord => {
+    const text = zeroes(this.spanish ? plainAccents(w.text) : w.text);
+    // A figure that had to be mended is a figure to be checked.
+    return { ...w, text, ...(/\d/u.test(w.text) && text.replace(/\D/gu, '') !== w.text.replace(/\D/gu, '') && { conf: Math.min(w.conf, 50) }) };
+  };
 
   async close(): Promise<void> {
     this.worker?.terminate();

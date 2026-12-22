@@ -22,3 +22,9 @@ export function plainAccents(text: string): string {
     return fits ? `${word.slice(0, at)}${word[at] === 'Í' ? 'I' : 'i'}${word.slice(at + 1)}` : word;
   });
 }
+
+/** Old-style figures have a zero that looks like an "o": "5.ooo", "7o %". "2o" stays: it can be "2º". */
+export function zeroes(text: string): string {
+  return text.replace(/(?<![\p{L}\d])\d[\d.,]*[oO][\doO.,]*(?!\p{L})/gu, (figure, at: number) =>
+    /[.,][\doO]{2,}$|[oO].*[oO]|[oO]\d/u.test(figure) || /^\s?%/u.test(text.slice(at + figure.length)) ? figure.replace(/[oO]/gu, '0') : figure);
+}
