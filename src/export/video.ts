@@ -91,3 +91,12 @@ async function toRate(buffer: AudioBuffer, rate: number): Promise<Float32Array[]
   const done = await offline.startRendering();
   return Array.from({ length: channels }, (_, c) => done.getChannelData(c));
 }
+
+/** The original sound, or null when the video has none the browser can read. */
+export async function soundOf(file: Blob): Promise<AudioBuffer | null> {
+  try {
+    return await new OfflineAudioContext(2, 48000, 48000).decodeAudioData(await file.arrayBuffer());
+  } catch {
+    return null;
+  }
+}

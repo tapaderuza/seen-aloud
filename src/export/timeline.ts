@@ -114,3 +114,15 @@ export function wav(samples: Float32Array, rate: number): Blob {
   for (let i = 0; i < samples.length; i++) view.setInt16(44 + i * 2, Math.max(-1, Math.min(1, samples[i])) * 32767, true);
   return new Blob([view.buffer], { type: 'audio/wav' });
 }
+
+/** When the teacher speaks: whatever is not a pause. With no pauses measured, the whole video counts as speech. */
+export function speechFrom(gaps: ReadonlyArray<{ start: number; end: number }> | undefined, duration: number): Array<{ start: number; end: number }> {
+  const out: Array<{ start: number; end: number }> = [];
+  let at = 0;
+  for (const g of [...(gaps ?? [])].sort((a, b) => a.start - b.start)) {
+    if (g.start > at) out.push({ start: at, end: g.start });
+    at = Math.max(at, g.end);
+  }
+  if (at < duration) out.push({ start: at, end: duration });
+  return out;
+}

@@ -1,0 +1,135 @@
+import type { EduTrack } from '../edu/types';
+import { parseProject } from '../export/project';
+import { parseCaptions } from '../track/vtt';
+import type { View } from './app';
+import { loadRecorded } from './demo';
+import { announce, h, replace } from './dom';
+import { lang, t } from './i18n';
+import { lecturePanel, type LecturePanel } from './lecturePanel';
+
+/** A description track from any tool, without evidence: one scene per line. */
+export function trackFromVtt(source: string, fileName: string, language: 'es' | 'en'): EduTrack {
+  const cues = parseCaptions(source);
+  if (!cues.length) throw new Error('empty');
+  return {
+    format: 'seen-aloud-edu',
+    version: 1,
+    title: fileName,
+    fileName,
+    duration: cues[cues.length - 1].end,
+    language,
+    createdAt: new Date().toISOString(),
+    speechFrom: 'unknown',
+    scenes: cues.map((c, i) => ({
+      id: `s${i + 1}`,
+      index: i,
+      start: c.start,
+      end: cues[i + 1]?.start ?? c.end,
+      keyframeTime: c.start,
+      kind: 'general',
+      kindReasons: [],
+      reading: { width: 1280, height: 720, phrases: [], shapes: [], unread: [], flatness: 0 },
+      facts: [],
+      gap: { hasTranscript: false, said: '', pointers: [], status: {} },
+      producers: [],
+    })),
+    // The track was made elsewhere and published by its author, so its lines count as approved.
+    // They always hold the video: how long the gap is cannot be known from the track.
+    cues: cues.map((c, i) => ({
+      sceneId: `s${i + 1}`,
+      start: c.start,
+      end: c.end,
+      extended: true,
+      level: 'academic',
+      levels: { essential: c.text, detailed: c.text, academic: c.text, extended: c.text },
+      text: c.text,
+      status: 'supported',
+      issues: [],
+      review: 'approved',
+    })),
+  };
+}
+
+export function studentView(): View {
+  let track: EduTrack | null = null;
+  let url: string | null = null;
+  let panel: LecturePanel | null = null;
+  const stage = h('div', {});
+  const error = h('p', { role: 'alert', className: 'error' });
+  const videoInput = h('input', { type: 'file', id: 'st-video', accept: 'video/*' });
+  const trackInput = h('input', { type: 'file', id: 'st-track', accept: '.json,.vtt,application/json,text/vtt' });
+
+  const show = (src: string, tr: EduTrack) => {
+    panel?.destroy();
+    track = tr;
+    panel = lecturePanel(src, () => track);
+    const heading = h('h2', { tabindex: '-1' }, tr.title);
+    replace(stage, heading, panel.element);
+    heading.focus();
+  };
+  const open = async () => {
+    error.textContent = '';
+    const video = videoInput.files?.[0];
+    const file = trackInput.files?.[0];
+    if (!video || !file) {
+      error.textContent = t('Faltan ficheros: elige el vídeo y el fichero de descripciones.', 'Files are missing: choose the video and the description file.');
+      (video ? trackInput : videoInput).focus();
+      return;
+    }
+    try {
+      const source = await file.text();
+      const tr = file.name.toLowerCase().endsWith('.vtt') ? trackFromVtt(source, video.name, lang) : parseProject(source);
+      if (url) URL.revokeObjectURL(url);
+      url = URL.createObjectURL(video);
+      show(url, tr);
+    } catch {
+      error.textContent = t('Ese fichero de descripciones no se puede leer. Tiene que ser un proyecto de Seen Aloud (.json) o una pista WebVTT (.vtt).', 'That description file cannot be read. It has to be a Seen Aloud project (.json) or a WebVTT track (.vtt).');
+      trackInput.focus();
+    }
+  };
+
+  const element = h(
+    'div',
+    { className: 'student' },
+    h('h1', { tabindex: '-1' }, t('Escuchar una clase', 'Listen to a lecture')),
+    h('p', {}, t('Abre el vídeo y el fichero de descripciones que te haya dado el profesor. Los ficheros no se suben a ningún sitio.', 'Open the video and the description file your teacher gave you. The files are not uploaded anywhere.')),
+    h(
+      'div',
+      { className: 'fields' },
+      h('div', { className: 'field' }, h('label', { for: 'st-video' }, t('Vídeo', 'Video')), videoInput),
+      h('div', { className: 'field' }, h('label', { for: 'st-track' }, t('Descripciones (.json o .vtt)', 'Descriptions (.json or .vtt)')), trackInput),
+    ),
+    error,
+    h(
+      'p',
+      { className: 'actions' },
+      h('button', { type: 'button', className: 'button primary', onclick: () => void open() }, t('Abrir la clase', 'Open the lecture')),
+      h(
+        'button',
+        {
+          type: 'button',
+          className: 'button',
+          onclick: async () => {
+            try {
+              const recorded = await loadRecorded(lang);
+              show(`demo/lecture-${lang}.mp4`, recorded.track);
+              announce(t('Clase de ejemplo abierta', 'Example lecture opened'));
+            } catch {
+              error.textContent = t('La clase de ejemplo no se ha podido cargar.', 'The example lecture could not be loaded.');
+            }
+          },
+        },
+        t('Probar con la clase de ejemplo', 'Try the example lecture'),
+      ),
+    ),
+    stage,
+  );
+  return {
+    title: t('Escuchar una clase', 'Listen to a lecture'),
+    element,
+    destroy: () => {
+      panel?.destroy();
+      if (url) URL.revokeObjectURL(url);
+    },
+  };
+}

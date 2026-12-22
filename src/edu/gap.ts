@@ -21,9 +21,13 @@ export function contentStems(text: string): string[] {
   return (plain(text).match(/[\p{L}\p{N}]+/gu) ?? []).filter((w) => w.length > 2 && !STOP.has(w)).map((w) => w.slice(0, 6));
 }
 
+/** Screen changes are found on samples, up to half a second late, so a line belongs to the scene that holds most of it. */
 export function saidDuring(range: TimeRange, captions: readonly CaptionCue[]): string {
   return captions
-    .filter((c) => c.end > range.start && c.start < range.end)
+    .filter((c) => {
+      const shared = Math.min(c.end, range.end) - Math.max(c.start, range.start);
+      return shared > 0 && (shared >= 2 || shared >= 0.4 * (c.end - c.start));
+    })
     .map((c) => c.text)
     .join(' ');
 }

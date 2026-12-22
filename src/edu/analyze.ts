@@ -66,7 +66,8 @@ export async function analyzeLecture(file: Blob, options: AnalyzeOptions, reader
 
     const inputs: SceneInput[] = [];
     const frames = new Map<string, string>();
-    if (options.engine) await options.engine.startVideo();
+    let engine = options.engine ?? null;
+    await engine?.startVideo();
     let previous: string | undefined;
     stage('read', 0);
     let i = -1;
@@ -79,11 +80,11 @@ export async function analyzeLecture(file: Blob, options: AnalyzeOptions, reader
       ledger.localRequests++;
       frames.set(`s${i + 1}`, canvas.toDataURL('image/jpeg', 0.8));
       let model: ModelNote | undefined;
-      if (options.engine) {
+      if (engine) {
         try {
           const small = canvas.width > 768 ? shrink(canvas, 768) : canvas;
           const data = small.toDataURL('image/jpeg', 0.85);
-          const note = await options.engine.describeFrame(
+          const note = await engine.describeFrame(
             { id: `s${i + 1}`, index: i, ...range },
             ranges.length,
             { mimeType: 'image/jpeg', data: data.slice(data.indexOf(',') + 1) },
@@ -92,8 +93,15 @@ export async function analyzeLecture(file: Blob, options: AnalyzeOptions, reader
           previous = note.visual;
           model = { visual: note.visual, onScreenText: note.onScreenText, producer: note.source === 'on_device' ? 'gemini-nano' : 'gemini-cloud' };
         } catch (error) {
-          if (error instanceof PrivacyGuardError || error instanceof CloudConsentDeclinedError) throw error;
           signal?.throwIfAborted();
+          // Gemini Nano went away, or the person said no to the cloud: nothing was sent, and the
+          // local reading goes on by itself instead of the whole analysis failing.
+          if (error instanceof PrivacyGuardError || error instanceof CloudConsentDeclinedError) {
+            engine = null;
+            ledger.notes.push(error instanceof PrivacyGuardError ? 'nano-gone' : 'cloud-declined');
+            inputs.push({ range, reading });
+            continue;
+          }
           // The local reading stands on its own; a failed model call only means less visual detail.
           ledger.notes.push(`${i + 1}: ${error instanceof Error ? error.message : String(error)}`);
         }
@@ -131,6 +139,7 @@ export async function analyzeLecture(file: Blob, options: AnalyzeOptions, reader
         speechFrom: from,
         scenes,
         cues,
+        gaps,
       },
       frames,
       build,

@@ -1,0 +1,79 @@
+{
+ "date": "2026-12-22T11:21:59.535Z",
+ "axe": "4.14.1",
+ "note": "Automated checks find only part of the barriers. They do not prove conformance.",
+ "states": [
+  {
+   "state": "home es-ES light",
+   "violations": [],
+   "passes": 37,
+   "incomplete": []
+  },
+  {
+   "state": "demo es-ES light",
+   "violations": [],
+   "passes": 54,
+   "incomplete": [
+    "video-caption"
+   ]
+  },
+  {
+   "state": "home en-GB dark",
+   "violations": [],
+   "passes": 37,
+   "incomplete": []
+  },
+  {
+   "state": "demo en-GB dark",
+   "violations": [],
+   "passes": 54,
+   "incomplete": [
+    "video-caption"
+   ]
+  },
+  {
+   "state": "teacher, empty",
+   "violations": [],
+   "passes": 39,
+   "incomplete": []
+  },
+  {
+   "state": "teacher, error",
+   "violations": [],
+   "passes": 42,
+   "incomplete": []
+  },
+  {
+   "state": "teacher, results",
+   "violations": [],
+   "passes": 54,
+   "incomplete": [
+    "video-caption"
+   ]
+  },
+  {
+   "state": "student with a lecture",
+   "violations": [],
+   "passes": 44,
+   "incomplete": [
+    "video-caption"
+   ]
+  },
+  {
+   "state": "student, settings open",
+   "violations": [],
+   "passes": 45,
+   "incomplete": [
+    "video-caption"
+   ]
+  },
+  {
+   "state": "demo with a caught mistake",
+   "violations": [],
+   "passes": 48,
+   "incomplete": [
+    "video-caption"
+   ]
+  }
+ ]
+}

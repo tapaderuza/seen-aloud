@@ -1,6 +1,6 @@
 import type { DescriptionLanguage } from '../core/types';
 import type { DeviceAvailability, GenerateResult, ModelProvider, PromptPart, Task, TaskModel } from '../ai/engine';
-import { expectedInputs, expectedOutputs, readDeviceAvailability } from '../ai/firebaseProvider';
+import { expectedInputs, expectedOutputs, readDeviceAvailability } from '../ai/availability';
 import { FIT_SCHEMA, FRAME_NOTE_SCHEMA, SCRIPT_SCHEMA } from '../ai/schemas';
 
 interface Session {

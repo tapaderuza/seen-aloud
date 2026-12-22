@@ -169,6 +169,8 @@ export interface EduTrack {
   language: DescriptionLanguage;
   createdAt: string;
   /** Whether the times of speech came from captions, the soundtrack, or could not be measured. */
+  /** Stretches without speech, so a project opened again can still place edited lines and export a video. */
+  gaps?: TimeRange[];
   speechFrom: 'captions' | 'audio' | 'silent' | 'unknown';
   scenes: EduScene[];
   cues: EduCue[];

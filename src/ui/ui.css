@@ -1,0 +1,172 @@
+/* One idea carries the page: the yellow marker is always, and only, what someone would miss without seeing the screen. */
+:root {
+  color-scheme: light dark;
+  --paper: #ffffff;
+  --ink: #14181f;
+  --soft: #4a5361;
+  --line: #747d8b;
+  --hair: #d8dce3;
+  --blue: #1746a2;
+  --blue-ink: #ffffff;
+  --mark: #ffe04a;
+  --mark-ink: #14181f;
+  --stop: #a3210f;
+  --ok: #14633a;
+  --step: 1.125rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #12151b;
+    --ink: #eef1f5;
+    --soft: #b3bcc9;
+    --line: #8993a3;
+    --hair: #363d49;
+    --blue: #9dbdff;
+    --blue-ink: #10131a;
+    --mark: #ffe04a;
+    --stop: #ffa494;
+    --ok: #86d9a8;
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 100%; scroll-padding-top: 1rem; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1.125rem/1.55 'Atkinson Hyperlegible', system-ui, sans-serif;
+  overflow-wrap: break-word;
+}
+#header, #main, #footer { max-width: 68rem; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 2rem); }
+#header { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.75rem; padding-block: 1rem; }
+#header nav { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; flex: 1; }
+#header a { color: var(--ink); text-decoration: none; padding-block: .4rem; border-bottom: 3px solid transparent; }
+#header a:hover { border-color: var(--line); }
+#header a[aria-current] { border-color: var(--blue); font-weight: 700; }
+#header .brand { font-weight: 700; font-size: 1.3rem; }
+#main { padding-block: 1.5rem 4rem; min-height: 70vh; }
+#footer { border-top: 1px solid var(--hair); padding-block: 1.25rem 2.5rem; color: var(--soft); font-size: 1rem; }
+#footer p { margin: .25rem 0; }
+
+h1 { font-size: clamp(1.9rem, 1.3rem + 2.6vw, 3rem); line-height: 1.1; letter-spacing: -.015em; margin: 1rem 0 1.25rem; max-width: 18ch; text-wrap: balance; }
+h2 { font-size: 1.5rem; line-height: 1.25; margin: 3rem 0 .75rem; text-wrap: balance; }
+h3 { font-size: 1.2rem; margin: 1.75rem 0 .5rem; }
+h4, .compare h3 { font-size: 1.05rem; margin: 0 0 .4rem; }
+p, dd, li { max-width: 42rem; }
+p { margin: .6rem 0; }
+a { color: var(--blue); text-underline-offset: .15em; }
+mark { background: var(--mark); color: var(--mark-ink); padding: .05em .25em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+h1:focus, h2:focus { outline: none; }
+[hidden] { display: none !important; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: 1rem; top: -4rem; background: var(--ink); color: var(--paper); padding: .6rem 1rem; z-index: 5; }
+.skip:focus { top: .5rem; }
+
+.button {
+  display: inline-block; font: inherit; line-height: 1.3; color: var(--ink); background: transparent; text-decoration: none;
+  border: 2px solid var(--line); border-radius: 6px; padding: .55rem 1rem; min-height: 2.75rem; cursor: pointer;
+}
+.button:hover { border-color: var(--ink); }
+.button.primary { background: var(--blue); border-color: var(--blue); color: var(--blue-ink); font-weight: 700; }
+.button.quiet { border-color: transparent; text-decoration: underline; text-underline-offset: .15em; }
+.button:disabled { opacity: .6; cursor: progress; }
+.button.toggle[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.button.toggle::before { content: '○ ' / ''; }
+.button.toggle[aria-pressed='true']::before { content: '● ' / ''; }
+.link { font: inherit; font-weight: 700; color: var(--blue); background: none; border: 0; padding: .35rem 0; text-align: start; text-decoration: underline; text-underline-offset: .15em; cursor: pointer; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-block: 1rem; max-width: none; }
+
+/* Home */
+.hero { margin: 1.75rem 0; font-size: clamp(1.25rem, 1rem + 1.4vw, 1.9rem); line-height: 1.35; }
+.hero p { display: grid; grid-template-columns: 5.5rem 1fr; gap: 1rem; margin: 0; padding-block: 1rem; border-top: 1px solid var(--hair); max-width: 56rem; }
+.hero .missing { border-bottom: 1px solid var(--hair); }
+.hero .tag { font-size: 1rem; color: var(--soft); line-height: 2; }
+.lead { font-size: 1.25rem; max-width: 44rem; }
+.how { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); gap: 1.5rem 2.5rem; margin: 0; }
+.how dt { font-weight: 700; font-size: 1.15rem; }
+.how dd { margin: .25rem 0 0; }
+
+/* Forms */
+.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); gap: 1.25rem 2rem; margin-block: 1rem; align-items: start; }
+.field > label { display: block; font-weight: 700; margin-bottom: .3rem; }
+.field input:not([type='range']), .field select, textarea { width: 100%; font: inherit; color: inherit; background: var(--paper); border: 2px solid var(--line); border-radius: 6px; padding: .5rem .6rem; min-height: 2.75rem; }
+.field input[type='range'] { width: calc(100% - 4.5rem); height: 2rem; accent-color: var(--blue); vertical-align: middle; }
+.field .value { display: inline-block; width: 4rem; text-align: end; font-variant-numeric: tabular-nums; }
+.field.wide { max-width: 46rem; }
+textarea { resize: vertical; display: block; field-sizing: content; min-height: 5.5rem !important; }
+.check { display: flex; gap: .6rem; align-items: center; min-height: 2.25rem; }
+.check input { width: 1.35rem; height: 1.35rem; flex: none; accent-color: var(--blue); margin: 0; }
+fieldset { border: 0; padding: 0; margin: 1.75rem 0 1rem; min-width: 0; }
+legend { font-weight: 700; padding: 0; font-size: 1.2rem; }
+.modes .help { margin: 0 0 .75rem 1.95rem; }
+.help, .note { color: var(--soft); font-size: 1rem; }
+.error { color: var(--stop); font-weight: 700; }
+.error:empty, [role='status']:empty { display: none; }
+progress { width: min(100%, 28rem); height: .8rem; accent-color: var(--blue); display: block; margin-block: .75rem; }
+details { margin-block: 1rem; }
+summary { cursor: pointer; padding-block: .4rem; font-weight: 700; color: var(--blue); }
+
+/* Player */
+.lecture video { display: block; width: 100%; max-height: 75vh; background: #000; }
+.line { max-width: none; min-height: 3.6rem; margin: 0; padding: .75rem 1rem; border: 1px solid var(--hair); border-top: 0; font-size: 1.2rem; }
+.line.on { background: var(--mark); color: var(--mark-ink); }
+.bar { display: flex; flex-wrap: wrap; gap: .6rem; margin-block: 1rem; }
+.scene-list { list-style: none; padding: 0; margin: 0; }
+.scene-list li { padding: .5rem 0 .75rem .9rem; border-left: 4px solid var(--hair); max-width: 46rem; }
+.scene-list li[aria-current] { border-color: var(--blue); }
+.scene-list p { margin: 0; }
+
+/* Evidence */
+.frame { margin: 1rem 0; max-width: 46rem; }
+.frame-picture { position: relative; border: 1px solid var(--hair); }
+.frame-picture img { display: block; width: 100%; height: auto; }
+.frame-picture svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.frame-picture .no-picture { padding: 2rem 1rem; margin: 0; color: var(--soft); }
+.frame-picture .no-picture + svg { display: none; }
+.frame-picture rect { fill: none; stroke-width: 5; vector-effect: non-scaling-stroke; }
+.frame-picture svg { mix-blend-mode: multiply; }
+.frame-picture .only-seen { stroke: #14181f; fill: #ffe04a; stroke-width: 1.5; }
+.frame-picture .measured { stroke: #14181f; stroke-width: 3; stroke-dasharray: 10 6; }
+.frame-picture .said { stroke: #6b7480; stroke-width: 2; stroke-dasharray: 6 5; }
+.frame-picture .unread { stroke: #a3210f; stroke-width: 3; stroke-dasharray: 3 4; }
+.compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); gap: 1.5rem 2.5rem; margin-block: 1rem; }
+blockquote { margin: 0; padding-left: 1rem; border-left: 4px solid var(--hair); }
+.seen { margin: 0; padding-left: 1.2rem; }
+.seen li { margin-block: .35rem; }
+table { border-collapse: collapse; margin-block: 1rem; width: 100%; max-width: 46rem; }
+caption { text-align: start; font-weight: 700; padding-bottom: .4rem; }
+th, td { text-align: start; vertical-align: top; padding: .45rem .8rem .45rem 0; border-bottom: 1px solid var(--hair); }
+.issues ul { margin: .5rem 0; padding-left: 1.2rem; color: var(--stop); }
+.issues .stop { color: var(--stop); font-weight: 700; }
+.issues .ok { color: var(--ok); font-weight: 700; }
+
+/* Teacher review */
+.summary { font-size: 1.2rem; font-weight: 700; }
+.scene { border-top: 1px solid var(--line); padding-block: 1rem 1.5rem; }
+.scene h3 { margin-top: .25rem; }
+.time { font-weight: 400; color: var(--soft); font-variant-numeric: tabular-nums; }
+.state { font-weight: 700; margin: 0; }
+.state[data-state='review'], .state[data-state='out'] { color: var(--stop); }
+.state[data-state='ready'] { color: var(--ok); }
+.state[data-state='silent'] { color: var(--soft); font-weight: 400; }
+.work { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr)); gap: 1rem 2rem; align-items: start; }
+.work .frame { margin: .5rem 0; }
+.exports ul { list-style: none; padding: 0; }
+.exports li { padding-block: .6rem; max-width: 46rem; }
+.exports .help { margin: .3rem 0 0; }
+
+/* Privacy */
+.verdict { font-size: 1.2rem; font-weight: 700; }
+.privacy dl { margin: 1rem 0; max-width: 46rem; }
+.privacy dl > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .1rem 2rem; padding-block: .4rem; border-bottom: 1px solid var(--hair); }
+.privacy dd { margin: 0; font-weight: 700; }
+.demo section { max-width: 60rem; }
+.answer { font-size: 1.2rem; }
+dialog { background: var(--paper); color: var(--ink); border: 2px solid var(--ink); border-radius: 8px; padding: 1.5rem; max-width: min(38rem, calc(100vw - 2rem)); }
+dialog h2 { margin-top: 0; }
+dialog::backdrop { background: rgb(0 0 0 / .6); }
+
+@media (max-width: 30rem) { .hero p { grid-template-columns: 1fr; gap: 0; } }
+@media (prefers-reduced-motion: no-preference) { .button, .line { transition: background-color .15s, border-color .15s; } }
+@media (forced-colors: active) { mark, .line.on { forced-color-adjust: none; } .scene-list li[aria-current] { border-color: Highlight; } }
