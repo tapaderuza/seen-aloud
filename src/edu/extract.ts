@@ -23,6 +23,8 @@ export interface Extraction {
 interface Point {
   label: string;
   labelBoxes: Box[];
+  /** How sure the reader is of the name. */
+  labelConf?: number;
   quantity: Quantity | null;
   valuePhrase: Phrase | null;
   shape: Shape;
@@ -34,7 +36,28 @@ interface Bars {
   points: Point[];
 }
 
-export function extract(reading: FrameReading, language: DescriptionLanguage): Extraction {
+/** A solid patch about as tall as the text and touching it, which is not the colour key of a legend: it may cover the rest of the word. */
+function covered(p: Phrase, reading: FrameReading): boolean {
+  const h = boxHeight(p.box);
+  return reading.shapes.some(({ box, fill }) => {
+    if (fill < 0.9 || boxHeight(box) > 2.2 * h || boxHeight(box) < 0.8 * h || Math.min(box.y1, p.box.y1) - Math.max(box.y0, p.box.y0) < 0.7 * h) return false;
+    const [right, left] = [box.x0 - p.box.x1, p.box.x0 - box.x1];
+    return (right > -0.5 * h && right < 0.35 * h && box.x1 > p.box.x1) || (!p.key && left > -0.5 * h && left < 0.35 * h && box.x0 < p.box.x0);
+  });
+}
+
+/** Subtitles burned into the picture: light words on their own black strip, low on a page of another colour. */
+function isSubtitle(p: Phrase, reading: FrameReading): boolean {
+  // In a console the page is black as well: a sentence centred far below the last order is not its output.
+  const above = reading.phrases.filter((q) => q !== p && q.box.y1 < p.box.y0);
+  const left = Math.min(...above.map((q) => q.box.x0));
+  if (above.some((q) => PROMPT.test(q.text)) && centerY(p.box) > at(reading, 0.88) && p.box.x0 > left + 4 * boxHeight(p.box) && Math.abs(centerX(p.box) - reading.width / 2) < 0.05 * reading.width && p.box.y0 - Math.max(...above.map((q) => q.box.y1)) > 3 * boxHeight(p.box)) return true;
+  if (!p.ground || p.ground.some((c) => c > 40) || centerY(p.box) < at(reading, 0.8)) return false;
+  return reading.shapes.some(({ box }) => contains(box, p.box, 4) && boxHeight(box) < 2.4 * boxHeight(p.box) && boxWidth(box) < boxWidth(p.box) + 4 * boxHeight(p.box));
+}
+
+export function extract(source: FrameReading, language: DescriptionLanguage): Extraction {
+  const reading = { ...source, phrases: source.phrases.filter((p) => !isSubtitle(p, source)).map((p) => (covered(p, source) ? { ...p, conf: Math.min(p.conf, 30) } : p)) };
   const found = classify(reading, language);
   // Notation is one for the whole frame: "1.5" beside "1,250" says that the comma groups thousands, and both need a person.
   for (const f of found.facts) if (f.kind !== 'code' && f.quantities.some((q) => isAmbiguous(q.raw, language))) f.doubts.push('ambiguous-number');
@@ -58,7 +81,7 @@ function classify(reading: FrameReading, language: DescriptionLanguage): Extract
   const heading = findTitle(phrases, reading);
   // The first cell of a table without a title sits where a title would. It is a column name.
   const corner = heading && findTable(phrases, reading, language)?.flat().some((p) => heading.includes(p));
-  const title = corner || heading?.some((p) => CODE.test(p.text)) ? null : heading;
+  const title = corner || heading?.some((p) => CODE.test(p.text) || PROMPT.test(p.text)) ? null : heading;
   const rest = phrases.filter((p) => !title || !title.includes(p));
   const facts: Fact[] = [];
   if (title) facts.push(textFact('title', 'title', title));
@@ -80,7 +103,7 @@ function classify(reading: FrameReading, language: DescriptionLanguage): Extract
 
   // Monospaced code has wide spaces, so its lines are rebuilt before looking at the syntax.
   const lines = wholeLines(rest);
-  const prompts = lines.filter((p) => /^\s*(?:\$|>>>?|PS [^>]*>|[A-Z]:\\[^>]*>)\s?\S/u.test(p.text));
+  const prompts = lines.filter((p) => PROMPT.test(p.text));
   if (prompts.length && centerY(prompts[0].box) <= centerY(lines[0].box) + 1) {
     codeFacts(lines, facts);
     facts[facts.findIndex((f) => f.id === 'code')].label = 'console';
@@ -298,6 +321,7 @@ function bySeries(bars: Bars, legend: readonly LegendEntry[], phrases: readonly 
     group.forEach((p, i) => {
       p.label = name.text;
       p.labelBoxes = [name.box];
+      p.labelConf = name.conf;
       p.series = names[i];
     });
   }
@@ -385,6 +409,7 @@ function measure(
     return {
       label: labels.map((p) => p.text).join(' '),
       labelBoxes: labels.map((p) => p.box),
+      ...(labels.length && { labelConf: Math.min(...labels.map((p) => p.conf)) }),
       quantity: valuePhrase ? valueOf(valuePhrase, language) : null,
       valuePhrase,
       shape,
@@ -445,7 +470,7 @@ function chartFacts(bars: Bars, facts: Fact[], language: DescriptionLanguage, wr
     const doubts: DoubtCode[] = [];
     if (!p.quantity) doubts.push('no-values');
     else {
-      if (p.valuePhrase!.conf < LOW_NUMBER || p.quantity.unit !== main) doubts.push('low-ocr');
+      if (p.valuePhrase!.conf < LOW_NUMBER || (p.labelConf ?? 100) < LOW_TEXT || p.quantity.unit !== main) doubts.push('low-ocr');
       if (wrong.has(p)) doubts.push('geometry-mismatch');
     }
     facts.push({
@@ -628,6 +653,9 @@ function tableFacts(table: Phrase[][], facts: Fact[], language: DescriptionLangu
 const CODE =
   /(^|\s)(def|return|import|from|const|let|var|function|class|public|private|static|void|int|elif|else:?|while|for|if|print|printf|SELECT|INSERT|UPDATE|WHERE)\b.*[(){}:;=*]|[;{}]\s*$|=>|==|!=|\+=|\w\(.*\)\s*[:;{]?$|^\s*(#|\/\/)\s?\w|^(SELECT|FROM|WHERE|GROUP BY|ORDER BY)\b|^\w+\s=\s\S+/u;
 
+/** What a console writes before each order. */
+const PROMPT = /^\s*(?:\$|>>>?|PS [^>]*>|[A-Z]:\\[^>]*>)\s?\S/u;
+
 function codeFacts(lines: readonly Phrase[], facts: Fact[]): void {
   facts.push({
     id: 'code',
@@ -645,7 +673,7 @@ function codeFacts(lines: readonly Phrase[], facts: Fact[]): void {
       quantities: quantitiesIn(l.text, 'en'),
       boxes: [l.box],
       // A quote that opens and never closes: the reader lost a mark.
-      doubts: l.conf < LOW_TEXT || (l.text.match(/"/gu)?.length ?? 0) % 2 === 1 || /= =|(\b\w+\b) \1\b/u.test(l.text) ? ['low-ocr'] : [],
+      doubts: l.conf < LOW_TEXT || (l.text.match(/"/gu)?.length ?? 0) % 2 === 1 || /= =|(\b\w+\b) \1\b/u.test(l.text) || (PROMPT.test(l.text) && /\d \d/u.test(l.text.replace(/"[^"]*"|'[^']*'/gu, ''))) ? ['low-ocr'] : [],
     }),
   );
 }

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { checkRelations } from '../src/edu/claims';
 import { buildCues, buildScenes, issuesFor, statusOf, type BuildOptions } from '../src/edu/build';
 import type { FrameReading, Phrase, Shape } from '../src/edu/types';
 
@@ -42,6 +43,20 @@ function* permutations<T>(items: readonly T[]): Generator<T[]> {
   if (items.length < 2) yield [...items];
   else for (let i = 0; i < items.length; i++) for (const rest of permutations([...items.slice(0, i), ...items.slice(i + 1)])) yield [items[i], ...rest];
 }
+
+describe('two names for each figure', () => {
+  const cell = (label: string, series: string, value: number) => ({ id: `${label}-${series}`, kind: 'value' as const, label, series, quantities: [{ value, unit: '%', raw: String(value) }], boxes: [], doubts: [] });
+  const facts = [cell('Lineal', 'Prueba', 43), cell('Lineal', 'Entrenamiento', 18), cell('Red', 'Prueba', 78), cell('Red', 'Entrenamiento', 91)];
+  it('reads a sentence that says the figure first', () => {
+    expect(checkRelations('18 % en Lineal para Entrenamiento y 78 % en Red para Prueba.', facts, 'es')).toEqual([]);
+    expect(checkRelations('78 % en Lineal para Entrenamiento y 18 % en Red para Prueba.', facts, 'es').map((i) => i.code)).toContain('label-mismatch');
+  });
+  it('compares across columns', () => {
+    expect(checkRelations('Lineal, Prueba es mayor que Lineal, Entrenamiento.', facts, 'es')).toEqual([]);
+    expect(checkRelations('Lineal, Entrenamiento es mayor que Lineal, Prueba.', facts, 'es').map((i) => i.code)).toContain('direction-contradiction');
+    expect(checkRelations('Red, Prueba es mayor que Red, Entrenamiento.', facts, 'es').map((i) => i.code)).toContain('direction-contradiction');
+  });
+});
 
 describe('the audit case', () => {
   it('two figures that changed places are caught', () => {

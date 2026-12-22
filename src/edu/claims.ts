@@ -216,17 +216,23 @@ function checkCells(
   for (const t of labels) own = own.slice(0, t.at) + ' '.repeat(t.end - t.at) + own.slice(t.end);
   for (const h of headings) own = own.replace(h, ' '.repeat(h.length));
 
+  /** "18 % in Linear for Training and 43 % in Linear for Test": each figure goes before its own names. */
+  const figureFirst = numbers.length > 1 && numbers.length === series.length && numbers[0].at < Math.min(series[0].at, labels[0]?.at ?? Infinity) && numbers.every((n, i) => n.at < series[i].at && (i === 0 || n.at > series[i - 1].at));
+  /** The column written right beside a name: "Algebra, Test". */
+  const beside = (l: Token) => series.find((s) => s.at >= l.end && /^\s*[,:(]?\s*$/u.test(clause.slice(l.end, s.at)));
   /** Column a number or a name is said about, when the sentence names one. */
   const column = (at: number): string | undefined => {
     const before = [...series].reverse().find((s) => s.at < at);
     const after = series.find((s) => s.at > at);
     const comma = (a: number, b: number) => /[,:]/u.test(clause.slice(Math.min(a, b), Math.max(a, b)));
+    if (figureFirst && after) return after.name;
     if (before && after) return comma(before.end, at) && !comma(at, after.at) ? after.name : before.name;
     return (before ?? after)?.name;
   };
   const valueOf = (label: string, at = 0): VisualClaim | undefined => {
     const all = cells.filter((c) => c.label === label);
-    const wanted = column(at);
+    const own = labels.find((l) => l.at === at && l.name === label);
+    const wanted = (own && !figureFirst && beside(own)?.name) || column(at);
     return all.find((c) => c.series === wanted) ?? (new Set(all.map((c) => c.series)).size === 1 ? all[0] : undefined);
   };
   /** The two claims a comparison of this sentence is about: the ones it names, or the ends of an ordered series. */
@@ -310,7 +316,7 @@ function checkCells(
     const [a, b] = mentioned;
     const more = MORE_THAN.test(own);
     const less = LESS_THAN.test(own);
-    if (more !== less && a.series === b.series && (more ? a.value <= b.value : a.value >= b.value)) add({ code: 'direction-contradiction', excerpt: clause.slice(0, 60) });
+    if (more !== less && (a.series === b.series || (a.unit === b.unit && labels.length >= 2 && labels.slice(0, 2).every(beside))) && (more ? a.value <= b.value : a.value >= b.value)) add({ code: 'direction-contradiction', excerpt: clause.slice(0, 60) });
   }
   const up = UP.test(own);
   const down = DOWN.test(own);
