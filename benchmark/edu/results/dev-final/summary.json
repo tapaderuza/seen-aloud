@@ -1,0 +1,987 @@
+{
+ "meta": {
+  "split": "dev",
+  "captions": true,
+  "date": "2026-12-22T11:24:24.553Z",
+  "commit": "0e3b156",
+  "uncommittedChanges": false,
+  "browser": "Chromium 159.0.8154.112",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "cores": 4,
+  "node": "v22.24.0",
+  "pagesInParallel": 4,
+  "requestsToOtherHosts": []
+ },
+ "systems": {
+  "A": "Original audio only (what the teacher says)",
+  "B": "Previous pipeline with the local text recogniser in place of Gemini (ablation, not the hackathon version's real output)",
+  "C": "Lecture mode, only the lines that passed every check",
+  "Creview": "Lecture mode, also counting the lines that wait for a person"
+ },
+ "totals": {
+  "A": {
+   "coverage": "1/31",
+   "coveragePercent": 3.2,
+   "numbersSpoken": 0,
+   "wrongNumbers": 0,
+   "repeatsOfTheTeacher": "0/3",
+   "overlapSeconds": 0,
+   "cutsIntoSentence": 0,
+   "addedSeconds": 0,
+   "words": 0
+  },
+  "B": {
+   "coverage": "9/31",
+   "coveragePercent": 29,
+   "numbersSpoken": 8,
+   "wrongNumbers": 0,
+   "repeatsOfTheTeacher": "0/3",
+   "overlapSeconds": 0,
+   "cutsIntoSentence": 0,
+   "addedSeconds": 16.1,
+   "words": 103
+  },
+  "C": {
+   "coverage": "30/31",
+   "coveragePercent": 96.8,
+   "numbersSpoken": 39,
+   "wrongNumbers": 0,
+   "repeatsOfTheTeacher": "0/3",
+   "overlapSeconds": 0,
+   "cutsIntoSentence": 0,
+   "addedSeconds": 61.1,
+   "words": 168
+  },
+  "Creview": {
+   "coverage": "30/31",
+   "coveragePercent": 96.8,
+   "numbersSpoken": 40,
+   "wrongNumbers": 1,
+   "repeatsOfTheTeacher": "0/3",
+   "overlapSeconds": 0,
+   "cutsIntoSentence": 0,
+   "addedSeconds": 63.8,
+   "words": 175
+  }
+ },
+ "clips": 12,
+ "scenes": {
+  "found": 15,
+  "expected": 15,
+  "clipsWithTheRightCount": 12
+ },
+ "linesForReview": "1/15",
+ "processing": {
+  "videoSeconds": 99.3,
+  "processingSeconds": 19.1,
+  "secondsPerVideoMinute": 11.6
+ },
+ "cloud": {
+  "framesSent": 0,
+  "requests": 0,
+  "otherHosts": 0,
+  "inferenceCostEuros": 0
+ },
+ "rows": [
+  {
+   "id": "d01-chart-precision",
+   "category": "chart",
+   "kinds": [
+    "chart"
+   ],
+   "scenesFound": 1,
+   "scenesExpected": 1,
+   "A": {
+    "facts": 3,
+    "covered": 0,
+    "missed": [
+     "62 %",
+     "91 %",
+     "diferencia"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 0,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": ""
+   },
+   "B": {
+    "facts": 3,
+    "covered": 2,
+    "missed": [
+     "diferencia"
+    ],
+    "numbersSpoken": 2,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 12,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 4.6,
+    "text": "Una pantalla. On screen: Precisión del modelo 91% 62 % Antes Después"
+   },
+   "C": {
+    "facts": 3,
+    "covered": 3,
+    "missed": [],
+    "numbersSpoken": 3,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 19,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 7.3,
+    "text": "Gráfico de barras. Precisión del modelo: sube del 62 % (Antes) al 91 % (Después), 29 puntos porcentuales más."
+   },
+   "Creview": {
+    "facts": 3,
+    "covered": 3,
+    "missed": [],
+    "numbersSpoken": 3,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 19,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 7.3,
+    "text": "Gráfico de barras. Precisión del modelo: sube del 62 % (Antes) al 91 % (Después), 29 puntos porcentuales más."
+   },
+   "needReview": 0,
+   "cues": 1,
+   "ms": 2169,
+   "msPrevious": 1931,
+   "seconds": 8.625,
+   "framesSent": 0,
+   "remoteRequests": 0
+  },
+  {
+   "id": "d02-chart-years",
+   "category": "chart",
+   "kinds": [
+    "chart"
+   ],
+   "scenesFound": 1,
+   "scenesExpected": 1,
+   "A": {
+    "facts": 3,
+    "covered": 1,
+    "missed": [
+     "2021: 12",
+     "2024: 24"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 0,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": ""
+   },
+   "B": {
+    "facts": 3,
+    "covered": 1,
+    "missed": [
+     "2021: 12",
+     "2024: 24"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 7,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": "Una pantalla. On screen: Matrículas por año."
+   },
+   "C": {
+    "facts": 3,
+    "covered": 3,
+    "missed": [],
+    "numbersSpoken": 13,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 24,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 9.2,
+    "text": "Gráfico de barras. Matrículas por año (miles): sube de 12 (2021) a 24 (2024), 12 más. 2021, 12; 2022, 15; 2023, 19; 2024, 24."
+   },
+   "Creview": {
+    "facts": 3,
+    "covered": 3,
+    "missed": [],
+    "numbersSpoken": 13,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 24,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 9.2,
+    "text": "Gráfico de barras. Matrículas por año (miles): sube de 12 (2021) a 24 (2024), 12 más. 2021, 12; 2022, 15; 2023, 19; 2024, 24."
+   },
+   "needReview": 0,
+   "cues": 1,
+   "ms": 2548,
+   "msPrevious": 2850,
+   "seconds": 8.25,
+   "framesSent": 0,
+   "remoteRequests": 0
+  },
+  {
+   "id": "d03-chart-partly-said",
+   "category": "chart",
+   "kinds": [
+    "chart"
+   ],
+   "scenesFound": 1,
+   "scenesExpected": 1,
+   "A": {
+    "facts": 2,
+    "covered": 0,
+    "missed": [
+     "Aula 1: 340",
+     "Aula 2: 285"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 0,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": ""
+   },
+   "B": {
+    "facts": 2,
+    "covered": 1,
+    "missed": [
+     "Aula 2: 285"
+    ],
+    "numbersSpoken": 1,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 12,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": "Una pantalla. On. Una pantalla. On screen: Consumo por aula 340 kWh."
+   },
+   "C": {
+    "facts": 2,
+    "covered": 2,
+    "missed": [],
+    "numbersSpoken": 4,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 14,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 5.4,
+    "text": "Gráfico de barras. Consumo por aula. Aula 1, 340 kWh; Aula 2, 285 kWh."
+   },
+   "Creview": {
+    "facts": 2,
+    "covered": 2,
+    "missed": [],
+    "numbersSpoken": 4,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 14,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 5.4,
+    "text": "Gráfico de barras. Consumo por aula. Aula 1, 340 kWh; Aula 2, 285 kWh."
+   },
+   "needReview": 0,
+   "cues": 1,
+   "ms": 2450,
+   "msPrevious": 4580,
+   "seconds": 13.165,
+   "framesSent": 0,
+   "remoteRequests": 0
+  },
+  {
+   "id": "d04-table-times",
+   "category": "table",
+   "kinds": [
+    "table"
+   ],
+   "scenesFound": 1,
+   "scenesExpected": 1,
+   "A": {
+    "facts": 4,
+    "covered": 0,
+    "missed": [
+     "Burbuja 840",
+     "Mezcla 35",
+     "Rápida 28",
+     "memoria"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 0,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": ""
+   },
+   "B": {
+    "facts": 4,
+    "covered": 3,
+    "missed": [
+     "Rápida 28"
+    ],
+    "numbersSpoken": 3,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 18,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 6.9,
+    "text": "Una pantalla. On screen: Tiempos de ordenación Algoritmo Tiempo Memoria Burbuja 840 ms 2 MB Mezcla 35 ms."
+   },
+   "C": {
+    "facts": 4,
+    "covered": 4,
+    "missed": [],
+    "numbersSpoken": 7,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 31,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 11.9,
+    "text": "Tiempos de ordenación. Tabla, 3 filas. Columnas: Algoritmo, Tiempo, Memoria. Burbuja: tiempo 840 ms, memoria 2 MB. Mezcla: tiempo 35 ms, memoria 9 MB. Rápida: tiempo 28 ms, memoria 4 MB."
+   },
+   "Creview": {
+    "facts": 4,
+    "covered": 4,
+    "missed": [],
+    "numbersSpoken": 7,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 31,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 11.9,
+    "text": "Tiempos de ordenación. Tabla, 3 filas. Columnas: Algoritmo, Tiempo, Memoria. Burbuja: tiempo 840 ms, memoria 2 MB. Mezcla: tiempo 35 ms, memoria 9 MB. Rápida: tiempo 28 ms, memoria 4 MB."
+   },
+   "needReview": 0,
+   "cues": 1,
+   "ms": 2940,
+   "msPrevious": 1941,
+   "seconds": 7.055,
+   "framesSent": 0,
+   "remoteRequests": 0
+  },
+  {
+   "id": "d05-slide-build",
+   "category": "slides",
+   "kinds": [
+    "slide",
+    "slide",
+    "slide"
+   ],
+   "scenesFound": 3,
+   "scenesExpected": 3,
+   "A": {
+    "facts": 2,
+    "covered": 0,
+    "missed": [
+     "diseño",
+     "pruebas"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 0,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": ""
+   },
+   "B": {
+    "facts": 2,
+    "covered": 0,
+    "missed": [
+     "diseño",
+     "pruebas"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 10,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": "Una pantalla. On. Una pantalla. On screen: Fases del proyecto."
+   },
+   "C": {
+    "facts": 2,
+    "covered": 2,
+    "missed": [],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 10,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 1.2,
+    "text": "Fases del proyecto. Diseño de la arquitectura. Pruebas con usuarios."
+   },
+   "Creview": {
+    "facts": 2,
+    "covered": 2,
+    "missed": [],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 10,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 1.2,
+    "text": "Fases del proyecto. Diseño de la arquitectura. Pruebas con usuarios."
+   },
+   "needReview": 0,
+   "cues": 3,
+   "ms": 1783,
+   "msPrevious": 4249,
+   "seconds": 13.98,
+   "framesSent": 0,
+   "remoteRequests": 0
+  },
+  {
+   "id": "d06-code-python",
+   "category": "code",
+   "kinds": [
+    "code"
+   ],
+   "scenesFound": 1,
+   "scenesExpected": 1,
+   "A": {
+    "facts": 3,
+    "covered": 0,
+    "missed": [
+     "función media",
+     "suma",
+     "divide por longitud"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 0,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": ""
+   },
+   "B": {
+    "facts": 3,
+    "covered": 0,
+    "missed": [
+     "función media",
+     "suma",
+     "divide por longitud"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 3,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": "Una pantalla. On."
+   },
+   "C": {
+    "facts": 3,
+    "covered": 3,
+    "missed": [],
+    "numbersSpoken": 1,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 15,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 5.8,
+    "text": "Código Python, 3 líneas. Define media. def media(valores): total = sum(valores). return total / len(valores)."
+   },
+   "Creview": {
+    "facts": 3,
+    "covered": 3,
+    "missed": [],
+    "numbersSpoken": 1,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 15,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 5.8,
+    "text": "Código Python, 3 líneas. Define media. def media(valores): total = sum(valores). return total / len(valores)."
+   },
+   "needReview": 0,
+   "cues": 1,
+   "ms": 1361,
+   "msPrevious": 2074,
+   "seconds": 6.7,
+   "framesSent": 0,
+   "remoteRequests": 0
+  },
+  {
+   "id": "d07-formula-simple",
+   "category": "math",
+   "kinds": [
+    "formula"
+   ],
+   "scenesFound": 1,
+   "scenesExpected": 1,
+   "A": {
+    "facts": 1,
+    "covered": 0,
+    "missed": [
+     "V = I · R"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 0,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": ""
+   },
+   "B": {
+    "facts": 1,
+    "covered": 0,
+    "missed": [
+     "V = I · R"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 5,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": "Una pantalla. On screen: Ley."
+   },
+   "C": {
+    "facts": 1,
+    "covered": 0,
+    "missed": [
+     "V = I · R"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 0,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": ""
+   },
+   "Creview": {
+    "facts": 1,
+    "covered": 0,
+    "missed": [
+     "V = I · R"
+    ],
+    "numbersSpoken": 1,
+    "wrongNumbers": [
+     "1"
+    ],
+    "repeatsTeacher": [],
+    "words": 7,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 2.7,
+    "text": "Fórmula en pantalla: V igual a 1-:R."
+   },
+   "needReview": 1,
+   "cues": 1,
+   "ms": 674,
+   "msPrevious": 1075,
+   "seconds": 6.93,
+   "framesSent": 0,
+   "remoteRequests": 0
+  },
+  {
+   "id": "d08-diagram-flow",
+   "category": "diagram",
+   "kinds": [
+    "diagram"
+   ],
+   "scenesFound": 1,
+   "scenesExpected": 1,
+   "A": {
+    "facts": 3,
+    "covered": 0,
+    "missed": [
+     "navegador",
+     "servidor",
+     "base de datos"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 0,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": ""
+   },
+   "B": {
+    "facts": 3,
+    "covered": 0,
+    "missed": [
+     "navegador",
+     "servidor",
+     "base de datos"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 8,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": "Una pantalla. On screen: Ciclo de la petición."
+   },
+   "C": {
+    "facts": 3,
+    "covered": 3,
+    "missed": [],
+    "numbersSpoken": 1,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 13,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 5,
+    "text": "Ciclo de la petición. Diagrama con 3 elementos: Navegador; Servidor; Base de datos."
+   },
+   "Creview": {
+    "facts": 3,
+    "covered": 3,
+    "missed": [],
+    "numbersSpoken": 1,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 13,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 5,
+    "text": "Ciclo de la petición. Diagrama con 3 elementos: Navegador; Servidor; Base de datos."
+   },
+   "needReview": 0,
+   "cues": 1,
+   "ms": 1140,
+   "msPrevious": 1433,
+   "seconds": 5.925,
+   "framesSent": 0,
+   "remoteRequests": 0
+  },
+  {
+   "id": "d09-few-pauses",
+   "category": "few-pauses",
+   "kinds": [
+    "chart"
+   ],
+   "scenesFound": 1,
+   "scenesExpected": 1,
+   "A": {
+    "facts": 2,
+    "covered": 0,
+    "missed": [
+     "Sí 73",
+     "No 27"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 0,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": ""
+   },
+   "B": {
+    "facts": 2,
+    "covered": 2,
+    "missed": [],
+    "numbersSpoken": 2,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 12,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 4.6,
+    "text": "Una pantalla. On screen: Resultados de la encuesta 73% 27% Si No"
+   },
+   "C": {
+    "facts": 2,
+    "covered": 2,
+    "missed": [],
+    "numbersSpoken": 3,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 17,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 6.5,
+    "text": "Gráfico de barras. Resultados de la encuesta. Si, 73 %; No, 27 %. Diferencia: 46 puntos porcentuales."
+   },
+   "Creview": {
+    "facts": 2,
+    "covered": 2,
+    "missed": [],
+    "numbersSpoken": 3,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 17,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 6.5,
+    "text": "Gráfico de barras. Resultados de la encuesta. Si, 73 %; No, 27 %. Diferencia: 46 puntos porcentuales."
+   },
+   "needReview": 0,
+   "cues": 1,
+   "ms": 643,
+   "msPrevious": 1426,
+   "seconds": 8.23,
+   "framesSent": 0,
+   "remoteRequests": 0
+  },
+  {
+   "id": "d10-personal-data",
+   "category": "personal-data",
+   "kinds": [
+    "slide"
+   ],
+   "scenesFound": 1,
+   "scenesExpected": 1,
+   "A": {
+    "facts": 2,
+    "covered": 0,
+    "missed": [
+     "glucosa 142",
+     "fecha"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 0,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": ""
+   },
+   "B": {
+    "facts": 2,
+    "covered": 0,
+    "missed": [
+     "glucosa 142",
+     "fecha"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 7,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": "Una pantalla. On screen: Ficha ficticia *."
+   },
+   "C": {
+    "facts": 2,
+    "covered": 2,
+    "missed": [],
+    "numbersSpoken": 4,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 11,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 4.2,
+    "text": "Ficha ficticia. Paciente: Ana Ejemplo Prueba. Fecha: 01/02/1980. Glucosa: 142 mg."
+   },
+   "Creview": {
+    "facts": 2,
+    "covered": 2,
+    "missed": [],
+    "numbersSpoken": 4,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 11,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 4.2,
+    "text": "Ficha ficticia. Paciente: Ana Ejemplo Prueba. Fecha: 01/02/1980. Glucosa: 142 mg."
+   },
+   "needReview": 0,
+   "cues": 1,
+   "ms": 859,
+   "msPrevious": 969,
+   "seconds": 5.4,
+   "framesSent": 0,
+   "remoteRequests": 0
+  },
+  {
+   "id": "d11-small-change",
+   "category": "small-change",
+   "kinds": [
+    "slide",
+    "slide"
+   ],
+   "scenesFound": 2,
+   "scenesExpected": 2,
+   "A": {
+    "facts": 2,
+    "covered": 0,
+    "missed": [
+     "18 errores",
+     "13 errores"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 0,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": ""
+   },
+   "B": {
+    "facts": 2,
+    "covered": 0,
+    "missed": [
+     "18 errores",
+     "13 errores"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 5,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": "Una pantalla. On screen: Contador."
+   },
+   "C": {
+    "facts": 2,
+    "covered": 2,
+    "missed": [],
+    "numbersSpoken": 2,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 7,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 1.9,
+    "text": "Contador de errores. Errores: 18. Errores: 13."
+   },
+   "Creview": {
+    "facts": 2,
+    "covered": 2,
+    "missed": [],
+    "numbersSpoken": 2,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 7,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 1.9,
+    "text": "Contador de errores. Errores: 18. Errores: 13."
+   },
+   "needReview": 0,
+   "cues": 2,
+   "ms": 1020,
+   "msPrevious": 1767,
+   "seconds": 9.105,
+   "framesSent": 0,
+   "remoteRequests": 0
+  },
+  {
+   "id": "d12-ui-english",
+   "category": "interface",
+   "kinds": [
+    "interface"
+   ],
+   "scenesFound": 1,
+   "scenesExpected": 1,
+   "A": {
+    "facts": 4,
+    "covered": 0,
+    "missed": [
+     "project name",
+     "Demo 7",
+     "Python",
+     "Save"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 0,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": ""
+   },
+   "B": {
+    "facts": 4,
+    "covered": 0,
+    "missed": [
+     "project name",
+     "Demo 7",
+     "Python",
+     "Save"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 4,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": "A screen. On screen."
+   },
+   "C": {
+    "facts": 4,
+    "covered": 4,
+    "missed": [],
+    "numbersSpoken": 1,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 7,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 2.7,
+    "text": "Project name: Demo 7. Language: Python. Save."
+   },
+   "Creview": {
+    "facts": 4,
+    "covered": 4,
+    "missed": [],
+    "numbersSpoken": 1,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 7,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 2.7,
+    "text": "Project name: Demo 7. Language: Python. Save."
+   },
+   "needReview": 0,
+   "cues": 1,
+   "ms": 1545,
+   "msPrevious": 1122,
+   "seconds": 5.955,
+   "framesSent": 0,
+   "remoteRequests": 0
+  }
+ ]
+}

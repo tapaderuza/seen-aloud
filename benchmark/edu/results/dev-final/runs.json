@@ -1,0 +1,3843 @@
+{
+ "meta": {
+  "split": "dev",
+  "captions": true,
+  "date": "2026-12-22T11:24:24.553Z",
+  "commit": "0e3b156",
+  "uncommittedChanges": false,
+  "browser": "Chromium 159.0.8154.112",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "cores": 4,
+  "node": "v22.24.0",
+  "pagesInParallel": 4,
+  "requestsToOtherHosts": []
+ },
+ "runs": [
+  {
+   "id": "d01-chart-precision",
+   "track": {
+    "format": "seen-aloud-edu",
+    "version": 1,
+    "title": "/clips/d01-chart-precision.mp4",
+    "fileName": "/clips/d01-chart-precision.mp4",
+    "duration": 8.625,
+    "language": "es",
+    "createdAt": "2026-12-22T11:24:14.346Z",
+    "speechFrom": "captions",
+    "scenes": [
+     {
+      "id": "s1",
+      "index": 0,
+      "start": 0,
+      "end": 8.625,
+      "keyframeTime": 8,
+      "kind": "chart",
+      "kindReasons": [
+       "vertical-bars",
+       "count:2"
+      ],
+      "reading": {
+       "width": 1280,
+       "height": 720,
+       "phrases": [
+        {
+         "text": "Precisión del modelo",
+         "conf": 96,
+         "box": {
+          "x0": 80,
+          "y0": 60,
+          "x1": 535,
+          "y1": 95
+         }
+        },
+        {
+         "text": "91%",
+         "conf": 93,
+         "box": {
+          "x0": 888,
+          "y0": 200,
+          "x1": 952,
+          "y1": 221
+         }
+        },
+        {
+         "text": "62 %",
+         "conf": 88,
+         "box": {
+          "x0": 373,
+          "y0": 315,
+          "x1": 444,
+          "y1": 336
+         }
+        },
+        {
+         "text": "Antes",
+         "conf": 96,
+         "box": {
+          "x0": 376,
+          "y0": 605,
+          "x1": 443,
+          "y1": 624
+         }
+        },
+        {
+         "text": "Después",
+         "conf": 96,
+         "box": {
+          "x0": 871,
+          "y0": 605,
+          "x1": 973,
+          "y1": 630
+         }
+        }
+       ],
+       "shapes": [
+        {
+         "box": {
+          "x0": 805.3333333333333,
+          "y0": 229.33333333333331,
+          "x1": 1037.3333333333333,
+          "y1": 589.3333333333333
+         },
+         "fill": 0.9997445721583652,
+         "color": [
+          232,
+          141,
+          31
+         ]
+        },
+        {
+         "box": {
+          "x0": 293.3333333333333,
+          "y0": 344,
+          "x1": 525.3333333333333,
+          "y1": 589.3333333333333
+         },
+         "fill": 0.9995002498750625,
+         "color": [
+          41,
+          108,
+          180
+         ]
+        }
+       ],
+       "flatness": 0.8307021604938272,
+       "unread": []
+      },
+      "facts": [
+       {
+        "id": "title",
+        "kind": "title",
+        "label": "Precisión del modelo",
+        "quantities": [],
+        "boxes": [
+         {
+          "x0": 80,
+          "y0": 60,
+          "x1": 535,
+          "y1": 95
+         }
+        ],
+        "doubts": []
+       },
+       {
+        "id": "value-1",
+        "kind": "value",
+        "label": "Antes",
+        "quantities": [
+         {
+          "value": 62,
+          "unit": "%",
+          "raw": "62"
+         }
+        ],
+        "boxes": [
+         {
+          "x0": 373,
+          "y0": 315,
+          "x1": 444,
+          "y1": 336
+         },
+         {
+          "x0": 376,
+          "y0": 605,
+          "x1": 443,
+          "y1": 624
+         },
+         {
+          "x0": 293.3333333333333,
+          "y0": 344,
+          "x1": 525.3333333333333,
+          "y1": 589.3333333333333
+         }
+        ],
+        "doubts": []
+       },
+       {
+        "id": "value-2",
+        "kind": "value",
+        "label": "Después",
+        "quantities": [
+         {
+          "value": 91,
+          "unit": "%",
+          "raw": "91"
+         }
+        ],
+        "boxes": [
+         {
+          "x0": 888,
+          "y0": 200,
+          "x1": 952,
+          "y1": 221
+         },
+         {
+          "x0": 871,
+          "y0": 605,
+          "x1": 973,
+          "y1": 630
+         },
+         {
+          "x0": 805.3333333333333,
+          "y0": 229.33333333333331,
+          "x1": 1037.3333333333333,
+          "y1": 589.3333333333333
+         }
+        ],
+        "doubts": []
+       },
+       {
+        "id": "change",
+        "kind": "derived",
+        "label": "",
+        "quantities": [
+         {
+          "value": 29,
+          "unit": "pp",
+          "raw": "29"
+         }
+        ],
+        "boxes": [],
+        "from": {
+         "facts": [
+          "value-1",
+          "value-2"
+         ],
+         "operation": "91 − 62 = 29"
+        },
+        "doubts": []
+       }
+      ],
+      "gap": {
+       "hasTranscript": true,
+       "said": "Como podéis observar, el resultado mejora considerablemente. Por eso elegimos el segundo método.",
+       "pointers": [
+        "como podeis observar"
+       ],
+       "status": {
+        "title": "unspoken",
+        "value-1": "unspoken",
+        "value-2": "unspoken",
+        "change": "unspoken"
+       }
+      },
+      "producers": [
+       "tesseract",
+       "pixels",
+       "rules"
+      ]
+     }
+    ],
+    "cues": [
+     {
+      "sceneId": "s1",
+      "start": 4.81,
+      "end": 8.63,
+      "extended": true,
+      "level": "academic",
+      "levels": {
+       "essential": "Precisión del modelo: sube del 62 % (Antes) al 91 % (Después), 29 puntos porcentuales más.",
+       "detailed": "Precisión del modelo: sube del 62 % (Antes) al 91 % (Después), 29 puntos porcentuales más.",
+       "academic": "Gráfico de barras. Precisión del modelo: sube del 62 % (Antes) al 91 % (Después), 29 puntos porcentuales más.",
+       "extended": "Gráfico de barras. Precisión del modelo: sube del 62 % (Antes) al 91 % (Después), 29 puntos porcentuales más."
+      },
+      "text": "Gráfico de barras. Precisión del modelo: sube del 62 % (Antes) al 91 % (Después), 29 puntos porcentuales más.",
+      "status": "supported",
+      "issues": [],
+      "review": "pending"
+     }
+    ],
+    "gaps": [
+     {
+      "start": 0,
+      "end": 0.30000000000000004
+     },
+     {
+      "start": 4.805,
+      "end": 5.605
+     },
+     {
+      "start": 8.125,
+      "end": 8.625
+     }
+    ]
+   },
+   "ledger": {
+    "framesRead": 1,
+    "framesNano": 0,
+    "framesSent": 0,
+    "localRequests": 1,
+    "remoteRequests": 0,
+    "consents": [],
+    "notes": []
+   },
+   "milliseconds": 2169,
+   "previous": {
+    "cues": [
+     {
+      "sceneId": "s1",
+      "start": 0,
+      "end": 7.2,
+      "budgetWords": 18,
+      "extended": true,
+      "text": "Una pantalla. On screen: Precisión del modelo 91% 62 % Antes Después",
+      "source": "on_device"
+     }
+    ],
+    "milliseconds": 1931
+   }
+  },
+  {
+   "id": "d02-chart-years",
+   "track": {
+    "format": "seen-aloud-edu",
+    "version": 1,
+    "title": "/clips/d02-chart-years.mp4",
+    "fileName": "/clips/d02-chart-years.mp4",
+    "duration": 8.3,
+    "language": "es",
+    "createdAt": "2026-12-22T11:24:14.741Z",
+    "speechFrom": "captions",
+    "scenes": [
+     {
+      "id": "s1",
+      "index": 0,
+      "start": 0,
+      "end": 8.3,
+      "keyframeTime": 8,
+      "kind": "chart",
+      "kindReasons": [
+       "vertical-bars",
+       "count:4"
+      ],
+      "reading": {
+       "width": 1280,
+       "height": 720,
+       "phrases": [
+        {
+         "text": "Matrículas por año (miles)",
+         "conf": 96,
+         "box": {
+          "x0": 81,
+          "y0": 56,
+          "x1": 741,
+          "y1": 101
+         }
+        },
+        {
+         "text": "24",
+         "conf": 95,
+         "box": {
+          "x0": 1032,
+          "y0": 201,
+          "x1": 1069,
+          "y1": 222
+         }
+        },
+        {
+         "text": "19",
+         "conf": 96,
+         "box": {
+          "x0": 777,
+          "y0": 276,
+          "x1": 812,
+          "y1": 297
+         }
+        },
+        {
+         "text": "15",
+         "conf": 96,
+         "box": {
+          "x0": 521,
+          "y0": 336,
+          "x1": 556,
+          "y1": 357
+         }
+        },
+        {
+         "text": "12",
+         "conf": 96,
+         "box": {
+          "x0": 265,
+          "y0": 381,
+          "x1": 300,
+          "y1": 402
+         }
+        },
+        {
+         "text": "2021",
+         "conf": 96,
+         "box": {
+          "x0": 252,
+          "y0": 605,
+          "x1": 311,
+          "y1": 623
+         }
+        },
+        {
+         "text": "2022",
+         "conf": 96,
+         "box": {
+          "x0": 508,
+          "y0": 605,
+          "x1": 567,
+          "y1": 623
+         }
+        },
+        {
+         "text": "2023",
+         "conf": 96,
+         "box": {
+          "x0": 764,
+          "y0": 605,
+          "x1": 823,
+          "y1": 623
+         }
+        },
+        {
+         "text": "2024",
+         "conf": 96,
+         "box": {
+          "x0": 1020,
+          "y0": 605,
+          "x1": 1080,
+          "y1": 623
+         }
+        }
+       ],
+       "shapes": [
+        {
+         "box": {
+          "x0": 970.6666666666666,
+          "y0": 229.33333333333331,
+          "x1": 1128,
+          "y1": 589.3333333333333
+         },
+         "fill": 1,
+         "color": [
+          149,
+          213,
+          144
+         ]
+        },
+        {
+         "box": {
+          "x0": 714.6666666666666,
+          "y0": 306.66666666666663,
+          "x1": 872,
+          "y1": 589.3333333333333
+         },
+         "fill": 1,
+         "color": [
+          255,
+          148,
+          101
+         ]
+        },
+        {
+         "box": {
+          "x0": 458.66666666666663,
+          "y0": 365.3333333333333,
+          "x1": 616,
+          "y1": 589.3333333333333
+         },
+         "fill": 1,
+         "color": [
+          82,
+          192,
+          253
+         ]
+        },
+        {
+         "box": {
+          "x0": 202.66666666666666,
+          "y0": 410.66666666666663,
+          "x1": 360,
+          "y1": 589.3333333333333
+         },
+         "fill": 0.9997470275739945,
+         "color": [
+          255,
+          202,
+          79
+         ]
+        }
+       ],
+       "flatness": 0.7941049382716049,
+       "unread": []
+      },
+      "facts": [
+       {
+        "id": "title",
+        "kind": "title",
+        "label": "Matrículas por año (miles)",
+        "quantities": [],
+        "boxes": [
+         {
+          "x0": 81,
+          "y0": 56,
+          "x1": 741,
+          "y1": 101
+         }
+        ],
+        "doubts": []
+       },
+       {
+        "id": "value-1",
+        "kind": "value",
+        "label": "2021",
+        "quantities": [
+         {
+          "value": 12,
+          "unit": "",
+          "raw": "12"
+         }
+        ],
+        "boxes": [
+         {
+          "x0": 265,
+          "y0": 381,
+          "x1": 300,
+          "y1": 402
+         },
+         {
+          "x0": 252,
+          "y0": 605,
+          "x1": 311,
+          "y1": 623
+         },
+         {
+          "x0": 202.66666666666666,
+          "y0": 410.66666666666663,
+          "x1": 360,
+          "y1": 589.3333333333333
+         }
+        ],
+        "doubts": []
+       },
+       {
+        "id": "value-2",
+        "kind": "value",
+        "label": "2022",
+        "quantities": [
+         {
+          "value": 15,
+          "unit": "",
+          "raw": "15"
+         }
+        ],
+        "boxes": [
+         {
+          "x0": 521,
+          "y0": 336,
+          "x1": 556,
+          "y1": 357
+         },
+         {
+          "x0": 508,
+          "y0": 605,
+          "x1": 567,
+          "y1": 623
+         },
+         {
+          "x0": 458.66666666666663,
+          "y0": 365.3333333333333,
+          "x1": 616,
+          "y1": 589.3333333333333
+         }
+        ],
+        "doubts": []
+       },
+       {
+        "id": "value-3",
+        "kind": "value",
+        "label": "2023",
+        "quantities": [
+         {
+          "value": 19,
+          "unit": "",
+          "raw": "19"
+         }
+        ],
+        "boxes": [
+         {
+          "x0": 777,
+          "y0": 276,
+          "x1": 812,
+          "y1": 297
+         },
+         {
+          "x0": 764,
+          "y0": 605,
+          "x1": 823,
+          "y1": 623
+         },
+         {
+          "x0": 714.6666666666666,
+          "y0": 306.66666666666663,
+          "x1": 872,
+          "y1": 589.3333333333333
+         }
+        ],
+        "doubts": []
+       },
+       {
+        "id": "value-4",
+        "kind": "value",
+        "label": "2024",
+        "quantities": [
+         {
+          "value": 24,
+          "unit": "",
+          "raw": "24"
+         }
+        ],
+        "boxes": [
+         {
+          "x0": 1032,
+          "y0": 201,
+          "x1": 1069,
+          "y1": 222
+         },
+         {
+          "x0": 1020,
+          "y0": 605,
+          "x1": 1080,
+          "y1": 623
+         },
+         {
+          "x0": 970.6666666666666,
+          "y0": 229.33333333333331,
+          "x1": 1128,
+          "y1": 589.3333333333333
+         }
+        ],
+        "doubts": []
+       },
+       {
+        "id": "change",
+        "kind": "derived",
+        "label": "",
+        "quantities": [
+         {
+          "value": 12,
+          "unit": "",
+          "raw": "12"
+         }
+        ],
+        "boxes": [],
+        "from": {
+         "facts": [
+          "value-1",
+          "value-4"
+         ],
+         "operation": "24 − 12 = 12"
+        },
+        "doubts": []
+       }
+      ],
+      "gap": {
+       "hasTranscript": true,
+       "said": "Fijaos en la evolución de las matrículas. La tendencia es clara.",
+       "pointers": [
+        "fijaos"
+       ],
+       "status": {
+        "title": "unspoken",
+        "value-1": "unspoken",
+        "value-2": "unspoken",
+        "value-3": "unspoken",
+        "value-4": "unspoken",
+        "change": "unspoken"
+       }
+      },
+      "producers": [
+       "tesseract",
+       "pixels",
+       "rules"
+      ]
+     }
+    ],
+    "cues": [
+     {
+      "sceneId": "s1",
+      "start": 3.06,
+      "end": 8.3,
+      "extended": true,
+      "level": "academic",
+      "levels": {
+       "essential": "Matrículas por año (miles): sube de 12 (2021) a 24 (2024), 12 más.",
+       "detailed": "Matrículas por año (miles): sube de 12 (2021) a 24 (2024), 12 más. 2021, 12; 2022, 15; 2023, 19; 2024, 24.",
+       "academic": "Gráfico de barras. Matrículas por año (miles): sube de 12 (2021) a 24 (2024), 12 más. 2021, 12; 2022, 15; 2023, 19; 2024, 24.",
+       "extended": "Gráfico de barras. Matrículas por año (miles): sube de 12 (2021) a 24 (2024), 12 más. 2021, 12; 2022, 15; 2023, 19; 2024, 24."
+      },
+      "text": "Gráfico de barras. Matrículas por año (miles): sube de 12 (2021) a 24 (2024), 12 más. 2021, 12; 2022, 15; 2023, 19; 2024, 24.",
+      "status": "supported",
+      "issues": [],
+      "review": "pending"
+     }
+    ],
+    "gaps": [
+     {
+      "start": 0,
+      "end": 0.30000000000000004
+     },
+     {
+      "start": 3.06,
+      "end": 3.6599999999999997
+     },
+     {
+      "start": 5.35,
+      "end": 8.3
+     }
+    ]
+   },
+   "ledger": {
+    "framesRead": 1,
+    "framesNano": 0,
+    "framesSent": 0,
+    "localRequests": 1,
+    "remoteRequests": 0,
+    "consents": [],
+    "notes": []
+   },
+   "milliseconds": 2548,
+   "previous": {
+    "cues": [
+     {
+      "sceneId": "s1",
+      "start": 5.45,
+      "end": 8.3,
+      "budgetWords": 7,
+      "extended": false,
+      "text": "Una pantalla. On screen: Matrículas por año.",
+      "source": "on_device"
+     }
+    ],
+    "milliseconds": 2850
+   }
+  },
+  {
+   "id": "d03-chart-partly-said",
+   "track": {
+    "format": "seen-aloud-edu",
+    "version": 1,
+    "title": "/clips/d03-chart-partly-said.mp4",
+    "fileName": "/clips/d03-chart-partly-said.mp4",
+    "duration": 13.2,
+    "language": "es",
+    "createdAt": "2026-12-22T11:24:14.643Z",
+    "speechFrom": "captions",
+    "scenes": [
+     {
+      "id": "s1",
+      "index": 0,
+      "start": 0,
+      "end": 13.2,
+      "keyframeTime": 12.5,
+      "kind": "chart",
+      "kindReasons": [
+       "horizontal-bars",
+       "count:3"
+      ],
+      "reading": {
+       "width": 1280,
+       "height": 720,
+       "phrases": [
+        {
+         "text": "Consumo por aula",
+         "conf": 96,
+         "box": {
+          "x0": 79,
+          "y0": 55,
+          "x1": 470,
+          "y1": 97
+         }
+        },
+        {
+         "text": "Aula 1",
+         "conf": 90,
+         "box": {
+          "x0": 286,
+          "y0": 243,
+          "x1": 352,
+          "y1": 263
+         }
+        },
+        {
+         "text": "340 kWh",
+         "conf": 96,
+         "box": {
+          "x0": 932,
+          "y0": 243,
+          "x1": 1037,
+          "y1": 263
+         }
+        },
+        {
+         "text": "Aula 2",
+         "conf": 90,
+         "box": {
+          "x0": 286,
+          "y0": 377,
+          "x1": 356,
+          "y1": 397
+         }
+        },
+        {
+         "text": "285 kWh",
+         "conf": 96,
+         "box": {
+          "x0": 845,
+          "y0": 377,
+          "x1": 952,
+          "y1": 398
+         }
+        },
+        {
+         "text": "Aula 3",
+         "conf": 94,
+         "box": {
+          "x0": 285.77777777777777,
+          "y0": 510.22222222222223,
+          "x1": 356.44444444444434,
+          "y1": 531.1111111111111
+         }
+        },
+        {
+         "text": "410 kWh",
+         "conf": 96,
+         "box": {
+          "x0": 1040,
+          "y0": 511,
+          "x1": 1147,
+          "y1": 531
+         }
+        }
+       ],
+       "shapes": [
+        {
+         "box": {
+          "x0": 384,
+          "y0": 482.66666666666663,
+          "x1": 1024,
+          "y1": 562.6666666666666
+         },
+         "fill": 1,
+         "color": [
+          77,
+          102,
+          57
+         ]
+        },
+        {
+         "box": {
+          "x0": 384,
+          "y0": 213.33333333333331,
+          "x1": 914.6666666666666,
+          "y1": 296
+         },
+         "fill": 1,
+         "color": [
+          146,
+          66,
+          46
+         ]
+        },
+        {
+         "box": {
+          "x0": 384,
+          "y0": 349.3333333333333,
+          "x1": 829.3333333333333,
+          "y1": 429.3333333333333
+         },
+         "fill": 0.9996007984031936,
+         "color": [
+          207,
+          140,
+          45
+         ]
+        }
+       ],
+       "flatness": 0.8375848765432099,
+       "unread": []
+      },
+      "facts": [
+       {
+        "id": "title",
+        "kind": "title",
+        "label": "Consumo por aula",
+        "quantities": [],
+        "boxes": [
+         {
+          "x0": 79,
+          "y0": 55,
+          "x1": 470,
+          "y1": 97
+         }
+        ],
+        "doubts": []
+       },
+       {
+        "id": "value-1",
+        "kind": "value",
+        "label": "Aula 1",
+        "quantities": [
+         {
+          "value": 340,
+          "unit": "kWh",
+          "raw": "340"
+         }
+        ],
+        "boxes": [
+         {
+          "x0": 932,
+          "y0": 243,
+          "x1": 1037,
+          "y1": 263
+         },
+         {
+          "x0": 286,
+          "y0": 243,
+          "x1": 352,
+          "y1": 263
+         },
+         {
+          "x0": 384,
+          "y0": 213.33333333333331,
+          "x1": 914.6666666666666,
+          "y1": 296
+         }
+        ],
+        "doubts": []
+       },
+       {
+        "id": "value-2",
+        "kind": "value",
+        "label": "Aula 2",
+        "quantities": [
+         {
+          "value": 285,
+          "unit": "kWh",
+          "raw": "285"
+         }
+        ],
+        "boxes": [
+         {
+          "x0": 845,
+          "y0": 377,
+          "x1": 952,
+          "y1": 398
+         },
+         {
+          "x0": 286,
+          "y0": 377,
+          "x1": 356,
+          "y1": 397
+         },
+         {
+          "x0": 384,
+          "y0": 349.3333333333333,
+          "x1": 829.3333333333333,
+          "y1": 429.3333333333333
+         }
+        ],
+        "doubts": []
+       },
+       {
+        "id": "value-3",
+        "kind": "value",
+        "label": "Aula 3",
+        "quantities": [
+         {
+          "value": 410,
+          "unit": "kWh",
+          "raw": "410"
+         }
+        ],
+        "boxes": [
+         {
+          "x0": 1040,
+          "y0": 511,
+          "x1": 1147,
+          "y1": 531
+         },
+         {
+          "x0": 285.77777777777777,
+          "y0": 510.22222222222223,
+          "x1": 356.44444444444434,
+          "y1": 531.1111111111111
+         },
+         {
+          "x0": 384,
+          "y0": 482.66666666666663,
+          "x1": 1024,
+          "y1": 562.6666666666666
+         }
+        ],
+        "doubts": []
+       },
+       {
+        "id": "change",
+        "kind": "derived",
+        "label": "",
+        "quantities": [
+         {
+          "value": 70,
+          "unit": "kWh",
+          "raw": "70"
+         }
+        ],
+        "boxes": [],
+        "from": {
+         "facts": [
+          "value-1",
+          "value-3"
+         ],
+         "operation": "410 − 340 = 70"
+        },
+        "doubts": []
+       }
+      ],
+      "gap": {
+       "hasTranscript": true,
+       "said": "El aula tres es la que más consume, con cuatrocientos diez kilovatios hora. Las otras dos consumen menos.",
+       "pointers": [],
+       "status": {
+        "title": "spoken",
+        "value-1": "unspoken",
+        "value-2": "unspoken",
+        "value-3": "spoken",
+        "change": "unspoken"
+       }
+      },
+      "producers": [
+       "tesseract",
+       "pixels",
+       "rules"
+      ]
+     }
+    ],
+    "cues": [
+     {
+      "sceneId": "s1",
+      "start": 5.62,
+      "end": 13.2,
+      "extended": true,
+      "level": "academic",
+      "levels": {
+       "essential": "Consumo por aula. Aula 1, 340 kWh; Aula 2, 285 kWh.",
+       "detailed": "Consumo por aula. Aula 1, 340 kWh; Aula 2, 285 kWh.",
+       "academic": "Gráfico de barras. Consumo por aula. Aula 1, 340 kWh; Aula 2, 285 kWh.",
+       "extended": "Gráfico de barras. Consumo por aula. Aula 1, 340 kWh; Aula 2, 285 kWh."
+      },
+      "text": "Gráfico de barras. Consumo por aula. Aula 1, 340 kWh; Aula 2, 285 kWh.",
+      "status": "supported",
+      "issues": [],
+      "review": "pending"
+     }
+    ],
+    "gaps": [
+     {
+      "start": 0,
+      "end": 0.30000000000000004
+     },
+     {
+      "start": 5.619999999999999,
+      "end": 6.92
+     },
+     {
+      "start": 9.264999999999999,
+      "end": 13.2
+     }
+    ]
+   },
+   "ledger": {
+    "framesRead": 1,
+    "framesNano": 0,
+    "framesSent": 0,
+    "localRequests": 1,
+    "remoteRequests": 0,
+    "consents": [],
+    "notes": []
+   },
+   "milliseconds": 2450,
+   "previous": {
+    "cues": [
+     {
+      "sceneId": "s1",
+      "start": 5.72,
+      "end": 6.82,
+      "budgetWords": 3,
+      "extended": false,
+      "text": "Una pantalla. On.",
+      "source": "on_device"
+     },
+     {
+      "sceneId": "s2",
+      "start": 9.36,
+      "end": 13.2,
+      "budgetWords": 9,
+      "extended": false,
+      "text": "Una pantalla. On screen: Consumo por aula 340 kWh.",
+      "source": "on_device"
+     }
+    ],
+    "milliseconds": 4580
+   }
+  },
+  {
+   "id": "d04-table-times",
+   "track": {
+    "format": "seen-aloud-edu",
+    "version": 1,
+    "title": "/clips/d04-table-times.mp4",
+    "fileName": "/clips/d04-table-times.mp4",
+    "duration": 7.1,
+    "language": "es",
+    "createdAt": "2026-12-22T11:24:15.136Z",
+    "speechFrom": "captions",
+    "scenes": [
+     {
+      "id": "s1",
+      "index": 0,
+      "start": 0,
+      "end": 7.1,
+      "keyframeTime": 6.5,
+      "kind": "table",
+      "kindReasons": [
+       "aligned-columns",
+       "count:4"
+      ],
+      "reading": {
+       "width": 1280,
+       "height": 720,
+       "phrases": [
+        {
+         "text": "Tiempos de ordenación",
+         "conf": 95,
+         "box": {
+          "x0": 77,
+          "y0": 56,
+          "x1": 665,
+          "y1": 101
+         }
+        },
+        {
+         "text": "Algoritmo",
+         "conf": 96,
+         "box": {
+          "x0": 109.33333333333333,
+          "y0": 212.33333333333331,
+          "x1": 257.3333333333333,
+          "y1": 239.33333333333331
+         }
+        },
+        {
+         "text": "Tiempo",
+         "conf": 94,
+         "box": {
+          "x0": 416.3333333333333,
+          "y0": 212.33333333333331,
+          "x1": 527.3333333333334,
+          "y1": 239.33333333333331
+         }
+        },
+        {
+         "text": "Memoria",
+         "conf": 96,
+         "box": {
+          "x0": 815.3333333333334,
+          "y0": 212.33333333333331,
+          "x1": 944.3333333333334,
+          "y1": 233.33333333333331
+         }
+        },
+        {
+         "text": "Burbuja",
+         "conf": 96,
+         "box": {
+          "x0": 112,
+          "y0": 284,
+          "x1": 211,
+          "y1": 311
+         }
+        },
+        {
+         "text": "840 ms",
+         "conf": 96,
+         "box": {
+          "x0": 419,
+          "y0": 285,
+          "x1": 516,
+          "y1": 305
+         }
+        },
+        {
+         "text": "2 MB",
+         "conf": 94,
+         "box": {
+          "x0": 815,
+          "y0": 285,
+          "x1": 879,
+          "y1": 305
+         }
+        },
+        {
+         "text": "Mezcla",
+         "conf": 96,
+         "box": {
+          "x0": 112,
+          "y0": 356,
+          "x1": 199,
+          "y1": 377
+         }
+        },
+        {
+         "text": "35 ms",
+         "conf": 93,
+         "box": {
+          "x0": 419,
+          "y0": 357,
+          "x1": 499,
+          "y1": 377
+         }
+        },
+        {
+         "text": "9 MB",
+         "conf": 93,
+         "box": {
+          "x0": 815,
+          "y0": 357,
+          "x1": 879,
+          "y1": 377
+         }
+        },
+        {
+         "text": "Rápida",
+         "conf": 96,
+         "box": {
+          "x0": 112,
+          "y0": 427,
+          "x1": 199,
+          "y1": 455
+         }
+        },
+        {
+         "text": "28 ms",
+         "conf": 96,
+         "box": {
+          "x0": 419,
+          "y0": 429,
+          "x1": 499,
+          "y1": 449
+         }
+        },
+        {
+         "text": "4 MB",
+         "conf": 93,
+         "box": {
+          "x0": 814,
+          "y0": 429,
+          "x1": 879,
+          "y1": 449
+         }
+        }
+       ],
+       "shapes": [
+        {
+         "box": {
+          "x0": 90.66666666666666,
+          "y0": 186.66666666666666,
+          "x1": 1189.3333333333333,
+          "y1": 258.66666666666663
+         },
+         "fill": 0.9239482200647249,
+         "color": [
+          41,
+          108,
+          182
+         ]
+        }
+       ],
+       "flatness": 0.8928626543209877,
+       "unread": []
+      },
+      "facts": [
+       {
+        "id": "title",
+        "kind": "title",
+        "label": "Tiempos de ordenación",
+        "quantities": [],
+        "boxes": [
+         {
+          "x0": 77,
+          "y0": 56,
+          "x1": 665,
+          "y1": 101
+         }
+        ],
+        "doubts": []
+       },
+       {
+        "id": "table",
+        "kind": "structure",
+        "label": "Algoritmo | Tiempo | Memoria",
+        "quantities": [
+         {
+          "value": 3,
+          "unit": "",
+          "raw": "3"
+         },
+         {
+          "value": 3,
+          "unit": "",
+          "raw": "3"
+         }
+        ],
+        "boxes": [
+         {
+          "x0": 109.33333333333333,
+          "y0": 212.33333333333331,
+          "x1": 944.3333333333334,
+          "y1": 455
+         }
+        ],
+        "doubts": []
+       },
+       {
+        "id": "row-1",
+        "kind": "row",
+        "label": "Burbuja | 840 ms | 2 MB",
+        "quantities": [
+         {
+          "value": 840,
+          "unit": "ms",
+          "raw": "840"
+         },
+         {
+          "value": 2,
+          "unit": "MB",
+          "raw": "2"
+         }
+        ],
+        "boxes": [
+         {
+          "x0": 112,
+          "y0": 284,
+          "x1": 211,
+          "y1": 311
+         },
+         {
+          "x0": 419,
+          "y0": 285,
+          "x1": 516,
+          "y1": 305
+         },
+         {
+          "x0": 815,
+          "y0": 285,
+          "x1": 879,
+          "y1": 305
+         }
+        ],
+        "doubts": []
+       },
+       {
+        "id": "row-2",
+        "kind": "row",
+        "label": "Mezcla | 35 ms | 9 MB",
+        "quantities": [
+         {
+          "value": 35,
+          "unit": "ms",
+          "raw": "35"
+         },
+         {
+          "value": 9,
+          "unit": "MB",
+          "raw": "9"
+         }
+        ],
+        "boxes": [
+         {
+          "x0": 112,
+          "y0": 356,
+          "x1": 199,
+          "y1": 377
+         },
+         {
+          "x0": 419,
+          "y0": 357,
+          "x1": 499,
+          "y1": 377
+         },
+         {
+          "x0": 815,
+          "y0": 357,
+          "x1": 879,
+          "y1": 377
+         }
+        ],
+        "doubts": []
+       },
+       {
+        "id": "row-3",
+        "kind": "row",
+        "label": "Rápida | 28 ms | 4 MB",
+        "quantities": [
+         {
+          "value": 28,
+          "unit": "ms",
+          "raw": "28"
+         },
+         {
+          "value": 4,
+          "unit": "MB",
+          "raw": "4"
+         }
+        ],
+        "boxes": [
+         {
+          "x0": 112,
+          "y0": 427,
+          "x1": 199,
+          "y1": 455
+         },
+         {
+          "x0": 419,
+          "y0": 429,
+          "x1": 499,
+          "y1": 449
+         },
+         {
+          "x0": 814,
+          "y0": 429,
+          "x1": 879,
+          "y1": 449
+         }
+        ],
+        "doubts": []
+       }
+      ],
+      "gap": {
+       "hasTranscript": true,
+       "said": "En esta tabla tenéis la comparación. La diferencia entre ellos es enorme.",
+       "pointers": [
+        "en esta tabla"
+       ],
+       "status": {
+        "title": "unspoken",
+        "table": "unspoken",
+        "row-1": "unspoken",
+        "row-2": "unspoken",
+        "row-3": "unspoken"
+       }
+      },
+      "producers": [
+       "tesseract",
+       "pixels",
+       "rules"
+      ]
+     }
+    ],
+    "cues": [
+     {
+      "sceneId": "s1",
+      "start": 2.93,
+      "end": 7.1,
+      "extended": true,
+      "level": "academic",
+      "levels": {
+       "essential": "Tiempos de ordenación. Burbuja: tiempo 840 ms, memoria 2 MB. Mezcla: tiempo 35 ms, memoria 9 MB. Rápida: tiempo 28 ms, memoria 4 MB.",
+       "detailed": "Tiempos de ordenación. Burbuja: tiempo 840 ms, memoria 2 MB. Mezcla: tiempo 35 ms, memoria 9 MB. Rápida: tiempo 28 ms, memoria 4 MB.",
+       "academic": "Tiempos de ordenación. Tabla, 3 filas. Columnas: Algoritmo, Tiempo, Memoria. Burbuja: tiempo 840 ms, memoria 2 MB. Mezcla: tiempo 35 ms, memoria 9 MB. Rápida: tiempo 28 ms, memoria 4 MB.",
+       "extended": "Tiempos de ordenación. Tabla, 3 filas. Columnas: Algoritmo, Tiempo, Memoria. Burbuja: tiempo 840 ms, memoria 2 MB. Mezcla: tiempo 35 ms, memoria 9 MB. Rápida: tiempo 28 ms, memoria 4 MB."
+      },
+      "text": "Tiempos de ordenación. Tabla, 3 filas. Columnas: Algoritmo, Tiempo, Memoria. Burbuja: tiempo 840 ms, memoria 2 MB. Mezcla: tiempo 35 ms, memoria 9 MB. Rápida: tiempo 28 ms, memoria 4 MB.",
+      "status": "supported",
+      "issues": [],
+      "review": "pending"
+     }
+    ],
+    "gaps": [
+     {
+      "start": 0,
+      "end": 0.30000000000000004
+     },
+     {
+      "start": 2.93,
+      "end": 3.73
+     },
+     {
+      "start": 6.154999999999999,
+      "end": 7.1
+     }
+    ]
+   },
+   "ledger": {
+    "framesRead": 1,
+    "framesNano": 0,
+    "framesSent": 0,
+    "localRequests": 1,
+    "remoteRequests": 0,
+    "consents": [],
+    "notes": []
+   },
+   "milliseconds": 2940,
+   "previous": {
+    "cues": [
+     {
+      "sceneId": "s1",
+      "start": 0,
+      "end": 7.1,
+      "budgetWords": 18,
+      "extended": true,
+      "text": "Una pantalla. On screen: Tiempos de ordenación Algoritmo Tiempo Memoria Burbuja 840 ms 2 MB Mezcla 35 ms.",
+      "source": "on_device"
+     }
+    ],
+    "milliseconds": 1941
+   }
+  },
+  {
+   "id": "d05-slide-build",
+   "track": {
+    "format": "seen-aloud-edu",
+    "version": 1,
+    "title": "/clips/d05-slide-build.mp4",
+    "fileName": "/clips/d05-slide-build.mp4",
+    "duration": 14,
+    "language": "es",
+    "createdAt": "2026-12-22T11:24:18.097Z",
+    "speechFrom": "captions",
+    "scenes": [
+     {
+      "id": "s1",
+      "index": 0,
+      "start": 0,
+      "end": 4.5,
+      "keyframeTime": 4,
+      "kind": "slide",
+      "kindReasons": [
+       "flat-background",
+       "count:7"
+      ],
+      "reading": {
+       "width": 1280,
+       "height": 720,
+       "phrases": [
+        {
+         "text": "Fases del proyecto",
+         "conf": 96,
+         "box": {
+          "x0": 81,
+          "y0": 55,
+          "x1": 484,
+          "y1": 97
+         }
+        },
+        {
+         "text": "* Análisis de requisitos",
+         "conf": 93,
+         "box": {
+          "x0": 84,
+          "y0": 181,
+          "x1": 411,
+          "y1": 211
+         }
+        }
+       ],
+       "shapes": [],
+       "flatness": 0.9872993827160493,
+       "unread": []
+      },
+      "facts": [
+       {
+        "id": "text-1",
+        "kind": "text",
+        "label": "Fases del proyecto",
+        "quantities": [],
+        "boxes": [
+         {
+          "x0": 81,
+          "y0": 55,
+          "x1": 484,
+          "y1": 97
+         }
+        ],
+        "doubts": []
+       },
+       {
+        "id": "text-2",
+        "kind": "text",
+        "label": "Análisis de requisitos",
+        "quantities": [],
+        "boxes": [
+         {
+          "x0": 84,
+          "y0": 181,
+          "x1": 411,
+          "y1": 211
+         }
+        ],
+        "doubts": []
+       }
+      ],
+      "gap": {
+       "hasTranscript": true,
+       "said": "Empezamos por el análisis de requisitos.",
+       "pointers": [],
+       "status": {
+        "text-1": "unspoken",
+        "text-2": "spoken"
+       }
+      },
+      "producers": [
+       "tesseract",
+       "pixels",
+       "rules"
+      ]
+     },
+     {
+      "id": "s2",
+      "index": 1,
+      "start": 4.5,
+      "end": 9.5,
+      "keyframeTime": 9,
+      "kind": "slide",
+      "kindReasons": [
+       "flat-background",
+       "count:11"
+      ],
+      "reading": {
+       "width": 1280,
+       "height": 720,
+       "phrases": [
+        {
+         "text": "Fases del proyecto",
+         "conf": 96,
+         "box": {
+          "x0": 81,
+          "y0": 55,
+          "x1": 484,
+          "y1": 97
+         }
+        },
+        {
+         "text": "* Análisis de requisitos",
+         "conf": 93,
+         "box": {
+          "x0": 84,
+          "y0": 181,
+          "x1": 411,
+          "y1": 211
+         }
+        },
+        {
+         "text": "*",
+         "conf": 90,
+         "box": {
+          "x0": 84,
+          "y0": 279,
+          "x1": 96,
+          "y1": 291
+         }
+        },
+        {
+         "text": "Diseño de la arquitectura",
+         "conf": 96,
+         "box": {
+          "x0": 124,
+          "y0": 271,
+          "x1": 464,
+          "y1": 300
+         }
+        }
+       ],
+       "shapes": [],
+       "flatness": 0.9819753086419754,
+       "unread": []
+      },
+      "facts": [
+       {
+        "id": "title",
+        "kind": "title",
+        "label": "Fases del proyecto",
+        "quantities": [],
+        "boxes": [
+         {
+          "x0": 81,
+          "y0": 55,
+          "x1": 484,
+          "y1": 97
+         }
+        ],
+        "doubts": []
+       },
+       {
+        "id": "text-1",
+        "kind": "text",
+        "label": "Análisis de requisitos",
+        "quantities": [],
+        "boxes": [
+         {
+          "x0": 84,
+          "y0": 181,
+          "x1": 411,
+          "y1": 211
+         }
+        ],
+        "doubts": []
+       },
+       {
+        "id": "text-2",
+        "kind": "text",
+        "label": "Diseño de la arquitectura",
+        "quantities": [],
+        "boxes": [
+         {
+          "x0": 124,
+          "y0": 271,
+          "x1": 464,
+          "y1": 300
+         }
+        ],
+        "doubts": []
+       }
+      ],
+      "gap": {
+       "hasTranscript": true,
+       "said": "Y después viene esta otra fase.",
+       "pointers": [],
+       "status": {
+        "title": "unspoken",
+        "text-1": "unspoken",
+        "text-2": "unspoken"
+       }
+      },
+      "producers": [
+       "tesseract",
+       "pixels",
+       "rules"
+      ]
+     },
+     {
+      "id": "s3",
+      "index": 2,
+      "start": 9.5,
+      "end": 14,
+      "keyframeTime": 13.5,
+      "kind": "slide",
+      "kindReasons": [
+       "flat-background",
+       "count:14"
+      ],
+      "reading": {
+       "width": 1280,
+       "height": 720,
+       "phrases": [
+        {
+         "text": "Fases del proyecto",
+         "conf": 96,
+         "box": {
+          "x0": 81,
+          "y0": 55,
+          "x1": 484,
+          "y1": 97
+         }
+        },
+        {
+         "text": "* Análisis de requisitos",
+         "conf": 93,
+         "box": {
+          "x0": 84,
+          "y0": 181,
+          "x1": 411,
+          "y1": 211
+         }
+        },
+        {
+         "text": "*",
+         "conf": 90,
+         "box": {
+          "x0": 84,
+          "y0": 279,
+          "x1": 96,
+          "y1": 291
+         }
+        },
+        {
+         "text": "Diseño de la arquitectura",
+         "conf": 96,
+         "box": {
+          "x0": 124,
+          "y0": 271,
+          "x1": 464,
+          "y1": 300
+         }
+        },
+        {
+         "text": "*",
+         "conf": 93,
+         "box": {
+          "x0": 84,
+          "y0": 368,
+          "x1": 96,
+          "y1": 380
+         }
+        },
+        {
+         "text": "Pruebas con usuarios",
+         "conf": 94,
+         "box": {
+          "x0": 124,
+          "y0": 361,
+          "x1": 419,
+          "y1": 385
+         }
+        }
+       ],
+       "shapes": [],
+       "flatness": 0.9775771604938271,
+       "unread": []
+      },
+      "facts": [
+       {
+        "id": "title",
+        "kind": "title",
+        "label": "Fases del proyecto",
+        "quantities": [],
+        "boxes": [
+         {
+          "x0": 81,
+          "y0": 55,
+          "x1": 484,
+          "y1": 97
+         }
+        ],
+        "doubts": []
+       },
+       {
+        "id": "text-1",
+        "kind": "text",
+        "label": "Análisis de requisitos",
+        "quantities": [],
+        "boxes": [
+         {
+          "x0": 84,
+          "y0": 181,
+          "x1": 411,
+          "y1": 211
+         }
+        ],
+        "doubts": []
+       },
+       {
+        "id": "text-2",
+        "kind": "text",
+        "label": "Diseño de la arquitectura",
+        "quantities": [],
+        "boxes": [
+         {
+          "x0": 124,
+          "y0": 271,
+          "x1": 464,
+          "y1": 300
+         }
+        ],
+        "doubts": []
+       },
+       {
+        "id": "text-3",
+        "kind": "text",
+        "label": "Pruebas con usuarios",
+        "quantities": [],
+        "boxes": [
+         {
+          "x0": 124,
+          "y0": 361,
+          "x1": 419,
+          "y1": 385
+         }
+        ],
+        "doubts": []
+       }
+      ],
+      "gap": {
+       "hasTranscript": true,
+       "said": "Y terminamos con la última.",
+       "pointers": [],
+       "status": {
+        "title": "unspoken",
+        "text-1": "unspoken",
+        "text-2": "unspoken",
+        "text-3": "unspoken"
+       }
+      },
+      "producers": [
+       "tesseract",
+       "pixels",
+       "rules"
+      ]
+     }
+    ],
+    "cues": [
+     {
+      "sceneId": "s1",
+      "start": 3.2,
+      "end": 4.35,
+      "extended": true,
+      "level": "academic",
+      "levels": {
+       "essential": "Fases del proyecto.",
+       "detailed": "Fases del proyecto.",
+       "academic": "Fases del proyecto.",
+       "extended": "Fases del proyecto."
+      },
+      "text": "Fases del proyecto.",
+      "status": "supported",
+      "issues": [],
+      "review": "pending"
+     },
+     {
+      "sceneId": "s2",
+      "start": 6.36,
+      "end": 7.89,
+      "extended": false,
+      "level": "academic",
+      "levels": {
+       "essential": "Diseño de la arquitectura.",
+       "detailed": "Diseño de la arquitectura.",
+       "academic": "Diseño de la arquitectura.",
+       "extended": "Diseño de la arquitectura."
+      },
+      "text": "Diseño de la arquitectura.",
+      "status": "supported",
+      "issues": [],
+      "review": "pending"
+     },
+     {
+      "sceneId": "s3",
+      "start": 11.08,
+      "end": 12.23,
+      "extended": false,
+      "level": "academic",
+      "levels": {
+       "essential": "Pruebas con usuarios.",
+       "detailed": "Pruebas con usuarios.",
+       "academic": "Pruebas con usuarios.",
+       "extended": "Pruebas con usuarios."
+      },
+      "text": "Pruebas con usuarios.",
+      "status": "supported",
+      "issues": [],
+      "review": "pending"
+     }
+    ],
+    "gaps": [
+     {
+      "start": 0,
+      "end": 0.30000000000000004
+     },
+     {
+      "start": 3.2,
+      "end": 3.9999999999999996
+     },
+     {
+      "start": 6.3549999999999995,
+      "end": 9.155000000000001
+     },
+     {
+      "start": 11.08,
+      "end": 14
+     }
+    ]
+   },
+   "ledger": {
+    "framesRead": 3,
+    "framesNano": 0,
+    "framesSent": 0,
+    "localRequests": 3,
+    "remoteRequests": 0,
+    "consents": [],
+    "notes": []
+   },
+   "milliseconds": 1783,
+   "previous": {
+    "cues": [
+     {
+      "sceneId": "s1",
+      "start": 6.46,
+      "end": 7.5,
+      "budgetWords": 3,
+      "extended": false,
+      "text": "Una pantalla. On.",
+      "source": "on_device"
+     },
+     {
+      "sceneId": "s2",
+      "start": 11.18,
+      "end": 14,
+      "budgetWords": 7,
+      "extended": false,
+      "text": "Una pantalla. On screen: Fases del proyecto.",
+      "source": "on_device"
+     }
+    ],
+    "milliseconds": 4249
+   }
+  },
+  {
+   "id": "d06-code-python",
+   "track": {
+    "format": "seen-aloud-edu",
+    "version": 1,
+    "title": "/clips/d06-code-python.mp4",
+    "fileName": "/clips/d06-code-python.mp4",
+    "duration": 6.7,
+    "language": "es",
+    "createdAt": "2026-12-22T11:24:18.476Z",
+    "speechFrom": "captions",
+    "scenes": [
+     {
+      "id": "s1",
+      "index": 0,
+      "start": 0,
+      "end": 6.7,
+      "keyframeTime": 6,
+      "kind": "code",
+      "kindReasons": [
+       "code-syntax",
+       "count:3"
+      ],
+      "reading": {
+       "width": 1280,
+       "height": 720,
+       "phrases": [
+        {
+         "text": "def media(valores):",
+         "conf": 91,
+         "box": {
+          "x0": 104,
+          "y0": 178,
+          "x1": 416,
+          "y1": 203
+         }
+        },
+        {
+         "text": "total = sum(valores)",
+         "conf": 91,
+         "box": {
+          "x0": 172,
+          "y0": 234,
+          "x1": 501,
+          "y1": 259
+         }
+        },
+        {
+         "text": "return total / len(valores)",
+         "conf": 91,
+         "box": {
+          "x0": 175,
+          "y0": 290,
+          "x1": 619,
+          "y1": 315
+         }
+        }
+       ],
+       "shapes": [],
+       "flatness": 0.990871913580247,
+       "unread": []
+      },
+      "facts": [
+       {
+        "id": "code",
+        "kind": "structure",
+        "label": "Python",
+        "quantities": [
+         {
+          "value": 3,
+          "unit": "",
+          "raw": "3"
+         }
+        ],
+        "boxes": [
+         {
+          "x0": 104,
+          "y0": 178,
+          "x1": 619,
+          "y1": 315
+         }
+        ],
+        "doubts": []
+       },
+       {
+        "id": "line-1",
+        "kind": "code",
+        "label": "def media(valores):",
+        "quantities": [],
+        "boxes": [
+         {
+          "x0": 104,
+          "y0": 178,
+          "x1": 416,
+          "y1": 203
+         }
+        ],
+        "doubts": []
+       },
+       {
+        "id": "line-2",
+        "kind": "code",
+        "label": "total = sum(valores)",
+        "quantities": [],
+        "boxes": [
+         {
+          "x0": 172,
+          "y0": 234,
+          "x1": 501,
+          "y1": 259
+         }
+        ],
+        "doubts": []
+       },
+       {
+        "id": "line-3",
+        "kind": "code",
+        "label": "return total / len(valores)",
+        "quantities": [],
+        "boxes": [
+         {
+          "x0": 175,
+          "y0": 290,
+          "x1": 619,
+          "y1": 315
+         }
+        ],
+        "doubts": []
+       }
+      ],
+      "gap": {
+       "hasTranscript": true,
+       "said": "Esta función es muy sencilla. La usaremos en la práctica.",
+       "pointers": [],
+       "status": {
+        "code": "unspoken",
+        "line-1": "unspoken",
+        "line-2": "unspoken",
+        "line-3": "unspoken"
+       }
+      },
+      "producers": [
+       "tesseract",
+       "pixels",
+       "rules"
+      ]
+     }
+    ],
+    "cues": [
+     {
+      "sceneId": "s1",
+      "start": 2.55,
+      "end": 6.7,
+      "extended": true,
+      "level": "academic",
+      "levels": {
+       "essential": "Código Python, 3 líneas. Define media.",
+       "detailed": "Código Python: def media(valores): total = sum(valores). return total / len(valores).",
+       "academic": "Código Python, 3 líneas. Define media. def media(valores): total = sum(valores). return total / len(valores).",
+       "extended": "Código Python, 3 líneas. Define media. def media(valores): total = sum(valores). return total / len(valores)."
+      },
+      "text": "Código Python, 3 líneas. Define media. def media(valores): total = sum(valores). return total / len(valores).",
+      "status": "supported",
+      "issues": [],
+      "review": "pending"
+     }
+    ],
+    "gaps": [
+     {
+      "start": 0,
+      "end": 0.30000000000000004
+     },
+     {
+      "start": 2.5500000000000003,
+      "end": 3.35
+     },
+     {
+      "start": 5.3,
+      "end": 6.7
+     }
+    ]
+   },
+   "ledger": {
+    "framesRead": 1,
+    "framesNano": 0,
+    "framesSent": 0,
+    "localRequests": 1,
+    "remoteRequests": 0,
+    "consents": [],
+    "notes": []
+   },
+   "milliseconds": 1361,
+   "previous": {
+    "cues": [
+     {
+      "sceneId": "s1",
+      "start": 5.4,
+      "end": 6.7,
+      "budgetWords": 3,
+      "extended": false,
+      "text": "Una pantalla. On.",
+      "source": "on_device"
+     }
+    ],
+    "milliseconds": 2074
+   }
+  },
+  {
+   "id": "d07-formula-simple",
+   "track": {
+    "format": "seen-aloud-edu",
+    "version": 1,
+    "title": "/clips/d07-formula-simple.mp4",
+    "fileName": "/clips/d07-formula-simple.mp4",
+    "duration": 6.93,
+    "language": "es",
+    "createdAt": "2026-12-22T11:24:18.305Z",
+    "speechFrom": "captions",
+    "scenes": [
+     {
+      "id": "s1",
+      "index": 0,
+      "start": 0,
+      "end": 6.93,
+      "keyframeTime": 6.5,
+      "kind": "formula",
+      "kindReasons": [
+       "equation"
+      ],
+      "reading": {
+       "width": 1280,
+       "height": 720,
+       "phrases": [
+        {
+         "text": "Ley de Ohm",
+         "conf": 96,
+         "box": {
+          "x0": 81,
+          "y0": 59,
+          "x1": 376,
+          "y1": 103
+         }
+        },
+        {
+         "text": "V=1-:R",
+         "conf": 51,
+         "box": {
+          "x0": 507,
+          "y0": 279,
+          "x1": 773,
+          "y1": 324
+         }
+        }
+       ],
+       "shapes": [],
+       "flatness": 0.9908024691358025,
+       "unread": []
+      },
+      "facts": [
+       {
+        "id": "formula-1",
+        "kind": "formula",
+        "label": "V=1-:R",
+        "quantities": [
+         {
+          "value": 1,
+          "unit": "",
+          "raw": "1"
+         }
+        ],
+        "boxes": [
+         {
+          "x0": 507,
+          "y0": 279,
+          "x1": 773,
+          "y1": 324
+         }
+        ],
+        "doubts": [
+         "formula"
+        ]
+       },
+       {
+        "id": "text-1",
+        "kind": "text",
+        "label": "Ley de Ohm",
+        "quantities": [],
+        "boxes": [
+         {
+          "x0": 81,
+          "y0": 59,
+          "x1": 376,
+          "y1": 103
+         }
+        ],
+        "doubts": []
+       }
+      ],
+      "gap": {
+       "hasTranscript": true,
+       "said": "Esta es la ley de Ohm. Hay que saberla de memoria.",
+       "pointers": [],
+       "status": {
+        "formula-1": "unspoken",
+        "text-1": "spoken"
+       }
+      },
+      "producers": [
+       "tesseract",
+       "pixels",
+       "rules"
+      ]
+     }
+    ],
+    "cues": [
+     {
+      "sceneId": "s1",
+      "start": 1.86,
+      "end": 4.86,
+      "extended": true,
+      "level": "academic",
+      "levels": {
+       "essential": "Fórmula en pantalla: V igual a 1-:R.",
+       "detailed": "Fórmula en pantalla: V igual a 1-:R.",
+       "academic": "Fórmula en pantalla: V igual a 1-:R.",
+       "extended": "Fórmula en pantalla: V igual a 1-:R."
+      },
+      "text": "Fórmula en pantalla: V igual a 1-:R.",
+      "status": "review",
+      "issues": [
+       {
+        "code": "formula",
+        "excerpt": "V=1-:R"
+       }
+      ],
+      "review": "pending"
+     }
+    ],
+    "gaps": [
+     {
+      "start": 0,
+      "end": 0.30000000000000004
+     },
+     {
+      "start": 1.855,
+      "end": 2.655
+     },
+     {
+      "start": 4.529999999999999,
+      "end": 6.93
+     }
+    ]
+   },
+   "ledger": {
+    "framesRead": 1,
+    "framesNano": 0,
+    "framesSent": 0,
+    "localRequests": 1,
+    "remoteRequests": 0,
+    "consents": [],
+    "notes": []
+   },
+   "milliseconds": 674,
+   "previous": {
+    "cues": [
+     {
+      "sceneId": "s1",
+      "start": 4.63,
+      "end": 6.93,
+      "budgetWords": 5,
+      "extended": false,
+      "text": "Una pantalla. On screen: Ley.",
+      "source": "on_device"
+     }
+    ],
+    "milliseconds": 1075
+   }
+  },
+  {
+   "id": "d08-diagram-flow",
+   "track": {
+    "format": "seen-aloud-edu",
+    "version": 1,
+    "title": "/clips/d08-diagram-flow.mp4",
+    "fileName": "/clips/d08-diagram-flow.mp4",
+    "duration": 5.925,
+    "language": "es",
+    "createdAt": "2026-12-22T11:24:20.401Z",
+    "speechFrom": "captions",
+    "scenes": [
+     {
+      "id": "s1",
+      "index": 0,
+      "start": 0,
+      "end": 5.925,
+      "keyframeTime": 5.5,
+      "kind": "diagram",
+      "kindReasons": [
+       "boxes-with-text",
+       "count:3"
+      ],
+      "reading": {
+       "width": 1280,
+       "height": 720,
+       "phrases": [
+        {
+         "text": "Ciclo de la petición",
+         "conf": 95,
+         "box": {
+          "x0": 79,
+          "y0": 59,
+          "x1": 489,
+          "y1": 103
+         }
+        },
+        {
+         "text": "Navegador",
+         "conf": 96,
+         "box": {
+          "x0": 154.66666666666669,
+          "y0": 361,
+          "x1": 287.6666666666667,
+          "y1": 386
+         }
+        },
+        {
+         "text": "Servidor",
+         "conf": 95,
+         "box": {
+          "x0": 553.6666666666667,
+          "y0": 360,
+          "x1": 657.6666666666667,
+          "y1": 380
+         }
+        },
+        {
+         "text": "Base de datos",
+         "conf": 96,
+         "box": {
+          "x0": 904.6666666666666,
+          "y0": 361,
+          "x1": 1074.6666666666665,
+          "y1": 380
+         }
+        }
+       ],
+       "shapes": [
+        {
+         "box": {
+          "x0": 64,
+          "y0": 309.3333333333333,
+          "x1": 378.66666666666663,
+          "y1": 432
+         },
+         "fill": 0.948415622697126,
+         "color": [
+          40,
+          108,
+          181
+         ]
+        },
+        {
+         "box": {
+          "x0": 448,
+          "y0": 309.3333333333333,
+          "x1": 762.6666666666666,
+          "y1": 432
+         },
+         "fill": 0.9633382461311717,
+         "color": [
+          40,
+          108,
+          181
+         ]
+        },
+        {
+         "box": {
+          "x0": 832,
+          "y0": 309.3333333333333,
+          "x1": 1146.6666666666665,
+          "y1": 432
+         },
+         "fill": 0.9404937361827561,
+         "color": [
+          40,
+          108,
+          181
+         ]
+        }
+       ],
+       "flatness": 0.8614660493827161,
+       "unread": []
+      },
+      "facts": [
+       {
+        "id": "title",
+        "kind": "title",
+        "label": "Ciclo de la petición",
+        "quantities": [],
+        "boxes": [
+         {
+          "x0": 79,
+          "y0": 59,
+          "x1": 489,
+          "y1": 103
+         }
+        ],
+        "doubts": []
+       },
+       {
+        "id": "diagram",
+        "kind": "structure",
+        "label": "",
+        "quantities": [
+         {
+          "value": 3,
+          "unit": "",
+          "raw": "3"
+         }
+        ],
+        "boxes": [
+         {
+          "x0": 64,
+          "y0": 309.3333333333333,
+          "x1": 378.66666666666663,
+          "y1": 432
+         },
+         {
+          "x0": 448,
+          "y0": 309.3333333333333,
+          "x1": 762.6666666666666,
+          "y1": 432
+         },
+         {
+          "x0": 832,
+          "y0": 309.3333333333333,
+          "x1": 1146.6666666666665,
+          "y1": 432
+         }
+        ],
+        "doubts": [
+         "arrows-unread"
+        ]
+       },
+       {
+        "id": "box-1",
+        "kind": "text",
+        "label": "Navegador",
+        "quantities": [],
+        "boxes": [
+         {
+          "x0": 154.66666666666669,
+          "y0": 361,
+          "x1": 287.6666666666667,
+          "y1": 386
+         }
+        ],
+        "doubts": []
+       },
+       {
+        "id": "box-2",
+        "kind": "text",
+        "label": "Servidor",
+        "quantities": [],
+        "boxes": [
+         {
+          "x0": 553.6666666666667,
+          "y0": 360,
+          "x1": 657.6666666666667,
+          "y1": 380
+         }
+        ],
+        "doubts": []
+       },
+       {
+        "id": "box-3",
+        "kind": "text",
+        "label": "Base de datos",
+        "quantities": [],
+        "boxes": [
+         {
+          "x0": 904.6666666666666,
+          "y0": 361,
+          "x1": 1074.6666666666665,
+          "y1": 380
+         }
+        ],
+        "doubts": []
+       }
+      ],
+      "gap": {
+       "hasTranscript": true,
+       "said": "La petición sigue este camino.",
+       "pointers": [],
+       "status": {
+        "title": "unspoken",
+        "diagram": "unspoken",
+        "box-1": "unspoken",
+        "box-2": "unspoken",
+        "box-3": "unspoken"
+       }
+      },
+      "producers": [
+       "tesseract",
+       "pixels",
+       "rules"
+      ]
+     }
+    ],
+    "cues": [
+     {
+      "sceneId": "s1",
+      "start": 2.53,
+      "end": 5.93,
+      "extended": true,
+      "level": "academic",
+      "levels": {
+       "essential": "Ciclo de la petición. Diagrama con 3 elementos: Navegador; Servidor; Base de datos.",
+       "detailed": "Ciclo de la petición. Diagrama con 3 elementos: Navegador; Servidor; Base de datos.",
+       "academic": "Ciclo de la petición. Diagrama con 3 elementos: Navegador; Servidor; Base de datos.",
+       "extended": "Ciclo de la petición. Diagrama con 3 elementos: Navegador; Servidor; Base de datos."
+      },
+      "text": "Ciclo de la petición. Diagrama con 3 elementos: Navegador; Servidor; Base de datos.",
+      "status": "supported",
+      "issues": [
+       {
+        "code": "arrows-unread",
+        "excerpt": "3"
+       }
+      ],
+      "review": "pending"
+     }
+    ],
+    "gaps": [
+     {
+      "start": 0,
+      "end": 0.30000000000000004
+     },
+     {
+      "start": 2.525,
+      "end": 5.925
+     }
+    ]
+   },
+   "ledger": {
+    "framesRead": 1,
+    "framesNano": 0,
+    "framesSent": 0,
+    "localRequests": 1,
+    "remoteRequests": 0,
+    "consents": [],
+    "notes": []
+   },
+   "milliseconds": 1140,
+   "previous": {
+    "cues": [
+     {
+      "sceneId": "s1",
+      "start": 2.63,
+      "end": 5.93,
+      "budgetWords": 8,
+      "extended": false,
+      "text": "Una pantalla. On screen: Ciclo de la petición.",
+      "source": "on_device"
+     }
+    ],
+    "milliseconds": 1433
+   }
+  },
+  {
+   "id": "d09-few-pauses",
+   "track": {
+    "format": "seen-aloud-edu",
+    "version": 1,
+    "title": "/clips/d09-few-pauses.mp4",
+    "fileName": "/clips/d09-few-pauses.mp4",
+    "duration": 8.23,
+    "language": "es",
+    "createdAt": "2026-12-22T11:24:20.050Z",
+    "speechFrom": "captions",
+    "scenes": [
+     {
+      "id": "s1",
+      "index": 0,
+      "start": 0,
+      "end": 8.23,
+      "keyframeTime": 7.5,
+      "kind": "chart",
+      "kindReasons": [
+       "vertical-bars",
+       "count:2"
+      ],
+      "reading": {
+       "width": 1280,
+       "height": 720,
+       "phrases": [
+        {
+         "text": "Resultados de la encuesta",
+         "conf": 96,
+         "box": {
+          "x0": 80,
+          "y0": 61,
+          "x1": 654,
+          "y1": 95
+         }
+        },
+        {
+         "text": "73%",
+         "conf": 96,
+         "box": {
+          "x0": 374,
+          "y0": 200,
+          "x1": 443,
+          "y1": 221
+         }
+        },
+        {
+         "text": "27%",
+         "conf": 96,
+         "box": {
+          "x0": 887,
+          "y0": 427,
+          "x1": 955,
+          "y1": 448
+         }
+        },
+        {
+         "text": "Si",
+         "conf": 88,
+         "box": {
+          "x0": 400,
+          "y0": 608,
+          "x1": 419,
+          "y1": 627
+         }
+        },
+        {
+         "text": "No",
+         "conf": 94,
+         "box": {
+          "x0": 906,
+          "y0": 605,
+          "x1": 938,
+          "y1": 624
+         }
+        }
+       ],
+       "shapes": [
+        {
+         "box": {
+          "x0": 293.3333333333333,
+          "y0": 229.33333333333331,
+          "x1": 525.3333333333333,
+          "y1": 589.3333333333333
+         },
+         "fill": 0.9974457215836526,
+         "color": [
+          40,
+          108,
+          181
+         ]
+        },
+        {
+         "box": {
+          "x0": 805.3333333333333,
+          "y0": 456,
+          "x1": 1037.3333333333333,
+          "y1": 589.3333333333333
+         },
+         "fill": 0.9986206896551724,
+         "color": [
+          40,
+          108,
+          180
+         ]
+        }
+       ],
+       "flatness": 0.8568981481481481,
+       "unread": []
+      },
+      "facts": [
+       {
+        "id": "title",
+        "kind": "title",
+        "label": "Resultados de la encuesta",
+        "quantities": [],
+        "boxes": [
+         {
+          "x0": 80,
+          "y0": 61,
+          "x1": 654,
+          "y1": 95
+         }
+        ],
+        "doubts": []
+       },
+       {
+        "id": "value-1",
+        "kind": "value",
+        "label": "Si",
+        "quantities": [
+         {
+          "value": 73,
+          "unit": "%",
+          "raw": "73"
+         }
+        ],
+        "boxes": [
+         {
+          "x0": 374,
+          "y0": 200,
+          "x1": 443,
+          "y1": 221
+         },
+         {
+          "x0": 400,
+          "y0": 608,
+          "x1": 419,
+          "y1": 627
+         },
+         {
+          "x0": 293.3333333333333,
+          "y0": 229.33333333333331,
+          "x1": 525.3333333333333,
+          "y1": 589.3333333333333
+         }
+        ],
+        "doubts": []
+       },
+       {
+        "id": "value-2",
+        "kind": "value",
+        "label": "No",
+        "quantities": [
+         {
+          "value": 27,
+          "unit": "%",
+          "raw": "27"
+         }
+        ],
+        "boxes": [
+         {
+          "x0": 887,
+          "y0": 427,
+          "x1": 955,
+          "y1": 448
+         },
+         {
+          "x0": 906,
+          "y0": 605,
+          "x1": 938,
+          "y1": 624
+         },
+         {
+          "x0": 805.3333333333333,
+          "y0": 456,
+          "x1": 1037.3333333333333,
+          "y1": 589.3333333333333
+         }
+        ],
+        "doubts": []
+       },
+       {
+        "id": "change",
+        "kind": "derived",
+        "label": "",
+        "quantities": [
+         {
+          "value": 46,
+          "unit": "pp",
+          "raw": "46"
+         }
+        ],
+        "boxes": [],
+        "from": {
+         "facts": [
+          "value-1",
+          "value-2"
+         ],
+         "operation": "27 − 73 = −46"
+        },
+        "doubts": []
+       }
+      ],
+      "gap": {
+       "hasTranscript": true,
+       "said": "Aquí vemos los resultados de la encuesta. Hay una opción que gana con mucha claridad. Y con esto cerramos el tema de hoy.",
+       "pointers": [
+        "aqui vemos"
+       ],
+       "status": {
+        "title": "spoken",
+        "value-1": "unspoken",
+        "value-2": "unspoken",
+        "change": "unspoken"
+       }
+      },
+      "producers": [
+       "tesseract",
+       "pixels",
+       "rules"
+      ]
+     }
+    ],
+    "cues": [
+     {
+      "sceneId": "s1",
+      "start": 3.09,
+      "end": 8.23,
+      "extended": true,
+      "level": "academic",
+      "levels": {
+       "essential": "Resultados de la encuesta. Si, 73 %; No, 27 %. Diferencia: 46 puntos porcentuales.",
+       "detailed": "Resultados de la encuesta. Si, 73 %; No, 27 %. Diferencia: 46 puntos porcentuales.",
+       "academic": "Gráfico de barras. Resultados de la encuesta. Si, 73 %; No, 27 %. Diferencia: 46 puntos porcentuales.",
+       "extended": "Gráfico de barras. Resultados de la encuesta. Si, 73 %; No, 27 %. Diferencia: 46 puntos porcentuales."
+      },
+      "text": "Gráfico de barras. Resultados de la encuesta. Si, 73 %; No, 27 %. Diferencia: 46 puntos porcentuales.",
+      "status": "supported",
+      "issues": [],
+      "review": "pending"
+     }
+    ],
+    "gaps": [
+     {
+      "start": 0,
+      "end": 0.30000000000000004
+     },
+     {
+      "start": 8.03,
+      "end": 8.23
+     }
+    ]
+   },
+   "ledger": {
+    "framesRead": 1,
+    "framesNano": 0,
+    "framesSent": 0,
+    "localRequests": 1,
+    "remoteRequests": 0,
+    "consents": [],
+    "notes": []
+   },
+   "milliseconds": 643,
+   "previous": {
+    "cues": [
+     {
+      "sceneId": "s1",
+      "start": 0,
+      "end": 7.2,
+      "budgetWords": 18,
+      "extended": true,
+      "text": "Una pantalla. On screen: Resultados de la encuesta 73% 27% Si No",
+      "source": "on_device"
+     }
+    ],
+    "milliseconds": 1426
+   }
+  },
+  {
+   "id": "d10-personal-data",
+   "track": {
+    "format": "seen-aloud-edu",
+    "version": 1,
+    "title": "/clips/d10-personal-data.mp4",
+    "fileName": "/clips/d10-personal-data.mp4",
+    "duration": 5.4,
+    "language": "es",
+    "createdAt": "2026-12-22T11:24:21.446Z",
+    "speechFrom": "captions",
+    "scenes": [
+     {
+      "id": "s1",
+      "index": 0,
+      "start": 0,
+      "end": 5.4,
+      "keyframeTime": 5,
+      "kind": "slide",
+      "kindReasons": [
+       "flat-background",
+       "count:11"
+      ],
+      "reading": {
+       "width": 1280,
+       "height": 720,
+       "phrases": [
+        {
+         "text": "Ficha ficticia",
+         "conf": 96,
+         "box": {
+          "x0": 81,
+          "y0": 59,
+          "x1": 396,
+          "y1": 94
+         }
+        },
+        {
+         "text": "*",
+         "conf": 92,
+         "box": {
+          "x0": 84,
+          "y0": 188,
+          "x1": 96,
+          "y1": 200
+         }
+        },
+        {
+         "text": "Paciente: Ana Ejemplo Prueba",
+         "conf": 96,
+         "box": {
+          "x0": 124,
+          "y0": 183,
+          "x1": 598,
+          "y1": 213
+         }
+        },
+        {
+         "text": "*",
+         "conf": 92,
+         "box": {
+          "x0": 84,
+          "y0": 279,
+          "x1": 96,
+          "y1": 291
+         }
+        },
+        {
+         "text": "Fecha: 01/02/1980",
+         "conf": 96,
+         "box": {
+          "x0": 124,
+          "y0": 272,
+          "x1": 419,
+          "y1": 299
+         }
+        },
+        {
+         "text": "*",
+         "conf": 93,
+         "box": {
+          "x0": 84,
+          "y0": 368,
+          "x1": 96,
+          "y1": 380
+         }
+        },
+        {
+         "text": "Glucosa: 142 mg",
+         "conf": 94,
+         "box": {
+          "x0": 123,
+          "y0": 363,
+          "x1": 389,
+          "y1": 393
+         }
+        }
+       ],
+       "shapes": [],
+       "flatness": 0.9790663580246913,
+       "unread": []
+      },
+      "facts": [
+       {
+        "id": "title",
+        "kind": "title",
+        "label": "Ficha ficticia",
+        "quantities": [],
+        "boxes": [
+         {
+          "x0": 81,
+          "y0": 59,
+          "x1": 396,
+          "y1": 94
+         }
+        ],
+        "doubts": []
+       },
+       {
+        "id": "text-1",
+        "kind": "text",
+        "label": "Paciente: Ana Ejemplo Prueba",
+        "quantities": [],
+        "boxes": [
+         {
+          "x0": 124,
+          "y0": 183,
+          "x1": 598,
+          "y1": 213
+         }
+        ],
+        "doubts": []
+       },
+       {
+        "id": "text-2",
+        "kind": "text",
+        "label": "Fecha: 01/02/1980",
+        "quantities": [
+         {
+          "value": 1,
+          "unit": "",
+          "raw": "01"
+         },
+         {
+          "value": 2,
+          "unit": "",
+          "raw": "02"
+         },
+         {
+          "value": 1980,
+          "unit": "",
+          "raw": "1980"
+         }
+        ],
+        "boxes": [
+         {
+          "x0": 124,
+          "y0": 272,
+          "x1": 419,
+          "y1": 299
+         }
+        ],
+        "doubts": []
+       },
+       {
+        "id": "text-3",
+        "kind": "text",
+        "label": "Glucosa: 142 mg",
+        "quantities": [
+         {
+          "value": 142,
+          "unit": "mg",
+          "raw": "142"
+         }
+        ],
+        "boxes": [
+         {
+          "x0": 123,
+          "y0": 363,
+          "x1": 389,
+          "y1": 393
+         }
+        ],
+        "doubts": []
+       }
+      ],
+      "gap": {
+       "hasTranscript": true,
+       "said": "Veamos este caso inventado.",
+       "pointers": [],
+       "status": {
+        "title": "unspoken",
+        "text-1": "unspoken",
+        "text-2": "unspoken",
+        "text-3": "unspoken"
+       }
+      },
+      "producers": [
+       "tesseract",
+       "pixels",
+       "rules"
+      ]
+     }
+    ],
+    "cues": [
+     {
+      "sceneId": "s1",
+      "start": 2.5,
+      "end": 5.4,
+      "extended": true,
+      "level": "academic",
+      "levels": {
+       "essential": "Ficha ficticia. Paciente: Ana Ejemplo Prueba. Fecha: 01/02/1980.",
+       "detailed": "Ficha ficticia. Paciente: Ana Ejemplo Prueba. Fecha: 01/02/1980. Glucosa: 142 mg.",
+       "academic": "Ficha ficticia. Paciente: Ana Ejemplo Prueba. Fecha: 01/02/1980. Glucosa: 142 mg.",
+       "extended": "Ficha ficticia. Paciente: Ana Ejemplo Prueba. Fecha: 01/02/1980. Glucosa: 142 mg."
+      },
+      "text": "Ficha ficticia. Paciente: Ana Ejemplo Prueba. Fecha: 01/02/1980. Glucosa: 142 mg.",
+      "status": "supported",
+      "issues": [],
+      "review": "pending"
+     }
+    ],
+    "gaps": [
+     {
+      "start": 0,
+      "end": 0.30000000000000004
+     },
+     {
+      "start": 2.5,
+      "end": 5.4
+     }
+    ]
+   },
+   "ledger": {
+    "framesRead": 1,
+    "framesNano": 0,
+    "framesSent": 0,
+    "localRequests": 1,
+    "remoteRequests": 0,
+    "consents": [],
+    "notes": []
+   },
+   "milliseconds": 859,
+   "previous": {
+    "cues": [
+     {
+      "sceneId": "s1",
+      "start": 2.6,
+      "end": 5.4,
+      "budgetWords": 7,
+      "extended": false,
+      "text": "Una pantalla. On screen: Ficha ficticia *.",
+      "source": "on_device"
+     }
+    ],
+    "milliseconds": 969
+   }
+  },
+  {
+   "id": "d11-small-change",
+   "track": {
+    "format": "seen-aloud-edu",
+    "version": 1,
+    "title": "/clips/d11-small-change.mp4",
+    "fileName": "/clips/d11-small-change.mp4",
+    "duration": 9.105,
+    "language": "es",
+    "createdAt": "2026-12-22T11:24:22.525Z",
+    "speechFrom": "captions",
+    "scenes": [
+     {
+      "id": "s1",
+      "index": 0,
+      "start": 0,
+      "end": 4.5,
+      "keyframeTime": 4,
+      "kind": "slide",
+      "kindReasons": [
+       "flat-background",
+       "count:5"
+      ],
+      "reading": {
+       "width": 1280,
+       "height": 720,
+       "phrases": [
+        {
+         "text": "Contador de errores",
+         "conf": 96,
+         "box": {
+          "x0": 79,
+          "y0": 61,
+          "x1": 518,
+          "y1": 94
+         }
+        },
+        {
+         "text": "Errores: 18",
+         "conf": 95,
+         "box": {
+          "x0": 485,
+          "y0": 335,
+          "x1": 797,
+          "y1": 384
+         }
+        }
+       ],
+       "shapes": [],
+       "flatness": 0.9862577160493827,
+       "unread": []
+      },
+      "facts": [
+       {
+        "id": "text-1",
+        "kind": "text",
+        "label": "Contador de errores",
+        "quantities": [],
+        "boxes": [
+         {
+          "x0": 79,
+          "y0": 61,
+          "x1": 518,
+          "y1": 94
+         }
+        ],
+        "doubts": []
+       },
+       {
+        "id": "text-2",
+        "kind": "text",
+        "label": "Errores: 18",
+        "quantities": [
+         {
+          "value": 18,
+          "unit": "",
+          "raw": "18"
+         }
+        ],
+        "boxes": [
+         {
+          "x0": 485,
+          "y0": 335,
+          "x1": 797,
+          "y1": 384
+         }
+        ],
+        "doubts": []
+       }
+      ],
+      "gap": {
+       "hasTranscript": true,
+       "said": "Ejecutamos la prueba.",
+       "pointers": [],
+       "status": {
+        "text-1": "unspoken",
+        "text-2": "unspoken"
+       }
+      },
+      "producers": [
+       "tesseract",
+       "pixels",
+       "rules"
+      ]
+     },
+     {
+      "id": "s2",
+      "index": 1,
+      "start": 4.5,
+      "end": 9.105,
+      "keyframeTime": 8.5,
+      "kind": "slide",
+      "kindReasons": [
+       "flat-background",
+       "count:5"
+      ],
+      "reading": {
+       "width": 1280,
+       "height": 720,
+       "phrases": [
+        {
+         "text": "Contador de errores",
+         "conf": 96,
+         "box": {
+          "x0": 79,
+          "y0": 61,
+          "x1": 518,
+          "y1": 94
+         }
+        },
+        {
+         "text": "Errores: 13",
+         "conf": 95,
+         "box": {
+          "x0": 485,
+          "y0": 335,
+          "x1": 797,
+          "y1": 384
+         }
+        }
+       ],
+       "shapes": [],
+       "flatness": 0.9864120370370371,
+       "unread": []
+      },
+      "facts": [
+       {
+        "id": "text-1",
+        "kind": "text",
+        "label": "Contador de errores",
+        "quantities": [],
+        "boxes": [
+         {
+          "x0": 79,
+          "y0": 61,
+          "x1": 518,
+          "y1": 94
+         }
+        ],
+        "doubts": []
+       },
+       {
+        "id": "text-2",
+        "kind": "text",
+        "label": "Errores: 13",
+        "quantities": [
+         {
+          "value": 13,
+          "unit": "",
+          "raw": "13"
+         }
+        ],
+        "boxes": [
+         {
+          "x0": 485,
+          "y0": 335,
+          "x1": 797,
+          "y1": 384
+         }
+        ],
+        "doubts": []
+       }
+      ],
+      "gap": {
+       "hasTranscript": true,
+       "said": "Y ahora la repetimos con el arreglo.",
+       "pointers": [],
+       "status": {
+        "text-1": "unspoken",
+        "text-2": "unspoken"
+       }
+      },
+      "producers": [
+       "tesseract",
+       "pixels",
+       "rules"
+      ]
+     }
+    ],
+    "cues": [
+     {
+      "sceneId": "s1",
+      "start": 1.97,
+      "end": 4.5,
+      "extended": true,
+      "level": "academic",
+      "levels": {
+       "essential": "Contador de errores. Errores: 18.",
+       "detailed": "Contador de errores. Errores: 18.",
+       "academic": "Contador de errores. Errores: 18.",
+       "extended": "Contador de errores. Errores: 18."
+      },
+      "text": "Contador de errores. Errores: 18.",
+      "status": "supported",
+      "issues": [],
+      "review": "pending"
+     },
+     {
+      "sceneId": "s2",
+      "start": 6.71,
+      "end": 8.09,
+      "extended": false,
+      "level": "academic",
+      "levels": {
+       "essential": "Errores: 13.",
+       "detailed": "Errores: 13.",
+       "academic": "Errores: 13.",
+       "extended": "Errores: 13."
+      },
+      "text": "Errores: 13.",
+      "status": "supported",
+      "issues": [],
+      "review": "pending"
+     }
+    ],
+    "gaps": [
+     {
+      "start": 0,
+      "end": 0.30000000000000004
+     },
+     {
+      "start": 1.9700000000000002,
+      "end": 4.2700000000000005
+     },
+     {
+      "start": 6.705,
+      "end": 9.105
+     }
+    ]
+   },
+   "ledger": {
+    "framesRead": 2,
+    "framesNano": 0,
+    "framesSent": 0,
+    "localRequests": 2,
+    "remoteRequests": 0,
+    "consents": [],
+    "notes": []
+   },
+   "milliseconds": 1020,
+   "previous": {
+    "cues": [
+     {
+      "sceneId": "s1",
+      "start": 6.81,
+      "end": 9.11,
+      "budgetWords": 5,
+      "extended": false,
+      "text": "Una pantalla. On screen: Contador.",
+      "source": "on_device"
+     }
+    ],
+    "milliseconds": 1767
+   }
+  },
+  {
+   "id": "d12-ui-english",
+   "track": {
+    "format": "seen-aloud-edu",
+    "version": 1,
+    "title": "/clips/d12-ui-english.mp4",
+    "fileName": "/clips/d12-ui-english.mp4",
+    "duration": 6,
+    "language": "en",
+    "createdAt": "2026-12-22T11:24:23.416Z",
+    "speechFrom": "captions",
+    "scenes": [
+     {
+      "id": "s1",
+      "index": 0,
+      "start": 0,
+      "end": 6,
+      "keyframeTime": 5.5,
+      "kind": "interface",
+      "kindReasons": [
+       "menu-words",
+       "count:5"
+      ],
+      "reading": {
+       "width": 1280,
+       "height": 720,
+       "phrases": [
+        {
+         "text": "File",
+         "conf": 96,
+         "box": {
+          "x0": 39.666666666666664,
+          "y0": 19.666666666666664,
+          "x1": 77.66666666666667,
+          "y1": 38.666666666666664
+         }
+        },
+        {
+         "text": "Edit",
+         "conf": 95,
+         "box": {
+          "x0": 206.66666666666666,
+          "y0": 19.666666666666664,
+          "x1": 247.66666666666669,
+          "y1": 38.666666666666664
+         }
+        },
+        {
+         "text": "View",
+         "conf": 95,
+         "box": {
+          "x0": 371.6666666666667,
+          "y0": 19.666666666666664,
+          "x1": 425.6666666666667,
+          "y1": 38.666666666666664
+         }
+        },
+        {
+         "text": "Help",
+         "conf": 96,
+         "box": {
+          "x0": 539.6666666666666,
+          "y0": 19.666666666666664,
+          "x1": 589.6666666666666,
+          "y1": 42.666666666666664
+         }
+        },
+        {
+         "text": "Project name",
+         "conf": 95,
+         "box": {
+          "x0": 130,
+          "y0": 169,
+          "x1": 295,
+          "y1": 195
+         }
+        },
+        {
+         "text": "Demo 7",
+         "conf": 95,
+         "box": {
+          "x0": 514,
+          "y0": 170,
+          "x1": 609,
+          "y1": 190
+         }
+        },
+        {
+         "text": "Language",
+         "conf": 96,
+         "box": {
+          "x0": 130,
+          "y0": 271,
+          "x1": 254,
+          "y1": 297
+         }
+        },
+        {
+         "text": "Python",
+         "conf": 96,
+         "box": {
+          "x0": 514,
+          "y0": 271,
+          "x1": 600,
+          "y1": 297
+         }
+        },
+        {
+         "text": "Save",
+         "conf": 95,
+         "box": {
+          "x0": 934.9999999999999,
+          "y0": 615.6666666666666,
+          "x1": 997.9999999999999,
+          "y1": 635.6666666666666
+         }
+        }
+       ],
+       "shapes": [
+        {
+         "box": {
+          "x0": 0,
+          "y0": 0,
+          "x1": 1280,
+          "y1": 58.666666666666664
+         },
+         "fill": 0.9730113636363636,
+         "color": [
+          40,
+          108,
+          180
+         ]
+        },
+        {
+         "box": {
+          "x0": 485.3333333333333,
+          "y0": 146.66666666666666,
+          "x1": 1088,
+          "y1": 213.33333333333331
+         },
+         "fill": 0.084070796460177,
+         "color": [
+          114,
+          114,
+          114
+         ]
+        },
+        {
+         "box": {
+          "x0": 485.3333333333333,
+          "y0": 248,
+          "x1": 1088,
+          "y1": 314.66666666666663
+         },
+         "fill": 0.084070796460177,
+         "color": [
+          114,
+          114,
+          114
+         ]
+        },
+        {
+         "box": {
+          "x0": 845.3333333333333,
+          "y0": 592,
+          "x1": 1088,
+          "y1": 661.3333333333333
+         },
+         "fill": 0.9467455621301775,
+         "color": [
+          52,
+          141,
+          95
+         ]
+        }
+       ],
+       "flatness": 0.885841049382716,
+       "unread": [
+        {
+         "x0": 485.3333333333333,
+         "y0": 146.66666666666666,
+         "x1": 1088,
+         "y1": 213.33333333333331
+        }
+       ]
+      },
+      "facts": [
+       {
+        "id": "text-1",
+        "kind": "text",
+        "label": "Project name: Demo 7",
+        "quantities": [
+         {
+          "value": 7,
+          "unit": "",
+          "raw": "7"
+         }
+        ],
+        "boxes": [
+         {
+          "x0": 130,
+          "y0": 169,
+          "x1": 609,
+          "y1": 195
+         }
+        ],
+        "doubts": []
+       },
+       {
+        "id": "text-2",
+        "kind": "text",
+        "label": "Language: Python",
+        "quantities": [],
+        "boxes": [
+         {
+          "x0": 130,
+          "y0": 271,
+          "x1": 600,
+          "y1": 297
+         }
+        ],
+        "doubts": []
+       },
+       {
+        "id": "text-3",
+        "kind": "text",
+        "label": "Save",
+        "quantities": [],
+        "boxes": [
+         {
+          "x0": 934.9999999999999,
+          "y0": 615.6666666666666,
+          "x1": 997.9999999999999,
+          "y1": 635.6666666666666
+         }
+        ],
+        "doubts": []
+       },
+       {
+        "id": "unread",
+        "kind": "structure",
+        "label": "",
+        "quantities": [],
+        "boxes": [
+         {
+          "x0": 485.3333333333333,
+          "y0": 146.66666666666666,
+          "x1": 1088,
+          "y1": 213.33333333333331
+         }
+        ],
+        "doubts": [
+         "unread-area"
+        ]
+       }
+      ],
+      "gap": {
+       "hasTranscript": true,
+       "said": "Fill in the form like this. And then press the button.",
+       "pointers": [],
+       "status": {
+        "text-1": "unspoken",
+        "text-2": "unspoken",
+        "text-3": "unspoken",
+        "unread": "unspoken"
+       }
+      },
+      "producers": [
+       "tesseract",
+       "pixels",
+       "rules"
+      ]
+     }
+    ],
+    "cues": [
+     {
+      "sceneId": "s1",
+      "start": 1.8,
+      "end": 4.8,
+      "extended": true,
+      "level": "academic",
+      "levels": {
+       "essential": "Project name: Demo 7. Language: Python.",
+       "detailed": "Project name: Demo 7. Language: Python. Save.",
+       "academic": "Project name: Demo 7. Language: Python. Save.",
+       "extended": "Project name: Demo 7. Language: Python. Save."
+      },
+      "text": "Project name: Demo 7. Language: Python. Save.",
+      "status": "supported",
+      "issues": [
+       {
+        "code": "unread-area",
+        "excerpt": ""
+       }
+      ],
+      "review": "pending"
+     }
+    ],
+    "gaps": [
+     {
+      "start": 0,
+      "end": 0.30000000000000004
+     },
+     {
+      "start": 1.795,
+      "end": 2.5949999999999998
+     },
+     {
+      "start": 4.055,
+      "end": 6
+     }
+    ]
+   },
+   "ledger": {
+    "framesRead": 1,
+    "framesNano": 0,
+    "framesSent": 0,
+    "localRequests": 1,
+    "remoteRequests": 0,
+    "consents": [],
+    "notes": []
+   },
+   "milliseconds": 1545,
+   "previous": {
+    "cues": [
+     {
+      "sceneId": "s1",
+      "start": 4.16,
+      "end": 6,
+      "budgetWords": 4,
+      "extended": false,
+      "text": "A screen. On screen.",
+      "source": "on_device"
+     }
+    ],
+    "milliseconds": 1122
+   }
+  }
+ ]
+}
