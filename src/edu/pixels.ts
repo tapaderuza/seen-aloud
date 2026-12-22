@@ -1,4 +1,4 @@
-import type { Shape } from './types';
+import type { Box, Shape } from './types';
 
 /**
  * Finds flat coloured shapes (chart bars, diagram boxes) by grouping touching
@@ -34,7 +34,10 @@ export function findShapes(
   const minArea = count * 0.0008;
   for (let start = 0; start < count; start++) {
     if (seen[start] || near(key[start], background)) continue;
-    const seed = key[start];
+    const [sr, sg, sb] = [rgba[start * 4], rgba[start * 4 + 1], rgba[start * 4 + 2]];
+    // Compared with the first pixel, not in fixed steps: a flat bar whose colour sits on the edge of a step stays whole.
+    const same = (i: number) =>
+      Math.abs(rgba[i * 4] - sr) <= 20 && Math.abs(rgba[i * 4 + 1] - sg) <= 20 && Math.abs(rgba[i * 4 + 2] - sb) <= 20 && !near(key[i], background);
     let area = 0;
     let x0 = width;
     let y0 = height;
@@ -57,10 +60,10 @@ export function findShapes(
       r += rgba[i * 4];
       g += rgba[i * 4 + 1];
       b += rgba[i * 4 + 2];
-      if (x > 0 && !seen[i - 1] && near(key[i - 1], seed)) (seen[i - 1] = 1), stack.push(i - 1);
-      if (x < width - 1 && !seen[i + 1] && near(key[i + 1], seed)) (seen[i + 1] = 1), stack.push(i + 1);
-      if (y > 0 && !seen[i - width] && near(key[i - width], seed)) (seen[i - width] = 1), stack.push(i - width);
-      if (y < height - 1 && !seen[i + width] && near(key[i + width], seed)) (seen[i + width] = 1), stack.push(i + width);
+      if (x > 0 && !seen[i - 1] && same(i - 1)) (seen[i - 1] = 1), stack.push(i - 1);
+      if (x < width - 1 && !seen[i + 1] && same(i + 1)) (seen[i + 1] = 1), stack.push(i + 1);
+      if (y > 0 && !seen[i - width] && same(i - width)) (seen[i - width] = 1), stack.push(i - width);
+      if (y < height - 1 && !seen[i + width] && same(i + width)) (seen[i + width] = 1), stack.push(i + width);
     }
     const w = x1 - x0 + 1;
     const h = y1 - y0 + 1;
@@ -73,7 +76,28 @@ export function findShapes(
     });
   }
   const channel = (v: number) => Math.min(255, v * 8 + 4);
-  return { shapes, flatness: flat / count, background: [channel(background >> 10), channel((background >> 5) & 31), channel(background & 31)] };
+  return { shapes: mergeFragments(shapes), flatness: flat / count, background: [channel(background >> 10), channel((background >> 5) & 31), channel(background & 31)] };
+}
+
+/** Compression can split one bar into a body and a rim of almost the same colour. They are one shape. */
+function mergeFragments(shapes: readonly Shape[]): Shape[] {
+  const out: Shape[] = [];
+  const size = (b: Box) => (b.x1 - b.x0) * (b.y1 - b.y0);
+  for (const s of [...shapes].sort((a, b) => size(b.box) - size(a.box))) {
+    const host = out.find(
+      (o) =>
+        o.color.every((c, i) => Math.abs(c - s.color[i]) <= 40) &&
+        s.box.x0 >= o.box.x0 - 3 && s.box.y0 >= o.box.y0 - 3 && s.box.x1 <= o.box.x1 + 3 && s.box.y1 <= o.box.y1 + 3,
+    );
+    if (!host) out.push({ ...s });
+    else {
+      if (s.fill > host.fill) host.color = s.color;
+      const area = host.fill * size(host.box) + s.fill * size(s.box);
+      host.box = { x0: Math.min(host.box.x0, s.box.x0), y0: Math.min(host.box.y0, s.box.y0), x1: Math.max(host.box.x1, s.box.x1), y1: Math.max(host.box.y1, s.box.y1) };
+      host.fill = Math.min(1, area / size(host.box));
+    }
+  }
+  return out;
 }
 
 /** Scales shape boxes found on a small copy back to the frame the text was read from. */
@@ -82,4 +106,62 @@ export function scaleShapes(shapes: readonly Shape[], factor: number): Shape[] {
     ...s,
     box: { x0: s.box.x0 * factor, y0: s.box.y0 * factor, x1: s.box.x1 * factor, y1: s.box.y1 * factor },
   }));
+}
+
+/**
+ * Marks on the page that nobody read: ink outside every phrase and shape, about
+ * the size of text. A recogniser that skips a digit says nothing about it, and a
+ * table read without one of its cells would sound complete. This is how the app knows.
+ */
+export function unreadInk(
+  rgba: Uint8ClampedArray | Uint8Array,
+  width: number,
+  height: number,
+  background: readonly [number, number, number],
+  known: readonly Box[],
+): Box[] {
+  const ink = new Uint8Array(width * height);
+  for (let i = 0; i < ink.length; i++) {
+    const o = i * 4;
+    const d = Math.max(Math.abs(rgba[o] - background[0]), Math.abs(rgba[o + 1] - background[1]), Math.abs(rgba[o + 2] - background[2]));
+    if (d > 60) ink[i] = 1;
+  }
+  const pad = 3;
+  for (const b of known) {
+    for (let y = Math.max(0, Math.floor(b.y0 - pad)); y < Math.min(height, b.y1 + pad); y++)
+      ink.fill(0, y * width + Math.max(0, Math.floor(b.x0 - pad)), y * width + Math.min(width, Math.ceil(b.x1 + pad)));
+  }
+  // Letters of one word are up to `reach` pixels apart.
+  const reach = 5;
+  const boxes: Box[] = [];
+  const stack: number[] = [];
+  for (let start = 0; start < ink.length; start++) {
+    if (!ink[start]) continue;
+    let [x0, y0, x1, y1, n] = [width, height, 0, 0, 0];
+    ink[start] = 0;
+    stack.push(start);
+    while (stack.length) {
+      const i = stack.pop()!;
+      const x = i % width;
+      const y = (i - x) / width;
+      n++;
+      x0 = Math.min(x0, x);
+      x1 = Math.max(x1, x);
+      y0 = Math.min(y0, y);
+      y1 = Math.max(y1, y);
+      for (let dy = -1; dy <= 1; dy++)
+        for (let dx = -reach; dx <= reach; dx++) {
+          const [nx, ny] = [x + dx, y + dy];
+          if (nx < 0 || ny < 0 || nx >= width || ny >= height) continue;
+          const j = ny * width + nx;
+          if (ink[j]) (ink[j] = 0), stack.push(j);
+        }
+    }
+    const w = x1 - x0 + 1;
+    const h = y1 - y0 + 1;
+    // Bullets and rules are smaller or thinner than a character; pictures are bigger.
+    if (h < 0.021 * height || h > 0.13 * height || w < 3 || w > 0.5 * width || n < 9) continue;
+    boxes.push({ x0, y0, x1: x1 + 1, y1: y1 + 1 });
+  }
+  return boxes;
 }

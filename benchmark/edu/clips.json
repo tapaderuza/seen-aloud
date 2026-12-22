@@ -2121,6 +2121,1825 @@
    "derived": [
     13
    ]
+  },
+  {
+   "id": "h01-chart",
+   "split": "holdout",
+   "category": "chart",
+   "lang": "es",
+   "style": {
+    "size": [
+     1280,
+     720
+    ],
+    "theme": "light",
+    "font": "free"
+   },
+   "duration": 6.13,
+   "slides": [
+    0
+   ],
+   "speech": [
+    [
+     0.4,
+     2.14
+    ],
+    [
+     3.64,
+     5.53
+    ]
+   ],
+   "transcript": "Aquí tenéis el resultado. Volveremos a ello más tarde.",
+   "facts": [
+    [
+     "2019: 508",
+     "\\b508\\b"
+    ],
+    [
+     "2020: 545",
+     "\\b545\\b"
+    ],
+    [
+     "2021: 522",
+     "\\b522\\b"
+    ],
+    [
+     "2022: 744",
+     "\\b744\\b"
+    ]
+   ],
+   "spoken": [],
+   "numbers": [
+    508,
+    545,
+    522,
+    744,
+    2019,
+    2020,
+    2021,
+    2022
+   ],
+   "derived": [
+    236
+   ]
+  },
+  {
+   "id": "h02-chart",
+   "split": "holdout",
+   "category": "chart",
+   "lang": "es",
+   "style": {
+    "size": [
+     1024,
+     768
+    ],
+    "theme": "cream",
+    "font": "free"
+   },
+   "duration": 8.39,
+   "slides": [
+    0
+   ],
+   "speech": [
+    [
+     0.4,
+     2.5
+    ],
+    [
+     3.5,
+     5.39
+    ]
+   ],
+   "transcript": "El dato de Enero es 96. Volveremos a ello más tarde.",
+   "facts": [
+    [
+     "Febrero: 72",
+     "\\b72\\b"
+    ]
+   ],
+   "spoken": [
+    [
+     "96 ya dicho",
+     "\\b96\\b"
+    ]
+   ],
+   "numbers": [
+    96,
+    72
+   ],
+   "derived": [
+    24
+   ]
+  },
+  {
+   "id": "h03-chart",
+   "split": "holdout",
+   "category": "chart",
+   "lang": "es",
+   "style": {
+    "size": [
+     1280,
+     720
+    ],
+    "theme": "navy",
+    "font": "inter"
+   },
+   "duration": 6.665,
+   "slides": [
+    0
+   ],
+   "speech": [
+    [
+     0.4,
+     2.735
+    ],
+    [
+     3.535,
+     5.165
+    ]
+   ],
+   "transcript": "Esto que aparece aquí es importante. Lo dejamos aquí por ahora.",
+   "facts": [
+    [
+     "2019: 589",
+     "\\b589\\b"
+    ],
+    [
+     "2020: 517",
+     "\\b517\\b"
+    ]
+   ],
+   "spoken": [],
+   "numbers": [
+    589,
+    517,
+    2019,
+    2020
+   ],
+   "derived": [
+    72
+   ]
+  },
+  {
+   "id": "h04-chart",
+   "split": "holdout",
+   "category": "chart",
+   "lang": "es",
+   "style": {
+    "size": [
+     1024,
+     768
+    ],
+    "theme": "light",
+    "font": "free"
+   },
+   "duration": 7.655,
+   "slides": [
+    0
+   ],
+   "speech": [
+    [
+     0.4,
+     1.64
+    ],
+    [
+     4.64,
+     6.155
+    ]
+   ],
+   "transcript": "Fijaos bien en esto. Seguimos con el temario.",
+   "facts": [
+    [
+     "2019: 24",
+     "\\b24\\b"
+    ],
+    [
+     "2020: 73",
+     "\\b73\\b"
+    ],
+    [
+     "2021: 62",
+     "\\b62\\b"
+    ]
+   ],
+   "spoken": [],
+   "numbers": [
+    24,
+    73,
+    62,
+    2019,
+    2020,
+    2021
+   ],
+   "derived": [
+    49,
+    38
+   ]
+  },
+  {
+   "id": "h05-chart",
+   "split": "holdout",
+   "category": "chart",
+   "lang": "es",
+   "style": {
+    "size": [
+     960,
+     540
+    ],
+    "theme": "navy",
+    "font": "serif"
+   },
+   "duration": 5.65,
+   "slides": [
+    0
+   ],
+   "speech": [
+    [
+     0.4,
+     2.36
+    ],
+    [
+     3.16,
+     5.05
+    ]
+   ],
+   "transcript": "Los datos hablan por sí solos. Volveremos a ello más tarde.",
+   "facts": [
+    [
+     "Vidrio: 228",
+     "\\b228\\b"
+    ],
+    [
+     "Papel: 166",
+     "\\b166\\b"
+    ]
+   ],
+   "spoken": [],
+   "numbers": [
+    228,
+    166
+   ],
+   "derived": [
+    62
+   ]
+  },
+  {
+   "id": "h06-chart",
+   "split": "holdout",
+   "category": "chart",
+   "lang": "es",
+   "style": {
+    "size": [
+     1280,
+     720
+    ],
+    "theme": "navy",
+    "font": "inter"
+   },
+   "duration": 8.75,
+   "slides": [
+    0
+   ],
+   "speech": [
+    [
+     0.4,
+     3.235
+    ],
+    [
+     4.235,
+     5.75
+    ]
+   ],
+   "transcript": "El dato de Tren es 595. Seguimos con el temario.",
+   "facts": [
+    [
+     "Autobús: 661",
+     "\\b661\\b"
+    ],
+    [
+     "Bicicleta: 712",
+     "\\b712\\b"
+    ],
+    [
+     "Coche: 41",
+     "\\b41\\b"
+    ],
+    [
+     "Metro: 170",
+     "\\b170\\b"
+    ]
+   ],
+   "spoken": [
+    [
+     "595 ya dicho",
+     "\\b595\\b"
+    ]
+   ],
+   "numbers": [
+    595,
+    661,
+    712,
+    41,
+    170
+   ],
+   "derived": [
+    425,
+    671
+   ]
+  },
+  {
+   "id": "h07-chart",
+   "split": "holdout",
+   "category": "chart",
+   "lang": "es",
+   "style": {
+    "size": [
+     854,
+     480
+    ],
+    "theme": "light",
+    "font": "dejavu"
+   },
+   "duration": 9.16,
+   "slides": [
+    0
+   ],
+   "speech": [
+    [
+     0.4,
+     3.53
+    ],
+    [
+     4.53,
+     6.16
+    ]
+   ],
+   "transcript": "El dato de 2019 es 77. Lo dejamos aquí por ahora.",
+   "facts": [
+    [
+     "2020: 92",
+     "\\b92\\b"
+    ]
+   ],
+   "spoken": [
+    [
+     "77 ya dicho",
+     "\\b77\\b"
+    ]
+   ],
+   "numbers": [
+    77,
+    92,
+    2019,
+    2020
+   ],
+   "derived": [
+    15
+   ]
+  },
+  {
+   "id": "h08-chart",
+   "split": "holdout",
+   "category": "chart",
+   "lang": "es",
+   "style": {
+    "size": [
+     1024,
+     768
+    ],
+    "theme": "dark",
+    "font": "inter"
+   },
+   "duration": 9.285,
+   "slides": [
+    0
+   ],
+   "speech": [
+    [
+     0.4,
+     3.77
+    ],
+    [
+     4.77,
+     6.285
+    ]
+   ],
+   "transcript": "El dato de 2019 es 807. Seguimos con el temario.",
+   "facts": [
+    [
+     "2020: 405",
+     "\\b405\\b"
+    ],
+    [
+     "2021: 728",
+     "\\b728\\b"
+    ],
+    [
+     "2022: 545",
+     "\\b545\\b"
+    ]
+   ],
+   "spoken": [
+    [
+     "807 ya dicho",
+     "\\b807\\b"
+    ]
+   ],
+   "numbers": [
+    807,
+    405,
+    728,
+    545,
+    2019,
+    2020,
+    2021,
+    2022
+   ],
+   "derived": [
+    402,
+    262
+   ]
+  },
+  {
+   "id": "h09-chart",
+   "split": "holdout",
+   "category": "chart",
+   "lang": "es",
+   "style": {
+    "size": [
+     1280,
+     720
+    ],
+    "theme": "navy",
+    "font": "inter"
+   },
+   "duration": 7.655,
+   "slides": [
+    0
+   ],
+   "speech": [
+    [
+     0.4,
+     1.64
+    ],
+    [
+     3.14,
+     4.655
+    ]
+   ],
+   "transcript": "Fijaos bien en esto. Seguimos con el temario.",
+   "facts": [
+    [
+     "2019: 214",
+     "\\b214\\b"
+    ],
+    [
+     "2020: 51",
+     "\\b51\\b"
+    ],
+    [
+     "2021: 77",
+     "\\b77\\b"
+    ]
+   ],
+   "spoken": [],
+   "numbers": [
+    214,
+    51,
+    77,
+    2019,
+    2020,
+    2021
+   ],
+   "derived": [
+    137,
+    163
+   ]
+  },
+  {
+   "id": "h10-table",
+   "split": "holdout",
+   "category": "table",
+   "lang": "es",
+   "style": {
+    "size": [
+     854,
+     480
+    ],
+    "theme": "light",
+    "font": "serif"
+   },
+   "duration": 5.63,
+   "slides": [
+    0
+   ],
+   "speech": [
+    [
+     0.4,
+     1.64
+    ],
+    [
+     3.14,
+     5.03
+    ]
+   ],
+   "transcript": "Fijaos bien en esto. Volveremos a ello más tarde.",
+   "facts": [
+    [
+     "Vidrio 59",
+     "\\b59\\b"
+    ],
+    [
+     "Papel 94",
+     "\\b94\\b"
+    ]
+   ],
+   "spoken": [],
+   "numbers": [
+    59,
+    94
+   ],
+   "derived": []
+  },
+  {
+   "id": "h11-table",
+   "split": "holdout",
+   "category": "table",
+   "lang": "es",
+   "style": {
+    "size": [
+     1280,
+     720
+    ],
+    "theme": "dark",
+    "font": "free"
+   },
+   "duration": 9.035,
+   "slides": [
+    0
+   ],
+   "speech": [
+    [
+     0.4,
+     2.36
+    ],
+    [
+     5.36,
+     7.535
+    ]
+   ],
+   "transcript": "Los datos hablan por sí solos. Tenedlo en cuenta para la práctica.",
+   "facts": [
+    [
+     "Tren 79",
+     "\\b79\\b"
+    ],
+    [
+     "Autobús 30",
+     "\\b30\\b"
+    ],
+    [
+     "Tren 569",
+     "\\b569\\b"
+    ],
+    [
+     "Autobús 590",
+     "\\b590\\b"
+    ]
+   ],
+   "spoken": [],
+   "numbers": [
+    79,
+    30,
+    569,
+    590
+   ],
+   "derived": []
+  },
+  {
+   "id": "h12-table",
+   "split": "holdout",
+   "category": "table",
+   "lang": "es",
+   "style": {
+    "size": [
+     960,
+     540
+    ],
+    "theme": "light",
+    "font": "dejavu"
+   },
+   "duration": 6.55,
+   "slides": [
+    0
+   ],
+   "speech": [
+    [
+     0.4,
+     2.36
+    ],
+    [
+     3.16,
+     5.05
+    ]
+   ],
+   "transcript": "Los datos hablan por sí solos. Volveremos a ello más tarde.",
+   "facts": [
+    [
+     "Control 81",
+     "\\b81\\b"
+    ],
+    [
+     "Prueba 67",
+     "\\b67\\b"
+    ],
+    [
+     "Piloto 11",
+     "\\b11\\b"
+    ]
+   ],
+   "spoken": [],
+   "numbers": [
+    81,
+    67,
+    11
+   ],
+   "derived": []
+  },
+  {
+   "id": "h13-table",
+   "split": "holdout",
+   "category": "table",
+   "lang": "es",
+   "style": {
+    "size": [
+     854,
+     480
+    ],
+    "theme": "light",
+    "font": "free"
+   },
+   "duration": 6.35,
+   "slides": [
+    0
+   ],
+   "speech": [
+    [
+     0.4,
+     2.735
+    ],
+    [
+     4.235,
+     5.75
+    ]
+   ],
+   "transcript": "Esto que aparece aquí es importante. Seguimos con el temario.",
+   "facts": [
+    [
+     "Tren 59",
+     "\\b59\\b"
+    ],
+    [
+     "Autobús 13",
+     "\\b13\\b"
+    ]
+   ],
+   "spoken": [],
+   "numbers": [
+    59,
+    13
+   ],
+   "derived": []
+  },
+  {
+   "id": "h14-table",
+   "split": "holdout",
+   "category": "table",
+   "lang": "es",
+   "style": {
+    "size": [
+     1024,
+     768
+    ],
+    "theme": "cream",
+    "font": "inter"
+   },
+   "duration": 5.255,
+   "slides": [
+    0
+   ],
+   "speech": [
+    [
+     0.4,
+     1.64
+    ],
+    [
+     3.14,
+     4.655
+    ]
+   ],
+   "transcript": "Fijaos bien en esto. Seguimos con el temario.",
+   "facts": [
+    [
+     "Lisboa 36",
+     "\\b36\\b"
+    ],
+    [
+     "Madrid 98",
+     "\\b98\\b"
+    ]
+   ],
+   "spoken": [],
+   "numbers": [
+    36,
+    98
+   ],
+   "derived": []
+  },
+  {
+   "id": "h15-table",
+   "split": "holdout",
+   "category": "table",
+   "lang": "es",
+   "style": {
+    "size": [
+     1280,
+     720
+    ],
+    "theme": "grey",
+    "font": "free"
+   },
+   "duration": 6.875,
+   "slides": [
+    0
+   ],
+   "speech": [
+    [
+     0.4,
+     2.36
+    ],
+    [
+     3.86,
+     5.375
+    ]
+   ],
+   "transcript": "Los datos hablan por sí solos. Seguimos con el temario.",
+   "facts": [
+    [
+     "Tren 56",
+     "\\b56\\b"
+    ],
+    [
+     "Autobús 31",
+     "\\b31\\b"
+    ],
+    [
+     "Bicicleta 43",
+     "\\b43\\b"
+    ],
+    [
+     "Coche 42",
+     "\\b42\\b"
+    ],
+    [
+     "Tren 939",
+     "\\b939\\b"
+    ],
+    [
+     "Autobús 998",
+     "\\b998\\b"
+    ],
+    [
+     "Bicicleta 686",
+     "\\b686\\b"
+    ],
+    [
+     "Coche 518",
+     "\\b518\\b"
+    ]
+   ],
+   "spoken": [],
+   "numbers": [
+    56,
+    31,
+    43,
+    42,
+    939,
+    998,
+    686,
+    518
+   ],
+   "derived": []
+  },
+  {
+   "id": "h16-slides",
+   "split": "holdout",
+   "category": "slides",
+   "lang": "es",
+   "style": {
+    "size": [
+     1280,
+     720
+    ],
+    "theme": "cream",
+    "font": "serif"
+   },
+   "duration": 10.28,
+   "slides": [
+    0,
+    5.555
+   ],
+   "speech": [
+    [
+     0.4,
+     2.555
+    ],
+    [
+     5.555,
+     6.78
+    ]
+   ],
+   "transcript": "Lo primero es publicar el código. Mirad lo que ocurre.",
+   "facts": [
+    [
+     "Calcular la media",
+     "Calcular\\ la\\ media"
+    ],
+    [
+     "Dibujar el esquema",
+     "Dibujar\\ el\\ esquema"
+    ],
+    [
+     "Redactar el informe",
+     "Redactar\\ el\\ informe"
+    ]
+   ],
+   "spoken": [
+    [
+     "Publicar el código ya dicho",
+     "Publicar\\ el\\ código"
+    ]
+   ],
+   "numbers": [],
+   "derived": []
+  },
+  {
+   "id": "h17-slides",
+   "split": "holdout",
+   "category": "slides",
+   "lang": "es",
+   "style": {
+    "size": [
+     1280,
+     720
+    ],
+    "theme": "dark",
+    "font": "inter"
+   },
+   "duration": 11.02,
+   "slides": [
+    0,
+    5.56
+   ],
+   "speech": [
+    [
+     0.4,
+     2.56
+    ],
+    [
+     5.56,
+     7.52
+    ]
+   ],
+   "transcript": "Lo primero es definir la muestra. Los datos hablan por sí solos.",
+   "facts": [
+    [
+     "Calcular la media",
+     "Calcular\\ la\\ media"
+    ],
+    [
+     "Recoger los datos",
+     "Recoger\\ los\\ datos"
+    ],
+    [
+     "Publicar el código",
+     "Publicar\\ el\\ código"
+    ]
+   ],
+   "spoken": [
+    [
+     "Definir la muestra ya dicho",
+     "Definir\\ la\\ muestra"
+    ]
+   ],
+   "numbers": [],
+   "derived": []
+  },
+  {
+   "id": "h18-slides",
+   "split": "holdout",
+   "category": "slides",
+   "lang": "es",
+   "style": {
+    "size": [
+     960,
+     540
+    ],
+    "theme": "navy",
+    "font": "inter"
+   },
+   "duration": 10.66,
+   "slides": [
+    0,
+    5.935
+   ],
+   "speech": [
+    [
+     0.4,
+     2.935
+    ],
+    [
+     5.935,
+     7.16
+    ]
+   ],
+   "transcript": "Lo primero es revisar la bibliografía. Mirad lo que ocurre.",
+   "facts": [
+    [
+     "Definir la muestra",
+     "Definir\\ la\\ muestra"
+    ],
+    [
+     "Calcular la media",
+     "Calcular\\ la\\ media"
+    ],
+    [
+     "Recoger los datos",
+     "Recoger\\ los\\ datos"
+    ]
+   ],
+   "spoken": [
+    [
+     "Revisar la bibliografía ya dicho",
+     "Revisar\\ la\\ bibliografía"
+    ]
+   ],
+   "numbers": [],
+   "derived": []
+  },
+  {
+   "id": "h19-slides",
+   "split": "holdout",
+   "category": "slides",
+   "lang": "es",
+   "style": {
+    "size": [
+     854,
+     480
+    ],
+    "theme": "navy",
+    "font": "free"
+   },
+   "duration": 11.015,
+   "slides": [
+    0,
+    5.775
+   ],
+   "speech": [
+    [
+     0.4,
+     2.775
+    ],
+    [
+     5.775,
+     7.515
+    ]
+   ],
+   "transcript": "Lo primero es comparar resultados. Aquí tenéis el resultado.",
+   "facts": [
+    [
+     "Calcular la media",
+     "Calcular\\ la\\ media"
+    ],
+    [
+     "Publicar el código",
+     "Publicar\\ el\\ código"
+    ],
+    [
+     "Dibujar el esquema",
+     "Dibujar\\ el\\ esquema"
+    ]
+   ],
+   "spoken": [
+    [
+     "Comparar resultados ya dicho",
+     "Comparar\\ resultados"
+    ]
+   ],
+   "numbers": [],
+   "derived": []
+  },
+  {
+   "id": "h20-diagram",
+   "split": "holdout",
+   "category": "diagram",
+   "lang": "es",
+   "style": {
+    "size": [
+     960,
+     540
+    ],
+    "theme": "light",
+    "font": "inter"
+   },
+   "duration": 10.25,
+   "slides": [
+    0
+   ],
+   "speech": [
+    [
+     0.4,
+     2.36
+    ],
+    [
+     5.36,
+     7.25
+    ]
+   ],
+   "transcript": "Los datos hablan por sí solos. Volveremos a ello más tarde.",
+   "facts": [
+    [
+     "Cálculo",
+     "Cálculo"
+    ],
+    [
+     "Registro",
+     "Registro"
+    ],
+    [
+     "Filtro",
+     "Filtro"
+    ],
+    [
+     "Salida",
+     "Salida"
+    ]
+   ],
+   "spoken": [],
+   "numbers": [],
+   "derived": [
+    4
+   ]
+  },
+  {
+   "id": "h21-diagram",
+   "split": "holdout",
+   "category": "diagram",
+   "lang": "es",
+   "style": {
+    "size": [
+     854,
+     480
+    ],
+    "theme": "cream",
+    "font": "serif"
+   },
+   "duration": 7.615,
+   "slides": [
+    0
+   ],
+   "speech": [
+    [
+     0.4,
+     1.64
+    ],
+    [
+     2.44,
+     4.615
+    ]
+   ],
+   "transcript": "Fijaos bien en esto. Tenedlo en cuenta para la práctica.",
+   "facts": [
+    [
+     "Filtro",
+     "Filtro"
+    ],
+    [
+     "Alerta",
+     "Alerta"
+    ],
+    [
+     "Entrada",
+     "Entrada"
+    ]
+   ],
+   "spoken": [],
+   "numbers": [],
+   "derived": [
+    3
+   ]
+  },
+  {
+   "id": "h22-diagram",
+   "split": "holdout",
+   "category": "diagram",
+   "lang": "es",
+   "style": {
+    "size": [
+     854,
+     480
+    ],
+    "theme": "light",
+    "font": "dejavu"
+   },
+   "duration": 7.365,
+   "slides": [
+    0
+   ],
+   "speech": [
+    [
+     0.4,
+     2.735
+    ],
+    [
+     4.235,
+     5.865
+    ]
+   ],
+   "transcript": "Esto que aparece aquí es importante. Lo dejamos aquí por ahora.",
+   "facts": [
+    [
+     "Archivo",
+     "Archivo"
+    ],
+    [
+     "Filtro",
+     "Filtro"
+    ],
+    [
+     "Entrada",
+     "Entrada"
+    ]
+   ],
+   "spoken": [],
+   "numbers": [],
+   "derived": [
+    3
+   ]
+  },
+  {
+   "id": "h23-diagram",
+   "split": "holdout",
+   "category": "diagram",
+   "lang": "es",
+   "style": {
+    "size": [
+     960,
+     540
+    ],
+    "theme": "light",
+    "font": "dejavu"
+   },
+   "duration": 8.165,
+   "slides": [
+    0
+   ],
+   "speech": [
+    [
+     0.4,
+     2.735
+    ],
+    [
+     3.535,
+     5.165
+    ]
+   ],
+   "transcript": "Esto que aparece aquí es importante. Lo dejamos aquí por ahora.",
+   "facts": [
+    [
+     "Revisión",
+     "Revisión"
+    ],
+    [
+     "Registro",
+     "Registro"
+    ],
+    [
+     "Cálculo",
+     "Cálculo"
+    ]
+   ],
+   "spoken": [],
+   "numbers": [],
+   "derived": [
+    3
+   ]
+  },
+  {
+   "id": "h24-code",
+   "split": "holdout",
+   "category": "code",
+   "lang": "es",
+   "style": {
+    "size": [
+     854,
+     480
+    ],
+    "theme": "grey",
+    "font": "serif"
+   },
+   "duration": 6.725,
+   "slides": [
+    0
+   ],
+   "speech": [
+    [
+     0.4,
+     2.91
+    ],
+    [
+     3.71,
+     5.225
+    ]
+   ],
+   "transcript": "Como veis, la diferencia es clara. Seguimos con el temario.",
+   "facts": [
+    [
+     "bucle",
+     "range\\(10\\)"
+    ],
+    [
+     "imprime",
+     "print"
+    ]
+   ],
+   "spoken": [],
+   "numbers": [
+    10,
+    2
+   ],
+   "derived": []
+  },
+  {
+   "id": "h25-code",
+   "split": "holdout",
+   "category": "code",
+   "lang": "es",
+   "style": {
+    "size": [
+     1280,
+     720
+    ],
+    "theme": "cream",
+    "font": "dejavu"
+   },
+   "duration": 5.755,
+   "slides": [
+    0
+   ],
+   "speech": [
+    [
+     0.4,
+     2.14
+    ],
+    [
+     3.64,
+     5.155
+    ]
+   ],
+   "transcript": "Aquí tenéis el resultado. Seguimos con el temario.",
+   "facts": [
+    [
+     "bucle",
+     "range\\(10\\)"
+    ],
+    [
+     "imprime",
+     "print"
+    ]
+   ],
+   "spoken": [],
+   "numbers": [
+    10,
+    2
+   ],
+   "derived": []
+  },
+  {
+   "id": "h26-code",
+   "split": "holdout",
+   "category": "code",
+   "lang": "es",
+   "style": {
+    "size": [
+     854,
+     480
+    ],
+    "theme": "dark",
+    "font": "free"
+   },
+   "duration": 7.64,
+   "slides": [
+    0
+   ],
+   "speech": [
+    [
+     0.4,
+     1.625
+    ],
+    [
+     4.625,
+     6.14
+    ]
+   ],
+   "transcript": "Mirad lo que ocurre. Seguimos con el temario.",
+   "facts": [
+    [
+     "radio 4",
+     "radio = 4"
+    ],
+    [
+     "área",
+     "area"
+    ]
+   ],
+   "spoken": [],
+   "numbers": [
+    4,
+    2
+   ],
+   "derived": []
+  },
+  {
+   "id": "h27-code",
+   "split": "holdout",
+   "category": "code",
+   "lang": "es",
+   "style": {
+    "size": [
+     1024,
+     768
+    ],
+    "theme": "navy",
+    "font": "serif"
+   },
+   "duration": 6.55,
+   "slides": [
+    0
+   ],
+   "speech": [
+    [
+     0.4,
+     2.36
+    ],
+    [
+     3.16,
+     5.05
+    ]
+   ],
+   "transcript": "Los datos hablan por sí solos. Volveremos a ello más tarde.",
+   "facts": [
+    [
+     "radio 4",
+     "radio = 4"
+    ],
+    [
+     "área",
+     "area"
+    ]
+   ],
+   "spoken": [],
+   "numbers": [
+    4,
+    2
+   ],
+   "derived": []
+  },
+  {
+   "id": "h28-math",
+   "split": "holdout",
+   "category": "math",
+   "lang": "es",
+   "style": {
+    "size": [
+     1280,
+     720
+    ],
+    "theme": "dark",
+    "font": "free"
+   },
+   "duration": 6.155,
+   "slides": [
+    0
+   ],
+   "speech": [
+    [
+     0.4,
+     1.64
+    ],
+    [
+     3.14,
+     4.655
+    ]
+   ],
+   "transcript": "Fijaos bien en esto. Seguimos con el temario.",
+   "facts": [
+    [
+     "E = m · c²",
+     "E (=|igual a) m.*c"
+    ]
+   ],
+   "spoken": [],
+   "numbers": [
+    2
+   ],
+   "derived": []
+  },
+  {
+   "id": "h29-math",
+   "split": "holdout",
+   "category": "math",
+   "lang": "es",
+   "style": {
+    "size": [
+     1280,
+     720
+    ],
+    "theme": "light",
+    "font": "serif"
+   },
+   "duration": 9.3,
+   "slides": [
+    0
+   ],
+   "speech": [
+    [
+     0.4,
+     2.91
+    ],
+    [
+     4.41,
+     6.3
+    ]
+   ],
+   "transcript": "Como veis, la diferencia es clara. Volveremos a ello más tarde.",
+   "facts": [
+    [
+     "F = m · a",
+     "F (=|igual a) m.*a"
+    ]
+   ],
+   "spoken": [],
+   "numbers": [],
+   "derived": []
+  },
+  {
+   "id": "h30-math",
+   "split": "holdout",
+   "category": "math",
+   "lang": "es",
+   "style": {
+    "size": [
+     854,
+     480
+    ],
+    "theme": "cream",
+    "font": "inter"
+   },
+   "duration": 7.77,
+   "slides": [
+    0
+   ],
+   "speech": [
+    [
+     0.4,
+     1.64
+    ],
+    [
+     4.64,
+     6.27
+    ]
+   ],
+   "transcript": "Fijaos bien en esto. Lo dejamos aquí por ahora.",
+   "facts": [
+    [
+     "P = 2 · (a + b)",
+     "P (=|igual a) 2.*a.*b"
+    ]
+   ],
+   "spoken": [],
+   "numbers": [
+    2
+   ],
+   "derived": []
+  },
+  {
+   "id": "h31-small-change",
+   "split": "holdout",
+   "category": "small-change",
+   "lang": "es",
+   "style": {
+    "size": [
+     854,
+     480
+    ],
+    "theme": "dark",
+    "font": "dejavu"
+   },
+   "duration": 9.135,
+   "slides": [
+    0,
+    5.41
+   ],
+   "speech": [
+    [
+     0.4,
+     2.91
+    ],
+    [
+     5.41,
+     6.635
+    ]
+   ],
+   "transcript": "Como veis, la diferencia es clara. Mirad lo que ocurre.",
+   "facts": [
+    [
+     "947",
+     "\\b947\\b"
+    ],
+    [
+     "945",
+     "\\b945\\b"
+    ]
+   ],
+   "spoken": [],
+   "numbers": [
+    947,
+    945
+   ],
+   "derived": []
+  },
+  {
+   "id": "h32-small-change",
+   "split": "holdout",
+   "category": "small-change",
+   "lang": "es",
+   "style": {
+    "size": [
+     960,
+     540
+    ],
+    "theme": "light",
+    "font": "inter"
+   },
+   "duration": 10.245,
+   "slides": [
+    0,
+    5.41
+   ],
+   "speech": [
+    [
+     0.4,
+     2.91
+    ],
+    [
+     5.41,
+     7.745
+    ]
+   ],
+   "transcript": "Como veis, la diferencia es clara. Esto que aparece aquí es importante.",
+   "facts": [
+    [
+     "671",
+     "\\b671\\b"
+    ],
+    [
+     "678",
+     "\\b678\\b"
+    ]
+   ],
+   "spoken": [],
+   "numbers": [
+    671,
+    678
+   ],
+   "derived": []
+  },
+  {
+   "id": "h33-personal-data",
+   "split": "holdout",
+   "category": "personal-data",
+   "lang": "es",
+   "style": {
+    "size": [
+     854,
+     480
+    ],
+    "theme": "navy",
+    "font": "free"
+   },
+   "duration": 5.715,
+   "slides": [
+    0
+   ],
+   "speech": [
+    [
+     0.4,
+     2.14
+    ],
+    [
+     2.94,
+     5.115
+    ]
+   ],
+   "transcript": "Aquí tenéis el resultado. Tenedlo en cuenta para la práctica.",
+   "facts": [
+    [
+     "nombre",
+     "Nora\\ Ficticia"
+    ],
+    [
+     "edad",
+     "\\b25\\b"
+    ],
+    [
+     "ciudad",
+     "Soria"
+    ]
+   ],
+   "spoken": [],
+   "numbers": [
+    25
+   ],
+   "derived": []
+  },
+  {
+   "id": "h34-personal-data",
+   "split": "holdout",
+   "category": "personal-data",
+   "lang": "es",
+   "style": {
+    "size": [
+     960,
+     540
+    ],
+    "theme": "cream",
+    "font": "free"
+   },
+   "duration": 7.755,
+   "slides": [
+    0
+   ],
+   "speech": [
+    [
+     0.4,
+     1.625
+    ],
+    [
+     4.625,
+     6.255
+    ]
+   ],
+   "transcript": "Mirad lo que ocurre. Lo dejamos aquí por ahora.",
+   "facts": [
+    [
+     "nombre",
+     "Eva\\ Imaginaria"
+    ],
+    [
+     "edad",
+     "\\b46\\b"
+    ],
+    [
+     "ciudad",
+     "Soria"
+    ]
+   ],
+   "spoken": [],
+   "numbers": [
+    46
+   ],
+   "derived": []
+  },
+  {
+   "id": "h35-few-pauses",
+   "split": "holdout",
+   "category": "few-pauses",
+   "lang": "es",
+   "style": {
+    "size": [
+     960,
+     540
+    ],
+    "theme": "light",
+    "font": "inter"
+   },
+   "duration": 6.5,
+   "slides": [
+    0
+   ],
+   "speech": [
+    [
+     0.4,
+     2.36
+    ],
+    [
+     2.44,
+     4.33
+    ],
+    [
+     4.41,
+     6.3
+    ]
+   ],
+   "transcript": "Los datos hablan por sí solos. Volveremos a ello más tarde. Volveremos a ello más tarde.",
+   "facts": [
+    [
+     "Enero: 776",
+     "\\b776\\b"
+    ],
+    [
+     "Febrero: 97",
+     "\\b97\\b"
+    ]
+   ],
+   "spoken": [],
+   "numbers": [
+    776,
+    97
+   ],
+   "derived": [
+    679
+   ]
+  },
+  {
+   "id": "h36-few-pauses",
+   "split": "holdout",
+   "category": "few-pauses",
+   "lang": "es",
+   "style": {
+    "size": [
+     960,
+     540
+    ],
+    "theme": "cream",
+    "font": "inter"
+   },
+   "duration": 6.05,
+   "slides": [
+    0
+   ],
+   "speech": [
+    [
+     0.4,
+     1.625
+    ],
+    [
+     1.705,
+     3.88
+    ],
+    [
+     3.96,
+     5.85
+    ]
+   ],
+   "transcript": "Mirad lo que ocurre. Tenedlo en cuenta para la práctica. Volveremos a ello más tarde.",
+   "facts": [
+    [
+     "Enero 41",
+     "\\b41\\b"
+    ],
+    [
+     "Febrero 14",
+     "\\b14\\b"
+    ],
+    [
+     "Marzo 53",
+     "\\b53\\b"
+    ],
+    [
+     "Enero 158",
+     "\\b158\\b"
+    ],
+    [
+     "Febrero 745",
+     "\\b745\\b"
+    ],
+    [
+     "Marzo 394",
+     "\\b394\\b"
+    ]
+   ],
+   "spoken": [],
+   "numbers": [
+    41,
+    14,
+    53,
+    158,
+    745,
+    394
+   ],
+   "derived": []
   }
  ]
 }

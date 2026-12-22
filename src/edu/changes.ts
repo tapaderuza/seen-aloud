@@ -1,4 +1,5 @@
 import type { TimeRange } from '../core/types';
+import type { Box } from './types';
 
 /**
  * Finds the moments when what is written on the screen changes, even a single
@@ -32,6 +33,45 @@ export interface StableScene extends TimeRange {
   keyframeTime: number;
 }
 
+/**
+ * The part of the screen that never stops moving (a webcam, a clip), as one box
+ * per region in fractions of the frame. A region that fills most of the frame is
+ * the content itself, so it is not reported.
+ */
+export function movingRegions(samples: readonly GraySample[], width: number, height: number): Box[] {
+  const steps = samples.slice(1).map((s, i) => changedCells(samples[i].luma, s.luma, width, height));
+  if (steps.length < 8) return [];
+  const cols = Math.ceil(width / CELL);
+  const moving = new Set<number>();
+  for (let c = 0; c < steps[0].length; c++) {
+    if (steps.filter((s) => s[c] >= 3).length / steps.length > MOVING_SHARE) moving.add(c);
+  }
+  const regions: Box[] = [];
+  while (moving.size) {
+    const first = moving.values().next().value as number;
+    moving.delete(first);
+    const stack = [first];
+    let count = 0;
+    let [x0, y0, x1, y1] = [cols, Infinity, 0, 0];
+    while (stack.length) {
+      const c = stack.pop()!;
+      const x = c % cols;
+      const y = (c - x) / cols;
+      count++;
+      [x0, y0, x1, y1] = [Math.min(x0, x), Math.min(y0, y), Math.max(x1, x), Math.max(y1, y)];
+      // Two cells apart still belongs together: parts of a face can stay still.
+      for (let dy = -2; dy <= 2; dy++)
+        for (let dx = -2; dx <= 2; dx++) {
+          const n = c + dy * cols + dx;
+          if (x + dx >= 0 && x + dx < cols && moving.delete(n)) stack.push(n);
+        }
+    }
+    const box = { x0: (x0 * CELL) / width, y0: (y0 * CELL) / height, x1: Math.min(1, ((x1 + 1) * CELL) / width), y1: Math.min(1, ((y1 + 1) * CELL) / height) };
+    if (count >= 4 && (box.x1 - box.x0) * (box.y1 - box.y0) < 0.4) regions.push(box);
+  }
+  return regions;
+}
+
 export function stableScenes(
   samples: readonly GraySample[],
   width: number,
@@ -49,6 +89,11 @@ export function stableScenes(
       for (const s of steps) if (s[c] >= 3) n++;
       if (n / steps.length > MOVING_SHARE) moving[c] = 1;
     }
+  }
+  const cols = Math.ceil(width / CELL);
+  for (const r of movingRegions(samples, width, height)) {
+    for (let y = Math.max(0, Math.floor((r.y0 * height) / CELL) - 1); y <= Math.min(cells / cols - 1, Math.ceil((r.y1 * height) / CELL)); y++)
+      for (let x = Math.max(0, Math.floor((r.x0 * width) / CELL) - 1); x <= Math.min(cols - 1, Math.ceil((r.x1 * width) / CELL)); x++) moving[y * cols + x] = 1;
   }
   const still = moving.reduce((n, m) => n + (m ? 0 : 1), 0);
   const starts = [0];

@@ -5,7 +5,7 @@ import type { CaptionCue, DescriptionLanguage, TimeRange } from '../core/types';
 import { gapsFromCaptions } from '../media/gaps';
 import { decodeSoundtrack, loadVideo } from '../media/video';
 import { buildCues, buildScenes, type BuildOptions, type ModelNote, type SceneInput } from './build';
-import { stableScenes } from './changes';
+import { movingRegions, stableScenes } from './changes';
 import { emptyPrivacyLedger, type PrivacyLedger } from './ledger';
 import { FrameReader, grabFrame, sampleGray } from './reader';
 import type { DetailLevel, EduTrack } from './types';
@@ -51,6 +51,7 @@ export async function analyzeLecture(file: Blob, options: AnalyzeOptions, reader
     const interval = options.sampleIntervalSec ?? (duration > 1800 ? 2 : duration > 600 ? 1 : 0.5);
     const { samples, width, height } = await sampleGray(video, interval, (f) => stage('changes', f), signal);
     const ranges = stableScenes(samples, width, height, duration);
+    const moving = movingRegions(samples, width, height);
 
     stage('speech', 0);
     let gaps: TimeRange[];
@@ -71,7 +72,7 @@ export async function analyzeLecture(file: Blob, options: AnalyzeOptions, reader
       signal?.throwIfAborted();
       stage('read', i / ranges.length);
       const canvas = await grabFrame(video, range.keyframeTime);
-      const reading = await reader.read(canvas, options.language);
+      const reading = await reader.read(canvas, options.language, moving);
       ledger.framesRead++;
       ledger.localRequests++;
       frames.set(`s${i + 1}`, canvas.toDataURL('image/jpeg', 0.8));

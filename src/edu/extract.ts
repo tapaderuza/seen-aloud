@@ -32,6 +32,16 @@ interface Bars {
 }
 
 export function extract(reading: FrameReading, language: DescriptionLanguage): Extraction {
+  const found = classify(reading, language);
+  if (reading.unread.length && found.facts.length) {
+    // In a table, a chart, code or a formula a missing piece changes the meaning, so a person must look.
+    const strict = ['table', 'chart', 'code', 'formula'].includes(found.kind);
+    found.facts.push({ id: 'unread', kind: 'structure', label: '', quantities: [], boxes: reading.unread, doubts: [strict ? 'unread-cell' : 'unread-area'] });
+  }
+  return found;
+}
+
+function classify(reading: FrameReading, language: DescriptionLanguage): Extraction {
   const phrases = mainPhrases(reading);
   const heading = findTitle(phrases, reading);
   const title = heading?.some((p) => CODE.test(p.text)) ? null : heading;
@@ -47,9 +57,11 @@ export function extract(reading: FrameReading, language: DescriptionLanguage): E
     return { kind: 'chart', reasons: [bars.vertical ? 'vertical-bars' : 'horizontal-bars', `count:${bars.points.length}`], facts };
   }
 
-  const code = rest.filter((p) => CODE.test(p.text));
-  if (code.length >= 2 && code.length >= 0.35 * rest.length) {
-    codeFacts(rest, facts);
+  // Monospaced code has wide spaces, so its lines are rebuilt before looking at the syntax.
+  const lines = wholeLines(rest);
+  const code = lines.filter((p) => CODE.test(p.text));
+  if (code.length >= 2 && code.length >= 0.35 * lines.length) {
+    codeFacts(lines, facts);
     return { kind: 'code', reasons: ['code-syntax', `count:${code.length}`], facts };
   }
 
@@ -63,7 +75,15 @@ export function extract(reading: FrameReading, language: DescriptionLanguage): E
 
   const ticks = lineChartTicks(rest, language);
   if (ticks) {
-    facts.push({ id: 'chart', kind: 'structure', label: '', quantities: [], boxes: ticks.map((t) => t.box), doubts: ['no-values'] });
+    const across = ticks.filter((p) => !isTick(p, language) || p.box.y0 > Math.max(...ticks.filter((q) => isTick(q, language) && Math.abs(q.box.x1 - ticks[0].box.x1) < 40).map((q) => q.box.y0)));
+    facts.push({
+      id: 'axis',
+      kind: 'structure',
+      label: across.length > 1 ? `${across[0].text} | ${across[across.length - 1].text}` : '',
+      quantities: ticks.flatMap((t) => quantitiesIn(t.text, language)),
+      boxes: ticks.map((t) => t.box),
+      doubts: ['no-values'],
+    });
     otherText(rest.filter((p) => !ticks.includes(p)), facts);
     return { kind: 'chart', reasons: ['axis-ticks'], facts };
   }
@@ -105,7 +125,9 @@ export function extract(reading: FrameReading, language: DescriptionLanguage): E
   const words = phrases.reduce((n, p) => n + p.text.split(/\s+/u).length, 0);
   if (words >= 3 && reading.flatness > 0.3) return { kind: 'slide', reasons: ['flat-background', `count:${words}`], facts };
   if (words >= 12) return { kind: 'slide', reasons: ['much-text', `count:${words}`], facts };
-  return { kind: 'general', reasons: ['little-text'], facts };
+  // A camera picture gives the recogniser scraps of letters. Only clear words count there.
+  const clear = facts.filter((f) => !f.doubts.includes('low-ocr') && /\p{L}{3}|\p{N}{2}/u.test(f.label));
+  return { kind: 'general', reasons: ['little-text'], facts: clear };
 }
 
 /** Page numbers, logos and footers carry no lecture content, so they are left out. Sources and notes stay. */
@@ -139,13 +161,15 @@ function textFact(id: string, kind: 'title' | 'text', phrases: readonly Phrase[]
   const label = phrases.map((p) => stripBullet(p.text)).join(' ').replace(/-\s+(?=\p{Ll})/gu, '');
   const quantities = quantitiesIn(label, language);
   const conf = Math.min(...phrases.map((p) => p.conf));
+  // "X2 Xi1": symbols the recogniser guessed at. Without one real word it needs a person.
+  const legible = quantities.length > 0 && !/\p{L}/u.test(label) ? true : /\p{L}{3}/u.test(label);
   return {
     id,
     kind,
     label,
     quantities,
     boxes: phrases.map((p) => p.box),
-    doubts: conf < (quantities.length ? LOW_NUMBER : LOW_TEXT) ? ['low-ocr'] : [],
+    doubts: !legible || conf < (quantities.length ? LOW_NUMBER : LOW_TEXT) ? ['low-ocr'] : [],
   };
 }
 
@@ -157,7 +181,8 @@ function stripBullet(text: string): string {
 function otherText(phrases: readonly Phrase[], facts: Fact[], language: DescriptionLanguage = 'es'): void {
   const groups: Phrase[][] = [];
   for (const p of phrases) {
-    if (!/[\p{L}\p{N}]{2}/u.test(p.text)) continue;
+    if (!/\p{L}{2}|\p{N}/u.test(p.text)) continue;
+    if (/^\p{L}{1,2}$/u.test(p.text) && p.conf < 80) continue; // a scrap of a picture
     const last = groups[groups.length - 1];
     const above = last?.[last.length - 1];
     const continues =
@@ -325,6 +350,12 @@ function chartFacts(bars: Bars, facts: Fact[], language: DescriptionLanguage): v
       doubts,
     });
   });
+  const order = orderFact(bars);
+  if (order) {
+    // Nothing to doubt: the line will only state the order, which was measured.
+    for (const f of facts) f.doubts = f.doubts.filter((d) => d !== 'no-values');
+    facts.push(order);
+  }
   deriveChange(facts, language);
 }
 
@@ -376,6 +407,27 @@ export function isOrdered(labels: readonly string[]): boolean {
 }
 
 /** Line charts: a column of evenly spaced numbers and no bars. Their values are not read, and the app says so. */
+/**
+ * Bars with names but no printed values: their order can still be measured, so
+ * the app says which is highest and lowest and that the values are not written.
+ */
+function orderFact(bars: Bars): Fact | null {
+  if (bars.points.some((p) => p.quantity || !p.label)) return null;
+  const length = (p: Point) => (bars.vertical ? boxHeight(p.shape.box) : boxWidth(p.shape.box));
+  const sorted = [...bars.points].sort((a, b) => length(b) - length(a));
+  const [first, second] = sorted;
+  const [last, beforeLast] = [sorted[sorted.length - 1], sorted[sorted.length - 2]];
+  if (length(first) < 1.03 * length(second) || length(beforeLast) < 1.03 * length(last)) return null;
+  return {
+    id: 'order',
+    kind: 'structure',
+    label: `${first.label} | ${last.label}`,
+    quantities: [],
+    boxes: [first.shape.box, last.shape.box, ...first.labelBoxes, ...last.labelBoxes],
+    doubts: [],
+  };
+}
+
 function lineChartTicks(phrases: readonly Phrase[], language: DescriptionLanguage): Phrase[] | null {
   const numeric = phrases.filter((p) => isTick(p, language));
   for (const seed of numeric) {
@@ -392,6 +444,17 @@ function lineChartTicks(phrases: readonly Phrase[], language: DescriptionLanguag
 }
 
 // ---------------------------------------------------------------- tables
+
+function wholeLines(phrases: readonly Phrase[]): Phrase[] {
+  const out: Phrase[] = [];
+  for (const p of readingOrder(phrases)) {
+    const last = out[out.length - 1];
+    if (last && Math.abs(centerY(last.box) - centerY(p.box)) < 0.5 * Math.max(boxHeight(last.box), boxHeight(p.box))) {
+      out[out.length - 1] = { text: `${last.text} ${p.text}`, conf: Math.min(last.conf, p.conf), box: union([last.box, p.box]) };
+    } else out.push(p);
+  }
+  return out;
+}
 
 function findTable(phrases: readonly Phrase[], reading: FrameReading, language: DescriptionLanguage): Phrase[][] | null {
   const rows: Phrase[][] = [];

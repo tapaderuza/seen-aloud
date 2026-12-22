@@ -48,6 +48,8 @@ export interface FrameReading {
   height: number;
   phrases: Phrase[];
   shapes: Shape[];
+  /** Marks the size of text that could not be read, even on a second, closer look. */
+  unread: Box[];
   /** Share of pixels with the most common colour. Slides are flat; camera footage is not. */
   flatness: number;
 }
@@ -83,7 +85,12 @@ export type DoubtCode =
   | 'no-values'
   | 'model-only'
   | 'model-disagrees'
-  | 'arrows-unread';
+  | 'arrows-unread'
+  | 'unread-area'
+  | 'unread-cell';
+
+/** Things the teacher should know that do not make the line wrong. Every other issue waits for a person. */
+export const NOTICES: ReadonlySet<string> = new Set(['arrows-unread', 'unread-area']);
 
 export type SpokenStatus = 'spoken' | 'unspoken' | 'unknown';
 
@@ -105,6 +112,7 @@ export type IssueCode =
   | 'unit-mismatch'
   | 'direction-contradiction'
   | 'quote-unsupported'
+  | 'change-unread'
   | DoubtCode;
 
 export interface Issue {

@@ -42,6 +42,13 @@ const W = {
   boxes: t('elementos', 'elements'),
   more: t('más', 'more'),
   less: t('menos', 'less'),
+  tallest: t('La barra más larga es', 'The longest bar is'),
+  shortest: t('la más corta,', 'the shortest,'),
+  unwritten: t('Los valores no están escritos', 'The values are not written'),
+  lineChart: t('Gráfico con ejes', 'Chart with axes'),
+  across: t('Eje horizontal, de', 'Horizontal axis, from'),
+  to: t('a', 'to'),
+  unread: t('No se han podido leer los valores', 'The values could not be read'),
   also: t('También en pantalla', 'Also on screen'),
 } satisfies Record<string, Words>;
 
@@ -64,7 +71,20 @@ export function compose(input: ComposeInput): Record<DetailLevel, string> {
   if (input.kind === 'chart') {
     const values = is('value').filter((f) => f.quantities.length === 1);
     const change = is('derived')[0];
-    if (values.length === 0 && !change) return levels('', '', '', others);
+    const order = facts.find((f) => f.id === 'order');
+    if (order) {
+      const [top, low] = order.label.split(' | ');
+      const line = `${prefix(heading)}${W.tallest[L]} ${top}; ${W.shortest[L]} ${low}. ${W.unwritten[L]}`;
+      return levels(line, line, `${W.barChart[L]}. ${line}`, `${W.barChart[L]}. ${line}. ${others}`);
+    }
+    const axis = facts.find((f) => f.id === 'axis');
+    if (axis) {
+      const [a, b] = axis.label.split(' | ');
+      const line = `${W.lineChart[L]}. ${prefix(heading)}${b ? `${W.across[L]} ${a} ${W.to[L]} ${b}. ` : ''}${W.unread[L]}`;
+      return levels(line, line, line, `${line}. ${others}`);
+    }
+    // A difference between numbers the teacher has just said adds nothing.
+    if (values.length === 0) return levels('', '', '', others);
     const all = facts.filter((f) => f.kind === 'value' && f.quantities.length === 1);
     const pick = (f: Fact) => f.quantities[0];
     const item = (f: Fact) => (f.label ? `${f.label}, ${say(pick(f), L)}` : say(pick(f), L));
@@ -120,9 +140,10 @@ export function compose(input: ComposeInput): Record<DetailLevel, string> {
     const shape = facts.find((f) => f.id === 'code')!;
     const what = `${W.code[L]}${shape.label ? ` ${shape.label}` : ''}`;
     const names = [...new Set(lines.flatMap((f) => [...f.label.matchAll(/\b(?:def|function|class)\s+(\w+)/gu)].map((m) => m[1])))];
-    const brief = `${prefix(newTitle)}${what}, ${lines.length} ${W.lines[L]}${names.length ? `. ${W.defines[L]} ${list(names)}` : `: ${lines[0].label}`}`;
+    const size = `${prefix(newTitle)}${what}, ${lines.length} ${W.lines[L]}`;
+    const brief = `${size}${names.length ? `. ${W.defines[L]} ${list(names)}` : `: ${lines[0].label}`}`;
     const read = lines.map((f) => f.label).join('. ');
-    return levels(brief, `${prefix(newTitle)}${what}: ${read}`, `${brief}. ${read}`);
+    return levels(brief, `${prefix(newTitle)}${what}: ${read}`, names.length ? `${brief}. ${read}` : `${size}: ${read}`);
   }
 
   if (input.kind === 'formula') {

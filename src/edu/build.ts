@@ -7,6 +7,7 @@ import { compareWithSpeech, saidDuring } from './gap';
 import type { StableScene } from './changes';
 import {
   DETAIL_LEVELS,
+  NOTICES,
   type DetailLevel,
   type EduCue,
   type EduScene,
@@ -107,6 +108,8 @@ export function buildCues(scenes: readonly EduScene[], options: BuildOptions): E
 /** Doubts and failed checks for the text as it stands. Doubts only matter when the line uses that fact. */
 export function issuesFor(text: string, scene: EduScene, language: DescriptionLanguage): Issue[] {
   const issues = verifyLine(text, scene.facts, scene.reading, language);
+  // The picture changed, but what changed could not be read: silence here would hide it.
+  if (!text && scene.index > 0 && scene.reading.unread.length && scene.reading.flatness > 0.3) issues.push({ code: 'change-unread', excerpt: '' });
   const lowered = text.toLowerCase();
   for (const fact of scene.facts) {
     const used =
@@ -120,10 +123,16 @@ export function issuesFor(text: string, scene: EduScene, language: DescriptionLa
       if (!issues.some((i) => i.code === code)) issues.push({ code, excerpt: fact.label || fact.quantities[0]?.raw || '' });
     }
   }
+  // "8." says nothing on its own: the words around it were lost.
+  if (text && !/\p{L}{3}/u.test(text) && !issues.some((i) => i.code === 'low-ocr')) issues.push({ code: 'low-ocr', excerpt: text });
   if (scene.modelVisual && text.includes(scene.modelVisual.replace(/\.$/u, ''))) issues.push({ code: 'model-only', excerpt: scene.modelVisual });
   const read = scene.kindReasons.find((r) => r.startsWith('model-read:'));
   if (read && text) issues.push({ code: 'model-disagrees', excerpt: read.slice(11) });
   return issues;
+}
+
+export function statusOf(issues: readonly Issue[]): 'supported' | 'review' {
+  return issues.some((i) => !NOTICES.has(i.code)) ? 'review' : 'supported';
 }
 
 function placeCue(
@@ -134,14 +143,14 @@ function placeCue(
 ): EduCue {
   const text = levels[options.level];
   const issues = issuesFor(text, scene, options.language);
-  const silent = silentReason !== undefined || (!text && issues.length === 0);
+  const silent = !issues.some((i) => i.code === 'change-unread') && (silentReason !== undefined || (!text && issues.length === 0));
   return {
     sceneId: scene.id,
     ...timing(scene, text, options),
     level: options.level,
     levels,
     text,
-    status: silent ? 'silent' : issues.length ? 'review' : 'supported',
+    status: silent ? 'silent' : statusOf(issues),
     ...(silent ? { silentReason: silentReason ?? 'already-spoken' } : {}),
     issues: silent ? [] : issues,
     review: 'pending',
@@ -180,14 +189,14 @@ export function spokenSeconds(text: string, wordsPerSecond: number): number {
 /** Applies a person's edit and checks the new words at once. */
 export function editCue(cue: EduCue, text: string, scene: EduScene, language: DescriptionLanguage): EduCue {
   const issues = text.trim() ? verifyLine(text, scene.facts, scene.reading, language) : [];
-  return { ...cue, text, issues, status: text.trim() ? (issues.length ? 'review' : 'supported') : 'silent', review: 'edited' };
+  return { ...cue, text, issues, status: text.trim() ? statusOf(issues) : 'silent', review: 'edited' };
 }
 
 export function changeLevel(cue: EduCue, level: DetailLevel, scene: EduScene, options: BuildOptions): EduCue {
   const text = cue.levels[level];
   const issues = issuesFor(text, scene, options.language);
   if (!text) return { ...cue, level };
-  return { ...cue, level, text, ...timing(scene, text, options), issues, status: issues.length ? 'review' : 'supported' };
+  return { ...cue, level, text, ...timing(scene, text, options), issues, status: statusOf(issues) };
 }
 
 /** Lines that may be published: backed by the frame, or approved by a person. Everything else waits. */

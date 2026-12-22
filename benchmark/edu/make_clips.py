@@ -6,7 +6,10 @@ Usage: python3 benchmark/edu/make_clips.py [id-prefix ...]
 """
 import json, os, subprocess, sys, tempfile, wave
 from concurrent.futures import ThreadPoolExecutor
-from clips import CLIPS
+from clips import CLIPS as FIXED
+from holdout import HOLDOUT
+
+CLIPS = FIXED + HOLDOUT
 from draw import Slide
 
 HERE = os.path.dirname(os.path.abspath(__file__))
