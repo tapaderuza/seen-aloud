@@ -1,0 +1,80 @@
+import type { TimeRange } from '../core/types';
+
+/**
+ * Finds the moments when what is written on the screen changes, even a single
+ * digit, while ignoring a moving webcam picture or a cursor. The original scene
+ * detector looks for cuts in film; lectures change in small, still steps.
+ */
+
+export interface GraySample {
+  time: number;
+  /** One byte per pixel, all samples the same size. */
+  luma: Uint8Array;
+}
+
+const CELL = 8;
+const PIXEL_STEP = 28;
+/** Cells that changed in more than this share of samples hold moving pictures, not text. */
+const MOVING_SHARE = 0.35;
+
+function changedCells(a: Uint8Array, b: Uint8Array, width: number, height: number): Uint16Array {
+  const cols = Math.ceil(width / CELL);
+  const out = new Uint16Array(cols * Math.ceil(height / CELL));
+  for (let i = 0; i < a.length; i++) {
+    if (Math.abs(a[i] - b[i]) < PIXEL_STEP) continue;
+    out[Math.floor(Math.floor(i / width) / CELL) * cols + Math.floor((i % width) / CELL)]++;
+  }
+  return out;
+}
+
+export interface StableScene extends TimeRange {
+  /** The last sample before the next change: a slide that builds up is then complete. */
+  keyframeTime: number;
+}
+
+export function stableScenes(
+  samples: readonly GraySample[],
+  width: number,
+  height: number,
+  duration: number,
+  minSceneSec = 2,
+): StableScene[] {
+  if (!(duration > 0) || samples.length === 0) return [];
+  const steps = samples.slice(1).map((s, i) => changedCells(samples[i].luma, s.luma, width, height));
+  const cells = steps[0]?.length ?? 0;
+  const moving = new Uint8Array(cells);
+  if (steps.length >= 8) {
+    for (let c = 0; c < cells; c++) {
+      let n = 0;
+      for (const s of steps) if (s[c] >= 3) n++;
+      if (n / steps.length > MOVING_SHARE) moving[c] = 1;
+    }
+  }
+  const still = moving.reduce((n, m) => n + (m ? 0 : 1), 0);
+  const starts = [0];
+  for (let i = 0; i < steps.length; i++) {
+    let touched = 0;
+    let pixels = 0;
+    for (let c = 0; c < cells; c++) {
+      if (moving[c] || steps[i][c] < 2) continue;
+      touched++;
+      pixels += steps[i][c];
+    }
+    // Two neighbouring cells of new ink are about one digit at this size.
+    if (touched < 2 || pixels < 6 || still === 0) continue;
+    const time = samples[i + 1].time;
+    const last = starts[starts.length - 1];
+    if (time >= duration - 0.2) continue;
+    // Changes that follow quickly are one build or one transition: move the start, keep one scene.
+    if (time - last < minSceneSec && starts.length > 1) starts[starts.length - 1] = last;
+    else if (time - last >= minSceneSec) starts.push(time);
+  }
+  return starts.map((start, i) => {
+    const end = starts[i + 1] ?? duration;
+    const inside = samples.filter((s) => s.time >= start && s.time <= end - 0.25);
+    const key = inside.length ? inside[inside.length - 1].time : (start + end) / 2;
+    return { start: round(start), end: round(end), keyframeTime: round(Math.min(key, end - 0.1)) };
+  });
+}
+
+const round = (n: number) => Math.round(n * 1000) / 1000;

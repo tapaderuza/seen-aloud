@@ -1,0 +1,167 @@
+import type { DescriptionLanguage, TimeRange } from '../core/types';
+
+/** What a scene shows, which decides how it is described. */
+export type ContentKind =
+  | 'speaker'
+  | 'slide'
+  | 'chart'
+  | 'table'
+  | 'formula'
+  | 'code'
+  | 'diagram'
+  | 'interface'
+  | 'general';
+
+export interface Box {
+  x0: number;
+  y0: number;
+  x1: number;
+  y1: number;
+}
+
+/** One word read from the frame. `conf` is the text recogniser's own score (0..100), never a language model's. */
+export interface OcrWord {
+  text: string;
+  conf: number;
+  box: Box;
+}
+
+/** Words that sit together on one line: the unit every extractor works with. */
+export interface Phrase {
+  text: string;
+  /** Lowest word score in the phrase. */
+  conf: number;
+  box: Box;
+}
+
+/** A solid shape measured in the pixels (a chart bar, a diagram box). */
+export interface Shape {
+  box: Box;
+  /** Filled area over bounding-box area; bars are close to 1, outlines close to 0. */
+  fill: number;
+  color: [number, number, number];
+}
+
+/** Everything read from one key frame, on this computer, with no language model. */
+export interface FrameReading {
+  width: number;
+  height: number;
+  phrases: Phrase[];
+  shapes: Shape[];
+  /** Share of pixels with the most common colour. Slides are flat; camera footage is not. */
+  flatness: number;
+}
+
+export type FactKind = 'title' | 'text' | 'value' | 'derived' | 'row' | 'formula' | 'code' | 'structure';
+
+/** A number with the unit written next to it on screen. */
+export interface Quantity {
+  value: number;
+  unit: string;
+  raw: string;
+}
+
+/** One piece of information seen on screen, with where it was seen. */
+export interface Fact {
+  id: string;
+  kind: FactKind;
+  /** The label as written on screen (a category, a bullet, a row name). */
+  label: string;
+  quantities: Quantity[];
+  /** Where on the frame. Empty for derived facts, which list `from` instead. */
+  boxes: Box[];
+  /** For derived facts: the facts and the arithmetic they come from. */
+  from?: { facts: string[]; operation: string };
+  /** Why a person must check this fact before it is spoken. */
+  doubts: DoubtCode[];
+}
+
+export type DoubtCode =
+  | 'low-ocr'
+  | 'geometry-mismatch'
+  | 'formula'
+  | 'no-values'
+  | 'model-only'
+  | 'model-disagrees'
+  | 'arrows-unread';
+
+export type SpokenStatus = 'spoken' | 'unspoken' | 'unknown';
+
+/** What the lecture says and what it leaves on the screen, for one scene. */
+export interface GapReport {
+  /** False when there is no transcript: the app then cannot know what was said. */
+  hasTranscript: boolean;
+  said: string;
+  /** Phrases such as "as you can see" that point at the screen instead of explaining it. */
+  pointers: string[];
+  status: Record<string, SpokenStatus>;
+}
+
+export type DetailLevel = 'essential' | 'detailed' | 'academic' | 'extended';
+export const DETAIL_LEVELS: readonly DetailLevel[] = ['essential', 'detailed', 'academic', 'extended'];
+
+export type IssueCode =
+  | 'number-unsupported'
+  | 'unit-mismatch'
+  | 'direction-contradiction'
+  | 'quote-unsupported'
+  | DoubtCode;
+
+export interface Issue {
+  code: IssueCode;
+  /** The words of the description the issue is about. */
+  excerpt: string;
+}
+
+/**
+ * - `supported`: every checkable claim is backed by the frame.
+ * - `review`: something needs a person before it can be exported.
+ * - `silent`: nothing to say (already explained, already described, or nothing legible).
+ */
+export type SupportStatus = 'supported' | 'review' | 'silent';
+export type HumanReview = 'pending' | 'approved' | 'edited' | 'rejected';
+
+export type SilentReason = 'already-spoken' | 'already-described' | 'nothing-legible';
+
+export interface EduScene extends TimeRange {
+  id: string;
+  index: number;
+  keyframeTime: number;
+  kind: ContentKind;
+  /** Plain observations behind the classification, as codes the interface translates. */
+  kindReasons: string[];
+  reading: FrameReading;
+  facts: Fact[];
+  gap: GapReport;
+  /** Which programs produced the content: 'tesseract', 'pixels', 'rules', 'gemini-nano', 'gemini-cloud'. */
+  producers: string[];
+  /** The optional sentence of a generative model, kept apart from the evidence. */
+  modelVisual?: string;
+}
+
+export interface EduCue extends TimeRange {
+  sceneId: string;
+  /** The video pauses while this line is spoken. */
+  extended: boolean;
+  level: DetailLevel;
+  levels: Record<DetailLevel, string>;
+  text: string;
+  status: SupportStatus;
+  silentReason?: SilentReason;
+  issues: Issue[];
+  review: HumanReview;
+}
+
+export interface EduTrack {
+  format: 'seen-aloud-edu';
+  version: 1;
+  title: string;
+  fileName: string;
+  duration: number;
+  language: DescriptionLanguage;
+  createdAt: string;
+  /** Whether the times of speech came from captions, the soundtrack, or could not be measured. */
+  speechFrom: 'captions' | 'audio' | 'silent' | 'unknown';
+  scenes: EduScene[];
+  cues: EduCue[];
+}

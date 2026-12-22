@@ -1,0 +1,517 @@
+import type { DescriptionLanguage } from '../core/types';
+import { boxHeight, boxWidth, centerX, centerY, contains, readingOrder, union } from './layout';
+import { formatNumber, plain, quantitiesIn } from './numbers';
+import type { Box, ContentKind, DoubtCode, Fact, FrameReading, Phrase, Quantity, Shape } from './types';
+
+/**
+ * Turns what was read from a frame into facts, with rules rather than a
+ * language model, so every fact can point at the pixels it came from and the
+ * same frame always gives the same facts.
+ */
+
+const LOW_NUMBER = 70;
+const LOW_TEXT = 55;
+
+export interface Extraction {
+  kind: ContentKind;
+  reasons: string[];
+  facts: Fact[];
+}
+
+interface Point {
+  label: string;
+  labelBoxes: Box[];
+  quantity: Quantity | null;
+  valuePhrase: Phrase | null;
+  shape: Shape;
+}
+
+interface Bars {
+  vertical: boolean;
+  points: Point[];
+}
+
+export function extract(reading: FrameReading, language: DescriptionLanguage): Extraction {
+  const phrases = mainPhrases(reading);
+  const heading = findTitle(phrases, reading);
+  const title = heading?.some((p) => CODE.test(p.text)) ? null : heading;
+  const rest = phrases.filter((p) => !title || !title.includes(p));
+  const facts: Fact[] = [];
+  if (title) facts.push(textFact('title', 'title', title));
+
+  const bars = findBars(reading, phrases, language);
+  if (bars) {
+    chartFacts(bars, facts, language);
+    const used = new Set(bars.points.flatMap((p) => [p.valuePhrase?.box, ...p.labelBoxes]));
+    otherText(rest.filter((p) => !used.has(p.box) && !isTick(p, language)), facts);
+    return { kind: 'chart', reasons: [bars.vertical ? 'vertical-bars' : 'horizontal-bars', `count:${bars.points.length}`], facts };
+  }
+
+  const code = rest.filter((p) => CODE.test(p.text));
+  if (code.length >= 2 && code.length >= 0.35 * rest.length) {
+    codeFacts(rest, facts);
+    return { kind: 'code', reasons: ['code-syntax', `count:${code.length}`], facts };
+  }
+
+  const table = findTable(rest, reading, language);
+  if (table) {
+    tableFacts(table, facts, language);
+    const used = new Set(table.flat());
+    otherText(rest.filter((p) => !used.has(p)), facts);
+    return { kind: 'table', reasons: ['aligned-columns', `count:${table.length}`], facts };
+  }
+
+  const ticks = lineChartTicks(rest, language);
+  if (ticks) {
+    facts.push({ id: 'chart', kind: 'structure', label: '', quantities: [], boxes: ticks.map((t) => t.box), doubts: ['no-values'] });
+    otherText(rest.filter((p) => !ticks.includes(p)), facts);
+    return { kind: 'chart', reasons: ['axis-ticks'], facts };
+  }
+
+  const formulas = rest.filter(isFormula);
+  if (formulas.length && rest.length - formulas.length <= 4) {
+    formulas.forEach((p, i) =>
+      facts.push({ id: `formula-${i + 1}`, kind: 'formula', label: p.text, quantities: quantitiesIn(p.text, language), boxes: [p.box], doubts: ['formula'] }),
+    );
+    otherText(rest.filter((p) => !formulas.includes(p)), facts);
+    return { kind: 'formula', reasons: ['equation'], facts };
+  }
+
+  const menu = phrases.filter((p) => p.text.split(/\s+/u).some((w) => MENU.has(plain(w))));
+  const menuWords = new Set(phrases.flatMap((p) => plain(p.text).split(/\s+/u)).filter((w) => MENU.has(w)));
+  if (menuWords.size >= 3) {
+    if (title?.some((p) => menu.includes(p))) facts.shift(); // the menu bar is not a heading
+    otherText(pairFields(rest.filter((p) => !(menu.includes(p) && centerY(p.box) < reading.height * 0.12))), facts);
+    return { kind: 'interface', reasons: ['menu-words', `count:${menuWords.size}`], facts };
+  }
+
+  const boxes = diagramBoxes(reading, rest);
+  if (boxes) {
+    facts.push({
+      id: 'diagram',
+      kind: 'structure',
+      label: '',
+      quantities: [{ value: boxes.length, unit: '', raw: String(boxes.length) }],
+      boxes: boxes.map((b) => b.shape.box),
+      doubts: ['arrows-unread'],
+    });
+    boxes.forEach((b, i) => facts.push(textFact(`box-${i + 1}`, 'text', b.phrases)));
+    const used = new Set(boxes.flatMap((b) => b.phrases));
+    otherText(rest.filter((p) => !used.has(p)), facts);
+    return { kind: 'diagram', reasons: ['boxes-with-text', `count:${boxes.length}`], facts };
+  }
+
+  otherText(rest, facts, language);
+  const words = phrases.reduce((n, p) => n + p.text.split(/\s+/u).length, 0);
+  if (words >= 3 && reading.flatness > 0.3) return { kind: 'slide', reasons: ['flat-background', `count:${words}`], facts };
+  if (words >= 12) return { kind: 'slide', reasons: ['much-text', `count:${words}`], facts };
+  return { kind: 'general', reasons: ['little-text'], facts };
+}
+
+/** Page numbers, logos and footers carry no lecture content, so they are left out. Sources and notes stay. */
+function mainPhrases(reading: FrameReading): Phrase[] {
+  return reading.phrases.filter((p) => {
+    if (/^[*+\-–—•·«»°eo]$/u.test(p.text)) return false; // a bullet mark read as a word
+    if (/(©|www\.|https?:)/iu.test(p.text)) return false;
+    const bottom = centerY(p.box) > reading.height * 0.92;
+    return !bottom || /^(fuente|source|nota|note)\b/iu.test(p.text);
+  });
+}
+
+function findTitle(phrases: readonly Phrase[], reading: FrameReading): Phrase[] | null {
+  if (phrases.length === 0) return null;
+  const heights = phrases.map((p) => boxHeight(p.box)).sort((a, b) => a - b);
+  const median = heights[Math.floor(heights.length / 2)];
+  const top = readingOrder(phrases.filter((p) => centerY(p.box) < reading.height * 0.3 && /\p{L}{2}/u.test(p.text)));
+  const first = top.find((p) => boxHeight(p.box) >= 1.15 * median) ?? (phrases.length > 2 ? top[0] : undefined);
+  if (!first) return null;
+  const lines = [first];
+  for (const p of top) {
+    const last = lines[lines.length - 1];
+    const gap = p.box.y0 - last.box.y1;
+    const alike = Math.abs(boxHeight(p.box) - boxHeight(first.box)) < 0.3 * boxHeight(first.box);
+    if (p !== last && gap >= -2 && gap < 0.8 * boxHeight(first.box) && alike && boxHeight(first.box) >= 1.15 * median && /^\p{Ll}/u.test(p.text)) lines.push(p);
+  }
+  return lines;
+}
+
+function textFact(id: string, kind: 'title' | 'text', phrases: readonly Phrase[], language: DescriptionLanguage = 'es'): Fact {
+  const label = phrases.map((p) => stripBullet(p.text)).join(' ').replace(/-\s+(?=\p{Ll})/gu, '');
+  const quantities = quantitiesIn(label, language);
+  const conf = Math.min(...phrases.map((p) => p.conf));
+  return {
+    id,
+    kind,
+    label,
+    quantities,
+    boxes: phrases.map((p) => p.box),
+    doubts: conf < (quantities.length ? LOW_NUMBER : LOW_TEXT) ? ['low-ocr'] : [],
+  };
+}
+
+function stripBullet(text: string): string {
+  return text.replace(/^[•·●▪◦*+\-–—»>«]\s*/u, '').replace(/^[eo°]\s+(?=\p{Lu})/u, '').trim();
+}
+
+/** Bullets and paragraphs. A line that starts in lower case under the same margin continues the one above. */
+function otherText(phrases: readonly Phrase[], facts: Fact[], language: DescriptionLanguage = 'es'): void {
+  const groups: Phrase[][] = [];
+  for (const p of phrases) {
+    if (!/[\p{L}\p{N}]{2}/u.test(p.text)) continue;
+    const last = groups[groups.length - 1];
+    const above = last?.[last.length - 1];
+    const continues =
+      above &&
+      /^[\p{Ll}(]/u.test(p.text) &&
+      !/^[eo]\s+\p{Lu}/u.test(p.text) &&
+      !/[.:;]$/u.test(above.text) &&
+      Math.abs(p.box.x0 - last[0].box.x0) < 4 * boxHeight(p.box) &&
+      p.box.y0 - above.box.y1 < 1.2 * boxHeight(p.box) &&
+      p.box.y0 > above.box.y0;
+    if (continues) last.push(p);
+    else groups.push([p]);
+  }
+  groups.forEach((g, i) => facts.push(textFact(`text-${i + 1}`, 'text', g, language)));
+}
+
+// ---------------------------------------------------------------- charts
+
+function valueOf(phrase: Phrase, language: DescriptionLanguage): Quantity | null {
+  const found = quantitiesIn(phrase.text, language);
+  if (found.length !== 1) return null;
+  const left = phrase.text.replace(found[0].raw, '').replace(found[0].unit, '').replace(/[\s%.,:()]/gu, '');
+  return left.length <= 1 ? found[0] : null;
+}
+
+const isTick = (p: Phrase, language: DescriptionLanguage) => valueOf(p, language) !== null;
+
+export function findBars(reading: FrameReading, phrases: readonly Phrase[], language: DescriptionLanguage): Bars | null {
+  const { width: W, height: H } = reading;
+  const solid = reading.shapes.filter((s) => s.fill > 0.72 && boxWidth(s.box) < 0.75 * W && boxHeight(s.box) < 0.85 * H);
+  const vertical = largestGroup(solid, (s) => s.box.y1, 0.012 * H, (s) => boxWidth(s.box));
+  const horizontal = largestGroup(solid, (s) => s.box.x0, 0.008 * W, (s) => boxHeight(s.box));
+  const v = vertical && measure(vertical, true, phrases, reading, language);
+  const h = horizontal && measure(horizontal, false, phrases, reading, language);
+  const usable = (b: Bars | null | undefined | false): b is Bars => {
+    if (!b) return false;
+    const values = b.points.filter((p) => p.quantity).length;
+    const lengths = b.points.map((p) => (b.vertical ? boxHeight(p.shape.box) : boxWidth(p.shape.box)));
+    const varied = Math.max(...lengths) > 1.04 * Math.min(...lengths);
+    const labelled = b.points.filter((p) => p.label).length;
+    // Equal boxes in a row are cards or a diagram, unless each one carries a value outside it.
+    return varied && (values >= 2 || labelled >= 2);
+  };
+  const score = (b: Bars) => b.points.filter((p) => p.quantity).length * 2 + b.points.filter((p) => p.label).length;
+  const options = [v, h].filter(usable).sort((a, b) => score(b) - score(a));
+  return options[0] ?? null;
+}
+
+function largestGroup(
+  shapes: readonly Shape[],
+  edge: (s: Shape) => number,
+  tolerance: number,
+  thickness: (s: Shape) => number,
+): Shape[] | null {
+  let best: Shape[] | null = null;
+  for (const seed of shapes) {
+    const group = shapes.filter(
+      (s) =>
+        Math.abs(edge(s) - edge(seed)) <= tolerance &&
+        thickness(s) > 0.7 * thickness(seed) &&
+        thickness(s) < 1.4 * thickness(seed),
+    );
+    if (group.length >= 2 && (!best || group.length > best.length)) best = group;
+  }
+  return best;
+}
+
+function measure(
+  shapes: Shape[],
+  vertical: boolean,
+  phrases: readonly Phrase[],
+  reading: FrameReading,
+  language: DescriptionLanguage,
+): Bars | null {
+  const ordered = [...shapes].sort((a, b) => (vertical ? a.box.x0 - b.box.x0 : a.box.y0 - b.box.y0));
+  const points: Point[] = ordered.map((shape) => {
+    const b = shape.box;
+    let near: Phrase[];
+    let labels: Phrase[];
+    if (vertical) {
+      const reach = 0.6 * boxWidth(b);
+      const column = phrases.filter((p) => Math.abs(centerX(p.box) - centerX(b)) <= reach);
+      near = column.filter((p) => centerY(p.box) < b.y1 && centerY(p.box) > b.y0 - 3 * boxHeight(p.box) && valueOf(p, language));
+      labels = column.filter((p) => p.box.y0 >= b.y1 - 0.01 * reading.height && p.box.y0 < b.y1 + 4.5 * boxHeight(p.box));
+    } else {
+      const row = phrases.filter((p) => centerY(p.box) > b.y0 - 0.2 * boxHeight(b) && centerY(p.box) < b.y1 + 0.2 * boxHeight(b));
+      near = row.filter((p) => p.box.x1 > b.x0 && p.box.x0 < b.x1 + 0.15 * reading.width && valueOf(p, language));
+      labels = row.filter((p) => p.box.x1 <= b.x0 + 0.01 * reading.width);
+    }
+    const target = vertical ? b.y0 : b.x1;
+    const distance = (p: Phrase) => Math.abs((vertical ? centerY(p.box) : centerX(p.box)) - target);
+    const valuePhrase = [...near].sort((x, y) => distance(x) - distance(y))[0] ?? null;
+    return {
+      label: labels.map((p) => p.text).join(' '),
+      labelBoxes: labels.map((p) => p.box),
+      quantity: valuePhrase ? valueOf(valuePhrase, language) : null,
+      valuePhrase,
+      shape,
+    };
+  });
+  return points.length >= 2 ? { vertical, points } : null;
+}
+
+/**
+ * Do the bar lengths tell the same story as the numbers? Two independent
+ * readings of the same data: recognised digits and measured pixels. Returns the
+ * indexes of the values that do not agree.
+ */
+export function geometryMismatches(values: readonly number[], lengths: readonly number[]): number[] {
+  const all = values.map((_, i) => i);
+  if (agrees(all, values, lengths)) return [];
+  if (values.length >= 3) {
+    const culprits = all.filter((i) => agrees(all.filter((j) => j !== i), values, lengths, true));
+    if (culprits.length === 1) return culprits;
+  }
+  return all;
+}
+
+function agrees(use: readonly number[], values: readonly number[], lengths: readonly number[], strict = false): boolean {
+  const pairs = use.map((i) => [values[i], lengths[i]] as const).filter(([v]) => v !== 0);
+  if (pairs.length < 2) return true;
+  if (pairs.every(([v]) => v > 0)) {
+    // Axis from zero: length over value is the same for every bar, within 4 % or 1.5 pixels.
+    const k = median(pairs.map(([v, l]) => l / v));
+    if (pairs.every(([v, l]) => Math.abs(l - k * v) <= Math.max(1.5, 0.04 * k * v))) return true;
+  }
+  if (pairs.length < (strict ? 3 : 4)) return false;
+  // Truncated axis: still a straight line, with an offset. Needs enough bars to be a real check.
+  const n = pairs.length;
+  const mv = pairs.reduce((s, [v]) => s + v, 0) / n;
+  const ml = pairs.reduce((s, [, l]) => s + l, 0) / n;
+  const cov = pairs.reduce((s, [v, l]) => s + (v - mv) * (l - ml), 0);
+  const varV = pairs.reduce((s, [v]) => s + (v - mv) ** 2, 0);
+  if (varV === 0 || cov <= 0) return false;
+  const slope = cov / varV;
+  const range = Math.max(...pairs.map(([, l]) => l)) - Math.min(...pairs.map(([, l]) => l));
+  return pairs.every(([v, l]) => Math.abs(l - (ml + slope * (v - mv))) <= Math.max(1.5, 0.03 * range));
+}
+
+function median(values: number[]): number {
+  const s = [...values].sort((a, b) => a - b);
+  return s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2;
+}
+
+function chartFacts(bars: Bars, facts: Fact[], language: DescriptionLanguage): void {
+  const read = bars.points.filter((p) => p.quantity);
+  // A unit written on most values belongs to all of them ("62 %, 91" is a missed percent sign, so it is doubted).
+  const units = read.map((p) => p.quantity!.unit);
+  const main = units.sort((a, b) => units.filter((u) => u === b).length - units.filter((u) => u === a).length)[0] ?? '';
+  const lengths = read.map((p) => (bars.vertical ? boxHeight(p.shape.box) : boxWidth(p.shape.box)));
+  const wrong = new Set(geometryMismatches(read.map((p) => p.quantity!.value), lengths).map((i) => read[i]));
+  bars.points.forEach((p, i) => {
+    const doubts: DoubtCode[] = [];
+    if (!p.quantity) doubts.push('no-values');
+    else {
+      if (p.valuePhrase!.conf < LOW_NUMBER || p.quantity.unit !== main) doubts.push('low-ocr');
+      if (wrong.has(p)) doubts.push('geometry-mismatch');
+    }
+    facts.push({
+      id: `value-${i + 1}`,
+      kind: 'value',
+      label: p.label,
+      quantities: p.quantity ? [p.quantity] : [],
+      boxes: [...(p.valuePhrase ? [p.valuePhrase.box] : []), ...p.labelBoxes, p.shape.box],
+      doubts,
+    });
+  });
+  deriveChange(facts, language);
+}
+
+/** Differences are computed here, never by a model, and keep the arithmetic they came from. */
+export function deriveChange(facts: Fact[], language: DescriptionLanguage): void {
+  const values = facts.filter((f) => f.kind === 'value');
+  if (values.length < 2 || values.some((f) => f.quantities.length !== 1)) return;
+  const unit = values[0].quantities[0].unit;
+  if (values.some((f) => f.quantities[0].unit !== unit)) return;
+  const v = (f: Fact) => f.quantities[0].value;
+  let from = values[0];
+  let to = values[values.length - 1];
+  if (!isOrdered(values.map((f) => f.label))) {
+    from = values.reduce((a, b) => (v(b) < v(a) ? b : a));
+    to = values.reduce((a, b) => (v(b) > v(a) ? b : a));
+    if (values.length === 2) [from, to] = values as [Fact, Fact];
+  }
+  const difference = Math.round((v(to) - v(from)) * 1e6) / 1e6;
+  if (difference === 0) return;
+  const derivedUnit = unit === '%' ? 'pp' : unit;
+  facts.push({
+    id: 'change',
+    kind: 'derived',
+    label: '',
+    quantities: [{ value: Math.abs(difference), unit: derivedUnit, raw: String(Math.abs(difference)) }],
+    boxes: [],
+    from: {
+      facts: [from.id, to.id],
+      operation: `${formatNumber(v(to), language)} − ${formatNumber(v(from), language)} = ${formatNumber(difference, language)}`,
+    },
+    doubts: [...new Set([...from.doubts, ...to.doubts])],
+  });
+}
+
+const BEFORE_AFTER = /^(antes|before|inicial|initial|inicio|start|pre|sin|without)\b/u;
+const AFTER = /^(despues|after|final|fin|end|post|con|with)\b/u;
+const MONTHS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic', 'jan', 'apr', 'aug', 'dec'];
+
+/** True when the categories follow time or a sequence, so "from ... to ..." makes sense. */
+export function isOrdered(labels: readonly string[]): boolean {
+  const l = labels.map((x) => plain(x).trim());
+  if (l.length < 2 || l.some((x) => !x)) return false;
+  if (l.length === 2 && BEFORE_AFTER.test(l[0]) && AFTER.test(l[1])) return true;
+  if (l.every((x) => MONTHS.includes(x.slice(0, 3)))) return true;
+  const numbers = l.map((x) => /(\d+)/u.exec(x)?.[1]);
+  if (numbers.some((n) => n === undefined)) return false;
+  const stems = new Set(l.map((x) => x.replace(/\d+/gu, '').trim()));
+  return stems.size === 1 && numbers.every((n, i) => i === 0 || Number(n) > Number(numbers[i - 1]));
+}
+
+/** Line charts: a column of evenly spaced numbers and no bars. Their values are not read, and the app says so. */
+function lineChartTicks(phrases: readonly Phrase[], language: DescriptionLanguage): Phrase[] | null {
+  const numeric = phrases.filter((p) => isTick(p, language));
+  for (const seed of numeric) {
+    const column = numeric.filter((p) => Math.abs(p.box.x1 - seed.box.x1) < 1.2 * boxHeight(seed.box)).sort((a, b) => a.box.y0 - b.box.y0);
+    if (column.length < 3) continue;
+    const values = column.map((p) => valueOf(p, language)!.value);
+    const steps = values.slice(1).map((x, i) => values[i] - x);
+    if (!steps.every((s) => s > 0 && Math.abs(s - steps[0]) < 0.05 * steps[0])) continue;
+    const base = column[column.length - 1].box.y1;
+    const below = phrases.filter((p) => p.box.y0 > base - boxHeight(p.box) * 0.6 && !column.includes(p) && p.text.length <= 8);
+    if (below.length >= 3) return [...column, ...below];
+  }
+  return null;
+}
+
+// ---------------------------------------------------------------- tables
+
+function findTable(phrases: readonly Phrase[], reading: FrameReading, language: DescriptionLanguage): Phrase[][] | null {
+  const rows: Phrase[][] = [];
+  for (const p of phrases) {
+    const row = rows.find((r) => Math.min(r[0].box.y1, p.box.y1) - Math.max(r[0].box.y0, p.box.y0) > 0.5 * Math.min(boxHeight(r[0].box), boxHeight(p.box)));
+    if (row) row.push(p);
+    else rows.push([p]);
+  }
+  rows.forEach((r) => r.sort((a, b) => a.box.x0 - b.box.x0));
+  const counts = new Map<number, number>();
+  for (const r of rows) if (r.length >= 2) counts.set(r.length, (counts.get(r.length) ?? 0) + 1);
+  const [columns, times] = [...counts].sort((a, b) => b[1] - a[1] || b[0] - a[0])[0] ?? [0, 0];
+  if (times < 3) return null;
+  const table = rows.filter((r) => r.length === columns);
+  for (let c = 0; c < columns; c++) {
+    const spread = (pick: (b: Box) => number) => {
+      const xs = table.map((r) => pick(r[c].box));
+      return Math.max(...xs) - Math.min(...xs);
+    };
+    if (Math.min(spread((b) => b.x0), spread(centerX), spread((b) => b.x1)) > 0.04 * reading.width) return null;
+  }
+  const hasNumbers = table.flat().filter((p) => quantitiesIn(p.text, language).length).length >= table.length - 1;
+  return hasNumbers || columns >= 3 ? table : null;
+}
+
+function tableFacts(table: Phrase[][], facts: Fact[], language: DescriptionLanguage): void {
+  const digits = (r: Phrase[]) => r.filter((p) => quantitiesIn(p.text, language).length).length;
+  const header = digits(table[0]) < Math.max(...table.slice(1).map(digits)) ? table[0].map((p) => p.text) : null;
+  const body = header ? table.slice(1) : table;
+  facts.push({
+    id: 'table',
+    kind: 'structure',
+    label: header ? header.join(' | ') : '',
+    quantities: [
+      { value: body.length, unit: '', raw: String(body.length) },
+      { value: table[0].length, unit: '', raw: String(table[0].length) },
+    ],
+    boxes: [union(table.flat().map((p) => p.box))],
+    doubts: [],
+  });
+  body.forEach((row, i) => {
+    const quantities = row.flatMap((p) => quantitiesIn(p.text, language));
+    facts.push({
+      id: `row-${i + 1}`,
+      kind: 'row',
+      label: row.map((p) => p.text).join(' | '),
+      quantities,
+      boxes: row.map((p) => p.box),
+      doubts: row.some((p) => p.conf < (quantitiesIn(p.text, language).length ? LOW_NUMBER : LOW_TEXT)) ? ['low-ocr'] : [],
+    });
+  });
+}
+
+// ---------------------------------------------------------------- code, formulas, interfaces, diagrams
+
+const CODE =
+  /(^|\s)(def|return|import|from|const|let|var|function|class|public|private|static|void|int|elif|else:?|while|for|if|print|printf|SELECT|INSERT|UPDATE|WHERE)\b.*[(){}:;=*]|[;{}]\s*$|=>|==|!=|\+=|\w\(.*\)\s*[:;{]?$|^\s*(#|\/\/)\s?\w|^(SELECT|FROM|WHERE|GROUP BY|ORDER BY)\b|^\w+\s=\s\S+/u;
+
+function codeFacts(lines: readonly Phrase[], facts: Fact[]): void {
+  facts.push({
+    id: 'code',
+    kind: 'structure',
+    label: codeLanguage(lines.map((l) => l.text).join('\n')),
+    quantities: [{ value: lines.length, unit: '', raw: String(lines.length) }],
+    boxes: [union(lines.map((l) => l.box))],
+    doubts: [],
+  });
+  lines.forEach((l, i) =>
+    facts.push({
+      id: `line-${i + 1}`,
+      kind: 'code',
+      label: l.text,
+      quantities: quantitiesIn(l.text, 'en'),
+      boxes: [l.box],
+      doubts: l.conf < LOW_TEXT ? ['low-ocr'] : [],
+    }),
+  );
+}
+
+function codeLanguage(text: string): string {
+  if (/\bdef \w+\(.*\):|\bimport \w+$|\belif\b|print\(/mu.test(text)) return 'Python';
+  if (/\bpublic\b|\bSystem\.out|\bString\b/u.test(text)) return 'Java';
+  if (/\bconst\b|\blet\b|\bfunction\b|=>|console\./u.test(text)) return 'JavaScript';
+  if (/\bSELECT\b|\bFROM\b/u.test(text)) return 'SQL';
+  return '';
+}
+
+function isFormula(p: Phrase): boolean {
+  if (/[∑∫√]/u.test(p.text)) return true;
+  if (!/[=≈≤≥]/u.test(p.text)) return false;
+  const long = p.text.match(/\p{L}{4,}/gu)?.length ?? 0;
+  return long <= 1;
+}
+
+const MENU = new Set(
+  'archivo editar edicion ver insertar formato herramientas ventana ayuda guardar cancelar aceptar buscar configuracion file edit view insert format tools window help save cancel ok search settings'.split(' '),
+);
+
+/** "Name" and "Demo 7" side by side are one form field: "Name: Demo 7". */
+function pairFields(phrases: readonly Phrase[]): Phrase[] {
+  const out: Phrase[] = [];
+  for (const p of readingOrder(phrases)) {
+    const last = out[out.length - 1];
+    const sameRow = last && Math.abs(centerY(last.box) - centerY(p.box)) < 0.6 * boxHeight(p.box);
+    if (sameRow && !last.text.includes(': ')) {
+      out[out.length - 1] = { text: `${last.text.replace(/:$/u, '')}: ${p.text}`, conf: Math.min(last.conf, p.conf), box: union([last.box, p.box]) };
+    } else out.push(p);
+  }
+  return out;
+}
+
+function diagramBoxes(reading: FrameReading, phrases: readonly Phrase[]): Array<{ shape: Shape; phrases: Phrase[] }> | null {
+  const { width: W, height: H } = reading;
+  const found = reading.shapes
+    .filter((s) => boxWidth(s.box) > 0.06 * W && boxWidth(s.box) < 0.6 * W && boxHeight(s.box) > 0.05 * H && boxHeight(s.box) < 0.7 * H)
+    .map((shape) => ({ shape, phrases: phrases.filter((p) => contains(shape.box, p.box)) }))
+    .filter((b) => b.phrases.length > 0 && b.phrases.length <= 4);
+  // A border and its fill are two shapes around the same words: keep the first.
+  const unique = found.filter((b, i) => !found.slice(0, i).some((o) => o.phrases[0] === b.phrases[0]));
+  const inside = new Set(unique.flatMap((b) => b.phrases)).size;
+  if (unique.length < 2 || inside < 0.6 * phrases.length) return null;
+  return readingOrder(unique.map((b) => ({ ...b, box: b.shape.box })));
+}

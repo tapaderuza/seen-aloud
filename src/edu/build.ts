@@ -1,0 +1,203 @@
+import type { CaptionCue, DescriptionLanguage, TimeRange } from '../core/types';
+import { wordOverlap } from '../ai/engine';
+import { speechSeconds } from '../track/budget';
+import { compose } from './compose';
+import { extract } from './extract';
+import { compareWithSpeech, saidDuring } from './gap';
+import type { StableScene } from './changes';
+import {
+  DETAIL_LEVELS,
+  type DetailLevel,
+  type EduCue,
+  type EduScene,
+  type Fact,
+  type FrameReading,
+  type Issue,
+  type SilentReason,
+} from './types';
+import { disagreement, verifyLine } from './verify';
+
+/** What a generative model added for a scene, when one was allowed to run. */
+export interface ModelNote {
+  visual: string;
+  onScreenText: string;
+  producer: 'gemini-nano' | 'gemini-cloud';
+}
+
+export interface SceneInput {
+  range: StableScene;
+  reading: FrameReading;
+  model?: ModelNote;
+}
+
+export interface BuildOptions {
+  language: DescriptionLanguage;
+  level: DetailLevel;
+  captions: readonly CaptionCue[];
+  /** Stretches without speech, from captions or from the soundtrack. */
+  gaps: readonly TimeRange[];
+  wordsPerSecond: number;
+}
+
+/** From readings to scenes: facts, what the teacher left unsaid, and where each piece came from. */
+export function buildScenes(inputs: readonly SceneInput[], options: BuildOptions): EduScene[] {
+  return inputs.map(({ range, reading, model }, index) => {
+    const found = extract(reading, options.language);
+    const hasTranscript = options.captions.length > 0;
+    const scene: EduScene = {
+      id: `s${index + 1}`,
+      index,
+      ...range,
+      kind: found.kind,
+      kindReasons: found.reasons,
+      reading,
+      facts: found.facts,
+      gap: compareWithSpeech(found.facts, saidDuring(range, options.captions), hasTranscript, options.language),
+      producers: ['tesseract', 'pixels', 'rules'],
+    };
+    if (model?.visual) {
+      scene.modelVisual = model.visual;
+      scene.producers.push(model.producer);
+      const extra = disagreement(model.onScreenText, reading, options.language);
+      if (extra.length) scene.kindReasons.push(`model-read:${extra.join(' ')}`);
+    }
+    return scene;
+  });
+}
+
+const factKey = (f: Fact) => `${f.kind === 'title' ? 'text' : f.kind}|${f.label.toLowerCase()}|${f.quantities.map((q) => q.value + q.unit).join(',')}`;
+
+/** The same bullet read twice can differ by a letter; the same number cannot. */
+function alreadyTold(fact: Fact, told: readonly Fact[]): boolean {
+  if (fact.kind === 'structure') return true; // never a reason to speak on its own
+  return told.some((o) => {
+    if (factKey(o) === factKey(fact)) return true;
+    if (o.quantities.length !== fact.quantities.length) return false;
+    if (!o.quantities.every((q, i) => q.value === fact.quantities[i].value && q.unit === fact.quantities[i].unit)) return false;
+    return fact.kind !== 'derived' && fact.label.length > 6 && wordOverlap(o.label, fact.label) >= 0.75;
+  });
+}
+
+/** Writes one cue per scene, saying only what is new and what the teacher did not say. */
+export function buildCues(scenes: readonly EduScene[], options: BuildOptions): EduCue[] {
+  const told: Fact[] = [];
+  return scenes.map((scene) => {
+    const fresh = scene.facts.filter((f) => !alreadyTold(f, told));
+    const worthy = fresh.filter((f) => scene.gap.status[f.id] !== 'spoken');
+    const worth = new Set(worthy.map((f) => f.id));
+    const levels = compose({
+      kind: scene.kind,
+      facts: scene.facts,
+      worth,
+      language: options.language,
+      modelVisual: scene.modelVisual,
+    });
+    told.push(...fresh.filter((f) => f.kind !== 'structure'));
+    let silentReason: SilentReason | undefined;
+    if (!levels.academic) {
+      const content = scene.facts.filter((f) => f.kind !== 'structure');
+      silentReason = content.length === 0 ? 'nothing-legible' : fresh.some((f) => f.kind !== 'structure') ? 'already-spoken' : 'already-described';
+      // A chart whose values cannot be read is not "nothing": a person has to look at it.
+      if (scene.facts.some((f) => f.doubts.includes('no-values'))) silentReason = undefined;
+    }
+    return placeCue(scene, levels, silentReason, options);
+  });
+}
+
+/** Doubts and failed checks for the text as it stands. Doubts only matter when the line uses that fact. */
+export function issuesFor(text: string, scene: EduScene, language: DescriptionLanguage): Issue[] {
+  const issues = verifyLine(text, scene.facts, scene.reading, language);
+  const lowered = text.toLowerCase();
+  for (const fact of scene.facts) {
+    const used =
+      fact.doubts.includes('no-values') ||
+      (fact.kind === 'structure' && lowered.length > 0) ||
+      (fact.label.length > 1 && lowered.includes(fact.label.toLowerCase().slice(0, 40))) ||
+      (fact.kind === 'formula' && lowered.length > 0) ||
+      fact.quantities.some((q) => text.includes(q.raw));
+    if (!used) continue;
+    for (const code of fact.doubts) {
+      if (!issues.some((i) => i.code === code)) issues.push({ code, excerpt: fact.label || fact.quantities[0]?.raw || '' });
+    }
+  }
+  if (scene.modelVisual && text.includes(scene.modelVisual.replace(/\.$/u, ''))) issues.push({ code: 'model-only', excerpt: scene.modelVisual });
+  const read = scene.kindReasons.find((r) => r.startsWith('model-read:'));
+  if (read && text) issues.push({ code: 'model-disagrees', excerpt: read.slice(11) });
+  return issues;
+}
+
+function placeCue(
+  scene: EduScene,
+  levels: Record<DetailLevel, string>,
+  silentReason: SilentReason | undefined,
+  options: BuildOptions,
+): EduCue {
+  const text = levels[options.level];
+  const issues = issuesFor(text, scene, options.language);
+  const silent = silentReason !== undefined || (!text && issues.length === 0);
+  return {
+    sceneId: scene.id,
+    ...timing(scene, text, options),
+    level: options.level,
+    levels,
+    text,
+    status: silent ? 'silent' : issues.length ? 'review' : 'supported',
+    ...(silent ? { silentReason: silentReason ?? 'already-spoken' } : {}),
+    issues: silent ? [] : issues,
+    review: 'pending',
+  };
+}
+
+/**
+ * The first pause of the scene the line fits in. When none is long enough the
+ * video pauses, at a moment between two sentences rather than in the middle of one.
+ */
+export function timing(
+  scene: TimeRange,
+  text: string,
+  options: Pick<BuildOptions, 'gaps' | 'captions' | 'wordsPerSecond' | 'level'>,
+): { start: number; end: number; extended: boolean } {
+  const seconds = spokenSeconds(text, options.wordsPerSecond);
+  const inside = options.gaps
+    .map((g) => ({ start: Math.max(g.start, scene.start), end: Math.min(g.end, scene.end + 0.3) }))
+    .filter((g) => g.end - g.start > 0.25);
+  const fit = inside.find((g) => g.end - g.start >= seconds);
+  if (fit) return { start: round(fit.start), end: round(fit.start + seconds), extended: false };
+  const between = inside.find((g) => g.start > scene.start + 0.5);
+  const spoken = options.captions.filter((c) => c.end > scene.start && c.start < scene.end);
+  const sentence = spoken.find((c) => /[.!?…]["»”]?$/u.test(c.text) && c.end < scene.end - 0.1);
+  const start = between?.start ?? sentence?.end ?? inside[0]?.start ?? Math.max(scene.start, scene.end - 0.3);
+  return { start: round(start), end: round(Math.min(scene.end, start + Math.max(0.5, seconds))), extended: true };
+}
+
+/** Digits and symbols take longer to say than one word: "91 %" is five words in Spanish. */
+export function spokenSeconds(text: string, wordsPerSecond: number): number {
+  const digits = text.match(/\d+/gu)?.reduce((n, d) => n + Math.min(d.length, 4) * 0.8, 0) ?? 0;
+  const symbols = text.match(/[%€$=+]/gu)?.length ?? 0;
+  return speechSeconds(text, wordsPerSecond) + (digits + symbols * 1.5) / wordsPerSecond;
+}
+
+/** Applies a person's edit and checks the new words at once. */
+export function editCue(cue: EduCue, text: string, scene: EduScene, language: DescriptionLanguage): EduCue {
+  const issues = text.trim() ? verifyLine(text, scene.facts, scene.reading, language) : [];
+  return { ...cue, text, issues, status: text.trim() ? (issues.length ? 'review' : 'supported') : 'silent', review: 'edited' };
+}
+
+export function changeLevel(cue: EduCue, level: DetailLevel, scene: EduScene, options: BuildOptions): EduCue {
+  const text = cue.levels[level];
+  const issues = issuesFor(text, scene, options.language);
+  if (!text) return { ...cue, level };
+  return { ...cue, level, text, ...timing(scene, text, options), issues, status: issues.length ? 'review' : 'supported' };
+}
+
+/** Lines that may be published: backed by the frame, or approved by a person. Everything else waits. */
+export function publishable(cue: EduCue): boolean {
+  if (!cue.text.trim() || cue.review === 'rejected') return false;
+  return cue.review === 'approved' || (cue.status === 'supported');
+}
+
+export function levelsDiffer(cue: EduCue): boolean {
+  return new Set(DETAIL_LEVELS.map((l) => cue.levels[l])).size > 1;
+}
+
+const round = (n: number) => Math.round(n * 100) / 100;
