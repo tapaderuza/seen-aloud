@@ -1,5 +1,5 @@
 import * as ort from 'onnxruntime-web/wasm';
-import { decode, detectorInput, REC_HEIGHT, regions, type Piece, type Region } from './ctc';
+import { decode, detectorInput, REC_HEIGHT, regions, usable, type Piece, type Region } from './ctc';
 
 /** PP-OCRv6 small (Apache-2.0, PaddlePaddle), run by ONNX Runtime (MIT) in WebAssembly, off the page's own thread. */
 type Ask =
@@ -15,6 +15,7 @@ export interface ReadLine {
 let detector: ort.InferenceSession;
 let recogniser: ort.InferenceSession;
 let dictionary: string[] = [];
+let allowed: Uint8Array;
 
 async function open(base: string): Promise<void> {
   ort.env.wasm.wasmPaths = base;
@@ -29,6 +30,7 @@ async function open(base: string): Promise<void> {
   detector = await ort.InferenceSession.create(new Uint8Array(det), options);
   recogniser = await ort.InferenceSession.create(new Uint8Array(rec), options);
   dictionary = ['', ...chars, ' '];
+  allowed = Uint8Array.from(dictionary, (c) => Number(usable(c)));
 }
 
 const surface = (w: number, h: number) => new OffscreenCanvas(w, h).getContext('2d', { willReadFrequently: true })!;
@@ -84,7 +86,7 @@ async function recognise(image: ImageBitmap, boxes: readonly Region[]): Promise<
     const [, steps, classes] = out.dims as [number, number, number];
     const scores = out.data as Float32Array;
     batch.forEach((job, b) => {
-      lines[job.at] = { box: job.box, vertical: job.vertical, pieces: decode(scores.subarray(b * steps * classes, (b + 1) * steps * classes), steps, classes, dictionary, job.width / w) };
+      lines[job.at] = { box: job.box, vertical: job.vertical, pieces: decode(scores.subarray(b * steps * classes, (b + 1) * steps * classes), steps, classes, dictionary, job.width / w, allowed) };
     });
   }
   return lines;

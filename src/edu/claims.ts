@@ -43,7 +43,7 @@ export function claimsOf(facts: readonly Fact[], language: DescriptionLanguage, 
   facts.forEach((f) => {
     if (f.kind === 'value' && f.quantities.length === 1) {
       const agrees = f.boxes.length > 1 && !f.doubts.includes('geometry-mismatch');
-      out.push({ ...base(f, 0), ...f.quantities[0], label: f.label, period: period(f.label), row: 0, column: Number(f.id.split('-')[1]) - 1, box: f.boxes[0], evidence: agrees ? 'printed-and-measured' : 'printed', binding: 'cell' });
+      out.push({ ...base(f, 0), ...f.quantities[0], label: f.label, ...(f.series && { series: f.series }), period: period(f.label), row: 0, column: Number(f.id.split('-')[1]) - 1, box: f.boxes[0], evidence: agrees ? 'printed-and-measured' : 'printed', binding: 'cell' });
     } else if (f.kind === 'row') {
       const cells = f.label.split(' | ');
       cells.slice(1).forEach((cell, i) => {

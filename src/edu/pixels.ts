@@ -206,3 +206,44 @@ export function unreadInk(
   }
   return boxes;
 }
+
+type Rgb = [number, number, number];
+export const apart = (a: Rgb, b: Rgb) => Math.max(Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1]), Math.abs(a[2] - b[2]));
+
+/**
+ * The colours around a piece of writing: what it is written on (a slice of a pie, a coloured cell) and the
+ * little solid patch before it, which is how a legend ties a name to a colour.
+ */
+export function coloursAt(rgba: Uint8ClampedArray, width: number, height: number, box: Box): { ground: Rgb; key?: Rgb } {
+  const at = (x: number, y: number): Rgb => {
+    const o = (Math.min(height - 1, Math.max(0, Math.round(y))) * width + Math.min(width - 1, Math.max(0, Math.round(x)))) * 4;
+    return [rgba[o], rgba[o + 1], rgba[o + 2]];
+  };
+  const h = box.y1 - box.y0;
+  const votes = new Map<number, { n: number; sum: Rgb }>();
+  for (let y = box.y0; y <= box.y1; y += 2) {
+    for (let x = box.x0 - 0.2 * h; x <= box.x1 + 0.2 * h; x += 2) {
+      const c = at(x, y);
+      const k = ((c[0] >> 4) << 8) | ((c[1] >> 4) << 4) | (c[2] >> 4);
+      const v = votes.get(k) ?? { n: 0, sum: [0, 0, 0] };
+      v.n++;
+      v.sum = [v.sum[0] + c[0], v.sum[1] + c[1], v.sum[2] + c[2]];
+      votes.set(k, v);
+    }
+  }
+  const most = [...votes.values()].reduce((a, b) => (b.n > a.n ? b : a));
+  const ground = most.sum.map((v) => Math.round(v / most.n)) as Rgb;
+  const middle = (box.y0 + box.y1) / 2;
+  const half = 0.16 * h;
+  for (let d = 0.35 * h; d <= 2.6 * h; d += 0.15 * h) {
+    const x = box.x0 - d;
+    if (x - half < 0) break;
+    const key = at(x, middle);
+    if (apart(key, ground) < 40) continue;
+    const corners = [at(x - half, middle - half), at(x + half, middle - half), at(x - half, middle + half), at(x + half, middle + half)];
+    // A legend patch is about as tall as its text. A bar next to a figure is not a patch.
+    const small = apart(at(x, middle - 1.05 * h), key) >= 40 && apart(at(x, middle + 1.05 * h), key) >= 40;
+    if (corners.every((c) => apart(c, key) < 24)) return small ? { ground, key } : { ground };
+  }
+  return { ground };
+}

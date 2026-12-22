@@ -109,10 +109,12 @@ export function issueText(issue: Issue): string {
       return t(`«${x}» tiene el signo cambiado.`, `“${x}” has the wrong sign.`);
     case 'ambiguous-number':
       return t(`La coma o el punto de «${x}» se puede leer de dos formas. Comprueba la cifra.`, `The comma or point in “${x}” can be read two ways. Check the figure.`);
+    case 'loose-figures':
+      return t(`«${x}» se lee bien, pero no se sabe de qué es. Une cada cifra con su nombre.`, `“${x}” is read well, but not whose it is. Join each figure to its name.`);
     case 'low-ocr':
       return t(`Lectura dudosa${x ? `: «${x}»` : ''}. Compáralo con la imagen.`, `Doubtful reading${x ? `: “${x}”` : ''}. Compare it with the picture.`);
     case 'geometry-mismatch':
-      return t(`El número leído${x ? ` en «${x}»` : ''} no concuerda con la altura de las barras.`, `The number read${x ? ` in “${x}”` : ''} does not match the height of the bars.`);
+      return t(`El número leído${x ? ` en «${x}»` : ''} no concuerda con lo que mide el dibujo.`, `The number read${x ? ` in “${x}”` : ''} does not match the size of the drawing.`);
     case 'formula':
       return t('Las fórmulas siempre las confirma una persona.', 'A person always confirms formulas.');
     case 'no-values':

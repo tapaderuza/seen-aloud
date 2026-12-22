@@ -31,6 +31,8 @@ const W = {
   lowest: t('El más bajo es', 'The lowest is'),
   chart: t('Gráfico', 'Chart'),
   barChart: t('Gráfico de barras', 'Bar chart'),
+  pieChart: t('Gráfico de sectores', 'Pie chart'),
+  curve: t('Gráfico de línea', 'Line chart'),
   table: t('Tabla', 'Table'),
   columns: t('Columnas', 'Columns'),
   rows: t('filas', 'rows'),
@@ -102,6 +104,12 @@ export function compose(input: ComposeInput): Record<DetailLevel, string> {
     // A difference between numbers the teacher has just said adds nothing.
     if (values.length === 0) return levels('', '', '', others);
     const all = facts.filter((f) => f.kind === 'value' && f.quantities.length === 1);
+    const chart = facts.some((f) => f.id === 'pie') ? W.pieChart[L] : facts.some((f) => f.id === 'line') ? W.curve[L] : W.barChart[L];
+    if (values.some((f) => f.series)) {
+      const groups = [...new Set(values.map((f) => f.label))].map((label) => `${label}: ${values.filter((f) => f.label === label).map((f) => `${f.series} ${say(f.quantities[0], L)}`).join(', ')}`);
+      const told = `${prefix(heading)}${groups.join('. ')}`;
+      return levels(told, told, `${chart}. ${told}`, `${chart}. ${told}. ${others}`);
+    }
     const pick = (f: Fact) => f.quantities[0];
     const item = (f: Fact) => (f.label ? `${f.label}, ${say(pick(f), L)}` : say(pick(f), L));
     const every = values.map(item).join('; ');
@@ -134,7 +142,7 @@ export function compose(input: ComposeInput): Record<DetailLevel, string> {
       main = `${prefix(heading)}${heading ? lower(ends) : ends}`;
       full = `${prefix(heading)}${every}${change && !partial ? `. ${W.difference[L]}: ${gap}` : ''}`;
     }
-    return levels(main, full, `${W.barChart[L]}. ${full}`, `${W.barChart[L]}. ${full}. ${others}`);
+    return levels(main, full, `${chart}. ${full}`, `${chart}. ${full}. ${others}`);
   }
 
   if (input.kind === 'table') {

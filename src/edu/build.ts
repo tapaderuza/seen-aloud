@@ -98,6 +98,8 @@ function alreadyTold(fact: Fact, told: readonly Fact[]): boolean {
   if (fact.kind === 'structure') return true; // never a reason to speak on its own
   return told.some((o) => {
     if (factKey(o) === factKey(fact)) return true;
+    // One symbol is a whole change in code: "x > 0" and "x >= 0".
+    if (fact.kind === 'code') return o.kind === 'code' && o.label.replace(/\s+/gu, '') === fact.label.replace(/\s+/gu, '');
     if (o.quantities.length !== fact.quantities.length) return false;
     if (!o.quantities.every((q, i) => q.value === fact.quantities[i].value && q.unit === fact.quantities[i].unit)) return false;
     return fact.kind !== 'derived' && fact.label.length > 6 && wordOverlap(o.label, fact.label) >= 0.75;

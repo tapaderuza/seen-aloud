@@ -30,6 +30,9 @@ export interface OcrWord {
 
 /** Words that sit together on one line: the unit every extractor works with. */
 export interface Phrase {
+  /** Colour it is written on, and the patch of colour in front of it, when there is one. */
+  ground?: [number, number, number];
+  key?: [number, number, number];
   text: string;
   /** Lowest word score in the phrase. */
   conf: number;
@@ -75,6 +78,8 @@ export interface Fact {
   kind: FactKind;
   /** The label as written on screen (a category, a bullet, a row name). */
   label: string;
+  /** In a chart with several series, the one this value belongs to. */
+  series?: string;
   quantities: Quantity[];
   /** Where on the frame. Empty for derived facts, which list `from` instead. */
   boxes: Box[];
@@ -96,7 +101,8 @@ export type DoubtCode =
   | 'arrows-unread'
   | 'unread-area'
   | 'unread-cell'
-  | 'ambiguous-number';
+  | 'ambiguous-number'
+  | 'loose-figures';
 
 /** Things the teacher should know that do not make the line wrong. Every other issue waits for a person. */
 export const NOTICES: ReadonlySet<string> = new Set(['arrows-unread', 'unread-area']);

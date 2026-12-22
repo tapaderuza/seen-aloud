@@ -1,4 +1,6 @@
 import type { DescriptionLanguage } from '../core/types';
+import { entryFor, legendOf, pieValues, pointValues, type LegendEntry } from './charts';
+import { apart } from './pixels';
 import { boxHeight, boxWidth, centerX, centerY, contains, readingOrder, union } from './layout';
 import { formatNumber, isAmbiguous, plain, quantitiesIn } from './numbers';
 import type { Box, ContentKind, DoubtCode, Fact, FrameReading, Phrase, Quantity, Shape } from './types';
@@ -24,6 +26,7 @@ interface Point {
   quantity: Quantity | null;
   valuePhrase: Phrase | null;
   shape: Shape;
+  series?: string;
 }
 
 interface Bars {
@@ -35,12 +38,17 @@ export function extract(reading: FrameReading, language: DescriptionLanguage): E
   const found = classify(reading, language);
   // Notation is one for the whole frame: "1.5" beside "1,250" says that the comma groups thousands, and both need a person.
   for (const f of found.facts) if (f.kind !== 'code' && f.quantities.some((q) => isAmbiguous(q.raw, language))) f.doubts.push('ambiguous-number');
-  if (reading.unread.length && found.facts.length) {
+  // Every name of the chart has its figure and they agree with the drawing: what is left between them is the drawing.
+  const plot = found.facts.filter((f) => f.kind === 'value');
+  const drawn = found.facts.some((f) => f.id === 'pie' || f.id === 'line') && plot.every((f) => !f.doubts.includes('geometry-mismatch'));
+  const area = drawn ? union(plot.flatMap((f) => f.boxes)) : null;
+  const unread = reading.unread.filter((b) => !area || !contains(area, b, 0.12 * reading.width));
+  if (unread.length && found.facts.length) {
     // In a table, a chart, code or a formula a missing piece changes the meaning, and a slide with more
     // unread than read is not understood. A person must look.
     const read = found.facts.filter((f) => f.kind !== 'title' && f.kind !== 'structure').length;
-    const strict = ['table', 'chart', 'code', 'formula'].includes(found.kind) || reading.unread.length > read;
-    found.facts.push({ id: 'unread', kind: 'structure', label: '', quantities: [], boxes: reading.unread, doubts: [strict ? 'unread-cell' : 'unread-area'] });
+    const strict = ['table', 'chart', 'code', 'formula'].includes(found.kind) || unread.length > read;
+    found.facts.push({ id: 'unread', kind: 'structure', label: '', quantities: [], boxes: unread, doubts: [strict ? 'unread-cell' : 'unread-area'] });
   }
   return found;
 }
@@ -57,8 +65,13 @@ function classify(reading: FrameReading, language: DescriptionLanguage): Extract
 
   const bars = findBars(reading, phrases, language);
   if (bars) {
+    const legend = legendOf(rest);
+    const grouped = legend.length > 0 && bySeries(bars, legend, rest);
     chartFacts(bars, facts, language);
     const used = new Set(bars.points.flatMap((p) => [p.valuePhrase?.box, ...p.labelBoxes]));
+    if (grouped) for (const l of legend) used.add(l.phrase.box);
+    // Bars of several colours whose names were not found: which is which is not known.
+    else if (coloursOf(bars) > 1 && new Set(bars.points.map((p) => p.label)).size < bars.points.length) for (const f of facts) if (f.kind === 'value') f.doubts.push('loose-figures');
     otherText(rest.filter((p) => !used.has(p.box) && !isTick(p, language)), facts);
     return { kind: 'chart', reasons: [bars.vertical ? 'vertical-bars' : 'horizontal-bars', `count:${bars.points.length}`], facts };
   }
@@ -81,6 +94,24 @@ function classify(reading: FrameReading, language: DescriptionLanguage): Extract
     if (loose.length) facts[facts.findIndex((f) => f.id === 'table')].doubts.push('unread-cell');
     otherText(rest.filter((p) => !used.has(p)), facts);
     return { kind: 'table', reasons: ['aligned-columns', `count:${table.length}`], facts };
+  }
+
+  const read = (p: Phrase) => valueOf(p, language);
+  const pie = pieValues(rest, read);
+  const points = pie ? null : pointValues(rest, read);
+  const owned = pie?.owned ?? points?.owned;
+  if (owned) {
+    const sure = pie ? pie.whole : points!.agree && !points!.missing.length;
+    const unit = owned[0].quantity.unit;
+    owned.forEach((o, i) => {
+      const low = Math.min(o.valuePhrase.conf, o.labelPhrase.conf + LOW_NUMBER - LOW_TEXT) < LOW_NUMBER || o.quantity.unit !== unit;
+      facts.push({ id: `value-${i + 1}`, kind: 'value', label: o.label, quantities: [o.quantity], boxes: [o.valuePhrase.box, o.labelPhrase.box], doubts: [...(low ? (['low-ocr'] as const) : []), ...(sure ? [] : (['geometry-mismatch'] as const))] });
+    });
+    facts.push({ id: pie ? 'pie' : 'line', kind: 'structure', label: '', quantities: [], boxes: [], doubts: [] });
+    deriveChange(facts, language);
+    const used = new Set([...owned.flatMap((o) => [o.valuePhrase, o.labelPhrase]), ...(points?.ticks ?? [])]);
+    otherText(rest.filter((p) => !used.has(p)), facts);
+    return { kind: 'chart', reasons: [pie ? 'colours-of-slices' : 'figures-over-names', `count:${owned.length}`], facts };
   }
 
   const ticks = lineChartTicks(rest, language);
@@ -132,6 +163,9 @@ function classify(reading: FrameReading, language: DescriptionLanguage): Extract
   }
 
   otherText(byBlocks(rest), facts, language);
+  // "59 %. 57 %. Bayes. Árbol.": true, and of no use to anybody who cannot see which goes with which.
+  const loose = facts.filter((f) => f.kind === 'text' && f.quantities.length && !/\p{L}{2}/u.test(f.label.replace(f.quantities[0].unit, '')));
+  if (loose.length >= 2) for (const f of loose) f.doubts.push('loose-figures');
   const words = phrases.reduce((n, p) => n + p.text.split(/\s+/u).length, 0);
   if (words >= 3 && reading.flatness > 0.3) return { kind: 'slide', reasons: ['flat-background', `count:${words}`], facts };
   if (words >= 12) return { kind: 'slide', reasons: ['much-text', `count:${words}`], facts };
@@ -232,6 +266,34 @@ function otherText(phrases: readonly Phrase[], facts: Fact[], language: Descript
 }
 
 // ---------------------------------------------------------------- charts
+
+const coloursOf = (bars: Bars) => bars.points.reduce<Shape['color'][]>((all, p) => (all.some((c) => apart(c, p.shape.color) < 30) ? all : [...all, p.shape.color]), []).length;
+
+/** Groups of bars: the colour gives the series, and the place of the group gives the category. */
+function bySeries(bars: Bars, legend: readonly LegendEntry[], phrases: readonly Phrase[]): boolean {
+  const series = bars.points.map((p) => entryFor(p.shape.color, legend));
+  const names = [...new Set(series.map((s) => s?.name))];
+  if (names.length < 2 || names.includes(undefined)) return false;
+  const per = names.map((n) => bars.points.filter((_, i) => series[i]!.name === n));
+  if (per.some((p) => p.length !== per[0].length)) return false;
+  const along = bars.vertical ? centerX : centerY;
+  const base = median(bars.points.map((p) => (bars.vertical ? p.shape.box.y1 : p.shape.box.x0)));
+  const candidates = phrases.filter((p) => !legend.some((l) => l.phrase === p) && (bars.vertical ? p.box.y0 > base - 4 && p.box.y0 < base + 3 * boxHeight(p.box) : p.box.x1 < base + 4));
+  for (let g = 0; g < per[0].length; g++) {
+    const group = per.map((p) => p[g]);
+    const middle = group.reduce((s, p) => s + along(p.shape.box), 0) / group.length;
+    const width = group.reduce((s, p) => s + (bars.vertical ? boxWidth(p.shape.box) : boxHeight(p.shape.box)), 0);
+    const name = candidates.filter((c) => Math.abs(along(c.box) - middle) < 0.6 * width).sort((a, b) => Math.abs(along(a.box) - middle) - Math.abs(along(b.box) - middle))[0];
+    if (!name) return false;
+    group.forEach((p, i) => {
+      p.label = name.text;
+      p.labelBoxes = [name.box];
+      p.series = names[i];
+    });
+  }
+  bars.points.sort((a, b) => along(a.labelBoxes[0]) - along(b.labelBoxes[0]) || names.indexOf(a.series) - names.indexOf(b.series));
+  return true;
+}
 
 function valueOf(phrase: Phrase, language: DescriptionLanguage): Quantity | null {
   const found = quantitiesIn(phrase.text, language);
@@ -377,6 +439,7 @@ function chartFacts(bars: Bars, facts: Fact[], language: DescriptionLanguage): v
       id: `value-${i + 1}`,
       kind: 'value',
       label: p.label,
+      ...(p.series && { series: p.series }),
       quantities: p.quantity ? [p.quantity] : [],
       boxes: [...(p.valuePhrase ? [p.valuePhrase.box] : []), ...p.labelBoxes, p.shape.box],
       doubts,
@@ -394,7 +457,7 @@ function chartFacts(bars: Bars, facts: Fact[], language: DescriptionLanguage): v
 /** Differences are computed here, never by a model, and keep the arithmetic they came from. */
 export function deriveChange(facts: Fact[], language: DescriptionLanguage): void {
   const values = facts.filter((f) => f.kind === 'value');
-  if (values.length < 2 || values.some((f) => f.quantities.length !== 1)) return;
+  if (values.length < 2 || values.some((f) => f.quantities.length !== 1 || f.series)) return;
   const unit = values[0].quantities[0].unit;
   if (values.some((f) => f.quantities[0].unit !== unit)) return;
   const v = (f: Fact) => f.quantities[0].value;
@@ -442,7 +505,6 @@ export function isOrdered(labels: readonly string[]): boolean {
   return stems.size === 1 && numbers.every((n, i) => i === 0 || Number(n) > Number(numbers[i - 1]));
 }
 
-/** Line charts: a column of evenly spaced numbers and no bars. Their values are not read, and the app says so. */
 /**
  * Bars with names but no printed values: their order can still be measured, so
  * the app says which is highest and lowest and that the values are not written.
@@ -464,6 +526,7 @@ function orderFact(bars: Bars): Fact | null {
   };
 }
 
+/** Line charts: a column of evenly spaced numbers and no bars. Their values are not read, and the app says so. */
 function lineChartTicks(phrases: readonly Phrase[], language: DescriptionLanguage): Phrase[] | null {
   const numeric = phrases.filter((p) => isTick(p, language));
   for (const seed of numeric) {
@@ -518,7 +581,10 @@ function findTable(phrases: readonly Phrase[], reading: FrameReading, language: 
 
 function tableFacts(table: Phrase[][], facts: Fact[], language: DescriptionLanguage): void {
   const digits = (r: Phrase[]) => r.filter((p) => quantitiesIn(p.text, language).length).length;
-  const header = digits(table[0]) < Math.max(...table.slice(1).map(digits)) ? table[0].map((p) => p.text) : null;
+  // Years are names of columns when what stands under them is not a year.
+  const year = (p: Phrase) => /^(?:19|20)\d\d$/u.test(p.text.trim());
+  const years = table[0].some((p, c) => year(p) && !table.slice(1).some((r) => year(r[c])));
+  const header = years || digits(table[0]) < Math.max(...table.slice(1).map(digits)) ? table[0].map((p) => p.text) : null;
   const body = header ? table.slice(1) : table;
   facts.push({
     id: 'table',

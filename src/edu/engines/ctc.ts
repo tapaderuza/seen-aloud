@@ -64,7 +64,10 @@ export interface Piece {
 }
 
 /** Best path through the character scores, cut into words at the spaces. `used`: share of the width that is picture and not padding. */
-export function decode(scores: Float32Array, steps: number, classes: number, dictionary: readonly string[], used = 1): Piece[] {
+/** Characters that a slide in a European language can hold. The networks know eighteen thousand more. */
+export const usable = (char: string) => !char || char === ' ' || /^[\p{Script=Latin}\p{Script=Greek}\p{Script=Common}]+$/u.test(char) && !/[\u3000-\u33ff\ufe00-\uffef]/u.test(char);
+
+export function decode(scores: Float32Array, steps: number, classes: number, dictionary: readonly string[], used = 1, allowed?: Uint8Array): Piece[] {
   const pieces: Piece[] = [];
   let word: { text: string; scores: number[]; from: number; to: number } | null = null;
   const flush = () => {
@@ -75,7 +78,7 @@ export function decode(scores: Float32Array, steps: number, classes: number, dic
   for (let t = 0; t < steps; t++) {
     let best = 0;
     const at = t * classes;
-    for (let c = 1; c < classes; c++) if (scores[at + c] > scores[at + best]) best = c;
+    for (let c = 1; c < classes; c++) if (scores[at + c] > scores[at + best] && (!allowed || allowed[c])) best = c;
     if (best === last) {
       if (best && word) word.to = t + 1;
       continue;

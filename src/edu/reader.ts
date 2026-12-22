@@ -5,7 +5,7 @@ import { PaddleEngine } from './engines/paddle';
 import { TesseractEngine } from './engines/tesseract';
 import type { TextEngine } from './engines/types';
 import { cleanWords, droppedBeside, toPhrases } from './layout';
-import { findShapes, scaleShapes, slideArea, unreadInk } from './pixels';
+import { coloursAt, findShapes, scaleShapes, slideArea, unreadInk } from './pixels';
 import type { Box, FrameReading, OcrWord } from './types';
 
 const SAMPLE_WIDTH = 320;
@@ -79,9 +79,9 @@ export class FrameReader {
     const shapes = scaleShapes(found.shapes, factor);
 
     const frameOf: Frame = { canvas, small: { pixels, width: small.width, height: small.height }, factor, found, shapes, page };
-    if (engine instanceof TesseractEngine) return readWithTesseract(engine, frameOf);
+    if (engine instanceof TesseractEngine) return withColours(canvas, await readWithTesseract(engine, frameOf));
     try {
-      return await readDirectly(engine, frameOf);
+      return withColours(canvas, await readDirectly(engine, frameOf));
     } catch (error) {
       if (this.choice !== 'auto') throw error;
       console.warn('The neural text reader stopped; going on with Tesseract.', error);
@@ -97,6 +97,14 @@ export class FrameReader {
     this.engine = null;
     await old?.close();
   }
+}
+
+function withColours(canvas: HTMLCanvasElement, reading: FrameReading): FrameReading {
+  const { data } = canvas.getContext('2d', { willReadFrequently: true })!.getImageData(0, 0, canvas.width, canvas.height);
+  const phrases = reading.phrases.map((p) => ({ ...p, ...coloursAt(data, canvas.width, canvas.height, p.box) }));
+  // The patch of colour of a legend entry is understood, so it is not something left to read.
+  const patch = (b: Box) => phrases.some(({ key, box }) => key && b.x1 <= box.x0 + 4 && b.x0 > box.x0 - 3 * (box.y1 - box.y0) && b.y0 < box.y1 && b.y1 > box.y0 && b.y1 - b.y0 < 1.6 * (box.y1 - box.y0));
+  return { ...reading, phrases, unread: reading.unread.filter((b) => !patch(b)) };
 }
 
 interface Frame {
