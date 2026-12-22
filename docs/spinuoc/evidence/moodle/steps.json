@@ -1,0 +1,56 @@
+{
+ "browser": "159.0.8154.112",
+ "steps": [
+  {
+   "name": "1 describe the lesson",
+   "ok": true,
+   "note": "3 scenes",
+   "seconds": 7.1
+  },
+  {
+   "name": "2 nothing leaves without approval",
+   "ok": true,
+   "seconds": 0.1
+  },
+  {
+   "name": "3 review and approve",
+   "ok": true,
+   "note": "3 de 3 aprobadas. Nada pendiente de revisar.",
+   "seconds": 0.4
+  },
+  {
+   "name": "4 export the package",
+   "ok": true,
+   "note": "lecture-es-scorm.zip, 790 KB",
+   "seconds": 9.3
+  },
+  {
+   "name": "5 the teacher uploads it as a SCORM activity",
+   "ok": true,
+   "seconds": 3.6
+  },
+  {
+   "name": "6 the student opens it and the video plays",
+   "ok": true,
+   "note": "3 descriptions as text, played 2.4 s",
+   "seconds": 7.7
+  },
+  {
+   "name": "7 the live text shows the description being said",
+   "ok": true,
+   "note": "Gráfico de barras. Precisión del modelo: sube del 62 % (Antes) al 91 % (Después), 29 puntos porcentuales más.",
+   "seconds": 1.7
+  },
+  {
+   "name": "8 everything works with the keyboard alone",
+   "ok": true,
+   "seconds": 0.7
+  },
+  {
+   "name": "9 axe inside the package, and the end is recorded",
+   "ok": true,
+   "note": "axe 0 violations (19 rules), incomplete: video-caption",
+   "seconds": 3.6
+  }
+ ]
+}

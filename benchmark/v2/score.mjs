@@ -66,8 +66,12 @@ function mark(m, text) {
   } else {
     const need = m.items.filter((x) => !(m.spoken ?? []).includes(x));
     pieces(need);
+    if (m.type === 'diagram' && /despues/u.test(flat(text))) {
+      const places = m.items.map((x) => flat(text).lastIndexOf(flat(x)));
+      if (places.some((p, i) => i > 0 && p < places[i - 1])) wrong.push('steps in another order');
+    }
     const bag = new Set(flat([m.title, ...m.items].join(' ')).match(/[\p{L}\p{N}]+/gu));
-    for (const w of 'diagrama con elementos tambien en pantalla fila filas columnas tabla lineas codigo formula grafico'.split(' ')) bag.add(w);
+    for (const w of 'diagrama con elementos pasos despues y vuelve a tambien en pantalla fila filas columnas tabla lineas codigo formula grafico'.split(' ')) bag.add(w);
     wrong.push(...(flat(text).match(/[\p{L}\p{N}]+/gu) ?? []).filter((w) => !bag.has(w) && w !== String(m.items.length)).map((w) => `misread ${w}`));
   }
   return { want, got, wrong };

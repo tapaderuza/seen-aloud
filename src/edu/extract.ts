@@ -178,15 +178,17 @@ function classify(reading: FrameReading, language: DescriptionLanguage): Extract
     return { kind: 'interface', reasons: ['menu-words', `count:${menuWords.size}`], facts };
   }
 
-  const boxes = diagramBoxes(reading, rest);
-  if (boxes) {
+  const drawn = diagramBoxes(reading, rest);
+  if (drawn) {
+    const path = followArrows(drawn, reading.arrows ?? []);
+    const boxes = path?.steps ?? drawn;
     facts.push({
       id: 'diagram',
       kind: 'structure',
-      label: '',
+      label: path ? (path.closed ? 'cycle' : 'path') : '',
       quantities: [{ value: boxes.length, unit: '', raw: String(boxes.length) }],
       boxes: boxes.map((b) => b.shape.box),
-      doubts: ['arrows-unread'],
+      doubts: path ? [] : ['arrows-unread'],
     });
     boxes.forEach((b, i) => facts.push(textFact(`box-${i + 1}`, 'text', b.phrases)));
     const used = new Set(boxes.flatMap((b) => b.phrases));
@@ -716,6 +718,24 @@ function pairFields(phrases: readonly Phrase[]): Phrase[] {
     } else out.push(p);
   }
   return out;
+}
+
+/** The order the arrows give, when they make one single way through every box. */
+function followArrows<T extends { shape: Shape }>(boxes: readonly T[], arrows: ReadonlyArray<{ from: Box; to: Box }>): { steps: T[]; closed: boolean } | null {
+  const of = (b: Box) => boxes.find((x) => x.shape.box === b || (contains(x.shape.box, b, 8) && contains(b, x.shape.box, 8)));
+  const next = new Map<T, T>();
+  for (const { from, to } of arrows) {
+    const [a, b] = [of(from), of(to)];
+    if (!a || !b || a === b || next.get(a) === b) continue;
+    if (next.has(a) || [...next.values()].includes(b)) return null; // the way forks or joins
+    next.set(a, b);
+  }
+  const starts = boxes.filter((b) => ![...next.values()].includes(b));
+  const closed = starts.length === 0;
+  if (starts.length > 1) return null;
+  const steps: T[] = [];
+  for (let b: T | undefined = starts[0] ?? boxes[0]; b && !steps.includes(b); b = next.get(b)) steps.push(b);
+  return steps.length === boxes.length ? { steps, closed } : null;
 }
 
 function diagramBoxes(reading: FrameReading, phrases: readonly Phrase[]): Array<{ shape: Shape; phrases: Phrase[] }> | null {

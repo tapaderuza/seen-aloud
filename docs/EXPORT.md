@@ -6,7 +6,7 @@
 | Script (`.txt`) | The same lines, to read or send | Yes |
 | Voice only (`.wav`) | The spoken lines at their place in time | Duration checked with ffprobe |
 | Described video (`.webm` or `.mp4`) | The original picture and sound with the descriptions mixed in. Where a line does not fit in a pause the picture is held, so the video gets longer | Rendered and checked with ffprobe in Chromium 159 on Linux |
-| Course package (`.zip`, SCORM 1.2) | One page with the described video, its track and the text | ZIP integrity and manifest XML checked. **Not tried in a real Moodle, Canvas or Blackboard** |
+| Course package (`.zip`, SCORM 1.2) | One page with the described video, its track and the text, which can also be shown live | Uploaded, played and recorded in a local Moodle 5.1.10 ([steps](spinuoc/MOODLE_VALIDATION.md)). **Not tried in Canvas or Blackboard** |
 | Editable project (`.seenaloud.json`) | Lines, evidence, review decisions. No pictures | Saved, reopened by the student view |
 
 ## Limits

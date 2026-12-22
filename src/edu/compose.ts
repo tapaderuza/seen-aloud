@@ -44,6 +44,9 @@ const W = {
   formula: t('Fórmula en pantalla', 'Formula on screen'),
   diagram: t('Diagrama con', 'Diagram with'),
   boxes: t('elementos', 'elements'),
+  steps: t('pasos', 'steps'),
+  then: t('; después, ', '; then, '),
+  back: t('; y vuelve a', '; and back to'),
   more: t('más', 'more'),
   less: t('menos', 'less'),
   tallest: t('La barra más larga es', 'The longest bar is'),
@@ -193,7 +196,11 @@ export function compose(input: ComposeInput): Record<DetailLevel, string> {
     if (!texts.length) return levels(visual, visual, visual);
     const count = facts.find((f) => f.id === 'diagram')?.quantities[0].value ?? texts.length;
     const inside = texts.filter((f) => f.id.startsWith('box-'));
-    const main = inside.length === count
+    const way = facts.find((f) => f.id === 'diagram')?.label;
+    const steps = [...inside].sort((a, b) => Number(a.id.slice(4)) - Number(b.id.slice(4))).map((f) => f.label);
+    const main = inside.length === count && (way === 'path' || way === 'cycle')
+      ? `${prefix(newTitle)}${W.diagram[L]} ${count} ${W.steps[L]}: ${steps.join(W.then[L])}${way === 'cycle' ? `${W.back[L]} ${steps[0]}` : ''}`
+      : inside.length === count
       ? `${prefix(newTitle)}${W.diagram[L]} ${count} ${W.boxes[L]}: ${inside.map((f) => f.label).join('; ')}`
       : `${prefix(newTitle)}${texts.map((f) => f.label).join('; ')}`;
     const extra = texts.filter((f) => !f.id.startsWith('box-')).map((f) => f.label);

@@ -9,9 +9,10 @@
 | Firebase | not loaded at all | loaded, with App Check | loaded, with App Check |
 | Reading, measuring, comparing, checking, voice, exports | on the computer | on the computer | on the computer |
 
-- **Private works without Gemini Nano.** The text reader (Tesseract), the measurements and the voice (SVOX Pico) are files of this same site. Test: the end-to-end suite records every request of the browser, workers included, and fails if any goes to another host during analysis, review, playback and export.
+- **Private works without Gemini Nano.** The text readers (PP-OCRv6 and Tesseract), the measurements and the voice (SVOX Pico) are files of this same site. Test: the end-to-end suite records every request of the browser, workers included, and fails if any goes to another host during analysis, review, playback and export.
 - **No silent change of mode.** If Gemini Nano disappears or you refuse the cloud, the analysis goes on with local reading and the report says so (`tests/analyze.test.ts`, and a browser test with a stand-in for Gemini Nano).
 - **The report shows counters of the code that did the work** and the hosts the page has contacted, as listed by the browser. It cannot see what extensions or the browser itself do.
+- **The second reading is optional and stays on the computer.** It is a separate program (`local-service/`) that the person starts. It listens on 127.0.0.1 only, asks for a key made anew each time, answers only the addresses of the app and keeps nothing. The app refuses any other address (`tests/second.test.ts`).
 - **Nothing is saved by itself.** The work lives in memory until you download it. The project file holds text and evidence, no pictures; it can still contain personal data that was on the slides.
 - "Local" does not mean "offline": the page, the reader and the voice are downloaded from the site the first time.
 - Hybrid and Cloud have **not** been run in lecture mode against the real Gemini or a real Gemini Nano: the tests use a stand-in for the service.

@@ -22,7 +22,7 @@ npm run dev        # http://localhost:5173, no keys and no account needed
 ## How it works
 
 1. Finds the changes of screen, on frames decoded exactly from the file.
-2. Reads each screen on the computer: text (Tesseract), and shapes measured in the pixels (bars, sectors, boxes).
+2. Reads each screen on the computer: text (PP-OCRv6 small through ONNX Runtime, or Tesseract when it cannot run), and shapes measured in the pixels (bars, sectors, boxes).
 3. Turns that into **facts with evidence**: charts, tables, slides, diagrams, code, forms. Bar heights are compared with the figures read on them.
 4. Compares the facts with the captions and keeps what was shown and not said.
 5. Composes the line from rules, checks every number against the picture and the arithmetic, and flags whatever it could not read well. **Nothing is published until a person approves it.** It shows reasons, never an invented confidence percentage.

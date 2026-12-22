@@ -13,12 +13,14 @@ import {
   type EduCue,
   type EduScene,
   type Fact,
+  type ContentKind,
   type FrameReading,
   type Issue,
   type SilentReason,
 } from './types';
 import { changed, sameWords } from './review';
 import { withoutFurniture } from './furniture';
+import { newUnread } from './settle';
 import { disagreement, verifyLine } from './verify';
 
 /** What a generative model added for a scene, when one was allowed to run. */
@@ -65,6 +67,7 @@ export function buildScenes(inputs: readonly SceneInput[], options: BuildOptions
       reading,
       facts: found.facts,
       gap: compareWithSpeech(found.facts, saidDuring(range, options.captions), hasTranscript, options.language),
+      changeUnread: index > 0 && !camera(reading, found.kind) && newUnread(reading, readings[index - 1]).length > 0,
       producers: [reading.engine ?? 'tesseract', 'pixels', 'rules'],
     };
     if (model?.visual) {
@@ -75,6 +78,12 @@ export function buildScenes(inputs: readonly SceneInput[], options: BuildOptions
     }
     return scene;
   });
+}
+
+/** A person or an object filmed, not a screen: marks there are not writing left to read. */
+function camera(r: FrameReading, kind: ContentKind): boolean {
+  const shown = (r.pictures ?? []).reduce((s, b) => s + (b.x1 - b.x0) * (b.y1 - b.y0), 0);
+  return r.flatness <= 0.3 || (kind === 'general' && shown > 0.12 * r.width * r.height);
 }
 
 /** The same program with something changed: the change is the news, not the whole program again. */
@@ -139,7 +148,7 @@ export function buildCues(scenes: readonly EduScene[], options: BuildOptions): E
 export function issuesFor(text: string, scene: EduScene, language: DescriptionLanguage): Issue[] {
   const issues = verifyLine(text, scene.facts, scene.reading, language);
   // The picture changed, but what changed could not be read: silence here would hide it.
-  if (!text && scene.index > 0 && scene.reading.unread.length && scene.reading.flatness > 0.3) issues.push({ code: 'change-unread', excerpt: '' });
+  if (!text && (scene.changeUnread ?? (scene.index > 0 && scene.reading.unread.length > 0 && scene.reading.flatness > 0.3))) issues.push({ code: 'change-unread', excerpt: '' });
   const lowered = text.toLowerCase();
   for (const fact of scene.facts) {
     const used =

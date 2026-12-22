@@ -20,7 +20,7 @@ await Promise.all(Array.from({ length: Number(workers) }, async () => {
       const { track, milliseconds, ledger } = await page.evaluate((v) => window.analyzeClip(v, null, 'es'), `/${encodeURIComponent(f)}`);
       const memory = await page.evaluate(() => performance.memory?.usedJSHeapSize ?? 0);
       for (const s of track.scenes) execFileSync('ffmpeg', ['-v', 'error', '-y', '-ss', String(s.keyframeTime), '-i', join(folder, f), '-frames:v', '1', '-vf', 'scale=960:-2', join(out, `${f}-${s.id}.jpg`)]);
-      writeFileSync(join(out, `${f}.json`), JSON.stringify({ file: f, seconds: track.duration, milliseconds, memory, ledger, scenes: track.scenes.map((s) => ({ id: s.id, start: s.start, end: s.end, keyframeTime: s.keyframeTime, kind: s.kind, unread: s.reading.unread.length, pictures: s.reading.pictures?.length ?? 0 })), cues: track.cues.map((c) => ({ sceneId: c.sceneId, status: c.status, text: c.text, silent: c.silentReason, issues: c.issues.map((i) => `${i.code}:${i.excerpt}`) })) }, null, 1));
+      writeFileSync(join(out, `${f}.json`), JSON.stringify({ file: f, seconds: track.duration, milliseconds, memory, ledger, scenes: track.scenes.map((s) => ({ id: s.id, start: s.start, end: s.end, keyframeTime: s.keyframeTime, kind: s.kind, unread: s.reading.unread.length, reading: s.reading })), cues: track.cues.map((c) => ({ sceneId: c.sceneId, status: c.status, text: c.text, silent: c.silentReason, issues: c.issues.map((i) => `${i.code}:${i.excerpt}`) })) }, null, 1));
       console.log(f, `${Math.round(track.duration)} s, ${track.scenes.length} scenes, ${Math.round(milliseconds / 1000)} s`);
     } catch (e) { console.log(f, 'FAILED', e.message.split('\n')[0]); }
   }

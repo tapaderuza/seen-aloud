@@ -9,6 +9,7 @@ import { movingRegions, stableScenes } from './changes';
 import { emptyPrivacyLedger, type PrivacyLedger } from './ledger';
 import { openFrames } from './frames';
 import { FrameReader, READ_WIDTH, sampleGray } from './reader';
+import { settle } from './settle';
 import type { DetailLevel, EduTrack } from './types';
 
 export type EduStage = 'changes' | 'speech' | 'read' | 'write' | 'done';
@@ -117,7 +118,11 @@ export async function analyzeLecture(file: Blob, options: AnalyzeOptions, reader
       gaps,
       wordsPerSecond: options.wordsPerSecond ?? DEFAULT_WORDS_PER_SECOND,
     };
-    const scenes = buildScenes(inputs, build);
+    const settled = settle(inputs);
+    const taken = new Map(inputs.map((x, k) => [x.range.keyframeTime, frames.get(`s${k + 1}`)]));
+    frames.clear();
+    settled.forEach((x, k) => frames.set(`s${k + 1}`, taken.get(x.range.keyframeTime)!));
+    const scenes = buildScenes(settled, build);
     const cues = buildCues(scenes, build);
     if (options.engine) {
       const l = options.engine.ledger;

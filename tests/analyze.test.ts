@@ -17,7 +17,8 @@ const { analyzeLecture } = await import('../src/edu/analyze');
 
 const box = { x0: 80, y0: 50, x1: 700, y1: 94 };
 const reading = { width: 1280, height: 720, phrases: [{ text: 'Precisión del modelo', box, confidence: 96, words: [] }], shapes: [], flatness: 0.9, unread: [] } as unknown as FrameReading;
-const reader = { read: async () => reading } as never;
+let turn = 0;
+const reader = { read: async () => ({ ...reading, phrases: [{ ...reading.phrases[0], conf: 96, text: ['Precisión del modelo', 'Error por época', 'Conclusiones'][turn++ % 3] }] }) } as never;
 
 let modes: string[];
 let availability: DeviceAvailability;

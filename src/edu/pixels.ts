@@ -76,7 +76,45 @@ export function findShapes(
     });
   }
   const channel = (v: number) => Math.min(255, v * 8 + 4);
+  for (const box of enclosed(key, background, width, height)) {
+    const same = (s: Box) => Math.abs(s.x0 - box.x0) + Math.abs(s.x1 - box.x1) + Math.abs(s.y0 - box.y0) + Math.abs(s.y1 - box.y1) < 24;
+    if (!shapes.some((s) => same(s.box))) shapes.push({ box, fill: 0.1, color: [channel(background >> 10), channel((background >> 5) & 31), channel(background & 31)] });
+  }
   return { shapes: mergeFragments(shapes), flatness: flat / count, background: [channel(background >> 10), channel((background >> 5) & 31), channel(background & 31)] };
+}
+
+/**
+ * Boxes drawn with a thin line, whatever its colour: page that cannot be reached from the edge of the picture.
+ * Boxes that touch are the cells of a grid and not the steps of a diagram.
+ */
+function enclosed(key: Uint16Array, background: number, width: number, height: number): Box[] {
+  const near = (k: number) => Math.abs((k >> 10) - (background >> 10)) <= 1 && Math.abs(((k >> 5) & 31) - ((background >> 5) & 31)) <= 1 && Math.abs((k & 31) - (background & 31)) <= 1;
+  const open = new Uint8Array(key.length);
+  for (let i = 0; i < key.length; i++) open[i] = Number(near(key[i]));
+  const boxes: Box[] = [];
+  const stack: number[] = [];
+  const fill = (start: number) => {
+    let [x0, y0, x1, y1, n, edge] = [width, height, 0, 0, 0, false];
+    open[start] = 0;
+    stack.push(start);
+    while (stack.length) {
+      const i = stack.pop()!;
+      const x = i % width;
+      const y = (i - x) / width;
+      n++;
+      [x0, y0, x1, y1] = [Math.min(x0, x), Math.min(y0, y), Math.max(x1, x), Math.max(y1, y)];
+      if (x === 0 || y === 0 || x === width - 1 || y === height - 1) edge = true;
+      if (x > 0 && open[i - 1]) (open[i - 1] = 0), stack.push(i - 1);
+      if (x < width - 1 && open[i + 1]) (open[i + 1] = 0), stack.push(i + 1);
+      if (y > 0 && open[i - width]) (open[i - width] = 0), stack.push(i - width);
+      if (y < height - 1 && open[i + width]) (open[i + width] = 0), stack.push(i + width);
+    }
+    const [w, h] = [x1 - x0 + 1, y1 - y0 + 1];
+    if (!edge && n > 0.004 * key.length && n < 0.25 * key.length && n > 0.5 * w * h && h > 0.04 * height) boxes.push({ x0: Math.max(0, x0 - 2), y0: Math.max(0, y0 - 2), x1: Math.min(width, x1 + 3), y1: Math.min(height, y1 + 3) });
+  };
+  for (let i = 0; i < open.length; i++) if (open[i]) fill(i);
+  const apart = 0.012 * width;
+  return boxes.filter((a) => !boxes.some((b) => a !== b && Math.max(a.x0, b.x0) - Math.min(a.x1, b.x1) < apart && Math.max(a.y0, b.y0) - Math.min(a.y1, b.y1) < apart));
 }
 
 /**
@@ -298,6 +336,53 @@ export function findPictures(rgba: Uint8ClampedArray | Uint8Array, width: number
     }
     const [w, h] = [x1 - x0 + 1, y1 - y0 + 1];
     if (n > 0.025 * cols * rows && n > 0.55 * w * h && w > 5 && h > 5) out.push({ x0: x0 * cell, y0: y0 * cell, x1: (x1 + 1) * cell, y1: (y1 + 1) * cell });
+  }
+  return out;
+}
+
+export interface Arrow {
+  from: Box;
+  to: Box;
+}
+
+/**
+ * Arrows drawn straight between two neighbouring boxes. The line has one thickness; the head is where it gets
+ * clearly thicker, near one end. With a head at both ends, or at none, nothing is claimed.
+ */
+export function findArrows(rgba: Uint8ClampedArray | Uint8Array, width: number, height: number, boxes: readonly Box[]): Arrow[] {
+  const out: Arrow[] = [];
+  const luma = (x: number, y: number) => {
+    const i = (y * width + x) * 4;
+    return 0.3 * rgba[i] + 0.59 * rgba[i + 1] + 0.11 * rgba[i + 2];
+  };
+  for (const across of [true, false]) {
+    const [s0, s1, t0, t1] = across ? (['x0', 'x1', 'y0', 'y1'] as const) : (['y0', 'y1', 'x0', 'x1'] as const);
+    for (const a of boxes)
+      for (const b of boxes) {
+        const gap = [Math.ceil(a[s1]) + 2, Math.floor(b[s0]) - 2];
+        const band = [Math.ceil(Math.max(a[t0], b[t0])), Math.floor(Math.min(a[t1], b[t1]))];
+        if (a === b || gap[1] - gap[0] < 12 || gap[1] - gap[0] > 0.4 * (across ? width : height) || band[1] - band[0] < 0.4 * Math.min(a[t1] - a[t0], b[t1] - b[t0])) continue;
+        if (boxes.some((c) => c !== a && c !== b && c[s0] < gap[1] && c[s1] > gap[0] && c[t0] < band[1] && c[t1] > band[0])) continue;
+        const at = (s: number, t: number) => (across ? luma(s, t) : luma(t, s));
+        const shades = new Uint32Array(32);
+        for (let s = gap[0]; s < gap[1]; s++) for (let t = band[0]; t < band[1]; t++) shades[Math.min(31, at(s, t) >> 3)]++;
+        const ground = shades.indexOf(Math.max(...shades)) * 8 + 4;
+        const ink: number[] = [];
+        for (let s = gap[0]; s < gap[1]; s++) {
+          let n = 0;
+          for (let t = band[0]; t < band[1]; t++) n += Number(Math.abs(at(s, t) - ground) > 60);
+          ink.push(n);
+        }
+        const drawn = ink.filter((n) => n > 0).sort((x, y) => x - y);
+        if (drawn.length < 0.7 * ink.length) continue;
+        const line = drawn[Math.floor(drawn.length * 0.3)];
+        const head = drawn[drawn.length - 1];
+        // Words on the arrow or a drawing between the boxes are not one line with a head.
+        if (head < 1.8 * line || head < line + 4 || line > 0.25 * (band[1] - band[0]) || head > 0.7 * (band[1] - band[0])) continue;
+        const thick = ink.flatMap((n, i) => (n > (line + head) / 2 ? [i / ink.length] : []));
+        if (thick.every((p) => p > 0.5)) out.push({ from: a, to: b });
+        else if (thick.every((p) => p < 0.5)) out.push({ from: b, to: a });
+      }
   }
   return out;
 }

@@ -49,6 +49,8 @@ export interface Shape {
 
 /** Everything read from one key frame, on this computer, with no language model. */
 export interface FrameReading {
+  /** Arrows between two boxes, with their direction. */
+  arrows?: Array<{ from: Box; to: Box }>;
   /** Photographs and detailed drawings nobody has described. */
   pictures?: Box[];
   /** The program that read the text. Projects saved before there were two do not have it. */
@@ -182,6 +184,8 @@ export interface EduScene extends TimeRange {
   gap: GapReport;
   /** Which programs produced the content: 'tesseract', 'pixels', 'rules', 'gemini-nano', 'gemini-cloud'. */
   producers: string[];
+  /** Something new appeared that nobody could read. Absent in projects saved before this was noted. */
+  changeUnread?: boolean;
   /** The optional sentence of a generative model, kept apart from the evidence. */
   modelVisual?: string;
 }
