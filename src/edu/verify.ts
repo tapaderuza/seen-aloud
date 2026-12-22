@@ -1,6 +1,7 @@
 import type { DescriptionLanguage } from '../core/types';
+import { checkRelations, claimsOf } from './claims';
 import { contentStems } from './gap';
-import { plain, quantitiesIn, sameNumber } from './numbers';
+import { quantitiesIn, sameNumber } from './numbers';
 import type { Fact, FrameReading, Issue, Quantity } from './types';
 
 /**
@@ -19,20 +20,21 @@ export function verifyLine(
     ...facts.flatMap((f) => f.quantities),
     ...reading.phrases.flatMap((p) => quantitiesIn(p.text, language)),
   ];
+  const cells = claimsOf(facts, language).filter((c) => c.binding === 'cell' && c.evidence !== 'computed');
   for (const q of quantitiesIn(text, language)) {
-    const matches = evidence.filter((e) => sameNumber(e.value, q.value));
+    // "−12" is also said "12 below zero"; the sign itself is checked with the relations.
+    const matches = evidence.filter((e) => sameNumber(e.value, q.value) || sameNumber(e.value, -q.value));
     if (matches.length === 0) {
-      issues.push({ code: 'number-unsupported', excerpt: q.raw });
+      if (!isChange(q, cells)) issues.push({ code: 'number-unsupported', excerpt: q.raw });
       continue;
     }
     const points = isPoints(text, q.raw);
     const unit = points ? 'pp' : q.unit;
     if (!unit) continue;
     // A unit is wrong only when the same number is on screen with a different one, or with none.
-    if (!matches.some((e) => e.unit === unit)) issues.push({ code: 'unit-mismatch', excerpt: `${q.raw} ${points ? '' : q.unit}`.trim() });
+    if (!matches.some((e) => e.unit === unit) && !isChange(q, cells)) issues.push({ code: 'unit-mismatch', excerpt: `${q.raw} ${points ? '' : q.unit}`.trim() });
   }
-  const direction = contradiction(text, language);
-  if (direction) issues.push({ code: 'direction-contradiction', excerpt: direction });
+  for (const issue of checkRelations(text, facts, language)) if (!issues.some((i) => i.code === issue.code && i.excerpt === issue.excerpt)) issues.push(issue);
 
   const seen = new Set(contentStems([...facts.map((f) => f.label), ...reading.phrases.map((p) => p.text)].join(' ')));
   for (const match of text.matchAll(/[«“"]([^»”"]{3,})[»”"]/gu)) {
@@ -47,24 +49,11 @@ function isPoints(text: string, raw: string): boolean {
   return /^\s*(puntos? porcentual(es)?|percentage points?)/iu.test(after);
 }
 
-const UP = /\b(sube|suben|subio|aumenta|aumentan|aumento|crece|crecen|crecio|rises?|rose|increases?|increased|grows?|grew)\b/u;
-const DOWN = /\b(baja|bajan|bajo|disminuye|disminuyen|cae|caen|cayo|desciende|descienden|falls?|fell|decreases?|decreased|drops?|dropped)\b/u;
-
-/** "sube del 91 al 62" says one thing in words and the opposite in numbers. */
-function contradiction(text: string, language: DescriptionLanguage): string | null {
-  for (const sentence of text.split(/(?<=[.!?])\s+(?=\p{Lu})/u)) {
-    const words = plain(sentence);
-    const up = UP.test(words);
-    const down = DOWN.test(words);
-    if (up === down) continue;
-    const path = /\b(?:del?|from)\s+(.*?)\s+(?:al?|hasta(?: el)?|to)\s+(.*)$/iu.exec(sentence);
-    if (!path) continue;
-    const a = quantitiesIn(path[1], language)[0];
-    const b = quantitiesIn(path[2], language)[0];
-    if (!a || !b || a.value === b.value) continue;
-    if (up !== b.value > a.value) return path[0].slice(0, 60);
-  }
-  return null;
+/** A percentage that is not written anywhere but follows from two figures that are. */
+function isChange(q: Quantity, cells: ReadonlyArray<{ value: number; unit: string }>): boolean {
+  if (q.unit !== '%') return false;
+  const slack = 0.5 * 10 ** -(/[.,](\d+)$/u.exec(q.raw)?.[1].length ?? 0) + 1e-9;
+  return cells.some((a) => a.value !== 0 && cells.some((b) => a !== b && a.unit === b.unit && Math.abs(Math.abs(((b.value - a.value) / a.value) * 100) - Math.abs(q.value)) <= slack));
 }
 
 /** Numbers a generative model says it saw that the text recogniser did not find on the same frame. */

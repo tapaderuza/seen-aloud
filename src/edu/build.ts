@@ -124,7 +124,7 @@ export function issuesFor(text: string, scene: EduScene, language: DescriptionLa
     }
   }
   // "8." says nothing on its own: the words around it were lost.
-  if (text && !/\p{L}{3}/u.test(text) && !issues.some((i) => i.code === 'low-ocr')) issues.push({ code: 'low-ocr', excerpt: text });
+  if (text && !/\p{L}{3}/u.test(text) && !scene.facts.some((f) => f.kind === 'value' && f.label && text.includes(f.label)) && !issues.some((i) => i.code === 'low-ocr')) issues.push({ code: 'low-ocr', excerpt: text });
   if (scene.modelVisual && text.includes(scene.modelVisual.replace(/\.$/u, ''))) issues.push({ code: 'model-only', excerpt: scene.modelVisual });
   const read = scene.kindReasons.find((r) => r.startsWith('model-read:'));
   if (read && text) issues.push({ code: 'model-disagrees', excerpt: read.slice(11) });

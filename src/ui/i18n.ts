@@ -95,6 +95,20 @@ export function issueText(issue: Issue): string {
       return t(`«${x}» contradice los valores leídos.`, `“${x}” contradicts the values that were read.`);
     case 'quote-unsupported':
       return t(`«${x}» está entre comillas y no se ha leído en la pantalla.`, `“${x}” is quoted but was not read on screen.`);
+    case 'label-mismatch':
+      return issue.expected
+        ? t(`«${x}» no es lo que hay en pantalla: ahí pone ${issue.expected}.`, `“${x}” is not what the screen shows: it says ${issue.expected}.`)
+        : t(`«${x}» une una cifra con algo que no es suyo.`, `“${x}” joins a figure to something it does not belong to.`);
+    case 'relation-unverified':
+      return t(`No queda claro a qué se refiere «${x}». Di de qué es la cifra.`, `It is not clear what “${x}” refers to. Say whose figure it is.`);
+    case 'derived-unsupported':
+      return t(`«${x}» no sale de los datos de la pantalla.`, `“${x}” does not follow from the data on the screen.`);
+    case 'extreme-mismatch':
+      return t(`«${x}» no es el valor más alto o más bajo${issue.expected ? `: es ${issue.expected}` : ''}.`, `“${x}” is not the highest or lowest value${issue.expected ? `: it is ${issue.expected}` : ''}.`);
+    case 'sign-mismatch':
+      return t(`«${x}» tiene el signo cambiado.`, `“${x}” has the wrong sign.`);
+    case 'ambiguous-number':
+      return t(`La coma o el punto de «${x}» se puede leer de dos formas. Comprueba la cifra.`, `The comma or point in “${x}” can be read two ways. Check the figure.`);
     case 'low-ocr':
       return t(`Lectura dudosa${x ? `: «${x}»` : ''}. Compáralo con la imagen.`, `Doubtful reading${x ? `: “${x}”` : ''}. Compare it with the picture.`);
     case 'geometry-mismatch':

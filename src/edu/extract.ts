@@ -1,6 +1,6 @@
 import type { DescriptionLanguage } from '../core/types';
 import { boxHeight, boxWidth, centerX, centerY, contains, readingOrder, union } from './layout';
-import { formatNumber, plain, quantitiesIn } from './numbers';
+import { formatNumber, isAmbiguous, plain, quantitiesIn } from './numbers';
 import type { Box, ContentKind, DoubtCode, Fact, FrameReading, Phrase, Quantity, Shape } from './types';
 
 /**
@@ -33,6 +33,8 @@ interface Bars {
 
 export function extract(reading: FrameReading, language: DescriptionLanguage): Extraction {
   const found = classify(reading, language);
+  // Notation is one for the whole frame: "1.5" beside "1,250" says that the comma groups thousands, and both need a person.
+  for (const f of found.facts) if (f.kind !== 'code' && f.quantities.some((q) => isAmbiguous(q.raw, language))) f.doubts.push('ambiguous-number');
   if (reading.unread.length && found.facts.length) {
     // In a table, a chart, code or a formula a missing piece changes the meaning, and a slide with more
     // unread than read is not understood. A person must look.
@@ -46,7 +48,9 @@ export function extract(reading: FrameReading, language: DescriptionLanguage): E
 function classify(reading: FrameReading, language: DescriptionLanguage): Extraction {
   const phrases = mainPhrases(reading);
   const heading = findTitle(phrases, reading);
-  const title = heading?.some((p) => CODE.test(p.text)) ? null : heading;
+  // The first cell of a table without a title sits where a title would. It is a column name.
+  const corner = heading && findTable(phrases, reading, language)?.flat().some((p) => heading.includes(p));
+  const title = corner || heading?.some((p) => CODE.test(p.text)) ? null : heading;
   const rest = phrases.filter((p) => !title || !title.includes(p));
   const facts: Fact[] = [];
   if (title) facts.push(textFact('title', 'title', title));

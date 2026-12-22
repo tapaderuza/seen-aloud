@@ -89,7 +89,8 @@ export type DoubtCode =
   | 'model-disagrees'
   | 'arrows-unread'
   | 'unread-area'
-  | 'unread-cell';
+  | 'unread-cell'
+  | 'ambiguous-number';
 
 /** Things the teacher should know that do not make the line wrong. Every other issue waits for a person. */
 export const NOTICES: ReadonlySet<string> = new Set(['arrows-unread', 'unread-area']);
@@ -115,12 +116,19 @@ export type IssueCode =
   | 'direction-contradiction'
   | 'quote-unsupported'
   | 'change-unread'
+  | 'label-mismatch'
+  | 'relation-unverified'
+  | 'derived-unsupported'
+  | 'extreme-mismatch'
+  | 'sign-mismatch'
   | DoubtCode;
 
 export interface Issue {
   code: IssueCode;
   /** The words of the description the issue is about. */
   excerpt: string;
+  /** What the screen has instead, when that is known. */
+  expected?: string;
 }
 
 /**

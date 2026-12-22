@@ -27,14 +27,24 @@ export function parseWritten(raw: string, language: DescriptionLanguage): number
 }
 
 export function quantitiesIn(text: string, language: DescriptionLanguage): Quantity[] {
-  const out: Quantity[] = [];
+  return quantitiesAt(text, language).map(({ value, unit, raw }) => ({ value, unit, raw }));
+}
+
+/** "1,250" in a Spanish lecture is 1.25 or, copied from an English source, 1250. Nothing in the number says which. */
+export function isAmbiguous(raw: string, language: DescriptionLanguage): boolean {
+  return new RegExp(`^[-−]?[1-9]\\d{0,2}[${language === 'es' ? ',' : '.'}]\\d{3}$`, 'u').test(raw);
+}
+
+/** The same, with the place of each number in the text. */
+export function quantitiesAt(text: string, language: DescriptionLanguage): Array<Quantity & { at: number }> {
+  const out: Array<Quantity & { at: number }> = [];
   for (const match of text.matchAll(WRITTEN)) {
     const value = parseWritten(match[0], language);
     if (!Number.isFinite(value)) continue;
     const rest = text.slice(match.index + match[0].length);
     const before = text.slice(0, match.index);
     const unit = UNIT.exec(rest)?.[1] ?? (/[€$]\s?$/u.exec(before)?.[0].trim() ?? spelledUnit(rest));
-    out.push({ value, unit: unit === 'ºC' ? '°C' : unit, raw: match[0] });
+    out.push({ value, unit: unit === 'ºC' ? '°C' : unit, raw: match[0], at: match.index });
   }
   return out;
 }
