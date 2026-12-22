@@ -2,7 +2,7 @@
 import { request } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { askSecond, draftFrom, fromLatex, isLocal } from '../src/edu/second';
+import { askSecond, draftFrom, fromLatex, isLocal, taskFor } from '../src/edu/second';
 import { sayFormula } from '../src/edu/compose';
 // @ts-expect-error plain JavaScript on purpose: it runs with Node alone
 import { createService } from '../local-service/server.mjs';
@@ -62,4 +62,10 @@ describe('the service on this computer', () => {
     expect(['https://example.com', 'http://127.0.0.1.evil.example', 'http://127.0.0.1@evil.example', 'http://192.168.1.2:1', 'x'].map(isLocal)).toEqual([false, false, false, false, false]);
     await expect(askSecond(new Blob(['a'], { type: 'image/png' }), 'chart', { address: 'https://example.com', key: 'k' })).rejects.toThrow('not-local');
   });
+});
+
+it('does not ask about a chart that has no written figures', () => {
+  expect(taskFor({ kind: 'chart', facts: [{ doubts: ['no-values'] }] })).toBeNull();
+  expect(taskFor({ kind: 'chart', facts: [{ doubts: ['low-ocr'] }] })).toBe('chart');
+  expect(taskFor({ kind: 'slide', facts: [] })).toBeNull();
 });

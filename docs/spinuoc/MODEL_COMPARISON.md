@@ -43,6 +43,18 @@ El error de Qwen es el más peligroso para quien no ve: en un gráfico circular 
 
 Diez imágenes no dan un porcentaje fiable. Sirven para decidir que ese modelo no puede publicar por su cuenta.
 
+## El segundo lector, de principio a fin
+
+Las 24 escenas de gráfico, tabla o fórmula que la app dejó detenidas en los exámenes de desarrollo y validación, leídas otra vez por Qwen en `local-service` (28–147 s cada una, con otros procesos en marcha):
+
+| Escenas | Borrador de la app, bien | Borrador del modelo, bien | Nota |
+| --- | ---: | ---: | --- |
+| Fórmulas | 7/9 | 8/9 | El fallo era de formato y se corrigió |
+| Gráficos con cifras | 8/10 | 7/10 | Corrige dos líneas; pierde series en tres gráficos |
+| Gráficos **sin** cifras | 5/5 dicen que no se pueden leer | **0/5: inventó valores en todos** | La app marcó los cinco |
+
+La comprobación detuvo los 24 borradores: ninguno se puede publicar sin una persona. Decisión: se ofrece en fórmulas, tablas y gráficos con cifras. Donde no hay cifras escritas, ni se pregunta.
+
 ## Estudiados y no ejecutados
 
 | Modelo | Motivo |

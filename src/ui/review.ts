@@ -72,7 +72,7 @@ export function reviewPanel({ track, set, frames, build, onListen, onVoiceError 
   const address = h('input', { id: 'second-address', type: 'url', value: 'http://127.0.0.1:8765', autocomplete: 'off', oninput: () => showSecond() });
   const secret = h('input', { id: 'second-key', type: 'password', autocomplete: 'off', oninput: () => showSecond() });
   const canAsk = () => secret.value.trim().length > 0 && isLocal(address.value.trim());
-  const showSecond = () => editors.forEach((e, i) => (e.second.hidden = !canAsk() || !taskFor(scenes[i].kind) || !frames.has(scenes[i].id)));
+  const showSecond = () => editors.forEach((e, i) => (e.second.hidden = !canAsk() || !taskFor(scenes[i]) || !frames.has(scenes[i].id)));
 
   // ---------------------------------------------------------------- one scene
   const editors = scenes.map((scene, i) => {
@@ -155,7 +155,7 @@ export function reviewPanel({ track, set, frames, build, onListen, onVoiceError 
     const picture = h('div', {});
     const answer = h('p', { className: 'help', role: 'status' });
     const second = h('button', { type: 'button', className: 'button', hidden: true, onclick: async () => {
-      const task = taskFor(scene.kind);
+      const task = taskFor(scene);
       if (!task || second.getAttribute('aria-disabled') === 'true') return;
       flush();
       const asked = get(i).text;

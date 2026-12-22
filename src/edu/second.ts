@@ -1,7 +1,7 @@
 import type { DescriptionLanguage } from '../core/types';
 import { sayFormula } from './compose';
 import { numbersSaid, quantitiesIn, sameNumber } from './numbers';
-import type { ContentKind, EduScene } from './types';
+import type { ContentKind, EduScene, Fact } from './types';
 
 /**
  * A second reading by a multimodal model that runs on this computer, when the person has started it. What it
@@ -19,7 +19,9 @@ export interface Draft {
   unseen: string[];
 }
 
-export const taskFor = (kind: ContentKind): SecondTask | null => (kind === 'chart' || kind === 'table' || kind === 'formula' ? kind : null);
+/** On a chart without written figures the model made them up every time it was tried (5 of 5), so it is not asked. */
+export const taskFor = ({ kind, facts }: { kind: ContentKind; facts: ReadonlyArray<Pick<Fact, 'doubts'>> }): SecondTask | null =>
+  (kind === 'chart' && !facts.some((f) => f.doubts.includes('no-values'))) || kind === 'table' || kind === 'formula' ? kind : null;
 
 /** Only this same computer: a slide must not leave it because somebody typed another address. */
 export function isLocal(address: string): boolean {
