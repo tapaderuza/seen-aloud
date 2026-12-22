@@ -185,7 +185,7 @@ export interface Approval {
   longer?: string;
 }
 
-export type SilentReason = 'already-spoken' | 'already-described' | 'nothing-legible';
+export type SilentReason = 'already-spoken' | 'already-described' | 'nothing-legible' | 'farewell';
 
 export interface EduScene extends TimeRange {
   id: string;

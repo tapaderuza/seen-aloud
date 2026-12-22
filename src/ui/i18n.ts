@@ -137,7 +137,9 @@ export function issueText(issue: Issue): string {
 }
 
 export const silentText = (r: SilentReason | undefined): string =>
-  r === 'already-described'
+  r === 'farewell'
+    ? t('Sin descripción: es la tarjeta final con las cuentas de la institución. Si importa, escribe tú la frase.', 'No description: it is the closing card with the accounts of the institution. If it matters, write the line yourself.')
+    : r === 'already-described'
     ? t('Sin descripción: lo que se ve ya se describió antes.', 'No description: what is visible was already described.')
     : r === 'nothing-legible'
       ? t('Sin descripción: no hay texto ni datos legibles.', 'No description: there is no legible text or data.')

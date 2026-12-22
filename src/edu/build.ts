@@ -133,8 +133,18 @@ export function buildCues(scenes: readonly EduScene[], options: BuildOptions): E
       // A chart whose values cannot be read is not "nothing": a person has to look at it.
       if (scene.facts.some((f) => f.doubts.includes('no-values'))) silentReason = undefined;
     }
+    if (levels.academic && isFarewell(scene.facts)) silentReason = 'farewell';
     return placeCue(scene, levels, silentReason, options);
   });
+}
+
+/** The card with the accounts of the house that closes a video: several "@name", and nothing that is a sentence. */
+export function isFarewell(facts: readonly Fact[]): boolean {
+  const said = facts.filter((f) => f.kind !== 'structure');
+  if (said.some((f) => f.quantities.length > 0 || !['text', 'title'].includes(f.kind))) return false;
+  const words = said.flatMap((f) => f.label.split(/\s+/u)).filter((w) => /\p{L}/u.test(w));
+  const plain = words.filter((w) => !/^@\w|^\w[\w-]*\.\p{L}{2,}/u.test(w));
+  return words.filter((w) => /^@\w/u.test(w)).length >= 2 && plain.length <= 6;
 }
 
 /** Doubts and failed checks for the text as it stands. Doubts only matter when the line uses that fact. */

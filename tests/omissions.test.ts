@@ -127,3 +127,15 @@ describe('what is written is never denied', () => {
     expect(cue.status).toBe('supported');
   });
 });
+
+describe('the closing card', () => {
+  const say = (lines: string[]) => { const scenes = buildScenes([at(reading(lines.map((t, i) => phrase(t, 100, 80 + i * 60))))], options()); return buildCues(scenes, options())[0]; };
+  it('with the accounts of the house is not read aloud', () => {
+    expect(say(['UOC.universitat', '@UOCuniversitat', '@uocuniversitat', 'uoc.edu'])).toMatchObject({ status: 'silent', silentReason: 'farewell' });
+  });
+  it('is read when it also says something, or gives one address to write to', () => {
+    expect(say(['Entrega: 12 de mayo', '@UOCuniversitat', '@uocuniversitat']).status).not.toBe('silent');
+    expect(say(['Dudas: profe@uoc.edu', 'Síguenos en @UOCuniversitat']).status).not.toBe('silent');
+    expect(say(['Los decoradores @property y @staticmethod cambian cómo se llama a un método']).status).not.toBe('silent');
+  });
+});

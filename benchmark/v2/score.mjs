@@ -20,7 +20,8 @@ export function spokenFormula(tex) {
   s = s.replace(/\^2/gu, ' al cuadrado ').replace(/\^3/gu, ' al cubo ').replace(/\^\{?(\w)\}?/gu, ' elevado a $1 ').replace(/_(\w)/gu, ' sub $1 ').replaceAll('=', ' igual a ').replaceAll('+', ' mas ').replace(/-/gu, ' menos ');
   return s;
 }
-const formulaKey = (s) => flat(s).replace(/[()«».,:;]/gu, ' ').replace(/, todo entre|\btodo\b/gu, (m) => (m === 'todo' ? '' : ' entre')).replace(/\bpor\b|\bpi\b/gu, (m) => (m === 'pi' ? 'π' : ' ')).replace(/\s+/gu, '');
+// The app closes long roots and fractions aloud ("fin de la raíz"), which the key does not write.
+const formulaKey = (s) => flat(s).replace(/,? ?\bfin de la (?:raiz|fraccion)\b/gu, '').replace(/[()«».,:;]/gu, ' ').replace(/, todo entre|\btodo\b/gu, (m) => (m === 'todo' ? '' : ' entre')).replace(/\bpor\b|\bpi\b/gu, (m) => (m === 'pi' ? 'π' : ' ')).replace(/\s+/gu, '');
 
 /** What a listener would be told: right pieces, missing pieces, and false ones. */
 function mark(m, text) {
