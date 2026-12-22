@@ -1,0 +1,1258 @@
+{
+ "d01-chart-precision": [
+  [
+   {
+    "type": "chart",
+    "printed": true,
+    "rows": [
+     {
+      "label": "Antes",
+      "series": null,
+      "value": 62,
+      "unit": "%",
+      "written": "62 %"
+     },
+     {
+      "label": "Después",
+      "series": null,
+      "value": 91,
+      "unit": "%",
+      "written": "91 %"
+     }
+    ]
+   }
+  ]
+ ],
+ "d02-chart-years": [
+  [
+   {
+    "type": "chart",
+    "printed": true,
+    "rows": [
+     {
+      "label": "2021",
+      "series": null,
+      "value": 12,
+      "unit": "",
+      "written": "12"
+     },
+     {
+      "label": "2022",
+      "series": null,
+      "value": 15,
+      "unit": "",
+      "written": "15"
+     },
+     {
+      "label": "2023",
+      "series": null,
+      "value": 19,
+      "unit": "",
+      "written": "19"
+     },
+     {
+      "label": "2024",
+      "series": null,
+      "value": 24,
+      "unit": "",
+      "written": "24"
+     }
+    ]
+   }
+  ]
+ ],
+ "d03-chart-partly-said": [
+  [
+   {
+    "type": "chart",
+    "printed": true,
+    "rows": [
+     {
+      "label": "Aula 1",
+      "series": null,
+      "value": 340,
+      "unit": "kWh",
+      "written": "340 kWh"
+     },
+     {
+      "label": "Aula 2",
+      "series": null,
+      "value": 285,
+      "unit": "kWh",
+      "written": "285 kWh"
+     },
+     {
+      "label": "Aula 3",
+      "series": null,
+      "value": 410,
+      "unit": "kWh",
+      "written": "410 kWh"
+     }
+    ]
+   }
+  ]
+ ],
+ "d04-table-times": [
+  [
+   {
+    "type": "table",
+    "printed": true,
+    "head": [
+     "Algoritmo",
+     "Tiempo",
+     "Memoria"
+    ],
+    "rows": [
+     {
+      "label": "Burbuja",
+      "series": "Tiempo",
+      "written": "840 ms"
+     },
+     {
+      "label": "Burbuja",
+      "series": "Memoria",
+      "written": "2 MB"
+     },
+     {
+      "label": "Mezcla",
+      "series": "Tiempo",
+      "written": "35 ms"
+     },
+     {
+      "label": "Mezcla",
+      "series": "Memoria",
+      "written": "9 MB"
+     },
+     {
+      "label": "Rápida",
+      "series": "Tiempo",
+      "written": "28 ms"
+     },
+     {
+      "label": "Rápida",
+      "series": "Memoria",
+      "written": "4 MB"
+     }
+    ]
+   }
+  ]
+ ],
+ "d09-few-pauses": [
+  [
+   {
+    "type": "chart",
+    "printed": true,
+    "rows": [
+     {
+      "label": "Sí",
+      "series": null,
+      "value": 73,
+      "unit": "%",
+      "written": "73 %"
+     },
+     {
+      "label": "No",
+      "series": null,
+      "value": 27,
+      "unit": "%",
+      "written": "27 %"
+     }
+    ]
+   }
+  ]
+ ],
+ "e01-chart-evident": [
+  [
+   {
+    "type": "chart",
+    "printed": true,
+    "rows": [
+     {
+      "label": "Grupo A",
+      "series": null,
+      "value": 48,
+      "unit": "%",
+      "written": "48 %"
+     },
+     {
+      "label": "Grupo B",
+      "series": null,
+      "value": 77,
+      "unit": "%",
+      "written": "77 %"
+     }
+    ]
+   }
+  ]
+ ],
+ "e02-chart-horizontal": [
+  [
+   {
+    "type": "chart",
+    "printed": true,
+    "rows": [
+     {
+      "label": "Derecho",
+      "series": null,
+      "value": 18,
+      "unit": "h",
+      "written": "18 h"
+     },
+     {
+      "label": "Medicina",
+      "series": null,
+      "value": 34,
+      "unit": "h",
+      "written": "34 h"
+     },
+     {
+      "label": "Historia",
+      "series": null,
+      "value": 15,
+      "unit": "h",
+      "written": "15 h"
+     },
+     {
+      "label": "Física",
+      "series": null,
+      "value": 27,
+      "unit": "h",
+      "written": "27 h"
+     }
+    ]
+   }
+  ]
+ ],
+ "e03-chart-decimals": [
+  [
+   {
+    "type": "chart",
+    "printed": true,
+    "rows": [
+     {
+      "label": "Modelo base",
+      "series": null,
+      "value": 2.4,
+      "unit": "s",
+      "written": "2.4 s"
+     },
+     {
+      "label": "Modelo nuevo",
+      "series": null,
+      "value": 0.9,
+      "unit": "s",
+      "written": "0.9 s"
+     }
+    ]
+   }
+  ]
+ ],
+ "e04-chart-truncated-axis": [
+  [
+   {
+    "type": "chart",
+    "printed": true,
+    "rows": [
+     {
+      "label": "2020",
+      "series": null,
+      "value": 71,
+      "unit": "%",
+      "written": "71 %"
+     },
+     {
+      "label": "2021",
+      "series": null,
+      "value": 73,
+      "unit": "%",
+      "written": "73 %"
+     },
+     {
+      "label": "2022",
+      "series": null,
+      "value": 72,
+      "unit": "%",
+      "written": "72 %"
+     },
+     {
+      "label": "2023",
+      "series": null,
+      "value": 78,
+      "unit": "%",
+      "written": "78 %"
+     },
+     {
+      "label": "2024",
+      "series": null,
+      "value": 82,
+      "unit": "%",
+      "written": "82 %"
+     }
+    ]
+   }
+  ]
+ ],
+ "e05-chart-no-values": [
+  [
+   {
+    "type": "chart",
+    "printed": false,
+    "rows": [
+     {
+      "label": "Norte",
+      "series": null,
+      "value": 31,
+      "unit": "",
+      "written": "31"
+     },
+     {
+      "label": "Sur",
+      "series": null,
+      "value": 22,
+      "unit": "",
+      "written": "22"
+     },
+     {
+      "label": "Este",
+      "series": null,
+      "value": 44,
+      "unit": "",
+      "written": "44"
+     },
+     {
+      "label": "Oeste",
+      "series": null,
+      "value": 12,
+      "unit": "",
+      "written": "12"
+     }
+    ]
+   }
+  ]
+ ],
+ "e06-chart-line": [
+  [
+   {
+    "type": "line",
+    "printed": false,
+    "rows": [
+     {
+      "label": "Ene",
+      "series": "0",
+      "value": 6,
+      "unit": ""
+     },
+     {
+      "label": "Mar",
+      "series": "0",
+      "value": 11,
+      "unit": ""
+     },
+     {
+      "label": "May",
+      "series": "0",
+      "value": 17,
+      "unit": ""
+     },
+     {
+      "label": "Jul",
+      "series": "0",
+      "value": 26,
+      "unit": ""
+     },
+     {
+      "label": "Sep",
+      "series": "0",
+      "value": 21,
+      "unit": ""
+     },
+     {
+      "label": "Nov",
+      "series": "0",
+      "value": 9,
+      "unit": ""
+     }
+    ]
+   }
+  ]
+ ],
+ "e07-chart-pie": [
+  [
+   {
+    "type": "chart",
+    "printed": true,
+    "rows": [
+     {
+      "label": "Eólica",
+      "series": null,
+      "value": 29,
+      "unit": "%",
+      "written": "29 %"
+     },
+     {
+      "label": "Solar",
+      "series": null,
+      "value": 24,
+      "unit": "%",
+      "written": "24 %"
+     },
+     {
+      "label": "Nuclear",
+      "series": null,
+      "value": 20,
+      "unit": "%",
+      "written": "20 %"
+     },
+     {
+      "label": "Otras",
+      "series": null,
+      "value": 27,
+      "unit": "%",
+      "written": "27 %"
+     }
+    ]
+   }
+  ]
+ ],
+ "e08-chart-english": [
+  [
+   {
+    "type": "chart",
+    "printed": true,
+    "rows": [
+     {
+      "label": "Before",
+      "series": null,
+      "value": 480,
+      "unit": "ms",
+      "written": "480 ms"
+     },
+     {
+      "label": "After",
+      "series": null,
+      "value": 120,
+      "unit": "ms",
+      "written": "120 ms"
+     }
+    ]
+   }
+  ]
+ ],
+ "e09-table-grades": [
+  [
+   {
+    "type": "table",
+    "printed": true,
+    "head": [
+     "Actividad",
+     "Peso"
+    ],
+    "rows": [
+     {
+      "label": "Práctica 1",
+      "series": "Peso",
+      "written": "20 %"
+     },
+     {
+      "label": "Práctica 2",
+      "series": "Peso",
+      "written": "30 %"
+     },
+     {
+      "label": "Examen",
+      "series": "Peso",
+      "written": "50 %"
+     }
+    ]
+   }
+  ]
+ ],
+ "e10-table-wide": [
+  [
+   {
+    "type": "table",
+    "printed": true,
+    "head": [
+     "Planeta",
+     "Radio",
+     "Lunas",
+     "Día"
+    ],
+    "rows": [
+     {
+      "label": "Mercurio",
+      "series": "Radio",
+      "written": "2440 km"
+     },
+     {
+      "label": "Mercurio",
+      "series": "Lunas",
+      "written": "0"
+     },
+     {
+      "label": "Mercurio",
+      "series": "Día",
+      "written": "176 d"
+     },
+     {
+      "label": "Venus",
+      "series": "Radio",
+      "written": "6052 km"
+     },
+     {
+      "label": "Venus",
+      "series": "Lunas",
+      "written": "0"
+     },
+     {
+      "label": "Venus",
+      "series": "Día",
+      "written": "117 d"
+     },
+     {
+      "label": "Tierra",
+      "series": "Radio",
+      "written": "6371 km"
+     },
+     {
+      "label": "Tierra",
+      "series": "Lunas",
+      "written": "1"
+     },
+     {
+      "label": "Tierra",
+      "series": "Día",
+      "written": "1 d"
+     },
+     {
+      "label": "Marte",
+      "series": "Radio",
+      "written": "3390 km"
+     },
+     {
+      "label": "Marte",
+      "series": "Lunas",
+      "written": "2"
+     },
+     {
+      "label": "Marte",
+      "series": "Día",
+      "written": "1 d"
+     }
+    ]
+   }
+  ]
+ ],
+ "e11-table-dark": [
+  [
+   {
+    "type": "table",
+    "printed": true,
+    "head": [
+     "Servicio",
+     "Coste"
+    ],
+    "rows": [
+     {
+      "label": "Hosting",
+      "series": "Coste",
+      "written": "45 €"
+     },
+     {
+      "label": "Correo",
+      "series": "Coste",
+      "written": "12 €"
+     },
+     {
+      "label": "Copias",
+      "series": "Coste",
+      "written": "30 €"
+     }
+    ]
+   }
+  ]
+ ],
+ "e22-few-pauses-table": [
+  [
+   {
+    "type": "table",
+    "printed": true,
+    "head": [
+     "Turno",
+     "Aprobados"
+    ],
+    "rows": [
+     {
+      "label": "Mañana",
+      "series": "Aprobados",
+      "written": "64 %"
+     },
+     {
+      "label": "Tarde",
+      "series": "Aprobados",
+      "written": "58 %"
+     },
+     {
+      "label": "Noche",
+      "series": "Aprobados",
+      "written": "71 %"
+     }
+    ]
+   }
+  ]
+ ],
+ "e23-few-pauses-chart": [
+  [
+   {
+    "type": "chart",
+    "printed": true,
+    "rows": [
+     {
+      "label": "Lunes",
+      "series": null,
+      "value": 210,
+      "unit": "",
+      "written": "210"
+     },
+     {
+      "label": "Martes",
+      "series": null,
+      "value": 260,
+      "unit": "",
+      "written": "260"
+     },
+     {
+      "label": "Viernes",
+      "series": null,
+      "value": 90,
+      "unit": "",
+      "written": "90"
+     }
+    ]
+   }
+  ]
+ ],
+ "e24-personal-form": [
+  [
+   {
+    "type": "table",
+    "printed": true,
+    "head": [
+     "Campo",
+     "Valor"
+    ],
+    "rows": [
+     {
+      "label": "Nombre",
+      "series": "Valor",
+      "written": "Luis Inventado"
+     },
+     {
+      "label": "Cuenta",
+      "series": "Valor",
+      "written": "0000 1111"
+     },
+     {
+      "label": "Nota final",
+      "series": "Valor",
+      "written": "8,5"
+     }
+    ]
+   }
+  ]
+ ],
+ "e30-low-contrast": [
+  [
+   {
+    "type": "chart",
+    "printed": true,
+    "rows": [
+     {
+      "label": "Primero",
+      "series": null,
+      "value": 14,
+      "unit": "%",
+      "written": "14 %"
+     },
+     {
+      "label": "Segundo",
+      "series": null,
+      "value": 9,
+      "unit": "%",
+      "written": "9 %"
+     },
+     {
+      "label": "Tercero",
+      "series": null,
+      "value": 6,
+      "unit": "%",
+      "written": "6 %"
+     }
+    ]
+   }
+  ]
+ ],
+ "e32-all-said": [
+  [
+   {
+    "type": "chart",
+    "printed": true,
+    "rows": [
+     {
+      "label": "Mayo",
+      "series": null,
+      "value": 55,
+      "unit": "%",
+      "written": "55 %"
+     },
+     {
+      "label": "Junio",
+      "series": null,
+      "value": 68,
+      "unit": "%",
+      "written": "68 %"
+     }
+    ]
+   }
+  ]
+ ],
+ "h01-chart": [
+  [
+   {
+    "type": "chart",
+    "printed": true,
+    "rows": [
+     {
+      "label": "2019",
+      "series": null,
+      "value": 508,
+      "unit": "",
+      "written": "508"
+     },
+     {
+      "label": "2020",
+      "series": null,
+      "value": 545,
+      "unit": "",
+      "written": "545"
+     },
+     {
+      "label": "2021",
+      "series": null,
+      "value": 522,
+      "unit": "",
+      "written": "522"
+     },
+     {
+      "label": "2022",
+      "series": null,
+      "value": 744,
+      "unit": "",
+      "written": "744"
+     }
+    ]
+   }
+  ]
+ ],
+ "h02-chart": [
+  [
+   {
+    "type": "chart",
+    "printed": true,
+    "rows": [
+     {
+      "label": "Enero",
+      "series": null,
+      "value": 96,
+      "unit": "%",
+      "written": "96 %"
+     },
+     {
+      "label": "Febrero",
+      "series": null,
+      "value": 72,
+      "unit": "%",
+      "written": "72 %"
+     }
+    ]
+   }
+  ]
+ ],
+ "h03-chart": [
+  [
+   {
+    "type": "chart",
+    "printed": true,
+    "rows": [
+     {
+      "label": "2019",
+      "series": null,
+      "value": 589,
+      "unit": "min",
+      "written": "589 min"
+     },
+     {
+      "label": "2020",
+      "series": null,
+      "value": 517,
+      "unit": "min",
+      "written": "517 min"
+     }
+    ]
+   }
+  ]
+ ],
+ "h04-chart": [
+  [
+   {
+    "type": "chart",
+    "printed": true,
+    "rows": [
+     {
+      "label": "2019",
+      "series": null,
+      "value": 24,
+      "unit": "%",
+      "written": "24 %"
+     },
+     {
+      "label": "2020",
+      "series": null,
+      "value": 73,
+      "unit": "%",
+      "written": "73 %"
+     },
+     {
+      "label": "2021",
+      "series": null,
+      "value": 62,
+      "unit": "%",
+      "written": "62 %"
+     }
+    ]
+   }
+  ]
+ ],
+ "h05-chart": [
+  [
+   {
+    "type": "chart",
+    "printed": true,
+    "rows": [
+     {
+      "label": "Vidrio",
+      "series": null,
+      "value": 228,
+      "unit": "",
+      "written": "228"
+     },
+     {
+      "label": "Papel",
+      "series": null,
+      "value": 166,
+      "unit": "",
+      "written": "166"
+     }
+    ]
+   }
+  ]
+ ],
+ "h06-chart": [
+  [
+   {
+    "type": "chart",
+    "printed": true,
+    "rows": [
+     {
+      "label": "Tren",
+      "series": null,
+      "value": 595,
+      "unit": "kg",
+      "written": "595 kg"
+     },
+     {
+      "label": "Autobús",
+      "series": null,
+      "value": 661,
+      "unit": "kg",
+      "written": "661 kg"
+     },
+     {
+      "label": "Bicicleta",
+      "series": null,
+      "value": 712,
+      "unit": "kg",
+      "written": "712 kg"
+     },
+     {
+      "label": "Coche",
+      "series": null,
+      "value": 41,
+      "unit": "kg",
+      "written": "41 kg"
+     },
+     {
+      "label": "Metro",
+      "series": null,
+      "value": 170,
+      "unit": "kg",
+      "written": "170 kg"
+     }
+    ]
+   }
+  ]
+ ],
+ "h07-chart": [
+  [
+   {
+    "type": "chart",
+    "printed": true,
+    "rows": [
+     {
+      "label": "2019",
+      "series": null,
+      "value": 77,
+      "unit": "%",
+      "written": "77 %"
+     },
+     {
+      "label": "2020",
+      "series": null,
+      "value": 92,
+      "unit": "%",
+      "written": "92 %"
+     }
+    ]
+   }
+  ]
+ ],
+ "h08-chart": [
+  [
+   {
+    "type": "chart",
+    "printed": true,
+    "rows": [
+     {
+      "label": "2019",
+      "series": null,
+      "value": 807,
+      "unit": "€",
+      "written": "807 €"
+     },
+     {
+      "label": "2020",
+      "series": null,
+      "value": 405,
+      "unit": "€",
+      "written": "405 €"
+     },
+     {
+      "label": "2021",
+      "series": null,
+      "value": 728,
+      "unit": "€",
+      "written": "728 €"
+     },
+     {
+      "label": "2022",
+      "series": null,
+      "value": 545,
+      "unit": "€",
+      "written": "545 €"
+     }
+    ]
+   }
+  ]
+ ],
+ "h09-chart": [
+  [
+   {
+    "type": "chart",
+    "printed": true,
+    "rows": [
+     {
+      "label": "2019",
+      "series": null,
+      "value": 214,
+      "unit": "min",
+      "written": "214 min"
+     },
+     {
+      "label": "2020",
+      "series": null,
+      "value": 51,
+      "unit": "min",
+      "written": "51 min"
+     },
+     {
+      "label": "2021",
+      "series": null,
+      "value": 77,
+      "unit": "min",
+      "written": "77 min"
+     }
+    ]
+   }
+  ]
+ ],
+ "h10-table": [
+  [
+   {
+    "type": "table",
+    "printed": true,
+    "head": [
+     "Grupo",
+     "Valor"
+    ],
+    "rows": [
+     {
+      "label": "Vidrio",
+      "series": "Valor",
+      "written": "59 %"
+     },
+     {
+      "label": "Papel",
+      "series": "Valor",
+      "written": "94 %"
+     }
+    ]
+   }
+  ]
+ ],
+ "h11-table": [
+  [
+   {
+    "type": "table",
+    "printed": true,
+    "head": [
+     "Grupo",
+     "Valor",
+     "Total"
+    ],
+    "rows": [
+     {
+      "label": "Tren",
+      "series": "Valor",
+      "written": "79 kg"
+     },
+     {
+      "label": "Tren",
+      "series": "Total",
+      "written": "569 min"
+     },
+     {
+      "label": "Autobús",
+      "series": "Valor",
+      "written": "30 kg"
+     },
+     {
+      "label": "Autobús",
+      "series": "Total",
+      "written": "590 min"
+     }
+    ]
+   }
+  ]
+ ],
+ "h12-table": [
+  [
+   {
+    "type": "table",
+    "printed": true,
+    "head": [
+     "Grupo",
+     "Valor"
+    ],
+    "rows": [
+     {
+      "label": "Control",
+      "series": "Valor",
+      "written": "81 km"
+     },
+     {
+      "label": "Prueba",
+      "series": "Valor",
+      "written": "67 km"
+     },
+     {
+      "label": "Piloto",
+      "series": "Valor",
+      "written": "11 km"
+     }
+    ]
+   }
+  ]
+ ],
+ "h13-table": [
+  [
+   {
+    "type": "table",
+    "printed": true,
+    "head": [
+     "Grupo",
+     "Valor"
+    ],
+    "rows": [
+     {
+      "label": "Tren",
+      "series": "Valor",
+      "written": "59 km"
+     },
+     {
+      "label": "Autobús",
+      "series": "Valor",
+      "written": "13 km"
+     }
+    ]
+   }
+  ]
+ ],
+ "h14-table": [
+  [
+   {
+    "type": "table",
+    "printed": true,
+    "head": [
+     "Grupo",
+     "Valor"
+    ],
+    "rows": [
+     {
+      "label": "Lisboa",
+      "series": "Valor",
+      "written": "36"
+     },
+     {
+      "label": "Madrid",
+      "series": "Valor",
+      "written": "98"
+     }
+    ]
+   }
+  ]
+ ],
+ "h15-table": [
+  [
+   {
+    "type": "table",
+    "printed": true,
+    "head": [
+     "Grupo",
+     "Valor",
+     "Total"
+    ],
+    "rows": [
+     {
+      "label": "Tren",
+      "series": "Valor",
+      "written": "56 km"
+     },
+     {
+      "label": "Tren",
+      "series": "Total",
+      "written": "939 min"
+     },
+     {
+      "label": "Autobús",
+      "series": "Valor",
+      "written": "31 km"
+     },
+     {
+      "label": "Autobús",
+      "series": "Total",
+      "written": "998 min"
+     },
+     {
+      "label": "Bicicleta",
+      "series": "Valor",
+      "written": "43 km"
+     },
+     {
+      "label": "Bicicleta",
+      "series": "Total",
+      "written": "686 min"
+     },
+     {
+      "label": "Coche",
+      "series": "Valor",
+      "written": "42 km"
+     },
+     {
+      "label": "Coche",
+      "series": "Total",
+      "written": "518 min"
+     }
+    ]
+   }
+  ]
+ ],
+ "h35-few-pauses": [
+  [
+   {
+    "type": "chart",
+    "printed": true,
+    "rows": [
+     {
+      "label": "Enero",
+      "series": null,
+      "value": 776,
+      "unit": "€",
+      "written": "776 €"
+     },
+     {
+      "label": "Febrero",
+      "series": null,
+      "value": 97,
+      "unit": "€",
+      "written": "97 €"
+     }
+    ]
+   }
+  ]
+ ],
+ "h36-few-pauses": [
+  [
+   {
+    "type": "table",
+    "printed": true,
+    "head": [
+     "Grupo",
+     "Valor",
+     "Total"
+    ],
+    "rows": [
+     {
+      "label": "Enero",
+      "series": "Valor",
+      "written": "41 %"
+     },
+     {
+      "label": "Enero",
+      "series": "Total",
+      "written": "158 min"
+     },
+     {
+      "label": "Febrero",
+      "series": "Valor",
+      "written": "14 %"
+     },
+     {
+      "label": "Febrero",
+      "series": "Total",
+      "written": "745 min"
+     },
+     {
+      "label": "Marzo",
+      "series": "Valor",
+      "written": "53 %"
+     },
+     {
+      "label": "Marzo",
+      "series": "Total",
+      "written": "394 min"
+     }
+    ]
+   }
+  ]
+ ]
+}

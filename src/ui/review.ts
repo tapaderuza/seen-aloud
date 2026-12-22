@@ -153,7 +153,7 @@ export function reviewPanel({ track, set, frames, build, onListen, onVoiceError 
       if (syncText && text.value !== c.text) text.value = c.text;
       levels.value = c.level;
       article.dataset.state = s;
-      status.dataset.state = s === 'approved' ? 'ready' : s === 'rejected' ? 'out' : counts(i) ? 'review' : 'silent';
+      status.dataset.state = s === 'approved' ? 'ready' : s === 'rejected' ? 'out' : counts(i) ? (c.issues.length || s === 'outdated' ? 'review' : 'waiting') : 'silent';
       status.textContent = !counts(i) && s !== 'rejected' ? silentText(c.silentReason) : stateText(s, c);
       const found = c.issues.map((x) => ({ x, box: regionOf(x, scene) }));
       const key = s === 'rejected' ? '' : JSON.stringify(c.issues);
@@ -377,8 +377,7 @@ export function regionOf(issue: Issue, scene: EduScene): Box | null {
   const exact = doubted.find((f) => f.label.toLowerCase() === x || f.quantities.some((q) => q.raw === issue.excerpt)) ?? doubted[0];
   if (exact) return union(exact.boxes);
   const claims = claimsOf(scene.facts, 'es').filter((c) => c.box && c.binding === 'cell' && (x.startsWith(c.label.toLowerCase()) || x.startsWith(c.raw.toLowerCase())));
-  const boxes = claims.flatMap((c) => scene.facts.find((f) => f.id === c.fact)?.boxes ?? []);
-  return boxes.length ? union(boxes) : null;
+  return claims.length ? union(claims.map((c) => c.box!)) : null;
 }
 
 /** That part of the frame, enlarged beside the warning. The warning already says it in words. */
