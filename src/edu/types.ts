@@ -52,6 +52,8 @@ export interface FrameReading {
   unread: Box[];
   /** Share of pixels with the most common colour. Slides are flat; camera footage is not. */
   flatness: number;
+  /** Where the slide is, when the recording also shows a camera or black bands around it. */
+  page?: Box;
 }
 
 export type FactKind = 'title' | 'text' | 'value' | 'derived' | 'row' | 'formula' | 'code' | 'structure';

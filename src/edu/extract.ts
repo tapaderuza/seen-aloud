@@ -132,12 +132,15 @@ function classify(reading: FrameReading, language: DescriptionLanguage): Extract
   return { kind: 'general', reasons: ['little-text'], facts: clear };
 }
 
+/** A height on the slide, from 0 (top) to 1, whatever surrounds it in the recording. */
+const at = (r: FrameReading, share: number) => (r.page ? r.page.y0 + share * (r.page.y1 - r.page.y0) : share * r.height);
+
 /** Page numbers, logos and footers carry no lecture content, so they are left out. Sources and notes stay. */
 function mainPhrases(reading: FrameReading): Phrase[] {
   return reading.phrases.filter((p) => {
     if (/^[*+\-–—•·«»°eo]$/u.test(p.text)) return false; // a bullet mark read as a word
     if (/(©|www\.|https?:)/iu.test(p.text)) return false;
-    const bottom = centerY(p.box) > reading.height * 0.92;
+    const bottom = centerY(p.box) > at(reading, 0.92);
     return !bottom || /^(fuente|source|nota|note)\b/iu.test(p.text);
   });
 }
@@ -146,7 +149,7 @@ function findTitle(phrases: readonly Phrase[], reading: FrameReading): Phrase[] 
   if (phrases.length === 0) return null;
   const heights = phrases.map((p) => boxHeight(p.box)).sort((a, b) => a - b);
   const median = heights[Math.floor(heights.length / 2)];
-  const top = readingOrder(phrases.filter((p) => centerY(p.box) < reading.height * 0.3 && /\p{L}{2}/u.test(p.text)));
+  const top = readingOrder(phrases.filter((p) => centerY(p.box) < at(reading, 0.3) && /\p{L}{2}/u.test(p.text)));
   const first = top.find((p) => boxHeight(p.box) >= 1.15 * median) ?? (phrases.length > 2 ? top[0] : undefined);
   if (!first) return null;
   const lines = [first];
@@ -163,6 +166,8 @@ function textFact(id: string, kind: 'title' | 'text', phrases: readonly Phrase[]
   const label = phrases.map((p) => stripBullet(p.text)).join(' ').replace(/-\s+(?=\p{Ll})/gu, '');
   const quantities = quantitiesIn(label, language);
   const conf = Math.min(...phrases.map((p) => p.conf));
+  // A bracket that opens and never closes, or the reverse: part of the line was read badly.
+  const uneven = kind === 'text' && label.split('(').length !== label.split(')').length;
   // "X2 Xi1": symbols the recogniser guessed at. Without one real word it needs a person.
   const legible = quantities.length > 0 && !/\p{L}/u.test(label) ? true : /\p{L}{3}/u.test(label);
   return {
@@ -171,7 +176,7 @@ function textFact(id: string, kind: 'title' | 'text', phrases: readonly Phrase[]
     label,
     quantities,
     boxes: phrases.map((p) => p.box),
-    doubts: !legible || /^\d$/u.test(label) || conf < (quantities.length ? LOW_NUMBER : LOW_TEXT) ? ['low-ocr'] : [],
+    doubts: !legible || uneven || /^\d$/u.test(label) || conf < (quantities.length ? LOW_NUMBER : LOW_TEXT) ? ['low-ocr'] : [],
   };
 }
 

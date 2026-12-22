@@ -79,6 +79,47 @@ export function findShapes(
   return { shapes: mergeFragments(shapes), flatness: flat / count, background: [channel(background >> 10), channel((background >> 5) & 31), channel(background & 31)] };
 }
 
+/**
+ * Where the slide is in a recording that also shows the lecturer's camera or black bands. Each column of the
+ * picture is black down to some row and black again from another: a slide and a camera beside it start and
+ * end at different rows. Returns null when the whole picture is the slide, or when it cannot be told.
+ */
+export function slideArea(rgba: Uint8ClampedArray | Uint8Array, width: number, height: number): Box | null {
+  const black = (x: number, y: number) => {
+    const o = (y * width + x) * 4;
+    return rgba[o] < 24 && rgba[o + 1] < 24 && rgba[o + 2] < 24;
+  };
+  const spans = Array.from({ length: width }, (_, x) => {
+    let top = 0;
+    while (top < height && black(x, top)) top++;
+    let bottom = height;
+    while (bottom > top && black(x, bottom - 1)) bottom--;
+    return { top, bottom };
+  });
+  const alike = (a: { top: number; bottom: number }, b: { top: number; bottom: number }) => Math.abs(a.top - b.top) <= 0.03 * height && Math.abs(a.bottom - b.bottom) <= 0.03 * height;
+  const runs: Array<{ x0: number; x1: number; top: number; bottom: number }> = [];
+  for (let x = 0; x < width; x++) {
+    const last = runs[runs.length - 1];
+    if (last && alike(last, spans[x])) last.x1 = x + 1;
+    else runs.push({ x0: x, x1: x + 1, ...spans[x] });
+  }
+  const area = (r: { x0: number; x1: number; top: number; bottom: number }) => (r.x1 - r.x0) * (r.bottom - r.top);
+  const best = runs.reduce((a, b) => (area(b) > area(a) ? b : a));
+  const box = { x0: best.x0, y0: best.top, x1: best.x1, y1: best.bottom };
+  const share = area(best) / (width * height);
+  if (share > 0.97 || share < 0.3) return null;
+  // What is left out must be black or a camera, never more of the same slide on black.
+  let dark = 0;
+  let outside = 0;
+  for (let y = 0; y < height; y += 2)
+    for (let x = 0; x < width; x += 2) {
+      if (x >= box.x0 && x < box.x1 && y >= box.y0 && y < box.y1) continue;
+      outside++;
+      if (black(x, y)) dark++;
+    }
+  return dark > 0.3 * outside ? box : null;
+}
+
 /** Compression can split one bar into a body and a rim of almost the same colour. They are one shape. */
 function mergeFragments(shapes: readonly Shape[]): Shape[] {
   const out: Shape[] = [];

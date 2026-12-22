@@ -38,6 +38,27 @@ export function cleanWords(words: readonly OcrWord[]): OcrWord[] {
 }
 
 /**
+ * Words the recogniser saw next to a phrase and that were dropped for their poor score. Without them the
+ * phrase would sound finished and not be: "Ideal occlusion is Class" for "Class I", "Let X" for "Let f: X → Y".
+ */
+export function droppedBeside(phrases: readonly Phrase[], words: readonly OcrWord[], kept: readonly OcrWord[]): Array<{ word: OcrWord; phrase: Phrase }> {
+  const same = (a: Box, b: Box) => Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0) > 0.3 * Math.min(boxWidth(a), boxWidth(b)) && Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0) > 0.3 * Math.min(boxHeight(a), boxHeight(b));
+  return words
+    .filter((w) => /[\p{L}\p{N}=→<>≤≥±]/u.test(w.text) && !kept.some((k) => same(k.box, w.box)))
+    .flatMap((word) => {
+      const phrase = phrases.find((p) => {
+        const h = boxHeight(p.box);
+        if (Math.abs(centerY(word.box) - centerY(p.box)) > 0.45 * h || boxHeight(word.box) > 2 * h || boxHeight(word.box) < 0.3 * h) return false;
+        const right = word.box.x0 - p.box.x1;
+        const left = p.box.x0 - word.box.x1;
+        // On the left a short mark is a bullet; two letters or more are part of the sentence.
+        return right >= -0.3 * h ? right < 1.1 * h : left >= -0.3 * h && left < 1.1 * h && /[\p{L}\p{N}]{2}/u.test(word.text);
+      });
+      return phrase ? [{ word, phrase }] : [];
+    });
+}
+
+/**
  * Groups words into phrases by position. The recogniser's own lines run across
  * chart columns ("2019 2020 2021"), so grouping uses the gap between words
  * compared with their height instead.
@@ -47,7 +68,8 @@ export function toPhrases(words: readonly OcrWord[]): Phrase[] {
   const rows: OcrWord[][] = [];
   for (const word of sorted) {
     const row = rows.find((r) => {
-      const ref = union(r.map((w) => w.box));
+      // Compared with a typical word, not with all of them: one tall mark must not join two lines into one.
+      const ref = [...r].sort((a, b) => boxHeight(a.box) - boxHeight(b.box))[Math.floor((r.length - 1) / 2)].box;
       const overlap = Math.min(ref.y1, word.box.y1) - Math.max(ref.y0, word.box.y0);
       return overlap > 0.5 * Math.min(boxHeight(ref), boxHeight(word.box));
     });

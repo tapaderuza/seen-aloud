@@ -1,8 +1,8 @@
 import type { DescriptionLanguage } from '../core/types';
 import type { FrameSource } from './frames';
 import type { GraySample } from './changes';
-import { cleanWords, toPhrases } from './layout';
-import { findShapes, scaleShapes, unreadInk } from './pixels';
+import { cleanWords, droppedBeside, toPhrases } from './layout';
+import { findShapes, scaleShapes, slideArea, unreadInk } from './pixels';
 import type { Box, FrameReading, OcrWord } from './types';
 
 /**
@@ -60,8 +60,16 @@ export class FrameReader {
     const ctx = small.getContext('2d', { willReadFrequently: true })!;
     ctx.drawImage(canvas, 0, 0, small.width, small.height);
     let pixels = ctx.getImageData(0, 0, small.width, small.height).data;
-    let found = findShapes(pixels, small.width, small.height);
-    if (moving.length) {
+    const area = slideArea(pixels, small.width, small.height);
+    const page = area ? { x0: area.x0 * factor, y0: area.y0 * factor, x1: area.x1 * factor, y1: area.y1 * factor } : undefined;
+    let covered = moving;
+    if (area) {
+      const [x0, y0, x1, y1] = [area.x0 / small.width, area.y0 / small.height, area.x1 / small.width, area.y1 / small.height];
+      covered = [...moving, { x0: 0, y0: 0, x1: 1, y1: y0 }, { x0: 0, y0: y1, x1: 1, y1: 1 }, { x0: 0, y0: 0, x1: x0, y1: 1 }, { x0: x1, y0: 0, x1: 1, y1: 1 }].filter((b) => b.x1 > b.x0 && b.y1 > b.y0);
+      pixels = ctx.getImageData(area.x0, area.y0, area.x1 - area.x0, area.y1 - area.y0).data;
+    }
+    let found = area ? findShapes(pixels, area.x1 - area.x0, area.y1 - area.y0) : findShapes(pixels, small.width, small.height);
+    if (covered.length) {
       canvas = document.createElement('canvas');
       canvas.width = frame.width;
       canvas.height = frame.height;
@@ -69,7 +77,7 @@ export class FrameReader {
       for (const c of [canvas, small]) {
         const g = c.getContext('2d')!;
         g.fillStyle = `rgb(${found.background.join(' ')})`;
-        for (const b of moving) g.fillRect(b.x0 * c.width - 4, b.y0 * c.height - 4, (b.x1 - b.x0) * c.width + 8, (b.y1 - b.y0) * c.height + 8);
+        for (const b of covered) g.fillRect(b.x0 * c.width - 4, b.y0 * c.height - 4, (b.x1 - b.x0) * c.width + 8, (b.y1 - b.y0) * c.height + 8);
       }
       pixels = ctx.getImageData(0, 0, small.width, small.height).data;
       found = findShapes(pixels, small.width, small.height);
@@ -81,17 +89,17 @@ export class FrameReader {
     const solid = shapes.filter(
       (s) => s.fill > 0.6 && (s.box.x1 - s.box.x0) * (s.box.y1 - s.box.y0) < 0.5 * canvas.width * canvas.height,
     );
-    let page = canvas;
+    let clear = canvas;
     if (solid.length) {
-      page = document.createElement('canvas');
-      page.width = canvas.width;
-      page.height = canvas.height;
-      const p = page.getContext('2d')!;
+      clear = document.createElement('canvas');
+      clear.width = canvas.width;
+      clear.height = canvas.height;
+      const p = clear.getContext('2d')!;
       p.drawImage(canvas, 0, 0);
       p.fillStyle = `rgb(${found.background.join(' ')})`;
       for (const { box: b } of solid) p.fillRect(b.x0 - factor, b.y0 - factor, b.x1 - b.x0 + 2 * factor, b.y1 - b.y0 + 2 * factor);
     }
-    const words = await this.words(worker, page);
+    const words = await this.words(worker, clear);
     for (const s of solid) {
       const w = s.box.x1 - s.box.x0;
       const h = s.box.y1 - s.box.y0;
@@ -143,9 +151,24 @@ export class FrameReader {
         }
         await worker.setParameters({ tessedit_pageseg_mode: '11' as never });
       }
-      return { width: canvas.width, height: canvas.height, phrases: toPhrases(kept), shapes, flatness: found.flatness, unread };
+      // Right beside a phrase, a word dropped for its score or ink nobody read: read again, and if it stays unclear the phrase is not whole.
+      let phrases = toPhrases(kept);
+      const dropped = droppedBeside(phrases, words, kept).slice(0, 16);
+      const broken = [...unread];
+      if (dropped.length) {
+        await worker.setParameters({ tessedit_pageseg_mode: '7' as never });
+        for (const { word } of dropped) {
+          const again = await this.closeUp(worker, canvas, word.box, found.background);
+          if (again.length && again.every((w) => w.conf >= 75 && !kept.some((k) => overlaps(k.box, w.box)))) kept.push(...again);
+          else broken.push(word.box);
+        }
+        await worker.setParameters({ tessedit_pageseg_mode: '11' as never });
+        phrases = toPhrases(kept);
+      }
+      for (const { phrase } of droppedBeside(phrases, broken.map((box) => ({ text: '1', conf: 0, box })), [])) phrase.conf = Math.min(phrase.conf, 50);
+      return { width: canvas.width, height: canvas.height, phrases, shapes, flatness: found.flatness, unread, ...(page && { page }) };
     }
-    return { width: canvas.width, height: canvas.height, phrases: toPhrases(words), shapes, flatness: found.flatness, unread };
+    return { width: canvas.width, height: canvas.height, phrases: toPhrases(words), shapes, flatness: found.flatness, unread, ...(page && { page }) };
   }
 
   private async closeUp(worker: Worker, canvas: HTMLCanvasElement, b: Box, background: readonly number[]): Promise<OcrWord[]> {
