@@ -1,0 +1,476 @@
+{
+"meta": {
+"commit": "01a849f",
+"uncommittedChanges": false,
+"engine": "pp-ocrv6",
+"browser": "Chromium 159.0.8154.112",
+"cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+"cores": 4,
+"requestsToOtherHosts": []
+},
+"runs": [
+{
+"id": "v-bars-00",
+"kind": "chart",
+"status": "review",
+"text": "Gráfico de barras. Velocidad de lectura. Impreso, 308 palabras/min; Pantalla, 97 palabras/min; Audio, 29 palabras/min. Diferencia: 279 palabras/min.",
+"issues": [
+"low-ocr:Audio"
+],
+"ms": null
+},
+{
+"id": "v-bars-01",
+"kind": "chart",
+"status": "supported",
+"text": "Gráfico de barras. Energía por tarea. Filtrado, 618 J; Ordenación, 326 J; Cifrado, 445 J; Compresión, 400 J. Diferencia: 292 J.",
+"issues": [],
+"ms": null
+},
+{
+"id": "v-bars-02",
+"kind": "chart",
+"status": "review",
+"text": "Gráfico de barras. Tasa de abandono. 2020, 53 %; 2021, 24 %; 2022, 32 %; 2023, 42 %.",
+"issues": [
+"low-ocr:2022"
+],
+"ms": null
+},
+{
+"id": "v-bars-03",
+"kind": "chart",
+"status": "supported",
+"text": "Gráfico de barras. Coste por usuario. Básico, 100 €; Medio, 20 €. Medio, una quinta parte de Básico.",
+"issues": [],
+"ms": null
+},
+{
+"id": "v-bars-04",
+"kind": "chart",
+"status": "silent",
+"text": "",
+"issues": [],
+"ms": null
+},
+{
+"id": "v-bars-05",
+"kind": "chart",
+"status": "supported",
+"text": "Gráfico de barras. Velocidad de lectura. Impreso, 99 palabras/min; Pantalla, 522 palabras/min; Audio, 443 palabras/min. Diferencia: 423 palabras/min.",
+"issues": [],
+"ms": null
+},
+{
+"id": "v-bars-06",
+"kind": "chart",
+"status": "supported",
+"text": "Gráfico de barras. Energía por tarea. Filtrado, 32 J; Ordenación, 536 J; Cifrado, 453 J; Compresión, 379 J. Diferencia: 504 J.",
+"issues": [],
+"ms": null
+},
+{
+"id": "v-bars-07",
+"kind": "chart",
+"status": "supported",
+"text": "Gráfico de barras. Tasa de abandono. 2020, 35 %.",
+"issues": [],
+"ms": null
+},
+{
+"id": "v-blind-00",
+"kind": "chart",
+"status": "review",
+"text": "Gráfico con ejes. Coste por usuario. Eje horizontal, de Básico a Completo. No se han podido leer los valores.",
+"issues": [
+"no-values:Básico | Completo"
+],
+"ms": null
+},
+{
+"id": "v-blind-01",
+"kind": "chart",
+"status": "review",
+"text": "Gráfico con ejes. Latencia de red. Eje horizontal, de Fibra a Satélite. No se han podido leer los valores.",
+"issues": [
+"no-values:Fibra | Satélite"
+],
+"ms": null
+},
+{
+"id": "v-bullets-00",
+"kind": "slide",
+"status": "supported",
+"text": "Causas del error. Datos incompletos. Muestra demasiado pequeña. Sesgo de selección.",
+"issues": [],
+"ms": null
+},
+{
+"id": "v-bullets-01",
+"kind": "slide",
+"status": "supported",
+"text": "Normas del laboratorio. No comer ni beber. Avisar de cualquier derrame.",
+"issues": [],
+"ms": null
+},
+{
+"id": "v-bullets-02",
+"kind": "slide",
+"status": "supported",
+"text": "Causas del error. Datos incompletos. Muestra demasiado pequeña. Sesgo de selección.",
+"issues": [],
+"ms": null
+},
+{
+"id": "v-bullets-03",
+"kind": "slide",
+"status": "supported",
+"text": "Normas del laboratorio. No comer ni beber. Avisar de cualquier derrame.",
+"issues": [],
+"ms": null
+},
+{
+"id": "v-bullets-04",
+"kind": "slide",
+"status": "supported",
+"text": "Causas del error. Datos incompletos. Muestra demasiado pequeña. Sesgo de selección.",
+"issues": [],
+"ms": null
+},
+{
+"id": "v-code-00",
+"kind": "code",
+"status": "supported",
+"text": "Código Java, 3 líneas: public int doble(int n) {. return n * 2; }.",
+"issues": [],
+"ms": null
+},
+{
+"id": "v-code-01",
+"kind": "code",
+"status": "supported",
+"text": "Código Python, 3 líneas: notas = [7, 5, 9]. mejor = max(notas). print(mejor).",
+"issues": [],
+"ms": null
+},
+{
+"id": "v-console-00",
+"kind": "code",
+"status": "supported",
+"text": "Consola, 3 líneas: $ node app.js. Servidor en el puerto 3000. Conexiones: 12.",
+"issues": [],
+"ms": null
+},
+{
+"id": "v-console-01",
+"kind": "code",
+"status": "supported",
+"text": "Consola, 4 líneas: >>> len(\"hola\"). 4. >>> 2 ** 10. 1024.",
+"issues": [],
+"ms": null
+},
+{
+"id": "v-diagram-00",
+"kind": "diagram",
+"status": "supported",
+"text": "Cadena de montaje. Diagrama con 4 pasos: Recepción; después, Montaje; después, Control; después, Envío.",
+"issues": [],
+"ms": null
+},
+{
+"id": "v-diagram-01",
+"kind": "diagram",
+"status": "supported",
+"text": "Compilación. Diagrama con 3 pasos: Código fuente; después, Compilador; después, Ejecutable.",
+"issues": [],
+"ms": null
+},
+{
+"id": "v-diagram-02",
+"kind": "diagram",
+"status": "supported",
+"text": "Cadena de montaje. Diagrama con 4 pasos: Recepción; después, Montaje; después, Control; después, Envío.",
+"issues": [],
+"ms": null
+},
+{
+"id": "v-edit-00",
+"kind": "code",
+"status": "review",
+"text": "El código cambia. El valor de texto pasa de \"Hola + nombre a \"Adiós + nombre.",
+"issues": [
+"low-ocr:El valor de texto pasa de \"Hola + nombre a \"Adiós + nombre"
+],
+"ms": null
+},
+{
+"id": "v-edit-01",
+"kind": "code",
+"status": "supported",
+"text": "El código cambia. El valor de intentos pasa de 3 a 7.",
+"issues": [],
+"ms": null
+},
+{
+"id": "v-edit-02",
+"kind": "code",
+"status": "supported",
+"text": "El código cambia. En la condición del bucle, i menor o igual que 10 pasa a i menor o igual que 100.",
+"issues": [],
+"ms": null
+},
+{
+"id": "v-edit-03",
+"kind": "code",
+"status": "supported",
+"text": "El código cambia. Ya no está la línea «FROM clientes». Nueva línea: FROM clientes WHERE activo = 1.",
+"issues": [],
+"ms": null
+},
+{
+"id": "v-edit-04",
+"kind": "code",
+"status": "supported",
+"text": "El código cambia. En la condición, valor mayor que limite pasa a valor menor que limite.",
+"issues": [],
+"ms": null
+},
+{
+"id": "v-edit-05",
+"kind": "code",
+"status": "review",
+"text": "El código cambia. El valor de texto pasa de \"Hola + nombre a \"Adiós + nombre.",
+"issues": [
+"low-ocr:El valor de texto pasa de \"Hola + nombre a \"Adiós + nombre"
+],
+"ms": null
+},
+{
+"id": "v-formula-00",
+"kind": "formula",
+"status": "review",
+"text": "Fórmula en pantalla: F igual a ma. También en pantalla: Definición.",
+"issues": [
+"formula:F = ma"
+],
+"ms": null
+},
+{
+"id": "v-formula-01",
+"kind": "formula",
+"status": "review",
+"text": "Fórmula en pantalla: P igual a E entre A. También en pantalla: Ecuación.",
+"issues": [
+"formula:P = E / A"
+],
+"ms": null
+},
+{
+"id": "v-formula-02",
+"kind": "formula",
+"status": "review",
+"text": "Fórmula en pantalla: x al cuadrado menos 5x más 6 igual a 0.",
+"issues": [
+"formula:x² −5x + 6 = 0"
+],
+"ms": null
+},
+{
+"id": "v-formula-03",
+"kind": "formula",
+"status": "review",
+"text": "Fórmula en pantalla: V igual a IR. También en pantalla: Definición.",
+"issues": [
+"formula:V = IR"
+],
+"ms": null
+},
+{
+"id": "v-grouped-00",
+"kind": "chart",
+"status": "supported",
+"text": "Gráfico de barras. Ventas por canal. Norte: Tienda 431, Internet 943. Sur: Tienda 696, Internet 595. Este: Tienda 197, Internet 291.",
+"issues": [],
+"ms": null
+},
+{
+"id": "v-grouped-01",
+"kind": "chart",
+"status": "supported",
+"text": "Gráfico de barras. Precisión por idioma. Español: Modelo 1 69 %, Modelo 2 94 %. Catalán: Modelo 1 83 %, Modelo 2 90 %. Inglés: Modelo 1 65 %, Modelo 2 28 %.",
+"issues": [],
+"ms": null
+},
+{
+"id": "v-grouped-02",
+"kind": "chart",
+"status": "review",
+"text": "Gráfico de barras. Ventas por canal. Norte: Tienda 296, Internet 656. Sur: Tienda 928, Internet 441. Este: Tienda 292, Internet 799.",
+"issues": [
+"unread-cell:"
+],
+"ms": null
+},
+{
+"id": "v-grouped-03",
+"kind": "chart",
+"status": "review",
+"text": "Gráfico de barras. Precisión por idioma. Español: Modelo 1 74 %, Modelo 2 22 %. Catalán: Modelo 1 33 %, Modelo 2 18 %. Inglés: Modelo 1 82 %, Modelo 2 20 %.",
+"issues": [
+"low-ocr:Catalán",
+"unread-cell:"
+],
+"ms": null
+},
+{
+"id": "v-hbars-00",
+"kind": "chart",
+"status": "supported",
+"text": "Gráfico de barras. Energía por tarea. Filtrado, 48 J; Ordenación, 615 J; Cifrado, 389 J; Compresión, 188 J. Diferencia: 567 J.",
+"issues": [],
+"ms": null
+},
+{
+"id": "v-hbars-01",
+"kind": "chart",
+"status": "supported",
+"text": "Gráfico de barras. Tasa de abandono: baja del 87 % (2019) al 55 % (2023), 32 puntos porcentuales menos. 2019, 87 %; 2020, 35 %; 2021, 54 %; 2022, 80 %; 2023, 55 %.",
+"issues": [],
+"ms": null
+},
+{
+"id": "v-hbars-02",
+"kind": "chart",
+"status": "supported",
+"text": "Gráfico de barras. Coste por usuario. Medio, 398 €; Completo, 786 €.",
+"issues": [],
+"ms": null
+},
+{
+"id": "v-line-00",
+"kind": "chart",
+"status": "review",
+"text": "Gráfico de línea. Tasa de abandono. 2019, 62 %; 2020, 12; 2021, 80 %; 2022, 43 %; 2023, 81 %.",
+"issues": [
+"low-ocr:2020"
+],
+"ms": null
+},
+{
+"id": "v-line-01",
+"kind": "chart",
+"status": "supported",
+"text": "Gráfico de línea. Coste por usuario. Básico, 397 €; Medio, 950 €; Completo, 714 €. Diferencia: 553 €.",
+"issues": [],
+"ms": null
+},
+{
+"id": "v-line-02",
+"kind": "chart",
+"status": "review",
+"text": "Gráfico de línea. Latencia de red. Cable, 23; Móvil, 390 ms; Satélite, 307 ms.",
+"issues": [
+"low-ocr:Cable"
+],
+"ms": null
+},
+{
+"id": "v-line-03",
+"kind": "chart",
+"status": "review",
+"text": "Gráfico con ejes. Velocidad de lectura. Eje horizontal, de Impreso a Audio. No se han podido leer los valores.",
+"issues": [
+"no-values:Impreso | Audio"
+],
+"ms": null
+},
+{
+"id": "v-pie-00",
+"kind": "chart",
+"status": "supported",
+"text": "Gráfico de sectores. Energía por tarea. Filtrado, 33 %; Ordenación, 14 %; Cifrado, 21 %; Compresión, 32 %. Diferencia: 19 puntos porcentuales.",
+"issues": [],
+"ms": null
+},
+{
+"id": "v-pie-01",
+"kind": "chart",
+"status": "supported",
+"text": "Gráfico de sectores. Tasa de abandono: sube del 19 % (2019) al 25 % (2022), 6 puntos porcentuales más. 2019, 19 %; 2020, 7 %; 2021, 49 %; 2022, 25 %.",
+"issues": [],
+"ms": null
+},
+{
+"id": "v-pie-02",
+"kind": "chart",
+"status": "supported",
+"text": "Gráfico de sectores. Coste por usuario. Básico, 26 %; Medio, 28 %; Completo, 46 %. Diferencia: 20 puntos porcentuales.",
+"issues": [],
+"ms": null
+},
+{
+"id": "v-pie-03",
+"kind": "chart",
+"status": "supported",
+"text": "Gráfico de sectores. Latencia de red. Fibra, 12 %; Cable, 49 %; Móvil, 21 %; Satélite, 18 %. Diferencia: 37 puntos porcentuales.",
+"issues": [],
+"ms": null
+},
+{
+"id": "v-table-00",
+"kind": "table",
+"status": "supported",
+"text": "Propiedades de los materiales. Tabla, 4 filas. Columnas: Material, Densidad, Dureza. Acero: densidad 23,4 g/cm³, dureza 938. Cobre: densidad 22,2 g/cm³, dureza 341. Titanio: densidad 3,2 g/cm³, dureza 813. Vidrio: densidad 10,4 g/cm³, dureza 123.",
+"issues": [],
+"ms": null
+},
+{
+"id": "v-table-01",
+"kind": "table",
+"status": "supported",
+"text": "Dosis por grupo. Tabla, 4 filas. Columnas: Grupo, Dosis, Respuesta. Control: dosis 239 mg, respuesta 19 %. Baja: dosis 70 mg, respuesta 52 %. Media: dosis 563 mg, respuesta 10 %. Alta: dosis 467 mg, respuesta 56 %.",
+"issues": [],
+"ms": null
+},
+{
+"id": "v-table-02",
+"kind": "table",
+"status": "supported",
+"text": "Propiedades de los materiales. Tabla, 4 filas. Columnas: Material, Densidad, Dureza. Acero: densidad 27,2 g/cm³, dureza 380. Cobre: densidad 11,9 g/cm³, dureza 587. Titanio: densidad 3,9 g/cm³, dureza 671. Vidrio: densidad 5,9 g/cm³, dureza 311.",
+"issues": [],
+"ms": null
+},
+{
+"id": "v-table-03",
+"kind": "table",
+"status": "supported",
+"text": "Dosis por grupo. Tabla, 4 filas. Columnas: Grupo, Dosis, Respuesta. Control: dosis 482 mg, respuesta 21 %. Baja: dosis 314 mg, respuesta 79 %. Media: dosis 233 mg, respuesta 75 %. Alta: dosis 105 mg, respuesta 91 %.",
+"issues": [],
+"ms": null
+},
+{
+"id": "v-table-04",
+"kind": "table",
+"status": "supported",
+"text": "Propiedades de los materiales. Tabla, 4 filas. Columnas: Material, Densidad, Dureza. Acero: densidad 10,7 g/cm³, dureza 541. Cobre: densidad 14,3 g/cm³, dureza 278. Titanio: densidad 15,0 g/cm³, dureza 122. Vidrio: densidad 7,2 g/cm³, dureza 565.",
+"issues": [],
+"ms": null
+},
+{
+"id": "v-table-05",
+"kind": "table",
+"status": "supported",
+"text": "Dosis por grupo. Tabla, 4 filas. Columnas: Grupo, Dosis, Respuesta. Control: dosis 363 mg, respuesta 16 %. Baja: dosis 436 mg, respuesta 96 %. Media: dosis 181 mg, respuesta 89 %. Alta: dosis 434 mg, respuesta 38 %.",
+"issues": [],
+"ms": null
+},
+{
+"id": "v-table-06",
+"kind": "table",
+"status": "supported",
+"text": "Propiedades de los materiales. Tabla, 4 filas. Columnas: Material, Densidad, Dureza. Acero: densidad 17,2 g/cm³, dureza 900. Cobre: densidad 23,8 g/cm³, dureza 680. Titanio: densidad 23,0 g/cm³, dureza 734. Vidrio: densidad 17,4 g/cm³, dureza 673.",
+"issues": [],
+"ms": null
+}
+]
+}
