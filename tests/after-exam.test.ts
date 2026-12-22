@@ -70,10 +70,11 @@ describe('after the exam', () => {
   });
 
   it('holds one formula among sentences, but not a figure with its name', () => {
-    const doubts = (line: string) => extract(page([p('Revisión del método', 60, 40, 40), p('Queremos la derivada de este término', 60, 150), p(line, 60, 210), p('El resultado se usa más adelante', 60, 270)]), 'es').facts.find((f) => f.label === line)?.doubts;
+    const doubts = (line: string) => extract(page([p('Revisión del método', 60, 40, 40), p('Queremos la derivada de este término', 60, 150), p(line, 60, 210), ...['El resultado se usa más adelante', 'Los datos son del curso pasado', 'No hay más grupos', 'Quedan dos dudas'].map((s, i) => p(s, 60, 270 + 60 * i))]), 'es').facts.find((f) => f.label === line)?.doubts;
     expect(doubts('∇φ Eq(z)[f(z)] = Eq(z)[f(z) ∇φ log q(z)]')).toContain('formula');
     expect(doubts('max Eqφ(z)[f(z)]')).toContain('formula');
     expect(doubts('N = 45 alumnos')).toEqual([]);
+    expect(doubts('Los de corte (α-Expansion y α-β Swap) dan mejor resultado')).toEqual([]);
   });
 
   it('holds a table with joined cells that could not be put together', () => {
