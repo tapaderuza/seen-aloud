@@ -1,0 +1,2830 @@
+{
+ "meta": {
+  "split": "holdout",
+  "captions": true,
+  "date": "2026-12-22T11:08:12.733Z",
+  "commit": "eeea9c0",
+  "uncommittedChanges": false,
+  "browser": "Chromium 159.0.8154.112",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "cores": 4,
+  "node": "v22.24.0",
+  "pagesInParallel": 4,
+  "requestsToOtherHosts": []
+ },
+ "systems": {
+  "A": "Original audio only (what the teacher says)",
+  "B": "Previous pipeline with the local text recogniser in place of Gemini (ablation, not the hackathon version's real output)",
+  "C": "Lecture mode, only the lines that passed every check",
+  "Creview": "Lecture mode, also counting the lines that wait for a person"
+ },
+ "totals": {
+  "A": {
+   "coverage": "0/98",
+   "coveragePercent": 0,
+   "numbersSpoken": 0,
+   "wrongNumbers": 0,
+   "repeatsOfTheTeacher": "0/8",
+   "overlapSeconds": 0,
+   "cutsIntoSentence": 0,
+   "addedSeconds": 0,
+   "words": 0
+  },
+  "B": {
+   "coverage": "13/98",
+   "coveragePercent": 13.3,
+   "numbersSpoken": 11,
+   "wrongNumbers": 0,
+   "repeatsOfTheTeacher": "1/8",
+   "overlapSeconds": 0,
+   "cutsIntoSentence": 0,
+   "addedSeconds": 20.3,
+   "words": 224
+  },
+  "C": {
+   "coverage": "84/98",
+   "coveragePercent": 85.7,
+   "numbersSpoken": 101,
+   "wrongNumbers": 0,
+   "repeatsOfTheTeacher": "0/8",
+   "overlapSeconds": 0,
+   "cutsIntoSentence": 0,
+   "addedSeconds": 150.5,
+   "words": 444
+  },
+  "Creview": {
+   "coverage": "93/98",
+   "coveragePercent": 94.9,
+   "numbersSpoken": 116,
+   "wrongNumbers": 2,
+   "repeatsOfTheTeacher": "0/8",
+   "overlapSeconds": 0,
+   "cutsIntoSentence": 0,
+   "addedSeconds": 176.7,
+   "words": 512
+  }
+ },
+ "clips": 36,
+ "scenes": {
+  "found": 42,
+  "expected": 42,
+  "clipsWithTheRightCount": 36
+ },
+ "linesForReview": "5/42",
+ "processing": {
+  "videoSeconds": 280.7,
+  "processingSeconds": 58.6,
+  "secondsPerVideoMinute": 12.5
+ },
+ "cloud": {
+  "framesSent": 0,
+  "requests": 0,
+  "otherHosts": 0,
+  "inferenceCostEuros": 0
+ },
+ "rows": [
+  {
+   "id": "h01-chart",
+   "category": "chart",
+   "kinds": [
+    "chart"
+   ],
+   "scenesFound": 1,
+   "scenesExpected": 1,
+   "A": {
+    "facts": 4,
+    "covered": 0,
+    "missed": [
+     "2019: 508",
+     "2020: 545",
+     "2021: 522",
+     "2022: 744"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 0,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": ""
+   },
+   "B": {
+    "facts": 4,
+    "covered": 0,
+    "missed": [
+     "2019: 508",
+     "2020: 545",
+     "2021: 522",
+     "2022: 744"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 3,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": "Una pantalla. On."
+   },
+   "C": {
+    "facts": 4,
+    "covered": 4,
+    "missed": [],
+    "numbersSpoken": 13,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 23,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 8.8,
+    "text": "Gráfico de barras. Asistencia a clase: sube de 508 (2019) a 744 (2022), 236 más. 2019, 508; 2020, 545; 2021, 522; 2022, 744."
+   },
+   "Creview": {
+    "facts": 4,
+    "covered": 4,
+    "missed": [],
+    "numbersSpoken": 13,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 23,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 8.8,
+    "text": "Gráfico de barras. Asistencia a clase: sube de 508 (2019) a 744 (2022), 236 más. 2019, 508; 2020, 545; 2021, 522; 2022, 744."
+   },
+   "needReview": 0,
+   "cues": 1,
+   "ms": 2264,
+   "msPrevious": 1565,
+   "seconds": 6.13,
+   "framesSent": 0,
+   "remoteRequests": 0
+  },
+  {
+   "id": "h02-chart",
+   "category": "chart",
+   "kinds": [
+    "chart"
+   ],
+   "scenesFound": 1,
+   "scenesExpected": 1,
+   "A": {
+    "facts": 1,
+    "covered": 0,
+    "missed": [
+     "Febrero: 72"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 0,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": ""
+   },
+   "B": {
+    "facts": 1,
+    "covered": 0,
+    "missed": [
+     "Febrero: 72"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 7,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": "Una pantalla. On screen: Tiempo de espera."
+   },
+   "C": {
+    "facts": 1,
+    "covered": 1,
+    "missed": [],
+    "numbersSpoken": 1,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 9,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 3.5,
+    "text": "Gráfico de barras. Tiempo de espera. Febrero, 72 %."
+   },
+   "Creview": {
+    "facts": 1,
+    "covered": 1,
+    "missed": [],
+    "numbersSpoken": 1,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 9,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 3.5,
+    "text": "Gráfico de barras. Tiempo de espera. Febrero, 72 %."
+   },
+   "needReview": 0,
+   "cues": 1,
+   "ms": 2663,
+   "msPrevious": 1916,
+   "seconds": 8.39,
+   "framesSent": 0,
+   "remoteRequests": 0
+  },
+  {
+   "id": "h03-chart",
+   "category": "chart",
+   "kinds": [
+    "chart"
+   ],
+   "scenesFound": 1,
+   "scenesExpected": 1,
+   "A": {
+    "facts": 2,
+    "covered": 0,
+    "missed": [
+     "2019: 589",
+     "2020: 517"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 0,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": ""
+   },
+   "B": {
+    "facts": 2,
+    "covered": 0,
+    "missed": [
+     "2019: 589",
+     "2020: 517"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 3,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": "Una pantalla. On."
+   },
+   "C": {
+    "facts": 2,
+    "covered": 2,
+    "missed": [],
+    "numbersSpoken": 5,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 18,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 6.9,
+    "text": "Gráfico de barras. Tiempo de espera: baja de 589 min (2019) a 517 min (2020), 72 min menos."
+   },
+   "Creview": {
+    "facts": 2,
+    "covered": 2,
+    "missed": [],
+    "numbersSpoken": 5,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 18,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 6.9,
+    "text": "Gráfico de barras. Tiempo de espera: baja de 589 min (2019) a 517 min (2020), 72 min menos."
+   },
+   "needReview": 0,
+   "cues": 1,
+   "ms": 2736,
+   "msPrevious": 1596,
+   "seconds": 6.665,
+   "framesSent": 0,
+   "remoteRequests": 0
+  },
+  {
+   "id": "h04-chart",
+   "category": "chart",
+   "kinds": [
+    "chart"
+   ],
+   "scenesFound": 1,
+   "scenesExpected": 1,
+   "A": {
+    "facts": 3,
+    "covered": 0,
+    "missed": [
+     "2019: 24",
+     "2020: 73",
+     "2021: 62"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 0,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": ""
+   },
+   "B": {
+    "facts": 3,
+    "covered": 0,
+    "missed": [
+     "2019: 24",
+     "2020: 73",
+     "2021: 62"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 6,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": "Una pantalla. On screen: Reciclaje municipal."
+   },
+   "C": {
+    "facts": 3,
+    "covered": 3,
+    "missed": [],
+    "numbersSpoken": 11,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 27,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 10.4,
+    "text": "Gráfico de barras. Reciclaje municipal: sube del 24 % (2019) al 62 % (2021), 38 puntos porcentuales más. 2019, 24 %; 2020, 73 %; 2021, 62 %."
+   },
+   "Creview": {
+    "facts": 3,
+    "covered": 3,
+    "missed": [],
+    "numbersSpoken": 11,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 27,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 10.4,
+    "text": "Gráfico de barras. Reciclaje municipal: sube del 24 % (2019) al 62 % (2021), 38 puntos porcentuales más. 2019, 24 %; 2020, 73 %; 2021, 62 %."
+   },
+   "needReview": 0,
+   "cues": 1,
+   "ms": 2821,
+   "msPrevious": 1692,
+   "seconds": 7.655,
+   "framesSent": 0,
+   "remoteRequests": 0
+  },
+  {
+   "id": "h05-chart",
+   "category": "chart",
+   "kinds": [
+    "chart"
+   ],
+   "scenesFound": 1,
+   "scenesExpected": 1,
+   "A": {
+    "facts": 2,
+    "covered": 0,
+    "missed": [
+     "Vidrio: 228",
+     "Papel: 166"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 0,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": ""
+   },
+   "B": {
+    "facts": 2,
+    "covered": 2,
+    "missed": [],
+    "numbersSpoken": 2,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 11,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 4.2,
+    "text": "Una pantalla. On screen: Nivel de ruido 228 166 Vidrio Papel"
+   },
+   "C": {
+    "facts": 2,
+    "covered": 2,
+    "missed": [],
+    "numbersSpoken": 3,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 13,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 5,
+    "text": "Gráfico de barras. Nivel de ruido. Vic busto), 228; Papel, 166. Diferencia: 62."
+   },
+   "Creview": {
+    "facts": 2,
+    "covered": 2,
+    "missed": [],
+    "numbersSpoken": 3,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 13,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 5,
+    "text": "Gráfico de barras. Nivel de ruido. Vic busto), 228; Papel, 166. Diferencia: 62."
+   },
+   "needReview": 0,
+   "cues": 1,
+   "ms": 1055,
+   "msPrevious": 988,
+   "seconds": 5.65,
+   "framesSent": 0,
+   "remoteRequests": 0
+  },
+  {
+   "id": "h06-chart",
+   "category": "chart",
+   "kinds": [
+    "chart"
+   ],
+   "scenesFound": 1,
+   "scenesExpected": 1,
+   "A": {
+    "facts": 4,
+    "covered": 0,
+    "missed": [
+     "Autobús: 661",
+     "Bicicleta: 712",
+     "Coche: 41",
+     "Metro: 170"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 0,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": ""
+   },
+   "B": {
+    "facts": 4,
+    "covered": 0,
+    "missed": [
+     "Autobús: 661",
+     "Bicicleta: 712",
+     "Coche: 41",
+     "Metro: 170"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 7,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": "Una pantalla. On screen: Asistencia a clase."
+   },
+   "C": {
+    "facts": 4,
+    "covered": 0,
+    "missed": [
+     "Autobús: 661",
+     "Bicicleta: 712",
+     "Coche: 41",
+     "Metro: 170"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 0,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": ""
+   },
+   "Creview": {
+    "facts": 4,
+    "covered": 3,
+    "missed": [
+     "Coche: 41"
+    ],
+    "numbersSpoken": 3,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 15,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 5.8,
+    "text": "Gráfico de barras. Asistencia a clase. Autobús, 661 kg; Bicicleta, 712 kg; Metro, 170 kg."
+   },
+   "needReview": 1,
+   "cues": 1,
+   "ms": 2253,
+   "msPrevious": 1776,
+   "seconds": 8.75,
+   "framesSent": 0,
+   "remoteRequests": 0
+  },
+  {
+   "id": "h07-chart",
+   "category": "chart",
+   "kinds": [
+    "chart"
+   ],
+   "scenesFound": 1,
+   "scenesExpected": 1,
+   "A": {
+    "facts": 1,
+    "covered": 0,
+    "missed": [
+     "2020: 92"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 0,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": ""
+   },
+   "B": {
+    "facts": 1,
+    "covered": 0,
+    "missed": [
+     "2020: 92"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 7,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": "Una pantalla. On screen: Visitas al museo."
+   },
+   "C": {
+    "facts": 1,
+    "covered": 1,
+    "missed": [],
+    "numbersSpoken": 2,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 9,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 3.5,
+    "text": "Gráfico de barras. Visitas al museo. 2020, 92 %."
+   },
+   "Creview": {
+    "facts": 1,
+    "covered": 1,
+    "missed": [],
+    "numbersSpoken": 2,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 9,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 3.5,
+    "text": "Gráfico de barras. Visitas al museo. 2020, 92 %."
+   },
+   "needReview": 0,
+   "cues": 1,
+   "ms": 1127,
+   "msPrevious": 1623,
+   "seconds": 9.16,
+   "framesSent": 0,
+   "remoteRequests": 0
+  },
+  {
+   "id": "h08-chart",
+   "category": "chart",
+   "kinds": [
+    "chart"
+   ],
+   "scenesFound": 1,
+   "scenesExpected": 1,
+   "A": {
+    "facts": 3,
+    "covered": 0,
+    "missed": [
+     "2020: 405",
+     "2021: 728",
+     "2022: 545"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 0,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": ""
+   },
+   "B": {
+    "facts": 3,
+    "covered": 0,
+    "missed": [
+     "2020: 405",
+     "2021: 728",
+     "2022: 545"
+    ],
+    "numbersSpoken": 1,
+    "wrongNumbers": [],
+    "repeatsTeacher": [
+     "807 ya dicho"
+    ],
+    "words": 7,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": "Una pantalla. On screen: Rendimiento académico 807."
+   },
+   "C": {
+    "facts": 3,
+    "covered": 0,
+    "missed": [
+     "2020: 405",
+     "2021: 728",
+     "2022: 545"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 0,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": ""
+   },
+   "Creview": {
+    "facts": 3,
+    "covered": 3,
+    "missed": [],
+    "numbersSpoken": 8,
+    "wrongNumbers": [
+     "10.763"
+    ],
+    "repeatsTeacher": [],
+    "words": 16,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 6.2,
+    "text": "Gráfico de barras. Rendimiento académico. 2019, 10.763; 2020, 405 €; 2021, 728 €; 2022, 545 €."
+   },
+   "needReview": 1,
+   "cues": 1,
+   "ms": 2278,
+   "msPrevious": 2329,
+   "seconds": 9.285,
+   "framesSent": 0,
+   "remoteRequests": 0
+  },
+  {
+   "id": "h09-chart",
+   "category": "chart",
+   "kinds": [
+    "chart"
+   ],
+   "scenesFound": 1,
+   "scenesExpected": 1,
+   "A": {
+    "facts": 3,
+    "covered": 0,
+    "missed": [
+     "2019: 214",
+     "2020: 51",
+     "2021: 77"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 0,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": ""
+   },
+   "B": {
+    "facts": 3,
+    "covered": 1,
+    "missed": [
+     "2020: 51",
+     "2021: 77"
+    ],
+    "numbersSpoken": 1,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 7,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": "Una pantalla. On screen: Rendimiento académico 214."
+   },
+   "C": {
+    "facts": 3,
+    "covered": 3,
+    "missed": [],
+    "numbersSpoken": 11,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 26,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 10,
+    "text": "Gráfico de barras. Rendimiento académico: baja de 214 min (2019) a 77 min (2021), 137 min menos. 2019, 214 min; 2020, 51 min; 2021, 77 min."
+   },
+   "Creview": {
+    "facts": 3,
+    "covered": 3,
+    "missed": [],
+    "numbersSpoken": 11,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 26,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 10,
+    "text": "Gráfico de barras. Rendimiento académico: baja de 214 min (2019) a 77 min (2021), 137 min menos. 2019, 214 min; 2020, 51 min; 2021, 77 min."
+   },
+   "needReview": 0,
+   "cues": 1,
+   "ms": 1827,
+   "msPrevious": 1374,
+   "seconds": 7.655,
+   "framesSent": 0,
+   "remoteRequests": 0
+  },
+  {
+   "id": "h10-table",
+   "category": "table",
+   "kinds": [
+    "table"
+   ],
+   "scenesFound": 1,
+   "scenesExpected": 1,
+   "A": {
+    "facts": 2,
+    "covered": 0,
+    "missed": [
+     "Vidrio 59",
+     "Papel 94"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 0,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": ""
+   },
+   "B": {
+    "facts": 2,
+    "covered": 0,
+    "missed": [
+     "Vidrio 59",
+     "Papel 94"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 3,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": "Una pantalla. On."
+   },
+   "C": {
+    "facts": 2,
+    "covered": 2,
+    "missed": [],
+    "numbersSpoken": 3,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 14,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 5.4,
+    "text": "Uso del transporte. Tabla, 2 filas. Columnas: Grupo, Valor. Vidrio, 59%. Papel, 94 %."
+   },
+   "Creview": {
+    "facts": 2,
+    "covered": 2,
+    "missed": [],
+    "numbersSpoken": 3,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 14,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 5.4,
+    "text": "Uso del transporte. Tabla, 2 filas. Columnas: Grupo, Valor. Vidrio, 59%. Papel, 94 %."
+   },
+   "needReview": 0,
+   "cues": 1,
+   "ms": 924,
+   "msPrevious": 732,
+   "seconds": 5.63,
+   "framesSent": 0,
+   "remoteRequests": 0
+  },
+  {
+   "id": "h11-table",
+   "category": "table",
+   "kinds": [
+    "table"
+   ],
+   "scenesFound": 1,
+   "scenesExpected": 1,
+   "A": {
+    "facts": 4,
+    "covered": 0,
+    "missed": [
+     "Tren 79",
+     "Autobús 30",
+     "Tren 569",
+     "Autobús 590"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 0,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": ""
+   },
+   "B": {
+    "facts": 4,
+    "covered": 0,
+    "missed": [
+     "Tren 79",
+     "Autobús 30",
+     "Tren 569",
+     "Autobús 590"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 6,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": "Una pantalla. On screen: Ventas mensuales."
+   },
+   "C": {
+    "facts": 4,
+    "covered": 4,
+    "missed": [],
+    "numbersSpoken": 5,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 23,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 8.8,
+    "text": "Ventas mensuales. Tabla, 2 filas. Columnas: Grupo, Valor, Total. Tren: valor 79 kg, total 569 min. Autobús: valor 30 kg, total 590 min."
+   },
+   "Creview": {
+    "facts": 4,
+    "covered": 4,
+    "missed": [],
+    "numbersSpoken": 5,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 23,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 8.8,
+    "text": "Ventas mensuales. Tabla, 2 filas. Columnas: Grupo, Valor, Total. Tren: valor 79 kg, total 569 min. Autobús: valor 30 kg, total 590 min."
+   },
+   "needReview": 0,
+   "cues": 1,
+   "ms": 2815,
+   "msPrevious": 2109,
+   "seconds": 9.035,
+   "framesSent": 0,
+   "remoteRequests": 0
+  },
+  {
+   "id": "h12-table",
+   "category": "table",
+   "kinds": [
+    "table"
+   ],
+   "scenesFound": 1,
+   "scenesExpected": 1,
+   "A": {
+    "facts": 3,
+    "covered": 0,
+    "missed": [
+     "Control 81",
+     "Prueba 67",
+     "Piloto 11"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 0,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": ""
+   },
+   "B": {
+    "facts": 3,
+    "covered": 0,
+    "missed": [
+     "Control 81",
+     "Prueba 67",
+     "Piloto 11"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 3,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": "Una pantalla. On."
+   },
+   "C": {
+    "facts": 3,
+    "covered": 3,
+    "missed": [],
+    "numbersSpoken": 4,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 17,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 6.5,
+    "text": "Reciclaje municipal. Tabla, 3 filas. Columnas: Grupo, Valor. Control, 81 km. Prueba, 67 km. Piloto, 11 km."
+   },
+   "Creview": {
+    "facts": 3,
+    "covered": 3,
+    "missed": [],
+    "numbersSpoken": 4,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 17,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 6.5,
+    "text": "Reciclaje municipal. Tabla, 3 filas. Columnas: Grupo, Valor. Control, 81 km. Prueba, 67 km. Piloto, 11 km."
+   },
+   "needReview": 0,
+   "cues": 1,
+   "ms": 1184,
+   "msPrevious": 961,
+   "seconds": 6.55,
+   "framesSent": 0,
+   "remoteRequests": 0
+  },
+  {
+   "id": "h13-table",
+   "category": "table",
+   "kinds": [
+    "table"
+   ],
+   "scenesFound": 1,
+   "scenesExpected": 1,
+   "A": {
+    "facts": 2,
+    "covered": 0,
+    "missed": [
+     "Tren 59",
+     "Autobús 13"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 0,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": ""
+   },
+   "B": {
+    "facts": 2,
+    "covered": 0,
+    "missed": [
+     "Tren 59",
+     "Autobús 13"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 3,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": "Una pantalla. On."
+   },
+   "C": {
+    "facts": 2,
+    "covered": 2,
+    "missed": [],
+    "numbersSpoken": 3,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 15,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 5.8,
+    "text": "Uso del transporte. Tabla, 2 filas. Columnas: Grupo, Valor. Tren, 59 km. Autobús, 13 km."
+   },
+   "Creview": {
+    "facts": 2,
+    "covered": 2,
+    "missed": [],
+    "numbersSpoken": 3,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 15,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 5.8,
+    "text": "Uso del transporte. Tabla, 2 filas. Columnas: Grupo, Valor. Tren, 59 km. Autobús, 13 km."
+   },
+   "needReview": 0,
+   "cues": 1,
+   "ms": 843,
+   "msPrevious": 812,
+   "seconds": 6.35,
+   "framesSent": 0,
+   "remoteRequests": 0
+  },
+  {
+   "id": "h14-table",
+   "category": "table",
+   "kinds": [
+    "table"
+   ],
+   "scenesFound": 1,
+   "scenesExpected": 1,
+   "A": {
+    "facts": 2,
+    "covered": 0,
+    "missed": [
+     "Lisboa 36",
+     "Madrid 98"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 0,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": ""
+   },
+   "B": {
+    "facts": 2,
+    "covered": 0,
+    "missed": [
+     "Lisboa 36",
+     "Madrid 98"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 3,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": "Una pantalla. On."
+   },
+   "C": {
+    "facts": 2,
+    "covered": 2,
+    "missed": [],
+    "numbersSpoken": 3,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 13,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 5,
+    "text": "Consumo de agua. Tabla, 2 filas. Columnas: Grupo, Valor. Lisboa, 36. Madrid, 98."
+   },
+   "Creview": {
+    "facts": 2,
+    "covered": 2,
+    "missed": [],
+    "numbersSpoken": 3,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 13,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 5,
+    "text": "Consumo de agua. Tabla, 2 filas. Columnas: Grupo, Valor. Lisboa, 36. Madrid, 98."
+   },
+   "needReview": 0,
+   "cues": 1,
+   "ms": 1120,
+   "msPrevious": 932,
+   "seconds": 5.255,
+   "framesSent": 0,
+   "remoteRequests": 0
+  },
+  {
+   "id": "h15-table",
+   "category": "table",
+   "kinds": [
+    "table"
+   ],
+   "scenesFound": 1,
+   "scenesExpected": 1,
+   "A": {
+    "facts": 8,
+    "covered": 0,
+    "missed": [
+     "Tren 56",
+     "Autobús 31",
+     "Bicicleta 43",
+     "Coche 42",
+     "Tren 939",
+     "Autobús 998",
+     "Bicicleta 686",
+     "Coche 518"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 0,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": ""
+   },
+   "B": {
+    "facts": 8,
+    "covered": 0,
+    "missed": [
+     "Tren 56",
+     "Autobús 31",
+     "Bicicleta 43",
+     "Coche 42",
+     "Tren 939",
+     "Autobús 998",
+     "Bicicleta 686",
+     "Coche 518"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 3,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": "Una pantalla. On."
+   },
+   "C": {
+    "facts": 8,
+    "covered": 8,
+    "missed": [],
+    "numbersSpoken": 9,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 38,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 14.6,
+    "text": "Nivel de ruido. Tabla, 4 filas. Columnas: Grupo, Valor, Total. Tren: valor 56 km, total 939 min. Autobús: valor 31 km, total 998 min. Bicicleta: valor 43 km, total 686 min. Coche: valor 42 km, total 518 min."
+   },
+   "Creview": {
+    "facts": 8,
+    "covered": 8,
+    "missed": [],
+    "numbersSpoken": 9,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 38,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 14.6,
+    "text": "Nivel de ruido. Tabla, 4 filas. Columnas: Grupo, Valor, Total. Tren: valor 56 km, total 939 min. Autobús: valor 31 km, total 998 min. Bicicleta: valor 43 km, total 686 min. Coche: valor 42 km, total 518 min."
+   },
+   "needReview": 0,
+   "cues": 1,
+   "ms": 1525,
+   "msPrevious": 1401,
+   "seconds": 6.875,
+   "framesSent": 0,
+   "remoteRequests": 0
+  },
+  {
+   "id": "h16-slides",
+   "category": "slides",
+   "kinds": [
+    "slide",
+    "slide"
+   ],
+   "scenesFound": 2,
+   "scenesExpected": 2,
+   "A": {
+    "facts": 3,
+    "covered": 0,
+    "missed": [
+     "Calcular la media",
+     "Dibujar el esquema",
+     "Redactar el informe"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 0,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": ""
+   },
+   "B": {
+    "facts": 3,
+    "covered": 0,
+    "missed": [
+     "Calcular la media",
+     "Dibujar el esquema",
+     "Redactar el informe"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 8,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": "Una pantalla. On screen: Consumo de agua *."
+   },
+   "C": {
+    "facts": 3,
+    "covered": 1,
+    "missed": [
+     "Dibujar el esquema",
+     "Redactar el informe"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 6,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": "Consumo de agua. Calcular la media."
+   },
+   "Creview": {
+    "facts": 3,
+    "covered": 1,
+    "missed": [
+     "Dibujar el esquema",
+     "Redactar el informe"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 6,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": "Consumo de agua. Calcular la media."
+   },
+   "needReview": 0,
+   "cues": 2,
+   "ms": 2553,
+   "msPrevious": 1847,
+   "seconds": 10.28,
+   "framesSent": 0,
+   "remoteRequests": 0
+  },
+  {
+   "id": "h17-slides",
+   "category": "slides",
+   "kinds": [
+    "slide",
+    "slide"
+   ],
+   "scenesFound": 2,
+   "scenesExpected": 2,
+   "A": {
+    "facts": 3,
+    "covered": 0,
+    "missed": [
+     "Calcular la media",
+     "Recoger los datos",
+     "Publicar el código"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 0,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": ""
+   },
+   "B": {
+    "facts": 3,
+    "covered": 0,
+    "missed": [
+     "Calcular la media",
+     "Recoger los datos",
+     "Publicar el código"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 8,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": "Una pantalla. On screen: Nivel de ruido *."
+   },
+   "C": {
+    "facts": 3,
+    "covered": 3,
+    "missed": [],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 12,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": "Nivel de ruido. Calcular la media. Recoger los datos. Publicar el código."
+   },
+   "Creview": {
+    "facts": 3,
+    "covered": 3,
+    "missed": [],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 12,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": "Nivel de ruido. Calcular la media. Recoger los datos. Publicar el código."
+   },
+   "needReview": 0,
+   "cues": 2,
+   "ms": 3150,
+   "msPrevious": 2922,
+   "seconds": 11.02,
+   "framesSent": 0,
+   "remoteRequests": 0
+  },
+  {
+   "id": "h18-slides",
+   "category": "slides",
+   "kinds": [
+    "slide",
+    "slide"
+   ],
+   "scenesFound": 2,
+   "scenesExpected": 2,
+   "A": {
+    "facts": 3,
+    "covered": 0,
+    "missed": [
+     "Definir la muestra",
+     "Calcular la media",
+     "Recoger los datos"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 0,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": ""
+   },
+   "B": {
+    "facts": 3,
+    "covered": 0,
+    "missed": [
+     "Definir la muestra",
+     "Calcular la media",
+     "Recoger los datos"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 8,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": "Una pantalla. On screen: Rendimiento académico * Revisar."
+   },
+   "C": {
+    "facts": 3,
+    "covered": 3,
+    "missed": [],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 11,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": "Rendimiento académico. Definir la muestra. Calcular la media. Recoger los datos."
+   },
+   "Creview": {
+    "facts": 3,
+    "covered": 3,
+    "missed": [],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 11,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": "Rendimiento académico. Definir la muestra. Calcular la media. Recoger los datos."
+   },
+   "needReview": 0,
+   "cues": 2,
+   "ms": 2085,
+   "msPrevious": 1845,
+   "seconds": 10.66,
+   "framesSent": 0,
+   "remoteRequests": 0
+  },
+  {
+   "id": "h19-slides",
+   "category": "slides",
+   "kinds": [
+    "slide",
+    "slide"
+   ],
+   "scenesFound": 2,
+   "scenesExpected": 2,
+   "A": {
+    "facts": 3,
+    "covered": 0,
+    "missed": [
+     "Calcular la media",
+     "Publicar el código",
+     "Dibujar el esquema"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 0,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": ""
+   },
+   "B": {
+    "facts": 3,
+    "covered": 0,
+    "missed": [
+     "Calcular la media",
+     "Publicar el código",
+     "Dibujar el esquema"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 8,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": "Una pantalla. On screen: Ventas mensuales * Comparar."
+   },
+   "C": {
+    "facts": 3,
+    "covered": 3,
+    "missed": [],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 11,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": "Ventas mensuales. Calcular la media. Publicar el código. Dibujar el esquema."
+   },
+   "Creview": {
+    "facts": 3,
+    "covered": 3,
+    "missed": [],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 11,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": "Ventas mensuales. Calcular la media. Publicar el código. Dibujar el esquema."
+   },
+   "needReview": 0,
+   "cues": 2,
+   "ms": 2318,
+   "msPrevious": 1784,
+   "seconds": 11.015,
+   "framesSent": 0,
+   "remoteRequests": 0
+  },
+  {
+   "id": "h20-diagram",
+   "category": "diagram",
+   "kinds": [
+    "diagram"
+   ],
+   "scenesFound": 1,
+   "scenesExpected": 1,
+   "A": {
+    "facts": 4,
+    "covered": 0,
+    "missed": [
+     "Cálculo",
+     "Registro",
+     "Filtro",
+     "Salida"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 0,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": ""
+   },
+   "B": {
+    "facts": 4,
+    "covered": 1,
+    "missed": [
+     "Registro",
+     "Filtro",
+     "Salida"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 7,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": "Una pantalla. On screen: Reciclaje municipal Cálculo."
+   },
+   "C": {
+    "facts": 4,
+    "covered": 4,
+    "missed": [],
+    "numbersSpoken": 1,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 10,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 3.8,
+    "text": "Reciclaje municipal. Diagrama con 4 elementos: Cálculo; Registro; Filtro; Salida."
+   },
+   "Creview": {
+    "facts": 4,
+    "covered": 4,
+    "missed": [],
+    "numbersSpoken": 1,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 10,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 3.8,
+    "text": "Reciclaje municipal. Diagrama con 4 elementos: Cálculo; Registro; Filtro; Salida."
+   },
+   "needReview": 0,
+   "cues": 1,
+   "ms": 1739,
+   "msPrevious": 1633,
+   "seconds": 10.25,
+   "framesSent": 0,
+   "remoteRequests": 0
+  },
+  {
+   "id": "h21-diagram",
+   "category": "diagram",
+   "kinds": [
+    "diagram"
+   ],
+   "scenesFound": 1,
+   "scenesExpected": 1,
+   "A": {
+    "facts": 3,
+    "covered": 0,
+    "missed": [
+     "Filtro",
+     "Alerta",
+     "Entrada"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 0,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": ""
+   },
+   "B": {
+    "facts": 3,
+    "covered": 0,
+    "missed": [
+     "Filtro",
+     "Alerta",
+     "Entrada"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 7,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": "Una pantalla. On screen: Visitas al museo."
+   },
+   "C": {
+    "facts": 3,
+    "covered": 3,
+    "missed": [],
+    "numbersSpoken": 1,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 10,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 3.8,
+    "text": "Visitas al museo. Diagrama con 3 elementos: Filtro; Alerta; Entrada."
+   },
+   "Creview": {
+    "facts": 3,
+    "covered": 3,
+    "missed": [],
+    "numbersSpoken": 1,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 10,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 3.8,
+    "text": "Visitas al museo. Diagrama con 3 elementos: Filtro; Alerta; Entrada."
+   },
+   "needReview": 0,
+   "cues": 1,
+   "ms": 1098,
+   "msPrevious": 1101,
+   "seconds": 7.615,
+   "framesSent": 0,
+   "remoteRequests": 0
+  },
+  {
+   "id": "h22-diagram",
+   "category": "diagram",
+   "kinds": [
+    "diagram"
+   ],
+   "scenesFound": 1,
+   "scenesExpected": 1,
+   "A": {
+    "facts": 3,
+    "covered": 0,
+    "missed": [
+     "Archivo",
+     "Filtro",
+     "Entrada"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 0,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": ""
+   },
+   "B": {
+    "facts": 3,
+    "covered": 0,
+    "missed": [
+     "Archivo",
+     "Filtro",
+     "Entrada"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 3,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": "Una pantalla. On."
+   },
+   "C": {
+    "facts": 3,
+    "covered": 3,
+    "missed": [],
+    "numbersSpoken": 1,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 10,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 3.8,
+    "text": "Visitas al museo. Diagrama con 3 elementos: Archivo; Filtro; Entrada."
+   },
+   "Creview": {
+    "facts": 3,
+    "covered": 3,
+    "missed": [],
+    "numbersSpoken": 1,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 10,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 3.8,
+    "text": "Visitas al museo. Diagrama con 3 elementos: Archivo; Filtro; Entrada."
+   },
+   "needReview": 0,
+   "cues": 1,
+   "ms": 980,
+   "msPrevious": 936,
+   "seconds": 7.365,
+   "framesSent": 0,
+   "remoteRequests": 0
+  },
+  {
+   "id": "h23-diagram",
+   "category": "diagram",
+   "kinds": [
+    "slide"
+   ],
+   "scenesFound": 1,
+   "scenesExpected": 1,
+   "A": {
+    "facts": 3,
+    "covered": 0,
+    "missed": [
+     "Revisión",
+     "Registro",
+     "Cálculo"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 0,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": ""
+   },
+   "B": {
+    "facts": 3,
+    "covered": 1,
+    "missed": [
+     "Registro",
+     "Cálculo"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 7,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": "Una pantalla. On screen: Producción anual Revisión."
+   },
+   "C": {
+    "facts": 3,
+    "covered": 3,
+    "missed": [],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 5,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": "Producción anual. Revisión. Registro. Cálculo."
+   },
+   "Creview": {
+    "facts": 3,
+    "covered": 3,
+    "missed": [],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 5,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": "Producción anual. Revisión. Registro. Cálculo."
+   },
+   "needReview": 0,
+   "cues": 1,
+   "ms": 1038,
+   "msPrevious": 822,
+   "seconds": 8.165,
+   "framesSent": 0,
+   "remoteRequests": 0
+  },
+  {
+   "id": "h24-code",
+   "category": "code",
+   "kinds": [
+    "code"
+   ],
+   "scenesFound": 1,
+   "scenesExpected": 1,
+   "A": {
+    "facts": 2,
+    "covered": 0,
+    "missed": [
+     "bucle",
+     "imprime"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 0,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": ""
+   },
+   "B": {
+    "facts": 2,
+    "covered": 0,
+    "missed": [
+     "bucle",
+     "imprime"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 3,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": "Una pantalla. On."
+   },
+   "C": {
+    "facts": 2,
+    "covered": 0,
+    "missed": [
+     "bucle",
+     "imprime"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 0,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": ""
+   },
+   "Creview": {
+    "facts": 2,
+    "covered": 1,
+    "missed": [
+     "bucle"
+    ],
+    "numbersSpoken": 3,
+    "wrongNumbers": [
+     "106"
+    ],
+    "repeatsTeacher": [],
+    "words": 11,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 4.2,
+    "text": "Código Python, 2 líneas: for i in range(106): print(i * 2)."
+   },
+   "needReview": 1,
+   "cues": 1,
+   "ms": 933,
+   "msPrevious": 703,
+   "seconds": 6.725,
+   "framesSent": 0,
+   "remoteRequests": 0
+  },
+  {
+   "id": "h25-code",
+   "category": "code",
+   "kinds": [
+    "code"
+   ],
+   "scenesFound": 1,
+   "scenesExpected": 1,
+   "A": {
+    "facts": 2,
+    "covered": 0,
+    "missed": [
+     "bucle",
+     "imprime"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 0,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": ""
+   },
+   "B": {
+    "facts": 2,
+    "covered": 0,
+    "missed": [
+     "bucle",
+     "imprime"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 3,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": "Una pantalla. On."
+   },
+   "C": {
+    "facts": 2,
+    "covered": 2,
+    "missed": [],
+    "numbersSpoken": 3,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 11,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 4.2,
+    "text": "Código Python, 2 líneas: for i in range(10): print(i * 2)."
+   },
+   "Creview": {
+    "facts": 2,
+    "covered": 2,
+    "missed": [],
+    "numbersSpoken": 3,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 11,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 4.2,
+    "text": "Código Python, 2 líneas: for i in range(10): print(i * 2)."
+   },
+   "needReview": 0,
+   "cues": 1,
+   "ms": 871,
+   "msPrevious": 1042,
+   "seconds": 5.755,
+   "framesSent": 0,
+   "remoteRequests": 0
+  },
+  {
+   "id": "h26-code",
+   "category": "code",
+   "kinds": [
+    "code"
+   ],
+   "scenesFound": 1,
+   "scenesExpected": 1,
+   "A": {
+    "facts": 2,
+    "covered": 0,
+    "missed": [
+     "radio 4",
+     "área"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 0,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": ""
+   },
+   "B": {
+    "facts": 2,
+    "covered": 0,
+    "missed": [
+     "radio 4",
+     "área"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 6,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": "Una pantalla. On screen: Import math."
+   },
+   "C": {
+    "facts": 2,
+    "covered": 2,
+    "missed": [],
+    "numbersSpoken": 3,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 18,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 6.9,
+    "text": "import math. Código Python, 3 líneas: radio = 4. area = = math.pi * radio ** 2. print(area)."
+   },
+   "Creview": {
+    "facts": 2,
+    "covered": 2,
+    "missed": [],
+    "numbersSpoken": 3,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 18,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 6.9,
+    "text": "import math. Código Python, 3 líneas: radio = 4. area = = math.pi * radio ** 2. print(area)."
+   },
+   "needReview": 0,
+   "cues": 1,
+   "ms": 1140,
+   "msPrevious": 1264,
+   "seconds": 7.64,
+   "framesSent": 0,
+   "remoteRequests": 0
+  },
+  {
+   "id": "h27-code",
+   "category": "code",
+   "kinds": [
+    "code"
+   ],
+   "scenesFound": 1,
+   "scenesExpected": 1,
+   "A": {
+    "facts": 2,
+    "covered": 0,
+    "missed": [
+     "radio 4",
+     "área"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 0,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": ""
+   },
+   "B": {
+    "facts": 2,
+    "covered": 0,
+    "missed": [
+     "radio 4",
+     "área"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 3,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": "Una pantalla. On."
+   },
+   "C": {
+    "facts": 2,
+    "covered": 2,
+    "missed": [],
+    "numbersSpoken": 3,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 17,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 6.5,
+    "text": "import math. Código Python, 3 líneas: radio = 4. area = math.pi * radio ** 2. print(area)."
+   },
+   "Creview": {
+    "facts": 2,
+    "covered": 2,
+    "missed": [],
+    "numbersSpoken": 3,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 17,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 6.5,
+    "text": "import math. Código Python, 3 líneas: radio = 4. area = math.pi * radio ** 2. print(area)."
+   },
+   "needReview": 0,
+   "cues": 1,
+   "ms": 1410,
+   "msPrevious": 1543,
+   "seconds": 6.55,
+   "framesSent": 0,
+   "remoteRequests": 0
+  },
+  {
+   "id": "h28-math",
+   "category": "math",
+   "kinds": [
+    "slide"
+   ],
+   "scenesFound": 1,
+   "scenesExpected": 1,
+   "A": {
+    "facts": 1,
+    "covered": 0,
+    "missed": [
+     "E = m · c²"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 0,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": ""
+   },
+   "B": {
+    "facts": 1,
+    "covered": 0,
+    "missed": [
+     "E = m · c²"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 3,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": "Una pantalla. On."
+   },
+   "C": {
+    "facts": 1,
+    "covered": 0,
+    "missed": [
+     "E = m · c²"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 3,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": "Asistencia a clase."
+   },
+   "Creview": {
+    "facts": 1,
+    "covered": 0,
+    "missed": [
+     "E = m · c²"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 3,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": "Asistencia a clase."
+   },
+   "needReview": 0,
+   "cues": 1,
+   "ms": 1532,
+   "msPrevious": 1278,
+   "seconds": 6.155,
+   "framesSent": 0,
+   "remoteRequests": 0
+  },
+  {
+   "id": "h29-math",
+   "category": "math",
+   "kinds": [
+    "formula"
+   ],
+   "scenesFound": 1,
+   "scenesExpected": 1,
+   "A": {
+    "facts": 1,
+    "covered": 0,
+    "missed": [
+     "F = m · a"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 0,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": ""
+   },
+   "B": {
+    "facts": 1,
+    "covered": 0,
+    "missed": [
+     "F = m · a"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 7,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": "Una pantalla. On screen: Lectura diaria F."
+   },
+   "C": {
+    "facts": 1,
+    "covered": 0,
+    "missed": [
+     "F = m · a"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 0,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": ""
+   },
+   "Creview": {
+    "facts": 1,
+    "covered": 1,
+    "missed": [],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 12,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 4.6,
+    "text": "Fórmula en pantalla: F igual a m:a. También en pantalla: Lectura diaria."
+   },
+   "needReview": 1,
+   "cues": 1,
+   "ms": 1695,
+   "msPrevious": 2045,
+   "seconds": 9.3,
+   "framesSent": 0,
+   "remoteRequests": 0
+  },
+  {
+   "id": "h30-math",
+   "category": "math",
+   "kinds": [
+    "formula"
+   ],
+   "scenesFound": 1,
+   "scenesExpected": 1,
+   "A": {
+    "facts": 1,
+    "covered": 0,
+    "missed": [
+     "P = 2 · (a + b)"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 0,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": ""
+   },
+   "B": {
+    "facts": 1,
+    "covered": 0,
+    "missed": [
+     "P = 2 · (a + b)"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 6,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": "Una pantalla. On screen: Reciclaje municipal."
+   },
+   "C": {
+    "facts": 1,
+    "covered": 0,
+    "missed": [
+     "P = 2 · (a + b)"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 0,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": ""
+   },
+   "Creview": {
+    "facts": 1,
+    "covered": 1,
+    "missed": [],
+    "numbersSpoken": 1,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 14,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 5.4,
+    "text": "Fórmula en pantalla: P igual a 2:(a más b). También en pantalla: Reciclaje municipal."
+   },
+   "needReview": 1,
+   "cues": 1,
+   "ms": 930,
+   "msPrevious": 1044,
+   "seconds": 7.77,
+   "framesSent": 0,
+   "remoteRequests": 0
+  },
+  {
+   "id": "h31-small-change",
+   "category": "small-change",
+   "kinds": [
+    "slide",
+    "slide"
+   ],
+   "scenesFound": 2,
+   "scenesExpected": 2,
+   "A": {
+    "facts": 2,
+    "covered": 0,
+    "missed": [
+     "947",
+     "945"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 0,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": ""
+   },
+   "B": {
+    "facts": 2,
+    "covered": 0,
+    "missed": [
+     "947",
+     "945"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 5,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": "Una pantalla. On screen: Coste."
+   },
+   "C": {
+    "facts": 2,
+    "covered": 2,
+    "missed": [],
+    "numbersSpoken": 2,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 7,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 1.9,
+    "text": "Coste de envío. Muestras: 947. Muestras: 945."
+   },
+   "Creview": {
+    "facts": 2,
+    "covered": 2,
+    "missed": [],
+    "numbersSpoken": 2,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 7,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 1.9,
+    "text": "Coste de envío. Muestras: 947. Muestras: 945."
+   },
+   "needReview": 0,
+   "cues": 2,
+   "ms": 1741,
+   "msPrevious": 1261,
+   "seconds": 9.135,
+   "framesSent": 0,
+   "remoteRequests": 0
+  },
+  {
+   "id": "h32-small-change",
+   "category": "small-change",
+   "kinds": [
+    "slide",
+    "slide"
+   ],
+   "scenesFound": 2,
+   "scenesExpected": 2,
+   "A": {
+    "facts": 2,
+    "covered": 0,
+    "missed": [
+     "671",
+     "678"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 0,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": ""
+   },
+   "B": {
+    "facts": 2,
+    "covered": 0,
+    "missed": [
+     "671",
+     "678"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 5,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": "Una pantalla. On screen: Ventas."
+   },
+   "C": {
+    "facts": 2,
+    "covered": 2,
+    "missed": [],
+    "numbersSpoken": 2,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 6,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 1.5,
+    "text": "Ventas mensuales. Puntos: 671. Puntos: 678."
+   },
+   "Creview": {
+    "facts": 2,
+    "covered": 2,
+    "missed": [],
+    "numbersSpoken": 2,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 6,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 1.5,
+    "text": "Ventas mensuales. Puntos: 671. Puntos: 678."
+   },
+   "needReview": 0,
+   "cues": 2,
+   "ms": 1770,
+   "msPrevious": 1285,
+   "seconds": 10.245,
+   "framesSent": 0,
+   "remoteRequests": 0
+  },
+  {
+   "id": "h33-personal-data",
+   "category": "personal-data",
+   "kinds": [
+    "interface"
+   ],
+   "scenesFound": 1,
+   "scenesExpected": 1,
+   "A": {
+    "facts": 3,
+    "covered": 0,
+    "missed": [
+     "nombre",
+     "edad",
+     "ciudad"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 0,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": ""
+   },
+   "B": {
+    "facts": 3,
+    "covered": 2,
+    "missed": [
+     "ciudad"
+    ],
+    "numbersSpoken": 1,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 12,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 4.6,
+    "text": "Una pantalla. On screen: Achivo Ver Nombre Nora Ficticia Edad 25 Ciudad"
+   },
+   "C": {
+    "facts": 3,
+    "covered": 3,
+    "missed": [],
+    "numbersSpoken": 1,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 8,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 3.1,
+    "text": "Nombre: Nora Ficticia. Edad: 25. Ciudad: Soria. Guardar."
+   },
+   "Creview": {
+    "facts": 3,
+    "covered": 3,
+    "missed": [],
+    "numbersSpoken": 1,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 8,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 3.1,
+    "text": "Nombre: Nora Ficticia. Edad: 25. Ciudad: Soria. Guardar."
+   },
+   "needReview": 0,
+   "cues": 1,
+   "ms": 1000,
+   "msPrevious": 1007,
+   "seconds": 5.715,
+   "framesSent": 0,
+   "remoteRequests": 0
+  },
+  {
+   "id": "h34-personal-data",
+   "category": "personal-data",
+   "kinds": [
+    "interface"
+   ],
+   "scenesFound": 1,
+   "scenesExpected": 1,
+   "A": {
+    "facts": 3,
+    "covered": 0,
+    "missed": [
+     "nombre",
+     "edad",
+     "ciudad"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 0,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": ""
+   },
+   "B": {
+    "facts": 3,
+    "covered": 0,
+    "missed": [
+     "nombre",
+     "edad",
+     "ciudad"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 6,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": "Una pantalla. On screen: Archivo Editar."
+   },
+   "C": {
+    "facts": 3,
+    "covered": 3,
+    "missed": [],
+    "numbersSpoken": 1,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 8,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 3.1,
+    "text": "Eva Imaginaria. Nombre. Edad: 46. Ciudad: Soria. Guardar."
+   },
+   "Creview": {
+    "facts": 3,
+    "covered": 3,
+    "missed": [],
+    "numbersSpoken": 1,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 8,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 3.1,
+    "text": "Eva Imaginaria. Nombre. Edad: 46. Ciudad: Soria. Guardar."
+   },
+   "needReview": 0,
+   "cues": 1,
+   "ms": 1458,
+   "msPrevious": 1305,
+   "seconds": 7.755,
+   "framesSent": 0,
+   "remoteRequests": 0
+  },
+  {
+   "id": "h35-few-pauses",
+   "category": "few-pauses",
+   "kinds": [
+    "chart"
+   ],
+   "scenesFound": 1,
+   "scenesExpected": 1,
+   "A": {
+    "facts": 2,
+    "covered": 0,
+    "missed": [
+     "Enero: 776",
+     "Febrero: 97"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 0,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": ""
+   },
+   "B": {
+    "facts": 2,
+    "covered": 2,
+    "missed": [],
+    "numbersSpoken": 2,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 12,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 4.6,
+    "text": "Una pantalla. On screen: Reciclaje municipal 776€ 97€ e === Enero Febrero"
+   },
+   "C": {
+    "facts": 2,
+    "covered": 2,
+    "missed": [],
+    "numbersSpoken": 3,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 17,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 6.5,
+    "text": "Gráfico de barras. Reciclaje municipal: baja de 776 € (Enero) a 97 € (Febrero), 679 € menos."
+   },
+   "Creview": {
+    "facts": 2,
+    "covered": 2,
+    "missed": [],
+    "numbersSpoken": 3,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 17,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 6.5,
+    "text": "Gráfico de barras. Reciclaje municipal: baja de 776 € (Enero) a 97 € (Febrero), 679 € menos."
+   },
+   "needReview": 0,
+   "cues": 1,
+   "ms": 814,
+   "msPrevious": 868,
+   "seconds": 6.5,
+   "framesSent": 0,
+   "remoteRequests": 0
+  },
+  {
+   "id": "h36-few-pauses",
+   "category": "few-pauses",
+   "kinds": [
+    "table"
+   ],
+   "scenesFound": 1,
+   "scenesExpected": 1,
+   "A": {
+    "facts": 6,
+    "covered": 0,
+    "missed": [
+     "Enero 41",
+     "Febrero 14",
+     "Marzo 53",
+     "Enero 158",
+     "Febrero 745",
+     "Marzo 394"
+    ],
+    "numbersSpoken": 0,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 0,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 0,
+    "text": ""
+   },
+   "B": {
+    "facts": 6,
+    "covered": 4,
+    "missed": [
+     "Marzo 53",
+     "Marzo 394"
+    ],
+    "numbersSpoken": 4,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 18,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 6.9,
+    "text": "Una pantalla. On screen: Uso del transporte Grupo Valor Total Enero 41% 158 min Febrero 14 % 745."
+   },
+   "C": {
+    "facts": 6,
+    "covered": 6,
+    "missed": [],
+    "numbersSpoken": 7,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 29,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 11.2,
+    "text": "Uso del transporte. Tabla, 3 filas. Columnas: Grupo, Valor, Total. Enero: valor 41%, total 158 min. Febrero: valor 14 %, total 745 min. Marzo: valor 53%, total 394 min."
+   },
+   "Creview": {
+    "facts": 6,
+    "covered": 6,
+    "missed": [],
+    "numbersSpoken": 7,
+    "wrongNumbers": [],
+    "repeatsTeacher": [],
+    "words": 29,
+    "overlapSeconds": 0,
+    "cutsIntoSentence": 0,
+    "addedSeconds": 11.2,
+    "text": "Uso del transporte. Tabla, 3 filas. Columnas: Grupo, Valor, Total. Enero: valor 41%, total 158 min. Febrero: valor 14 %, total 745 min. Marzo: valor 53%, total 394 min."
+   },
+   "needReview": 0,
+   "cues": 1,
+   "ms": 939,
+   "msPrevious": 776,
+   "seconds": 6.05,
+   "framesSent": 0,
+   "remoteRequests": 0
+  }
+ ]
+}

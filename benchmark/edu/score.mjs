@@ -24,7 +24,7 @@ function measure(clip, cues) {
   const lines = cues.filter((c) => c.text.trim());
   const text = lines.map((c) => c.text).join(' ');
   const heard = `${clip.transcript} ${text}`;
-  const has = (pattern, where) => new RegExp(pattern, 'iu').test(where);
+  const has = (pattern, where) => new RegExp(pattern.replaceAll('\\ ', ' '), 'iu').test(where);
   const covered = clip.facts.filter(([, p]) => has(p, heard));
   const onScreen = new Set([...clip.numbers, ...clip.derived].map(Number));
   const numbers = numbersIn(text, clip.lang);
