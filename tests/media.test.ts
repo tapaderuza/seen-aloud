@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { downmix, findSilences, rmsWindows, toDb } from '../src/media/audio';
 import { bestWindowForScene, complement, dialogueByScene, gapsFromCaptions, mergeRanges } from '../src/media/gaps';
-import { detectScenes, frameDistance, keyframeFor, signatureFromRGBA, type FrameSignature } from '../src/media/scenes';
+import { detectScenes, frameDistance, keyframeFor, refineKeyframes, signatureFromRGBA, type FrameSignature } from '../src/media/scenes';
 
 const W = 8;
 const H = 4;
@@ -121,6 +121,38 @@ describe('detectScenes', () => {
     expect(keyframeFor(4, 5)).toBe(4.5);
     const [first] = detectScenes(timeline(10, () => RED), 10, options);
     expect(first.keyframeTime).toBe(1);
+  });
+});
+
+describe('refineKeyframes', () => {
+  const GREY: [number, number, number] = [60, 60, 60];
+  const ORANGE: [number, number, number] = [240, 140, 20];
+  const scenes = [
+    { id: 's1', index: 0, start: 0, end: 10, keyframeTime: 1 },
+    { id: 's2', index: 1, start: 10, end: 20, keyframeTime: 11 },
+  ];
+
+  it('moves a key frame to new content that appears late in a split scene', () => {
+    // The picture changes at 15 s, too little time after a split to be its own cut.
+    const sigs = timeline(20, (t) => (t < 15 ? GREY : ORANGE));
+    const refined = refineKeyframes(scenes, sigs);
+    expect(refined[0].keyframeTime).toBe(1);
+    expect(refined[1].keyframeTime).toBeGreaterThanOrEqual(15);
+    expect(refined[1].keyframeTime).toBeLessThanOrEqual(19);
+  });
+
+  it('keeps the default key frame when nothing new appears', () => {
+    const sigs = timeline(20, () => GREY);
+    expect(refineKeyframes(scenes, sigs).map((s) => s.keyframeTime)).toEqual([1, 11]);
+  });
+
+  it('never picks the last second of a scene, where a dissolve may start', () => {
+    const sigs = timeline(20, (t) => (t >= 19.5 ? ORANGE : GREY));
+    expect(refineKeyframes(scenes, sigs)[1].keyframeTime).toBe(11);
+  });
+
+  it('returns the scenes unchanged without samples', () => {
+    expect(refineKeyframes(scenes, [])).toEqual(scenes);
   });
 });
 

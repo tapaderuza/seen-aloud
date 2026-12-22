@@ -3,7 +3,7 @@ import type { AppSettings } from '../config/settings';
 import type { CaptionCue, Cue, CuePlan, Scene, SceneNote, TimeRange } from '../core/types';
 import { findSilences, rmsWindows } from '../media/audio';
 import { dialogueByScene, gapsFromCaptions } from '../media/gaps';
-import { detectScenes } from '../media/scenes';
+import { detectScenes, refineKeyframes } from '../media/scenes';
 import { captureFrame, decodeSoundtrack, loadVideo, sampleSignatures, type Soundtrack } from '../media/video';
 import { planCues } from '../track/budget';
 
@@ -128,11 +128,16 @@ export async function analyzeVideo(
 
     callbacks.onStage('scenes', 'Finding scene changes on this computer');
     const signatures = await sampleSignatures(video, settings.sampleIntervalSec, callbacks.onProgress, signal);
-    const scenes = detectScenes(signatures, duration, {
-      threshold: settings.sceneThreshold,
-      minSceneSec: settings.minSceneSec,
-      maxSceneSec: settings.maxSceneSec,
-    });
+    // Key frames are then moved to the most novel moment of each scene, so a change too small to count
+    // as a cut (a new diagram under the same title) is still the picture that gets described.
+    const scenes = refineKeyframes(
+      detectScenes(signatures, duration, {
+        threshold: settings.sceneThreshold,
+        minSceneSec: settings.minSceneSec,
+        maxSceneSec: settings.maxSceneSec,
+      }),
+      signatures,
+    );
 
     callbacks.onStage('pauses', captions.length ? 'Reading pauses from your captions' : 'Listening for pauses in the dialogue');
     callbacks.onProgress(0);
