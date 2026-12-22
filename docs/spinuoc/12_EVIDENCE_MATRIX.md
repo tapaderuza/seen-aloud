@@ -7,7 +7,7 @@ Criterios y escalas de las **bases oficiales de SpinUOC 2027** (2/11/2026), leí
 | Criterio | Versión del hackathon | **Hoy** | Prueba | Qué falta | Prueba que haría falta | Posible el 7/02 |
 | --- | ---: | ---: | --- | --- | --- | ---: |
 | **A. Alineamiento con la UOC** y uso responsable | 3 | **3** | Educación, inclusión, privacidad comprobada, abstención | El 4 exige vínculo con la I+i de la UOC | TFG inscrito o grupo de investigación que lo confirme | 3–4 |
-| **B. Carácter innovador** | 2 | **3** | [06](06_TECHNICAL_INNOVATION.md), [benchmark](BENCHMARK_EDU.md), [clases reales](../../benchmark/real/RESULTS.md) | Modelo visual; SeeHere y AD4Edu ya tienen parte. **Puede bajar a 2** si el jurado los conoce | Mejorar en clases reales; comparación con Gemini | 3–4 |
+| **B. Carácter innovador** | 2 | **3** | [06](06_TECHNICAL_INNOVATION.md), [benchmark](BENCHMARK_EDU.md), [clases reales](../../benchmark/real/RESULTS.md) | SeeHere y AD4Edu ya tienen parte. **Puede bajar a 2** si el jurado los conoce | Mejorar en clases reales; comparación con Gemini | 3–4 |
 | **C. Viabilidad y transferibilidad** | 1 | **2** | Estudio de mercado, plan, prototipo que exporta | **Ningún usuario ni cliente** | 10 conversaciones documentadas; una carta de interés | 3 |
 | **D. Equipo promotor** | 1 | **1** | – | **Una sola persona** | Socio de negocio con horas reales | 1–3 |
 | **Media** | **1,75** | **2,25** | | | | **2,5–3,5** |
@@ -43,15 +43,16 @@ Solo para finalistas. "Mejoras **demostrables**" es la definición de impacto de
 
 | Afirmación | Prueba | Límite |
 | --- | --- | --- |
-| Recupera 84 de 98 datos en frases sin avisos | `benchmark/edu/results/holdout-first-run/` | Sintético; autor propio |
+| Recupera 329 de 448 datos en frases sin avisos; 426 tras revisar | [evidence/v2](evidence/v2/), a ciegas | Sintético; autor propio |
+| Detecta 1268 de 1270 datos alterados | `benchmark/v2/tamper.mjs` | Frases de plantilla, sintético |
 | 0 cifras falsas de 101 | Ídem | Cota del 95 %: 3 % en esa prueba |
-| Con clases reales, 10 de 60 momentos bien sin ayuda | `benchmark/real/summary.json` | En inglés, fotogramas; juzgado por quien escribió el código |
+| Con clases reales, 42 de 180 momentos bien sin ayuda; 13 de 55 frases sin aviso, mal | `benchmark/real/summary.json` | En inglés, fotogramas; juzgado por quien escribió el código |
 | Nada se publica sin una persona | `tests/real-slides.test.ts`, `e2e/run.mjs` | Aprobar sin leer sigue siendo posible |
 | La clase no sale del ordenador en modo privado | `e2e/run.mjs` | Chromium; sin auditoría |
 | Funciona sin Gemini Nano, y si desaparece | `tests/analyze.test.ts`, `e2e/run.mjs` | Con un sustituto de Nano, no el real |
 | Se entiende la demostración en 30 segundos | – | **Sin probar con personas** |
-| Accesible | axe sin infracciones en 13 estados | **Sin lector de pantalla ni usuarios** |
-| Exporta para el campus virtual | ZIP y manifiesto comprobados | **Sin probar en Moodle** |
+| Accesible | axe sin infracciones en 17 estados; Orca manejado por un programa | **Ninguna persona lo ha probado** |
+| Exporta para el campus virtual | [Nueve pasos en Moodle 5.1](MOODLE_VALIDATION.md) | Instalación propia, no un campus |
 | Resuelve un problema real | CHI 2021; encuesta UOC 2025 | La encuesta no pregunta por la audiodescripción |
 | Las universidades pagarían 9.000 € | – | **Hipótesis** |
 | Mejora la comprensión | – | **Sin medir** |

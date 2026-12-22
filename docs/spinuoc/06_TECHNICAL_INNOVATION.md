@@ -19,7 +19,7 @@ vídeo ─► fotogramas exactos ─► cambios de pantalla
 
 Es una pregunta legítima en una convocatoria que exige que la IA sea "esencial y diferencial" y excluye su uso auxiliar (anexo I, punto 2), así que la respondemos sin adornos:
 
-- **Red neuronal local** para leer la pantalla (Tesseract LSTM en WebAssembly). Es ajena.
+- **Red neuronal local** para leer la pantalla (PP-OCRv6 en WebAssembly; Tesseract de reserva). Es ajena.
 - **Visión por computador propia** para barras, sectores, cajas y tinta sin leer.
 - **Razonamiento por reglas, propio**: qué tipo de pantalla es, qué hechos hay, cuáles se han dicho, si las cuentas salen. Es IA simbólica, no aprendizaje.
 - **Modelo generativo, opcional**: Gemini Nano en el dispositivo, o Gemini en la nube con permiso, para lo que no es texto ni datos. Su frase espera siempre a una persona.
@@ -41,7 +41,7 @@ Es una pregunta legítima en una convocatoria que exige que la IA sea "esencial 
 
 ## Abstenerse en vez de dar un porcentaje
 
-No se enseña "93 % de confianza". Se enseña el motivo: "esta cifra no aparece en la imagen", "la barra no concuerda con el número", "hay algo dibujado que no se ha leído". La claridad de lectura que da Tesseract se muestra con ese nombre y se aclara que no es la probabilidad de acierto.
+No se enseña "93 % de confianza". Se enseña el motivo: "esta cifra no aparece en la imagen", "la barra no concuerda con el número", "hay algo dibujado que no se ha leído". La claridad de lectura que da el lector se muestra con ese nombre y se aclara que no es la probabilidad de acierto.
 
 ## Resultados
 

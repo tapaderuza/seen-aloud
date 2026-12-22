@@ -36,7 +36,7 @@ Consulta: 22/12/2026. "No consta" significa que no lo encontramos, no que no exi
 | Contrasta la cifra con la altura medida de la barra | No consta | No consta | No consta | No consta | **Sí** |
 | Enseña de dónde sale cada dato y retiene lo dudoso | No consta | No consta | **Sí** | No consta | **Sí** |
 | Funciona sin enviar nada | No (servicio en la nube) | Alojado en la universidad | No | Sí, en Mac con Apple Silicon | **Sí, en el navegador y sin instalar** |
-| Exporta vídeo descrito y paquete para el campus | Varía | No consta | No consta | No | Sí (sin probar en un campus real) |
+| Exporta vídeo descrito y paquete para el campus | Varía | No consta | No consta | No | Sí (probado en un Moodle de prueba) |
 | Fotos, personas, acción | Sí | – | Sí | Sí | **No** en modo privado |
 | Usuarios ciegos en las pruebas | Varía | **Sí** | No consta | **Sí** | **No todavía** |
 

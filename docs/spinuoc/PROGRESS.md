@@ -2,30 +2,30 @@
 
 Última actualización: 22/12/2026. Rama `feature/spinuoc-2027`. Versión del hackathon: etiqueta `hackathon-firebase-2026`. **Nada desplegado, enviado ni contactado.**
 
-## Fases
+## Versión 2: estado
 
-| Fase | Estado | Dónde |
+| Trabajo | Estado | Dónde |
 | --- | --- | --- |
-| 1. Auditoría | Hecha con las bases oficiales | [12](12_EVIDENCE_MATRIX.md) |
-| 2. Competencia y nombre | Hecha por búsqueda web; sin probar productos ni registro de marcas | [04](04_COMPETITOR_ANALYSIS.md) |
-| 3. Innovación | Hecha: hueco, pruebas, abstención, niveles, exportación | [06](06_TECHNICAL_INNOVATION.md), [EXPORT](../EXPORT.md) |
-| 4. Privacidad | Hecha en local; Híbrido y Nube sin probar con el Gemini real | [PRIVACY](../PRIVACY.md) |
-| 5. Interfaz | Demo, profesor y estudiante, en español e inglés | `src/ui/` |
-| 6. Accesibilidad | Automática hecha; **manual pendiente de una persona** | [ACCESSIBILITY](../ACCESSIBILITY.md) |
-| 7. Benchmark | 80 clips sintéticos y 168 momentos de clases reales en inglés; sin referencia humana | [BENCHMARK_EDU](BENCHMARK_EDU.md), [reales](../../benchmark/real/RESULTS.md) |
-| 8. Piloto | Preparado, no iniciado | [08](08_VALIDATION_PROTOCOL.md), [pilot/](pilot/) |
-| 9. Negocio | Hecho; precios y clientes son hipótesis | [02](02_BUSINESS_MODEL_CANVAS.md), [03](03_MARKET_RESEARCH.md), [07](07_FINANCIAL_PLAN.md) |
-| 10. Candidatura | Hecha | [01](01_EXECUTIVE_SUMMARY.md) a [15](15_DEMO_SCRIPT.md) y [REGISTRATION](REGISTRATION.md) |
-| 11. Demo | Hecha con una clase ficticia | [15](15_DEMO_SCRIPT.md) |
-| 12. Calidad | Ver abajo | – |
-| 13. Jurado | Simulado y reevaluado | [16](16_JURY_SIMULATION.md) |
+| Dos errores de la auditoría externa | Corregidos y con pruebas | [FACT_VERIFICATION](FACT_VERIFICATION.md) |
+| Modelos y lector nuevo | Hecho | [MODEL_COMPARISON](MODEL_COMPARISON.md) |
+| Arquitectura, transcripción y segunda lectura | Hecho; lo segundo, opcional | [TECHNICAL_V2](TECHNICAL_V2.md) |
+| Evaluación sintética, real y adversarial | Hecha; **sin referencia humana** | [REAL_WORLD_BENCHMARK_V2](REAL_WORLD_BENCHMARK_V2.md) |
+| Moodle | 9 de 9 pasos en local | [MOODLE_VALIDATION](MOODLE_VALIDATION.md) |
+| Accesibilidad | Automática y simulada; **manual pendiente** | [ACCESSIBILITY_V2](ACCESSIBILITY_V2.md) |
+| Trabajo docente | Herramienta y estudio listos; **sin docentes** | [TEACHER_TIME_STUDY](TEACHER_TIME_STUDY.md) |
+| Competencia y demostración | Hecho | [COMPETITIVE_ADVANTAGE](COMPETITIVE_ADVANTAGE.md), [DEMO_V2](DEMO_V2.md) |
+| Auditoría final | **GO CONDICIONADO** | [16](16_JURY_SIMULATION.md) |
 
 ## Pruebas
 
-| | Antes | Ahora |
-| --- | ---: | ---: |
-| Unitarias y de integración | 144 | 196 |
-| De navegador | 0 | 13, con axe en 13 estados |
+| | Hackathon | Primera ronda | Versión 2 |
+| --- | ---: | ---: | ---: |
+| Unitarias y de integración | 144 | 196 | 305 |
+| De navegador | 0 | 13 | 15, con axe en 17 estados |
+
+No ejecutado: equipo de referencia con Windows, WebGPU, NVDA, JAWS, VoiceOver, teléfonos, Gemini real, otros campus (Canvas), versión del hackathon en el examen.
+
+Commits: examen a ciegas `65cbf91`; muestras reales 5 y 6, `1c1f0ab` y `faf6c00`. Gasto: 0 €.
 
 ## Pendiente, solo lo puede hacer el fundador
 
@@ -34,7 +34,7 @@
 | Ya | Decidir el nombre y mirar TMview, OEPM y dominios |
 | Ya | Escribir a hubbik@uoc.edu: ¿cumple el requisito de IA esencial? ¿Hace falta aprobación ética para las entrevistas? |
 | Antes del 17/01 | Buscar socio de negocio; decidir horas; **inscribirse** |
-| Antes del 17/01 | Pasar el protocolo con NVDA, JAWS y VoiceOver |
+| Antes del 17/01 | Pasar el protocolo con NVDA, JAWS y VoiceOver, y con dos personas ciegas |
 | 18/01–07/02 | 10 conversaciones; grabar el vídeo de 90 s; entregar canvas y resumen en las plantillas de la UOC |
 | Febrero | Conseguir dos clases reales con permiso; valorar el TFG |
 | Cuando decida | Autorizar la publicación de la versión nueva |
@@ -49,6 +49,10 @@
 
 ## Para continuar en otra sesión
 
-1. Leer este fichero y [12](12_EVIDENCE_MATRIX.md).
+1. Leer este fichero, [TECHNICAL_V2](TECHNICAL_V2.md) y la [auditoría](16_JURY_SIMULATION.md).
 2. `npm ci && npm test && npm run build && npm run test:e2e`.
-3. Siguiente trabajo técnico, por orden: modelo visual local con la comprobación detrás, clases reales en español, fórmulas, curvas, prueba en Moodle.
+3. Siguiente trabajo técnico, por orden:
+   1. Un examen nuevo con clases que nadie haya visto, juzgado por una persona ajena. Quedan 15 vídeos reservados de la UOC sin abrir (se eligieron por identificador; ver [PROTOCOL](../../benchmark/real/PROTOCOL.md)).
+   2. Diagramas mezclados con fotos y símbolos matemáticos perdidos (muestra 6).
+   3. Medir la tasa de error de la transcripción.
+   4. Descripción de fotografías con un modelo local, siempre como borrador.

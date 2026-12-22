@@ -10,7 +10,7 @@
 
 **Por qué es distinta.** Un modelo generativo puede inventar una cifra y quien no ve no puede comprobarlo. Aquí una red neuronal lee, la visión mide y unas reglas comprueban; lo que no cuadra se señala, y nada se publica sin una persona. En modo privado, la clase no sale del ordenador ni hay que instalar nada.
 
-**Resultados.** En 36 clases sintéticas, a ciegas: 84 de 98 datos visuales y ninguna cifra falsa entre 101. En 60 momentos de clases reales, solo 10 salieron bien sin ayuda: leer diapositivas reales es el trabajo que queda. **Aún no la ha probado ninguna persona ciega.**
+**Resultados.** En 132 momentos sintéticos nuevos, a ciegas, 87 de 89 frases sin aviso eran ciertas y se detectaron 1.268 de 1.270 datos alterados. En clases reales, 42 de 55; el resto espera al docente: leer diapositivas reales es el trabajo que queda. El paquete funciona en un Moodle de prueba. **Aún no la ha probado ninguna persona ciega.**
 
 **Mercado y modelo.** Licencia anual para universidades (9.000 €), administraciones y centros. Las públicas españolas ya deben describir su vídeo grabado. Con 9 universidades se mantiene un equipo de 1,5 personas. El estudiante no paga. Precios e ingresos son hipótesis: hoy no hay clientes.
 
