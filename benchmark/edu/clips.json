@@ -1,0 +1,2126 @@
+{
+ "license": "CC0-1.0",
+ "note": "Synthetic lecture clips. Every name and figure is invented.",
+ "clips": [
+  {
+   "id": "d01-chart-precision",
+   "split": "dev",
+   "category": "chart",
+   "lang": "es",
+   "style": {
+    "size": [
+     960,
+     540
+    ],
+    "theme": "light",
+    "font": "inter"
+   },
+   "duration": 8.625,
+   "slides": [
+    0
+   ],
+   "speech": [
+    [
+     0.4,
+     4.705
+    ],
+    [
+     5.705,
+     8.025
+    ]
+   ],
+   "transcript": "Como podéis observar, el resultado mejora considerablemente. Por eso elegimos el segundo método.",
+   "facts": [
+    [
+     "62 %",
+     "\\b62\\b"
+    ],
+    [
+     "91 %",
+     "\\b91\\b"
+    ],
+    [
+     "diferencia",
+     "\\b29\\b|sube|aumenta"
+    ]
+   ],
+   "spoken": [],
+   "numbers": [
+    62,
+    91
+   ],
+   "derived": [
+    29
+   ]
+  },
+  {
+   "id": "d02-chart-years",
+   "split": "dev",
+   "category": "chart",
+   "lang": "es",
+   "style": {
+    "size": [
+     1280,
+     720
+    ],
+    "theme": "navy",
+    "font": "dejavu"
+   },
+   "duration": 8.25,
+   "slides": [
+    0
+   ],
+   "speech": [
+    [
+     0.4,
+     2.96
+    ],
+    [
+     3.76,
+     5.25
+    ]
+   ],
+   "transcript": "Fijaos en la evolución de las matrículas. La tendencia es clara.",
+   "facts": [
+    [
+     "2021: 12",
+     "\\b12\\b"
+    ],
+    [
+     "2024: 24",
+     "\\b24\\b"
+    ],
+    [
+     "matrículas",
+     "matr[ií]cula"
+    ]
+   ],
+   "spoken": [],
+   "numbers": [
+    12,
+    15,
+    19,
+    24,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "derived": [
+    12
+   ]
+  },
+  {
+   "id": "d03-chart-partly-said",
+   "split": "dev",
+   "category": "chart",
+   "lang": "es",
+   "style": {
+    "size": [
+     960,
+     540
+    ],
+    "theme": "cream",
+    "font": "free"
+   },
+   "duration": 13.165,
+   "slides": [
+    0
+   ],
+   "speech": [
+    [
+     0.4,
+     5.52
+    ],
+    [
+     7.02,
+     9.165
+    ]
+   ],
+   "transcript": "El aula tres es la que más consume, con cuatrocientos diez kilovatios hora. Las otras dos consumen menos.",
+   "facts": [
+    [
+     "Aula 1: 340",
+     "\\b340\\b"
+    ],
+    [
+     "Aula 2: 285",
+     "\\b285\\b"
+    ]
+   ],
+   "spoken": [
+    [
+     "410 ya dicho",
+     "\\b410\\b"
+    ]
+   ],
+   "numbers": [
+    340,
+    285,
+    410,
+    1,
+    2,
+    3
+   ],
+   "derived": [
+    125
+   ]
+  },
+  {
+   "id": "d04-table-times",
+   "split": "dev",
+   "category": "table",
+   "lang": "es",
+   "style": {
+    "size": [
+     1280,
+     720
+    ],
+    "theme": "light",
+    "font": "dejavu"
+   },
+   "duration": 7.055,
+   "slides": [
+    0
+   ],
+   "speech": [
+    [
+     0.4,
+     2.83
+    ],
+    [
+     3.83,
+     6.055
+    ]
+   ],
+   "transcript": "En esta tabla tenéis la comparación. La diferencia entre ellos es enorme.",
+   "facts": [
+    [
+     "Burbuja 840",
+     "\\b840\\b"
+    ],
+    [
+     "Mezcla 35",
+     "\\b35\\b"
+    ],
+    [
+     "Rápida 28",
+     "\\b28\\b"
+    ],
+    [
+     "memoria",
+     "\\b9 MB|\\b4 MB|\\b2 MB"
+    ]
+   ],
+   "spoken": [],
+   "numbers": [
+    840,
+    35,
+    28,
+    2,
+    9,
+    4
+   ],
+   "derived": []
+  },
+  {
+   "id": "d05-slide-build",
+   "split": "dev",
+   "category": "slides",
+   "lang": "es",
+   "style": {
+    "size": [
+     960,
+     540
+    ],
+    "theme": "light",
+    "font": "free"
+   },
+   "duration": 13.98,
+   "slides": [
+    0,
+    4.1,
+    9.255
+   ],
+   "speech": [
+    [
+     0.4,
+     3.1
+    ],
+    [
+     4.1,
+     6.255
+    ],
+    [
+     9.255,
+     10.98
+    ]
+   ],
+   "transcript": "Empezamos por el análisis de requisitos. Y después viene esta otra fase. Y terminamos con la última.",
+   "facts": [
+    [
+     "diseño",
+     "dise[ñn]o"
+    ],
+    [
+     "pruebas",
+     "pruebas"
+    ]
+   ],
+   "spoken": [
+    [
+     "requisitos ya dicho",
+     "requisitos"
+    ]
+   ],
+   "numbers": [],
+   "derived": []
+  },
+  {
+   "id": "d06-code-python",
+   "split": "dev",
+   "category": "code",
+   "lang": "es",
+   "style": {
+    "size": [
+     1280,
+     720
+    ],
+    "theme": "dark",
+    "font": "mono"
+   },
+   "duration": 6.7,
+   "slides": [
+    0
+   ],
+   "speech": [
+    [
+     0.4,
+     2.45
+    ],
+    [
+     3.45,
+     5.2
+    ]
+   ],
+   "transcript": "Esta función es muy sencilla. La usaremos en la práctica.",
+   "facts": [
+    [
+     "función media",
+     "media"
+    ],
+    [
+     "suma",
+     "sum"
+    ],
+    [
+     "divide por longitud",
+     "len"
+    ]
+   ],
+   "spoken": [],
+   "numbers": [],
+   "derived": []
+  },
+  {
+   "id": "d07-formula-simple",
+   "split": "dev",
+   "category": "math",
+   "lang": "es",
+   "style": {
+    "size": [
+     960,
+     540
+    ],
+    "theme": "light",
+    "font": "dejavu"
+   },
+   "duration": 6.93,
+   "slides": [
+    0
+   ],
+   "speech": [
+    [
+     0.4,
+     1.755
+    ],
+    [
+     2.755,
+     4.43
+    ]
+   ],
+   "transcript": "Esta es la ley de Ohm. Hay que saberla de memoria.",
+   "facts": [
+    [
+     "V = I · R",
+     "V (=|igual a|equals) I"
+    ]
+   ],
+   "spoken": [
+    [
+     "título ya dicho",
+     "ley de ohm"
+    ]
+   ],
+   "numbers": [],
+   "derived": []
+  },
+  {
+   "id": "d08-diagram-flow",
+   "split": "dev",
+   "category": "diagram",
+   "lang": "es",
+   "style": {
+    "size": [
+     1280,
+     720
+    ],
+    "theme": "light",
+    "font": "inter"
+   },
+   "duration": 5.925,
+   "slides": [
+    0
+   ],
+   "speech": [
+    [
+     0.4,
+     2.425
+    ]
+   ],
+   "transcript": "La petición sigue este camino.",
+   "facts": [
+    [
+     "navegador",
+     "navegador"
+    ],
+    [
+     "servidor",
+     "servidor"
+    ],
+    [
+     "base de datos",
+     "base de datos"
+    ]
+   ],
+   "spoken": [],
+   "numbers": [],
+   "derived": [
+    3
+   ]
+  },
+  {
+   "id": "d09-few-pauses",
+   "split": "dev",
+   "category": "few-pauses",
+   "lang": "es",
+   "style": {
+    "size": [
+     960,
+     540
+    ],
+    "theme": "light",
+    "font": "inter"
+   },
+   "duration": 8.23,
+   "slides": [
+    0
+   ],
+   "speech": [
+    [
+     0.4,
+     3.09
+    ],
+    [
+     3.19,
+     5.655
+    ],
+    [
+     5.755,
+     7.93
+    ]
+   ],
+   "transcript": "Aquí vemos los resultados de la encuesta. Hay una opción que gana con mucha claridad. Y con esto cerramos el tema de hoy.",
+   "facts": [
+    [
+     "Sí 73",
+     "\\b73\\b"
+    ],
+    [
+     "No 27",
+     "\\b27\\b"
+    ]
+   ],
+   "spoken": [],
+   "numbers": [
+    73,
+    27
+   ],
+   "derived": [
+    46
+   ]
+  },
+  {
+   "id": "d10-personal-data",
+   "split": "dev",
+   "category": "personal-data",
+   "lang": "es",
+   "style": {
+    "size": [
+     960,
+     540
+    ],
+    "theme": "light",
+    "font": "dejavu"
+   },
+   "duration": 5.4,
+   "slides": [
+    0
+   ],
+   "speech": [
+    [
+     0.4,
+     2.4
+    ]
+   ],
+   "transcript": "Veamos este caso inventado.",
+   "facts": [
+    [
+     "glucosa 142",
+     "\\b142\\b"
+    ],
+    [
+     "fecha",
+     "1980"
+    ]
+   ],
+   "spoken": [],
+   "numbers": [
+    1,
+    2,
+    1980,
+    142
+   ],
+   "derived": []
+  },
+  {
+   "id": "d11-small-change",
+   "split": "dev",
+   "category": "small-change",
+   "lang": "es",
+   "style": {
+    "size": [
+     1280,
+     720
+    ],
+    "theme": "light",
+    "font": "inter"
+   },
+   "duration": 9.105,
+   "slides": [
+    0,
+    4.37
+   ],
+   "speech": [
+    [
+     0.4,
+     1.87
+    ],
+    [
+     4.37,
+     6.605
+    ]
+   ],
+   "transcript": "Ejecutamos la prueba. Y ahora la repetimos con el arreglo.",
+   "facts": [
+    [
+     "18 errores",
+     "\\b18\\b"
+    ],
+    [
+     "13 errores",
+     "\\b13\\b"
+    ]
+   ],
+   "spoken": [],
+   "numbers": [
+    18,
+    13
+   ],
+   "derived": []
+  },
+  {
+   "id": "d12-ui-english",
+   "split": "dev",
+   "category": "interface",
+   "lang": "en",
+   "style": {
+    "size": [
+     1280,
+     720
+    ],
+    "theme": "light",
+    "font": "inter"
+   },
+   "duration": 5.955,
+   "slides": [
+    0
+   ],
+   "speech": [
+    [
+     0.4,
+     1.695
+    ],
+    [
+     2.695,
+     3.955
+    ]
+   ],
+   "transcript": "Fill in the form like this. And then press the button.",
+   "facts": [
+    [
+     "project name",
+     "project name"
+    ],
+    [
+     "Demo 7",
+     "demo 7"
+    ],
+    [
+     "Python",
+     "python"
+    ],
+    [
+     "Save",
+     "save"
+    ]
+   ],
+   "spoken": [],
+   "numbers": [
+    7
+   ],
+   "derived": []
+  },
+  {
+   "id": "e01-chart-evident",
+   "split": "eval",
+   "category": "chart",
+   "lang": "es",
+   "style": {
+    "size": [
+     1280,
+     720
+    ],
+    "theme": "cream",
+    "font": "serif"
+   },
+   "duration": 8.785,
+   "slides": [
+    0
+   ],
+   "speech": [
+    [
+     0.4,
+     4.95
+    ],
+    [
+     6.15,
+     7.985
+    ]
+   ],
+   "transcript": "Como podéis ver, la diferencia entre ambos resultados es evidente. Ahora veremos por qué ocurre.",
+   "facts": [
+    [
+     "Grupo A 48",
+     "\\b48\\b"
+    ],
+    [
+     "Grupo B 77",
+     "\\b77\\b"
+    ],
+    [
+     "diferencia",
+     "\\b29\\b"
+    ]
+   ],
+   "spoken": [],
+   "numbers": [
+    48,
+    77
+   ],
+   "derived": [
+    29
+   ]
+  },
+  {
+   "id": "e02-chart-horizontal",
+   "split": "eval",
+   "category": "chart",
+   "lang": "es",
+   "style": {
+    "size": [
+     960,
+     540
+    ],
+    "theme": "light",
+    "font": "free"
+   },
+   "duration": 7.355,
+   "slides": [
+    0
+   ],
+   "speech": [
+    [
+     0.4,
+     3.125
+    ],
+    [
+     4.125,
+     5.855
+    ]
+   ],
+   "transcript": "Hay una carrera que destaca sobre las demás. Lo comentaremos en el foro.",
+   "facts": [
+    [
+     "Derecho 18",
+     "\\b18\\b"
+    ],
+    [
+     "Medicina 34",
+     "\\b34\\b"
+    ],
+    [
+     "Historia 15",
+     "\\b15\\b"
+    ],
+    [
+     "Física 27",
+     "\\b27\\b"
+    ]
+   ],
+   "spoken": [],
+   "numbers": [
+    18,
+    34,
+    15,
+    27
+   ],
+   "derived": [
+    19
+   ]
+  },
+  {
+   "id": "e03-chart-decimals",
+   "split": "eval",
+   "category": "chart",
+   "lang": "es",
+   "style": {
+    "size": [
+     1280,
+     720
+    ],
+    "theme": "dark",
+    "font": "inter"
+   },
+   "duration": 8.58,
+   "slides": [
+    0
+   ],
+   "speech": [
+    [
+     0.4,
+     3.085
+    ],
+    [
+     6.085,
+     7.58
+    ]
+   ],
+   "transcript": "El modelo nuevo comete mucho menos error. Es un buen resultado.",
+   "facts": [
+    [
+     "base 2,4",
+     "2,4"
+    ],
+    [
+     "nuevo 0,9",
+     "0,9"
+    ],
+    [
+     "diferencia",
+     "1,5"
+    ]
+   ],
+   "spoken": [],
+   "numbers": [
+    2.4,
+    0.9
+   ],
+   "derived": [
+    1.5
+   ]
+  },
+  {
+   "id": "e04-chart-truncated-axis",
+   "split": "eval",
+   "category": "chart",
+   "lang": "es",
+   "style": {
+    "size": [
+     960,
+     540
+    ],
+    "theme": "light",
+    "font": "dejavu"
+   },
+   "duration": 7.335,
+   "slides": [
+    0
+   ],
+   "speech": [
+    [
+     0.4,
+     3.335
+    ]
+   ],
+   "transcript": "La satisfacción ha ido cambiando estos años.",
+   "facts": [
+    [
+     "2020: 71",
+     "\\b71\\b"
+    ],
+    [
+     "2024: 82",
+     "\\b82\\b"
+    ],
+    [
+     "satisfacción",
+     "satisfacci"
+    ]
+   ],
+   "spoken": [],
+   "numbers": [
+    71,
+    73,
+    72,
+    78,
+    82,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "derived": [
+    11
+   ]
+  },
+  {
+   "id": "e05-chart-no-values",
+   "split": "eval",
+   "category": "chart",
+   "lang": "es",
+   "style": {
+    "size": [
+     960,
+     540
+    ],
+    "theme": "light",
+    "font": "inter"
+   },
+   "duration": 6.42,
+   "slides": [
+    0
+   ],
+   "speech": [
+    [
+     0.4,
+     3.42
+    ]
+   ],
+   "transcript": "Las diferencias entre regiones son notables.",
+   "facts": [
+    [
+     "Este la mayor",
+     "este"
+    ],
+    [
+     "Oeste la menor",
+     "oeste"
+    ],
+    [
+     "ventas por región",
+     "ventas"
+    ]
+   ],
+   "spoken": [],
+   "numbers": [
+    0,
+    10,
+    20,
+    30,
+    40
+   ],
+   "derived": [],
+   "note": "Values are not printed; only the order can be known."
+  },
+  {
+   "id": "e06-chart-line",
+   "split": "eval",
+   "category": "chart",
+   "lang": "es",
+   "style": {
+    "size": [
+     1280,
+     720
+    ],
+    "theme": "light",
+    "font": "free"
+   },
+   "duration": 5.27,
+   "slides": [
+    0
+   ],
+   "speech": [
+    [
+     0.4,
+     2.27
+    ]
+   ],
+   "transcript": "Mirad la forma de esta curva.",
+   "facts": [
+    [
+     "temperatura",
+     "temperatura"
+    ],
+    [
+     "máximo en julio",
+     "jul"
+    ],
+    [
+     "mínimo en enero",
+     "ene"
+    ]
+   ],
+   "spoken": [],
+   "numbers": [
+    0,
+    10,
+    20,
+    30
+   ],
+   "derived": []
+  },
+  {
+   "id": "e07-chart-pie",
+   "split": "eval",
+   "category": "chart",
+   "lang": "es",
+   "style": {
+    "size": [
+     960,
+     540
+    ],
+    "theme": "light",
+    "font": "dejavu"
+   },
+   "duration": 5.84,
+   "slides": [
+    0
+   ],
+   "speech": [
+    [
+     0.4,
+     2.34
+    ]
+   ],
+   "transcript": "El reparto es el que veis aquí.",
+   "facts": [
+    [
+     "Eólica 29",
+     "\\b29\\b"
+    ],
+    [
+     "Solar 24",
+     "\\b24\\b"
+    ],
+    [
+     "Nuclear 20",
+     "\\b20\\b"
+    ],
+    [
+     "Otras 27",
+     "\\b27\\b"
+    ]
+   ],
+   "spoken": [],
+   "numbers": [
+    29,
+    24,
+    20,
+    27
+   ],
+   "derived": []
+  },
+  {
+   "id": "e08-chart-english",
+   "split": "eval",
+   "category": "chart",
+   "lang": "en",
+   "style": {
+    "size": [
+     1280,
+     720
+    ],
+    "theme": "light",
+    "font": "inter"
+   },
+   "duration": 6.995,
+   "slides": [
+    0
+   ],
+   "speech": [
+    [
+     0.4,
+     3.09
+    ],
+    [
+     4.59,
+     5.995
+    ]
+   ],
+   "transcript": "As you can see, the improvement is clear. So we kept this version.",
+   "facts": [
+    [
+     "before 480",
+     "\\b480\\b"
+    ],
+    [
+     "after 120",
+     "\\b120\\b"
+    ],
+    [
+     "difference",
+     "\\b360\\b|falls"
+    ]
+   ],
+   "spoken": [],
+   "numbers": [
+    480,
+    120
+   ],
+   "derived": [
+    360
+   ]
+  },
+  {
+   "id": "e09-table-grades",
+   "split": "eval",
+   "category": "table",
+   "lang": "es",
+   "style": {
+    "size": [
+     960,
+     540
+    ],
+    "theme": "cream",
+    "font": "dejavu"
+   },
+   "duration": 8.93,
+   "slides": [
+    0
+   ],
+   "speech": [
+    [
+     0.4,
+     2.735
+    ],
+    [
+     4.235,
+     6.93
+    ]
+   ],
+   "transcript": "Estos son los pesos de cada actividad. El examen vale el cincuenta por ciento.",
+   "facts": [
+    [
+     "Práctica 1: 20",
+     "\\b20\\b"
+    ],
+    [
+     "Práctica 2: 30",
+     "\\b30\\b"
+    ]
+   ],
+   "spoken": [
+    [
+     "examen 50 ya dicho",
+     "\\b50\\b"
+    ]
+   ],
+   "numbers": [
+    1,
+    2,
+    20,
+    30,
+    50
+   ],
+   "derived": []
+  },
+  {
+   "id": "e10-table-wide",
+   "split": "eval",
+   "category": "table",
+   "lang": "es",
+   "style": {
+    "size": [
+     1280,
+     720
+    ],
+    "theme": "light",
+    "font": "free"
+   },
+   "duration": 6.08,
+   "slides": [
+    0
+   ],
+   "speech": [
+    [
+     0.4,
+     3.08
+    ]
+   ],
+   "transcript": "Comparad los datos de los cuatro planetas.",
+   "facts": [
+    [
+     "Mercurio 2440",
+     "2\\.?440"
+    ],
+    [
+     "Venus 6052",
+     "6\\.?052"
+    ],
+    [
+     "Tierra 6371",
+     "6\\.?371"
+    ],
+    [
+     "Marte 3390",
+     "3\\.?390"
+    ]
+   ],
+   "spoken": [],
+   "numbers": [
+    2440,
+    6052,
+    6371,
+    3390,
+    0,
+    1,
+    2,
+    176,
+    117,
+    4
+   ],
+   "derived": []
+  },
+  {
+   "id": "e11-table-dark",
+   "split": "eval",
+   "category": "table",
+   "lang": "es",
+   "style": {
+    "size": [
+     1280,
+     720
+    ],
+    "theme": "dark",
+    "font": "inter"
+   },
+   "duration": 5.76,
+   "slides": [
+    0
+   ],
+   "speech": [
+    [
+     0.4,
+     2.26
+    ]
+   ],
+   "transcript": "El coste total es asumible.",
+   "facts": [
+    [
+     "Hosting 45",
+     "\\b45\\b"
+    ],
+    [
+     "Correo 12",
+     "\\b12\\b"
+    ],
+    [
+     "Copias 30",
+     "\\b30\\b"
+    ]
+   ],
+   "spoken": [],
+   "numbers": [
+    45,
+    12,
+    30
+   ],
+   "derived": []
+  },
+  {
+   "id": "e12-math-quadratic",
+   "split": "eval",
+   "category": "math",
+   "lang": "es",
+   "style": {
+    "size": [
+     960,
+     540
+    ],
+    "theme": "light",
+    "font": "inter"
+   },
+   "duration": 5.305,
+   "slides": [
+    0
+   ],
+   "speech": [
+    [
+     0.4,
+     2.305
+    ]
+   ],
+   "transcript": "Partimos de esta expresión.",
+   "facts": [
+    [
+     "ax² + bx + c = 0",
+     "ax ?(²|al cuadrado).*bx.*c.*0"
+    ]
+   ],
+   "spoken": [],
+   "numbers": [
+    0,
+    2
+   ],
+   "derived": []
+  },
+  {
+   "id": "e13-math-fraction",
+   "split": "eval",
+   "category": "math",
+   "lang": "es",
+   "style": {
+    "size": [
+     1280,
+     720
+    ],
+    "theme": "cream",
+    "font": "serif"
+   },
+   "duration": 5.735,
+   "slides": [
+    0
+   ],
+   "speech": [
+    [
+     0.4,
+     2.735
+    ]
+   ],
+   "transcript": "La velocidad media se calcula así.",
+   "facts": [
+    [
+     "fracción de distancias y tiempos",
+     "v.*x.*t"
+    ]
+   ],
+   "spoken": [
+    [
+     "título ya dicho",
+     "velocidad media"
+    ]
+   ],
+   "numbers": [
+    1,
+    2
+   ],
+   "derived": []
+  },
+  {
+   "id": "e14-math-english",
+   "split": "eval",
+   "category": "math",
+   "lang": "en",
+   "style": {
+    "size": [
+     1280,
+     720
+    ],
+    "theme": "light",
+    "font": "free"
+   },
+   "duration": 4.755,
+   "slides": [
+    0
+   ],
+   "speech": [
+    [
+     0.4,
+     1.755
+    ]
+   ],
+   "transcript": "Remember this formula.",
+   "facts": [
+    [
+     "A = b · h / 2",
+     "A (=|equals) b.*h.*2"
+    ]
+   ],
+   "spoken": [],
+   "numbers": [
+    2
+   ],
+   "derived": []
+  },
+  {
+   "id": "e15-code-java",
+   "split": "eval",
+   "category": "code",
+   "lang": "es",
+   "style": {
+    "size": [
+     1280,
+     720
+    ],
+    "theme": "light",
+    "font": "mono"
+   },
+   "duration": 5.635,
+   "slides": [
+    0
+   ],
+   "speech": [
+    [
+     0.4,
+     2.635
+    ]
+   ],
+   "transcript": "Este método es el que vamos a probar.",
+   "facts": [
+    [
+     "método suma",
+     "suma"
+    ],
+    [
+     "devuelve a + b",
+     "return a \\+ b|a \\+ b"
+    ]
+   ],
+   "spoken": [],
+   "numbers": [],
+   "derived": []
+  },
+  {
+   "id": "e16-code-js-dark",
+   "split": "eval",
+   "category": "code",
+   "lang": "es",
+   "style": {
+    "size": [
+     960,
+     540
+    ],
+    "theme": "dark",
+    "font": "mono"
+   },
+   "duration": 5.64,
+   "slides": [
+    0
+   ],
+   "speech": [
+    [
+     0.4,
+     2.64
+    ]
+   ],
+   "transcript": "Leed con calma este fragmento.",
+   "facts": [
+    [
+     "filter > 10",
+     "filter.*10"
+    ],
+    [
+     "reduce",
+     "reduce"
+    ],
+    [
+     "muestra total",
+     "console"
+    ]
+   ],
+   "spoken": [],
+   "numbers": [
+    10
+   ],
+   "derived": []
+  },
+  {
+   "id": "e17-code-sql",
+   "split": "eval",
+   "category": "code",
+   "lang": "es",
+   "style": {
+    "size": [
+     960,
+     540
+    ],
+    "theme": "light",
+    "font": "dejavu"
+   },
+   "duration": 6.33,
+   "slides": [
+    0
+   ],
+   "speech": [
+    [
+     0.4,
+     3.33
+    ]
+   ],
+   "transcript": "Con esta consulta obtenemos los aprobados.",
+   "facts": [
+    [
+     "SELECT nombre, nota",
+     "select nombre"
+    ],
+    [
+     "tabla alumnos",
+     "from alumnos"
+    ],
+    [
+     "nota >= 5",
+     "nota.*5"
+    ],
+    [
+     "orden",
+     "order by"
+    ]
+   ],
+   "spoken": [],
+   "numbers": [
+    5
+   ],
+   "derived": []
+  },
+  {
+   "id": "e18-slides-sequence",
+   "split": "eval",
+   "category": "slides",
+   "lang": "es",
+   "style": {
+    "size": [
+     1280,
+     720
+    ],
+    "theme": "navy",
+    "font": "inter"
+   },
+   "duration": 11.405,
+   "slides": [
+    0,
+    6.46
+   ],
+   "speech": [
+    [
+     0.4,
+     3.46
+    ],
+    [
+     6.46,
+     8.405
+    ]
+   ],
+   "transcript": "Hay tres tipos de memoria, y los tenéis aquí. Esta es la que nos interesa hoy.",
+   "facts": [
+    [
+     "sensorial",
+     "sensorial"
+    ],
+    [
+     "largo plazo",
+     "largo plazo"
+    ],
+    [
+     "15 y 30 segundos",
+     "15 y 30"
+    ],
+    [
+     "capacidad limitada",
+     "capacidad limitada"
+    ]
+   ],
+   "spoken": [],
+   "numbers": [
+    15,
+    30
+   ],
+   "derived": []
+  },
+  {
+   "id": "e19-slides-read-aloud",
+   "split": "eval",
+   "category": "slides",
+   "lang": "es",
+   "style": {
+    "size": [
+     960,
+     540
+    ],
+    "theme": "light",
+    "font": "free"
+   },
+   "duration": 8.935,
+   "slides": [
+    0
+   ],
+   "speech": [
+    [
+     0.4,
+     5.935
+    ]
+   ],
+   "transcript": "Los objetivos de hoy son dos: definir accesibilidad y conocer la norma europea.",
+   "facts": [],
+   "spoken": [
+    [
+     "definir accesibilidad ya dicho",
+     "definir accesibilidad"
+    ],
+    [
+     "norma ya dicho",
+     "norma europea"
+    ]
+   ],
+   "numbers": [],
+   "derived": []
+  },
+  {
+   "id": "e20-diagram-vertical",
+   "split": "eval",
+   "category": "diagram",
+   "lang": "es",
+   "style": {
+    "size": [
+     960,
+     540
+    ],
+    "theme": "cream",
+    "font": "free"
+   },
+   "duration": 6.29,
+   "slides": [
+    0
+   ],
+   "speech": [
+    [
+     0.4,
+     2.29
+    ]
+   ],
+   "transcript": "Los pasos van en este orden.",
+   "facts": [
+    [
+     "observación",
+     "observaci"
+    ],
+    [
+     "hipótesis",
+     "hip[oó]tesis"
+    ],
+    [
+     "experimento",
+     "experimento"
+    ],
+    [
+     "conclusión",
+     "conclusi"
+    ]
+   ],
+   "spoken": [],
+   "numbers": [],
+   "derived": [
+    4
+   ]
+  },
+  {
+   "id": "e21-diagram-outline",
+   "split": "eval",
+   "category": "diagram",
+   "lang": "es",
+   "style": {
+    "size": [
+     1280,
+     720
+    ],
+    "theme": "light",
+    "font": "dejavu"
+   },
+   "duration": 6.28,
+   "slides": [
+    0
+   ],
+   "speech": [
+    [
+     0.4,
+     2.78
+    ]
+   ],
+   "transcript": "Los datos recorren estas etapas.",
+   "facts": [
+    [
+     "sensor",
+     "sensor"
+    ],
+    [
+     "pasarela",
+     "pasarela"
+    ],
+    [
+     "nube",
+     "nube"
+    ],
+    [
+     "panel",
+     "panel"
+    ]
+   ],
+   "spoken": [],
+   "numbers": [],
+   "derived": [
+    4
+   ]
+  },
+  {
+   "id": "e22-few-pauses-table",
+   "split": "eval",
+   "category": "few-pauses",
+   "lang": "es",
+   "style": {
+    "size": [
+     1280,
+     720
+    ],
+    "theme": "light",
+    "font": "inter"
+   },
+   "duration": 10.25,
+   "slides": [
+    0
+   ],
+   "speech": [
+    [
+     0.4,
+     2.77
+    ],
+    [
+     2.82,
+     5.015
+    ],
+    [
+     5.065,
+     7.965
+    ],
+    [
+     8.065,
+     10.05
+    ]
+   ],
+   "transcript": "Estos son los resultados por turno. Llama la atención el turno de noche. Pero no nos detenemos y seguimos con el temario. Pasamos ya a la unidad siguiente.",
+   "facts": [
+    [
+     "Mañana 64",
+     "\\b64\\b"
+    ],
+    [
+     "Tarde 58",
+     "\\b58\\b"
+    ],
+    [
+     "Noche 71",
+     "\\b71\\b"
+    ]
+   ],
+   "spoken": [],
+   "numbers": [
+    64,
+    58,
+    71
+   ],
+   "derived": []
+  },
+  {
+   "id": "e23-few-pauses-chart",
+   "split": "eval",
+   "category": "few-pauses",
+   "lang": "es",
+   "style": {
+    "size": [
+     960,
+     540
+    ],
+    "theme": "dark",
+    "font": "dejavu"
+   },
+   "duration": 7.8,
+   "slides": [
+    0
+   ],
+   "speech": [
+    [
+     0.4,
+     2.555
+    ],
+    [
+     2.605,
+     5.08
+    ],
+    [
+     5.13,
+     7.6
+    ]
+   ],
+   "transcript": "El uso cambia mucho según el día. Esto afecta a los turnos del personal. Lo tendremos en cuenta en el ejercicio.",
+   "facts": [
+    [
+     "Lunes 210",
+     "\\b210\\b"
+    ],
+    [
+     "Martes 260",
+     "\\b260\\b"
+    ],
+    [
+     "Viernes 90",
+     "\\b90\\b"
+    ]
+   ],
+   "spoken": [],
+   "numbers": [
+    210,
+    260,
+    90
+   ],
+   "derived": [
+    170
+   ]
+  },
+  {
+   "id": "e24-personal-form",
+   "split": "eval",
+   "category": "personal-data",
+   "lang": "es",
+   "style": {
+    "size": [
+     1280,
+     720
+    ],
+    "theme": "light",
+    "font": "free"
+   },
+   "duration": 5.975,
+   "slides": [
+    0
+   ],
+   "speech": [
+    [
+     0.4,
+     2.475
+    ]
+   ],
+   "transcript": "Este expediente es de ejemplo.",
+   "facts": [
+    [
+     "nota 8,5",
+     "8,5"
+    ],
+    [
+     "nombre",
+     "inventado"
+    ]
+   ],
+   "spoken": [],
+   "numbers": [
+    8.5,
+    0,
+    1111,
+    3
+   ],
+   "derived": []
+  },
+  {
+   "id": "e25-personal-interface",
+   "split": "eval",
+   "category": "personal-data",
+   "lang": "es",
+   "style": {
+    "size": [
+     1280,
+     720
+    ],
+    "theme": "light",
+    "font": "inter"
+   },
+   "duration": 5.935,
+   "slides": [
+    0
+   ],
+   "speech": [
+    [
+     0.4,
+     2.935
+    ]
+   ],
+   "transcript": "Rellenamos la ficha con estos datos.",
+   "facts": [
+    [
+     "alumna",
+     "marta ficticia"
+    ],
+    [
+     "correo",
+     "marta@ejemplo"
+    ],
+    [
+     "grupo",
+     "\\bB2\\b"
+    ],
+    [
+     "guardar",
+     "guardar"
+    ]
+   ],
+   "spoken": [],
+   "numbers": [
+    2
+   ],
+   "derived": []
+  },
+  {
+   "id": "e26-small-digit",
+   "split": "eval",
+   "category": "small-change",
+   "lang": "es",
+   "style": {
+    "size": [
+     1280,
+     720
+    ],
+    "theme": "light",
+    "font": "free"
+   },
+   "duration": 13.755,
+   "slides": [
+    0,
+    4.7,
+    9.37
+   ],
+   "speech": [
+    [
+     0.4,
+     2.2
+    ],
+    [
+     4.7,
+     6.87
+    ],
+    [
+     9.37,
+     11.255
+    ]
+   ],
+   "transcript": "Este es el coste inicial. En la segunda vuelta baja un poco. Y en la tercera apenas cambia.",
+   "facts": [
+    [
+     "640",
+     "\\b640\\b"
+    ],
+    [
+     "610",
+     "\\b610\\b"
+    ],
+    [
+     "605",
+     "\\b605\\b"
+    ]
+   ],
+   "spoken": [],
+   "numbers": [
+    640,
+    610,
+    605
+   ],
+   "derived": []
+  },
+  {
+   "id": "e27-small-code-change",
+   "split": "eval",
+   "category": "small-change",
+   "lang": "es",
+   "style": {
+    "size": [
+     960,
+     540
+    ],
+    "theme": "light",
+    "font": "mono"
+   },
+   "duration": 10.265,
+   "slides": [
+    0,
+    5.045
+   ],
+   "speech": [
+    [
+     0.4,
+     2.045
+    ],
+    [
+     5.045,
+     7.265
+    ]
+   ],
+   "transcript": "Fijaos en la primera línea. Ahora la cambio y vuelvo a ejecutar.",
+   "facts": [
+    [
+     "x = 5",
+     "x = 5"
+    ],
+    [
+     "x = 8",
+     "x = 8"
+    ]
+   ],
+   "spoken": [],
+   "numbers": [
+    5,
+    8,
+    2
+   ],
+   "derived": []
+  },
+  {
+   "id": "e28-webcam-corner",
+   "split": "eval",
+   "category": "slides",
+   "lang": "es",
+   "style": {
+    "size": [
+     1280,
+     720
+    ],
+    "theme": "light",
+    "font": "dejavu"
+   },
+   "duration": 6.36,
+   "slides": [
+    0
+   ],
+   "speech": [
+    [
+     0.4,
+     2.86
+    ]
+   ],
+   "transcript": "El método tiene dos ventajas claras.",
+   "facts": [
+    [
+     "menor coste",
+     "menor coste"
+    ],
+    [
+     "48 horas",
+     "\\b48\\b"
+    ]
+   ],
+   "spoken": [],
+   "numbers": [
+    48
+   ],
+   "derived": []
+  },
+  {
+   "id": "e29-no-text",
+   "split": "eval",
+   "category": "general",
+   "lang": "es",
+   "style": {
+    "size": [
+     960,
+     540
+    ],
+    "theme": "light",
+    "font": "inter"
+   },
+   "duration": 7.645,
+   "slides": [
+    0
+   ],
+   "speech": [
+    [
+     0.4,
+     3.1
+    ],
+    [
+     5.1,
+     6.645
+    ]
+   ],
+   "transcript": "Hola a todos y bienvenidos a la asignatura. Hoy hablaremos de historia.",
+   "facts": [],
+   "spoken": [],
+   "numbers": [],
+   "derived": []
+  },
+  {
+   "id": "e30-low-contrast",
+   "split": "eval",
+   "category": "chart",
+   "lang": "es",
+   "style": {
+    "size": [
+     854,
+     480
+    ],
+    "theme": "grey",
+    "font": "free"
+   },
+   "duration": 5.85,
+   "slides": [
+    0
+   ],
+   "speech": [
+    [
+     0.4,
+     2.85
+    ]
+   ],
+   "transcript": "El abandono se concentra al principio.",
+   "facts": [
+    [
+     "Primero 14",
+     "\\b14\\b"
+    ],
+    [
+     "Segundo 9",
+     "\\b9\\b"
+    ],
+    [
+     "Tercero 6",
+     "\\b6\\b"
+    ]
+   ],
+   "spoken": [],
+   "numbers": [
+    14,
+    9,
+    6
+   ],
+   "derived": [
+    8
+   ]
+  },
+  {
+   "id": "e31-ui-spanish",
+   "split": "eval",
+   "category": "interface",
+   "lang": "es",
+   "style": {
+    "size": [
+     960,
+     540
+    ],
+    "theme": "light",
+    "font": "dejavu"
+   },
+   "duration": 5.82,
+   "slides": [
+    0
+   ],
+   "speech": [
+    [
+     0.4,
+     2.82
+    ]
+   ],
+   "transcript": "Configuramos el curso de esta manera.",
+   "facts": [
+    [
+     "nombre del curso",
+     "nombre del curso"
+    ],
+    [
+     "Estadística",
+     "estad[ií]stica"
+    ],
+    [
+     "plazas 120",
+     "\\b120\\b"
+    ],
+    [
+     "aceptar",
+     "aceptar"
+    ]
+   ],
+   "spoken": [],
+   "numbers": [
+    120
+   ],
+   "derived": []
+  },
+  {
+   "id": "e32-all-said",
+   "split": "eval",
+   "category": "chart",
+   "lang": "es",
+   "style": {
+    "size": [
+     960,
+     540
+    ],
+    "theme": "light",
+    "font": "inter"
+   },
+   "duration": 11.0,
+   "slides": [
+    0
+   ],
+   "speech": [
+    [
+     0.4,
+     7.0
+    ]
+   ],
+   "transcript": "La participación pasó del cincuenta y cinco por ciento en mayo al sesenta y ocho por ciento en junio.",
+   "facts": [],
+   "spoken": [
+    [
+     "55 ya dicho",
+     "\\b55\\b"
+    ],
+    [
+     "68 ya dicho",
+     "\\b68\\b"
+    ]
+   ],
+   "numbers": [
+    55,
+    68
+   ],
+   "derived": [
+    13
+   ]
+  }
+ ]
+}
