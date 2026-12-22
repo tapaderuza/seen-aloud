@@ -4,11 +4,12 @@ Cada etapa tiene una condición de salida. Si no se cumple, no se pasa a la sigu
 
 | Cuándo | Qué | Condición de salida |
 | --- | --- | --- |
-| **Hasta el 17/01/2027** | Decidir nombre, pasar el protocolo con lectores de pantalla, grabar el vídeo, presentar la candidatura | Candidatura enviada |
-| **Enero–febrero** | 10 entrevistas: 4 estudiantes, 3 docentes, 3 responsables. Comité de ética | El problema se confirma en 7 de 10 |
-| **Marzo–abril** | 2 clases reales con permiso; referencia de un audiodescriptor; medir revisión | Menos de 1 minuto de revisión por minuto de clase |
+| **Hasta el 17/01/2027** | Elegir nombre, buscar socio, pasar el protocolo con lectores de pantalla, **inscribirse** | Inscripción enviada |
+| **18/01–07/02** | 10 conversaciones (5 estudiantes, 3 docentes, 2 responsables); curso de Hubbik; **entregar canvas, vídeo de 90 s y resumen** | El problema se confirma en 7 de 10 |
+| **22/02** | Publicación de los 10 preseleccionados. Mentoría hasta el 14/03 | – |
+| **Marzo–abril** (finalistas: 12/04) | 2 clases reales con permiso; referencia de un audiodescriptor; medir revisión | Menos de 1 minuto de revisión por minuto de clase |
 | **Abril–mayo** | Sesiones con 10 a 20 personas | Resultado publicado, bueno o malo |
-| **17/06/2027** | Final | – |
+| **17/06/2027** | Final en Barcelona, presencial | – |
 | **Segundo semestre de 2027** | Prueba en un Moodle o Canvas real; auditoría externa; primera licencia de pago | 1 institución que pague |
 | **2028** | Integración LTI, servidor propio, catalán, revisión profesional | 6 instituciones |
 | **2029** | Segundo país | Equilibrio |

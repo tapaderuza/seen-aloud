@@ -43,6 +43,10 @@ const clean = (page) => {
   assert.deepEqual(page.problems, [], 'console errors');
   assert.deepEqual(page.outside, [], 'requests to other hosts');
 };
+const skip = async (page) => {
+  await page.getByRole('button', { name: /Saltar la pregunta|Skip the question/u }).click();
+  await page.waitForSelector('#d5');
+};
 const noSideScroll = async (page) => assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'no horizontal scrolling');
 const analyse = async (page, language = 'es', captions = true) => {
   await page.setInputFiles('#te-video', join(demo, `lecture-${language}.mp4`));
@@ -66,7 +70,9 @@ const tests = {
       assert.equal(await page.evaluate(() => document.documentElement.lang), locale.slice(0, 2));
       await axe(page, `home ${locale} ${colorScheme}`);
       await page.goto(`${url}/#/demo`);
-      await page.waitForSelector('#d5');
+      await page.waitForSelector('#d1');
+      await axe(page, `demo, question ${locale} ${colorScheme}`);
+      await skip(page);
       for (const d of await page.locator('details > summary').all()) await d.click();
       await axe(page, `demo ${locale} ${colorScheme}`);
       clean(page);
@@ -75,7 +81,9 @@ const tests = {
   },
   async 'demo: the figure is missing, then heard, then a false one is caught'() {
     const page = await open('/#/demo');
-    await page.waitForSelector('#d5');
+    await page.waitForSelector('#d1');
+    assert.equal(await page.locator('.lecture').isVisible(), false, 'the chart does not give the answer away');
+    assert.doesNotMatch(await page.locator('main').innerText(), /62|91/u);
     await page.getByRole('button', { name: 'No se puede saber' }).click();
     await page.getByText('Exacto: con el sonido no se puede saber').first().waitFor();
     await page.getByRole('button', { name: 'Escuchar con audiodescripción' }).click();
@@ -94,6 +102,7 @@ const tests = {
   },
   async 'demo: the analysis repeats live, on this computer, with the same result'() {
     const page = await open('/#/demo');
+    await skip(page);
     await page.getByRole('button', { name: 'Repetir el análisis ahora' }).click();
     await page.getByText('Las descripciones son las mismas que las guardadas').waitFor({ timeout: 40_000 });
     clean(page);
@@ -233,7 +242,8 @@ const tests = {
         await noSideScroll(page);
       }
       await page.goto(`${url}/#/demo`);
-      await page.waitForSelector('#d5');
+      await skip(page);
+      await noSideScroll(page);
       await page.addStyleTag({ content: '*{line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important}p{margin-bottom:2em!important}' });
       await noSideScroll(page);
       const small = await page.evaluate(() => [...document.querySelectorAll('button, a.button, select, input[type=file]')].filter((e) => e.offsetParent && (e.getBoundingClientRect().height < 24 || e.getBoundingClientRect().width < 24)).map((e) => e.textContent));

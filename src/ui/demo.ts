@@ -68,9 +68,18 @@ export async function demoView(): Promise<View> {
     },
     t('Escuchar con audiodescripción', 'Listen with audio description'),
   );
+  // The chart answers the question, so nothing of it is on the page until the person has answered.
+  const rest = h('div', { hidden: true });
+  const skip = h('button', { type: 'button', className: 'button', onclick: () => showRest(true) }, t('Saltar la pregunta', 'Skip the question'));
+  const showRest = (moveFocus: boolean) => {
+    rest.hidden = false;
+    skip.hidden = true;
+    if (moveFocus) start.focus();
+  };
   const reveal = (text: string) => {
     replace(answer, h('p', {}, text));
     answer.hidden = false;
+    showRest(false);
     announce(text);
   };
   const unsure = t('Exacto: con el sonido no se puede saber. El dato solo estaba en la pantalla. Escúchalo ahora con audiodescripción.', 'Right: the sound does not tell. The figure was only on the screen. Now listen with audio description.');
@@ -132,25 +141,7 @@ export async function demoView(): Promise<View> {
   );
 
   const held = track.cues.map((c, i) => ({ c, s: track.scenes[i] })).filter(({ c }) => c.status === 'review');
-  const element = h(
-    'div',
-    { className: 'demo' },
-    h('h1', { tabindex: '-1' }, t('Escucha esta clase sin mirarla', 'Listen to this lecture without looking')),
-    h(
-      'section',
-      { 'aria-labelledby': 'd1' },
-      h('h2', { id: 'd1' }, t('1. ¿Qué diferencia hay entre los dos resultados?', '1. What is the difference between the two results?')),
-      h('p', {}, listen),
-      audio,
-      h(
-        'p',
-        { className: 'actions', role: 'group', 'aria-label': t('Tu respuesta', 'Your answer') },
-        h('button', { type: 'button', className: 'button', onclick: () => reveal(guess) }, t('Unos 10 puntos', 'About 10 points')),
-        h('button', { type: 'button', className: 'button', onclick: () => reveal(guess) }, t('Unos 30 puntos', 'About 30 points')),
-        h('button', { type: 'button', className: 'button', onclick: () => reveal(unsure) }, t('No se puede saber', 'There is no way to know')),
-      ),
-      answer,
-    ),
+  rest.append(
     h('section', { 'aria-labelledby': 'd2' }, h('h2', { id: 'd2' }, t('2. La misma clase, con audiodescripción', '2. The same lecture, with audio description')), h('p', {}, start), withDescription),
     h(
       'section',
@@ -177,6 +168,28 @@ export async function demoView(): Promise<View> {
       issues,
     ),
     h('section', { 'aria-labelledby': 'd5' }, h('h2', { id: 'd5' }, t('5. Qué ha salido de tu ordenador', '5. What left your computer')), report, h('p', {}, again), progress),
+  );
+  const element = h(
+    'div',
+    { className: 'demo' },
+    h('h1', { tabindex: '-1' }, t('Escucha esta clase sin mirarla', 'Listen to this lecture without looking')),
+    h(
+      'section',
+      { 'aria-labelledby': 'd1' },
+      h('h2', { id: 'd1' }, t('1. ¿Qué diferencia hay entre los dos resultados?', '1. What is the difference between the two results?')),
+      h('p', {}, listen),
+      audio,
+      h(
+        'p',
+        { className: 'actions', role: 'group', 'aria-label': t('Tu respuesta', 'Your answer') },
+        h('button', { type: 'button', className: 'button', onclick: () => reveal(guess) }, t('Unos 10 puntos', 'About 10 points')),
+        h('button', { type: 'button', className: 'button', onclick: () => reveal(guess) }, t('Unos 30 puntos', 'About 30 points')),
+        h('button', { type: 'button', className: 'button', onclick: () => reveal(unsure) }, t('No se puede saber', 'There is no way to know')),
+      ),
+      answer,
+      h('p', {}, skip),
+    ),
+    rest,
     h(
       'p',
       { className: 'note' },

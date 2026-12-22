@@ -41,7 +41,7 @@ Hay competidores grandes. Lo que no hemos encontrado en ninguno es todo junto: e
 
 **6. Por qué aquí**
 
-La UOC enseña a distancia. Su aula es la pantalla. Es el mejor sitio para probar esto y el primero al que le sirve.
+La UOC es la segunda universidad de España con más estudiantes con discapacidad. Les preguntó por su plan de inclusión. De quince acciones, la que más consideraron esencial fue que los recursos sean accesibles antes de empezar el curso. Eso es exactamente lo que hacemos.
 
 Me dedico a la ingeniería de software y al vídeo en tiempo real, y estudio aquí. Me falta quien viva el problema y quien sepa vender a una universidad. Busco a esas dos personas.
 
@@ -54,4 +54,4 @@ En junio os diremos si se entiende más o no. Y lo publicaremos salga lo que sal
 La próxima vez que alguien diga «como podéis ver», que podamos todos.
 <!-- fin -->
 
-*Nota: "en junio os diremos" vale si el discurso se usa en la fase de selección. Para la final del 17 de junio hay que sustituir los bloques 4 y 7 por los resultados del piloto, sean cuales sean.*
+*Nota: "en junio os diremos" solo vale antes de la final. Para el 17 de junio hay que sustituir los bloques 4 y 7 por los resultados del piloto, sean cuales sean. La frase sobre las quince acciones sale de los gráficos 7.3 a 7.5 del informe de la UOC (2025): el 64,1 % la considera esencial, el valor más alto.*

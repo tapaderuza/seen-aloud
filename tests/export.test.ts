@@ -56,7 +56,8 @@ describe('timeline of the exported video', () => {
 
 describe('project files', () => {
   it('open again as they were saved', () => {
-    expect(parseProject(serializeProject(track()))).toEqual(track());
+    const t = track();
+    expect(parseProject(serializeProject(t))).toEqual(t);
   });
   it('are refused when they are something else', () => {
     for (const bad of ['', '{}', '[]', 'null', '{"format":"seen-aloud-edu","version":1}', serializeProject(track()).replace('"version": 1', '"version": 9')]) {

@@ -13,7 +13,7 @@ Pantalla: **Demostración** (`#/demo`). No hace falta cuenta, clave ni instalaci
 
 ## Versión de 3 minutos
 
-1. **Solo sonido.** El público contesta antes de ver nada.
+1. **Solo sonido.** El público contesta antes de ver nada: el gráfico no aparece hasta que se pulsa una respuesta.
 2. **Con audiodescripción.** El vídeo se para mientras se dice la frase larga, y sigue.
 3. **De dónde sale.** Lo que dice el profesor a un lado, lo que solo está en pantalla al otro. Señalar los recuadros sobre la imagen.
 4. **Cambiar 91 por 95.** La línea queda retenida, con el motivo. Volver al original.

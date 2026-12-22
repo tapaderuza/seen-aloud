@@ -22,7 +22,7 @@ npm run dev        # http://localhost:5173, no keys and no account needed
 ## How it works
 
 1. Finds the changes of screen, on frames decoded exactly from the file.
-2. Reads each screen on the computer: text (Tesseract), and shapes measured in the pixels (bars, sectors, boxes, arrows).
+2. Reads each screen on the computer: text (Tesseract), and shapes measured in the pixels (bars, sectors, boxes).
 3. Turns that into **facts with evidence**: charts, tables, slides, diagrams, code, forms. Bar heights are compared with the figures read on them.
 4. Compares the facts with the captions and keeps what was shown and not said.
 5. Composes the line from rules, checks every number against the picture and the arithmetic, and **holds for a person** whatever it could not read well. It shows reasons, never an invented confidence percentage.
@@ -31,7 +31,7 @@ No generative model is needed. Gemini Nano, or Gemini in the cloud with your per
 
 ## What has been measured
 
-On 36 synthetic clips run once, blind: 84 of 98 visual facts heard without any human review (13 of 98 with the previous pipeline using the same local reader), 0 wrong figures among 101 spoken, 5 of 42 lines held for a person, nothing sent to any server. The first blind run, on harder clips, gave 60 %. Formulas and line charts are **not** solved. [Full report, with the failures (Spanish)](docs/spinuoc/BENCHMARK_EDU.md).
+On 36 synthetic clips run once, blind: 84 of 98 visual facts heard without any human review (13 of 98 with the previous pipeline using the same local reader), 0 wrong figures among 101 spoken, 5 of 42 lines held for a person, nothing sent to any server. The first blind run, on harder clips, gave 60 %. Formulas, line charts and the direction of arrows in diagrams are **not** solved. [Full report, with the failures (Spanish)](docs/spinuoc/BENCHMARK_EDU.md).
 
 **Not measured yet:** real lectures, a professional describer as reference, review time, and whether blind or low-vision students understand more. No one with a visual impairment has tried it.
 
@@ -40,7 +40,7 @@ On 36 synthetic clips run once, blind: 84 of 98 visual facts heard without any h
 ```bash
 npm test             # 189 unit and integration tests
 npm run typecheck
-npm run build && npm run test:e2e   # 13 browser tests, axe on 11 states; needs ffmpeg, python3 and `npx playwright install chromium`
+npm run build && npm run test:e2e   # 13 browser tests, axe on 13 states; needs ffmpeg, python3 and `npx playwright install chromium`
 ```
 
 [Privacy](docs/PRIVACY.md) · [Accessibility and manual protocol](docs/ACCESSIBILITY.md) · [Exports and their limits](docs/EXPORT.md) · [Security](docs/SECURITY.md) · [Third-party notices](NOTICE.md) · [SpinUOC 2027 application (Spanish)](docs/spinuoc/PROGRESS.md)

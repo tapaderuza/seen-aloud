@@ -17,14 +17,14 @@ vídeo ─► fotogramas exactos ─► cambios de pantalla
 
 ## ¿Dónde está la IA?
 
-Es una pregunta legítima en una convocatoria de IA, así que la respondemos sin adornos:
+Es una pregunta legítima en una convocatoria que exige que la IA sea "esencial y diferencial" y excluye su uso auxiliar (anexo I, punto 2), así que la respondemos sin adornos:
 
 - **Red neuronal local** para leer la pantalla (Tesseract LSTM en WebAssembly). Es ajena.
-- **Visión por computador propia** para barras, sectores, cajas, flechas y tinta sin leer.
+- **Visión por computador propia** para barras, sectores, cajas y tinta sin leer.
 - **Razonamiento por reglas, propio**: qué tipo de pantalla es, qué hechos hay, cuáles se han dicho, si las cuentas salen. Es IA simbólica, no aprendizaje.
 - **Modelo generativo, opcional**: Gemini Nano en el dispositivo, o Gemini en la nube con permiso, para lo que no es texto ni datos. Su frase espera siempre a una persona.
 
-No hemos entrenado ningún modelo. El siguiente paso de aprendizaje es leer fórmulas y curvas ([13_ROADMAP.md](13_ROADMAP.md)).
+**Por qué es esencial:** sin la lectura neuronal y la visión no hay ningún hecho que comparar y el producto no existe. **Punto débil:** la red de lectura es de terceros y no hemos entrenado ningún modelo. El siguiente paso de aprendizaje es leer fórmulas y curvas ([13_ROADMAP.md](13_ROADMAP.md)).
 
 ## Qué hay de propio y dónde está
 
@@ -57,4 +57,4 @@ Prototipo completo probado en laboratorio con datos sintéticos: **TRL 4** a nue
 
 ## No resuelto
 
-Fórmulas (0 de 6 publicadas solas), gráficos de líneas, escritura a mano, fotos, vídeo con movimiento, pizarras, clases reales, idiomas distintos de español e inglés, y el catalán: no hay voz local en catalán en el motor incluido y las reglas no se han escrito ni revisado por alguien que lo hable. En una candidatura a la UOC es una carencia visible.
+Fórmulas (0 de 6 publicadas solas), gráficos de líneas, dirección de las flechas, escritura a mano, fotos, vídeo con movimiento, pizarras, clases reales, idiomas distintos de español e inglés, y el catalán: no hay voz local en catalán en el motor incluido y las reglas no se han escrito ni revisado por alguien que lo hable. En una candidatura a la UOC es una carencia visible.

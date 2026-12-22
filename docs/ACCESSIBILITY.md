@@ -8,7 +8,7 @@ Chromium 159, axe-core 4.14.1. Raw results: `e2e/results/axe.json`.
 
 | Check | Result |
 | --- | --- |
-| axe (WCAG 2.0, 2.1, 2.2 A and AA, best practices) on 11 states: home and demo in Spanish/light and English/dark, demo with a caught mistake, teacher empty / with an error / with results, student with a lecture, student settings, and the start screen of the hackathon version | 0 violations. `video-caption` is left "needs review" by axe in every state with a video: see below |
+| axe (WCAG 2.0, 2.1, 2.2 A and AA, best practices) on 13 states: home, demo question and whole demo in Spanish/light and English/dark, demo with a caught mistake, teacher empty / with an error / with results, student with a lecture, student settings, and the start screen of the hackathon version | 0 violations. `video-caption` is left "needs review" by axe in every state with a video: see below |
 | Keyboard: start a lecture, move between scenes, switch descriptions off and on, play | Passes |
 | Single-key shortcuts only act inside the player (2.1.4) and can be switched off | Passes |
 | Focus: new page to its heading, an error to the field that is missing, results to their heading, language button keeps it | Passes |

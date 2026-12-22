@@ -6,6 +6,8 @@
 
 No es un caso raro: en 90 presentaciones estudiadas, el 72 % de 610 elementos visuales no estaba bien descrito [1].
 
+Tampoco es ajeno a la UOC. De 579 estudiantes suyos con discapacidad encuestados, el 39,2 % ha tenido dificultades con la accesibilidad de los recursos y el 5,6 % ha recibido una adaptación de ellos. De las 15 acciones del plan de inclusión, la que más consideran esencial (64,1 %) es asegurar esa accesibilidad **antes de que empiece la docencia** [3]. Eso es lo que hace esta herramienta: revisar la clase antes de publicarla.
+
 ## Cadena de cambio
 
 | Paso | Qué ocurre | Cómo se sabrá | Estado |
@@ -19,7 +21,7 @@ Oír más datos no demuestra entender más. Puede incluso cansar: en la prueba, 
 
 ## A quién llega
 
-- **Directos:** estudiantes ciegos o con baja visión que usan clases grabadas. La ONCE y las administraciones atienden a 7.250 estudiantes con discapacidad visual, de 0 años a la universidad [2]. No conocemos cuántos están en la universidad.
+- **Directos:** estudiantes ciegos o con baja visión que usan clases grabadas. La ONCE y las administraciones atienden a 7.250 estudiantes con discapacidad visual, de 0 años a la universidad [2]. No conocemos cuántos están en la universidad. En la encuesta de la UOC, el 9,8 % de los 579 participantes, unas 57 personas, tiene discapacidad visual [3].
 - **Indirectos, por comprobar:** quien estudia escuchando, quien tiene dificultades para leer gráficos, el propio docente, que descubre qué no dijo.
 
 Somos claros: el número de personas es pequeño. Lo que cambia para cada una es grande, y es un derecho, no una mejora.
@@ -57,4 +59,4 @@ El modo privado no usa servidores ni modelos de pago. Si la empresa cerrara, el 
 
 ODS: 4 (educación de calidad, metas 4.5 y 4.a) y 10 (reducción de desigualdades, meta 10.2).
 
-[1] https://sayitall.github.io/pdf/CHI21_Say_It_All.pdf · [2] Memoria de RSC 2025 de la ONCE, once.es
+[1] https://sayitall.github.io/pdf/CHI21_Say_It_All.pdf · [2] Memoria de RSC 2025 de la ONCE, once.es · [3] Meneses, Reyes y Melián, UOC, 2025, p. 20, 35, 42 y 53: https://openaccess.uoc.edu/server/api/core/bitstreams/d2e1cf77-954d-4ca2-9e25-871704c7c298/content

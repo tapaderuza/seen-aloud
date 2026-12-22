@@ -42,7 +42,16 @@ Las preguntas las escribe y las corrige alguien ajeno al desarrollo, sin saber q
 | Mejora menor, o esfuerzo mental claramente mayor | Rediseñar niveles y colocación, y repetir |
 | Sin mejora, o confusión frecuente | No vender como ayuda a la comprensión |
 
-## Calendario: 8 semanas
+## Antes del 7 de febrero de 2027: validación rápida
+
+La documentación de la fase 1 se entrega hasta ese día, y el criterio C no pasa de 2 sobre 4 sin validación con usuarios o clientes. El estudio de comprensión no cabe en ese plazo. Sí caben:
+
+- **5 conversaciones con estudiantes ciegos o con baja visión** que prueben la demostración con su lector de pantalla, con la parte de estudiantes de la guía de entrevista.
+- **3 conversaciones con docentes** que revisen una clase propia, y **2 con responsables** de accesibilidad de universidades.
+- Se cuentan como lo que son: entrevistas y pruebas de uso, no eficacia. Con consentimiento, compensación y sin guardar nombres ni datos de salud junto a las respuestas.
+- Antes de la primera, preguntar por escrito a la UOC si también necesitan aprobación ética.
+
+## Calendario del estudio: 8 semanas
 
 1. Aprobación ética y acuerdo con la universidad (2–4 semanas).
 2. Prueba previa con 2 personas para corregir el protocolo. No cuentan en el resultado.

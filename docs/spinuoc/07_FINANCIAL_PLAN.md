@@ -67,7 +67,7 @@ Equipo mínimo estable, 1,5 personas más gastos: **70.603 € al año**. Si sol
 
 ## Lectura crítica
 
-- En los tres escenarios faltan **entre 40.000 y 50.000 €** antes de llegar al equilibrio. El premio de la categoría (5.000 €) no lo cubre; con el Ramon Molinas (10.000 €) serían 15.000 €. Hace falta una ayuda, o que el fundador trabaje a tiempo parcial con otro ingreso, que es lo que suponen el conservador y el base el primer año.
+- En los tres escenarios faltan **entre 40.000 y 50.000 €** antes de llegar al equilibrio. El premio de la categoría (5.000 €) no lo cubre; con el Ramon Molinas (10.000 €) serían 15.000 €. Son importes brutos, sujetos a retención de IRPF. Hace falta una ayuda, o que el fundador trabaje a tiempo parcial con otro ingreso, que es lo que suponen el conservador y el base el primer año.
 - El conservador **no llega al equilibrio en tres años**. Si al final del segundo año hay menos de 3 instituciones que paguen, hay que parar o convertirlo en un proyecto sin ánimo de lucro.
 - La venta a universidades públicas es lenta y va por presupuestos anuales.
 - El optimista exige 5 personas contratadas en el tercer año; es un límite, no un objetivo.

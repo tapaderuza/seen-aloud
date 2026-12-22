@@ -38,7 +38,7 @@ En las dos ejecuciones a ciegas hubo 0 cifras erróneas publicadas de 167. Con e
 
 | Tipo | C | C + pendientes | Lectura |
 | --- | ---: | ---: | --- |
-| Diagramas | 21/21 | 21/21 | Cajas y flechas simples |
+| Diagramas | 21/21 | 21/21 | Cajas y su orden. No se dice hacia dónde van las flechas; se avisa |
 | Diapositivas | 18/18 | 18/18 | |
 | Tablas | 23/30 | 29/30 | Con celdas dudosas se retiene la tabla entera |
 | Gráficos | 42/52 | 50/52 | Los de líneas y los dudosos van a revisión |
