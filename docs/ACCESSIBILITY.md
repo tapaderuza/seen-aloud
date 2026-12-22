@@ -8,14 +8,14 @@ Chromium 159, axe-core 4.14.1. Raw results: `e2e/results/axe.json`.
 
 | Check | Result |
 | --- | --- |
-| axe (WCAG 2.0, 2.1, 2.2 A and AA, best practices) on 13 states: home, demo question and whole demo in Spanish/light and English/dark, demo with a caught mistake, teacher empty / with an error / with results, student with a lecture, student settings, and the start screen of the hackathon version | 0 violations. `video-caption` is left "needs review" by axe in every state with a video: see below |
+| axe (WCAG 2.0, 2.1, 2.2 A and AA, best practices) on 17 states of the demo, teacher, student and hackathon pages, listed in the results file | 0 violations. `video-caption` is left "needs review" by axe in every state with a video: see below |
 | Keyboard: start a lecture, move between scenes, switch descriptions off and on, play | Passes |
 | Single-key shortcuts only act inside the player (2.1.4) and can be switched off | Passes |
 | Focus: new page to its heading, an error to the field that is missing, results to their heading, language button keeps it | Passes |
 | Reflow at 640 and 320 px (200 % and 400 % zoom of a 1280 px window) (1.4.10) | No sideways scrolling on the four pages |
 | Text spacing (1.4.12) on the demo | No sideways scrolling |
 | Targets of at least 24 px (2.5.8) | Passes on the demo |
-| Text mode hands each line to the screen reader (`aria-live="assertive"`) instead of speaking over it | Attribute checked; not heard with a real screen reader |
+| Text mode hands each line to the screen reader (`aria-live="assertive"`) instead of speaking over it | Orca 46.1 receives each line whole (`e2e/results/orca.txt`). Driven by a script: nobody has listened to it |
 
 ## Known gaps
 

@@ -1,3 +1,4 @@
+import { addedSeconds } from '../export/timeline';
 import { localService } from './localService';
 import { changeLevel, editCue, timing, type BuildOptions } from '../edu/build';
 import { claimsOf } from '../edu/claims';
@@ -318,6 +319,8 @@ export function reviewPanel({ track, set, frames, build, onListen, onVoiceError 
   const summary = h('p', { role: 'status', className: 'summary' });
   const bar = h('progress', { max: '1', value: '0', 'aria-hidden': 'true' });
   const spent = h('p', { className: 'help' });
+  /** A lecture a fifth longer is a lecture some students will not finish: the teacher sees it while deciding. */
+  const longer = h('p', { className: 'help' });
   function refresh() {
     const all = scenes.map((_, i) => i).filter((i) => counts(i) && state(i) !== 'rejected');
     const ready = all.filter((i) => publishable(get(i), scenes[i])).length;
@@ -332,6 +335,11 @@ export function reviewPanel({ track, set, frames, build, onListen, onVoiceError 
     const n = plainLines().length;
     several.hidden = n < 2;
     several.textContent = t(`Leer y aprobar juntas las ${n} sin avisos`, `Read and approve the ${n} without warnings together`);
+    const extra = addedSeconds(track().cues.filter((_, i) => counts(i) && state(i) !== 'rejected'), track().duration, track().gaps, build.wordsPerSecond);
+    const share = Math.round((100 * extra) / track().duration);
+    longer.textContent = extra < 1
+      ? t('Las descripciones caben en las pausas: el vídeo no se alarga.', 'The descriptions fit in the pauses: the video does not get longer.')
+      : `${t(`Con estas descripciones el vídeo dura unos ${minutes(extra)} más (${share} %).`, `With these descriptions the video is about ${minutes(extra)} longer (${share}%).`)}${share > 25 ? t(' Es mucho: descarta lo que no haga falta o baja el nivel de detalle.', ' That is a lot: leave out what is not needed or lower the level of detail.') : ''}`;
     const r = effort.report(track().duration);
     spent.textContent = t(`Tiempo de revisión hasta ahora: ${minutes(r.reviewSeconds)}, para un vídeo de ${minutes(r.videoSeconds)}.`, `Review time so far: ${minutes(r.reviewSeconds)}, for a video of ${minutes(r.videoSeconds)}.`);
   }
@@ -363,6 +371,7 @@ export function reviewPanel({ track, set, frames, build, onListen, onVoiceError 
     heading,
     summary,
     // Said once and plainly: here the app costs more work than it saves.
+    longer,
     screencast ? h('p', { className: 'help' }, screencast) : null,
     bar,
     h('div', { className: 'actions', role: 'group', 'aria-label': t('Herramientas de revisión', 'Review tools') }, goNext, several, undo, redo),

@@ -54,7 +54,7 @@ Orca 46.1, Chromium 159.0.8154.112, 2026-12-22. What Orca sent to the voice; nob
   navigation Principal
   Profesorado link.
   Describir una clase. Seen Aloud: reproducción de audio - Google Chrome for Testing
-  Describir una clase. Seen Aloud document web.
+  Demostración. Seen Aloud document web.
 
 > analyse without a video
   form
@@ -64,7 +64,7 @@ Orca 46.1, Chromium 159.0.8154.112, 2026-12-22. What Orca sent to the voice; nob
 
 > analyse
   Buscar lo que la voz no cuenta push button.
-  5 percent.
+  6 percent.
   Buscando cambios en la pantalla…
   Leyendo la pantalla…
   leaving form.
@@ -100,7 +100,7 @@ Orca 46.1, Chromium 159.0.8154.112, 2026-12-22. What Orca sent to the voice; nob
   banner
   navigation Principal
   Estudiantes link.
-  127.0.0.1:36079 dice dialog.
+  Escuchar una clase. Seen Aloud - Google Chrome for Testing frame.
 
 > try the example
   Probar con la clase de ejemplo push button.

@@ -55,6 +55,19 @@ Las 24 escenas de gráfico, tabla o fórmula que la app dejó detenidas en los e
 
 La comprobación detuvo los 24 borradores: ninguno se puede publicar sin una persona. Decisión: se ofrece en fórmulas, tablas y gráficos con cifras. Donde no hay cifras escritas, ni se pregunta.
 
+## Transcripción
+
+Para clases sin subtítulos. Whisper en Node, ONNX de 8 bits, sobre una clase real de la UOC en español. Solo se ha leído el texto; nadie lo ha comparado con el audio y **no se ha medido la tasa de error**.
+
+| | base | **small** |
+| --- | ---: | ---: |
+| Descarga | 80 MB | 252 MB |
+| Memoria | 0,8 GB | 1,5 GB |
+| Tiempo para 300 s | 50 s | 99 s |
+| "Ley 59/2003" | "en el 2019-2003" | "ley 59.2003" |
+
+Se integra **small**: las cifras son lo que se compara, y base las estropea. Licencia Apache-2.0. Dentro del navegador no se ha probado.
+
 ## Estudiados y no ejecutados
 
 | Modelo | Motivo |

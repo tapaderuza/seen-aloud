@@ -31,18 +31,18 @@ No generative model is needed. Gemini Nano, or Gemini in the cloud with your per
 
 ## What has been measured
 
-On 36 synthetic clips run once, blind: 84 of 98 visual facts in lines without warnings (13 of 98 with the previous pipeline using the same local reader), 0 wrong figures among 101 spoken, 5 of 42 lines flagged, nothing sent to any server. The first blind run, on harder clips, gave 60 %. Formulas, line charts and the direction of arrows in diagrams are **not** solved. [Full report, with the failures (Spanish)](docs/spinuoc/BENCHMARK_EDU.md).
+On 132 new synthetic moments run once, blind: 329 of 448 visual facts in lines without warnings (115 of 448 with the previous version), 87 of 89 such lines true, 1,268 of 1,270 altered sentences caught, nothing sent to any server. Formulas always wait for a person, and a chart without written figures is not read. [Full report, with the failures (Spanish)](docs/spinuoc/REAL_WORLD_BENCHMARK_V2.md).
 
-**On stills of real recorded lectures it is far weaker.** With the current code, 12 of 60 moments gave a line without warnings and 2 of those 12 were wrong; earlier versions did worse. The author's assistant judged them, not an independent person. This is why no line is published on its own any more. [Protocol](benchmark/real/PROTOCOL.md) and [results (Spanish)](benchmark/real/RESULTS.md).
+**On stills of real recorded lectures it is far weaker.** In the last three blind samples (180 moments, English), 55 gave a line without warnings: 42 were right, 6 said something false and 7 were incomplete or out of order. The rest waited for a person. The author's assistant judged them, not an independent person. This is why no line is published on its own any more. [Protocol](benchmark/real/PROTOCOL.md) and [results of version 2 (Spanish)](docs/spinuoc/REAL_WORLD_BENCHMARK_V2.md).
 
-**Not measured yet:** real lectures in Spanish, a professional describer as reference, review time, and whether blind or low-vision students understand more. No one with a visual impairment has tried it.
+**Not measured yet:** real lectures in Spanish against a human reference, a professional describer as reference, review time, and whether blind or low-vision students understand more. No one with a visual impairment has tried it.
 
 ## Tests
 
 ```bash
-npm test             # 196 unit and integration tests
+npm test             # 305 unit and integration tests
 npm run typecheck
-npm run build && npm run test:e2e   # 13 browser tests, axe on 13 states; needs ffmpeg, python3 and `npx playwright install chromium`
+npm run build && npm run test:e2e   # 15 browser tests, axe on 17 states; needs ffmpeg, python3 and `npx playwright install chromium`
 ```
 
 [Privacy](docs/PRIVACY.md) · [Accessibility and manual protocol](docs/ACCESSIBILITY.md) · [Exports and their limits](docs/EXPORT.md) · [Security](docs/SECURITY.md) · [Third-party notices](NOTICE.md) · [SpinUOC 2027 application (Spanish)](docs/spinuoc/PROGRESS.md)

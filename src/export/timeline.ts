@@ -55,6 +55,12 @@ export function planTimeline(
   return { segments, lines, duration: duration + added };
 }
 
+/** How much longer the lecture gets, before any voice is made: from the number of words and the pauses there are. */
+export function addedSeconds(cues: readonly Pick<EduCue, 'text' | 'start'>[], duration: number, gaps: ReadonlyArray<{ start: number; end: number }> | undefined, wordsPerSecond: number): number {
+  const spoken = cues.map((c) => c.text.split(/\s+/u).filter(Boolean).length / wordsPerSecond);
+  return planTimeline(cues, spoken, duration, speechFrom(gaps, duration)).duration - duration;
+}
+
 /** Straight-line resampling: enough for a voice recorded at 16 kHz. */
 export function resample(samples: Float32Array, from: number, to: number): Float32Array {
   if (from === to) return samples;

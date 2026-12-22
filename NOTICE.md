@@ -12,3 +12,13 @@
 | axe-core, Playwright, Vitest, Vite, TypeScript, happy-dom | Development only | MPL-2.0 (axe-core); see each package |
 
 The lecture clips in `benchmark/edu/` and `public/demo/` are synthetic: figures, slides and voices were generated for this project.
+
+## Optional program (`local-service/`)
+
+Not part of the app and not redistributed: the person's computer downloads these from huggingface.co when the program is started.
+
+| Component | Licence |
+| --- | --- |
+| Whisper small (OpenAI), ONNX version by onnx-community | Apache-2.0, per the card of the original model |
+| Qwen3.5-0.8B (Alibaba), ONNX version by onnx-community | Apache-2.0 |
+| Transformers.js 4.3.2 (`@huggingface/transformers`) | Apache-2.0 |

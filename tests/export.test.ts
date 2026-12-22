@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { finalCues, parseProject, pendingCount, serializeProject, toCues } from '../src/export/project';
-import { mix, planTimeline, speechFrom, wav } from '../src/export/timeline';
+import { addedSeconds, mix, planTimeline, speechFrom, wav } from '../src/export/timeline';
 import { sourceTime } from '../src/export/video';
 import { crc32, zip } from '../src/export/zip';
 import { audible, crossed, lineFor } from '../src/player/lecture';
@@ -108,5 +108,14 @@ describe('packages and voice', () => {
     const inner = markup('if a < b && c > 2: <speed level="500"> 91 %', 'es', 1).replace(/^<volume level="50"><speed level="100">/u, '').replace(/<\/speed><\/volume>$/u, '');
     expect(inner).not.toMatch(/[<>&]/u);
     expect(inner).toContain('91 por ciento');
+  });
+});
+
+describe('how much longer the lecture gets', () => {
+  const cue = (start: number, words: number) => ({ start, text: Array(words).fill('voz').join(' ') });
+  it('counts only what does not fit in a pause', () => {
+    expect(addedSeconds([cue(10, 5)], 60, [{ start: 10, end: 20 }], 2.5)).toBe(0);
+    expect(addedSeconds([cue(10, 25)], 60, [{ start: 10, end: 14 }], 2.5)).toBeCloseTo(10.35);
+    expect(addedSeconds([cue(10, 0)], 60, [], 2.5)).toBe(0);
   });
 });

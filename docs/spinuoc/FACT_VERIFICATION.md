@@ -39,6 +39,7 @@ Las cuentas las hace el código, nunca un modelo. La app da motivos, no un porce
 
 - La que se escapó decía que una condición cambiaba y repetía la misma. Se corrigió después de medir.
 - Las falsas alarmas vienen de escenas que ya estaban detenidas porque no se leyó algún valor.
+- **Examen final, a ciegas** (132 momentos, código `65cbf91`): 1268 de 1270 falsas detectadas (564/564 dígitos, 576/576 cambios de sitio, 128/130 comparaciones al revés) y 32/32 órdenes de pasos. Avisa sin necesidad en 239 de 690 verdaderas (31–38 %). Es más que en desarrollo.
 - En el conjunto difícil (imágenes borrosas, tapadas, engañosas), con una versión anterior de la regla: 778/788 cambios de sitio, 788/788 dígitos y 155/171 comparaciones al revés.
 
 ## Lo que no puede hacer
