@@ -17,7 +17,7 @@ const runs = [];
 await Promise.all(Array.from({ length: 4 }, async () => {
   const page = await browser.newPage();
   page.on('request', (r) => /^https?:/.test(r.url()) && !r.url().startsWith(url) && outside.add(r.url()));
-  await page.goto(`${url}/benchmark.html`);
+  await page.goto(`${url}/benchmark.html${process.env.ENGINE ? `?engine=${process.env.ENGINE}` : ''}`);
   for (let m; (m = queue.shift()); ) {
     try {
       const r = await page.evaluate(([v, c]) => window.analyzeClip(v, c, 'en'), [`/clips/${m.id}.mp4`, `/clips/${m.id}.vtt`]);

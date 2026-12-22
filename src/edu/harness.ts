@@ -4,14 +4,37 @@ import { DEFAULT_SETTINGS } from '../config/settings';
 import type { CaptionCue, DescriptionLanguage } from '../core/types';
 import { parseCaptions } from '../track/vtt';
 import { analyzeLecture } from './analyze';
-import { FrameReader } from './reader';
+import { buildCues, buildScenes, type BuildOptions, type SceneInput } from './build';
+import { FrameReader, READ_WIDTH, type EngineChoice } from './reader';
 
 /**
  * Entry point for the reproducible benchmark (benchmark/edu/run.mjs): the same
  * analysis the interface runs, callable from a script. It is a separate page,
  * so the app does not carry it.
  */
-const reader = new FrameReader();
+const which = (new URLSearchParams(location.search).get('engine') ?? 'auto') as EngineChoice;
+const reader = new FrameReader(which);
+
+/** One picture of a slide, read and described as a lecture with that picture and those words would be. */
+async function describeStill(image: string, said: string, language: DescriptionLanguage, before?: string) {
+  const options: BuildOptions = { language, level: 'academic', captions: said ? [{ start: 0.5, end: 10.5, text: said }] : [], gaps: [{ start: 11, end: 30 }], wordsPerSecond: 2.6 };
+  const started = performance.now();
+  const inputs: SceneInput[] = [];
+  for (const src of [before, image]) {
+    if (!src) continue;
+    const bitmap = await createImageBitmap(await (await fetch(src)).blob());
+    const canvas = document.createElement('canvas');
+    const k = Math.min(1, READ_WIDTH / bitmap.width);
+    canvas.width = Math.round(bitmap.width * k);
+    canvas.height = Math.round(bitmap.height * k);
+    canvas.getContext('2d')!.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    const at = inputs.length * 30;
+    inputs.push({ range: { start: at, end: at + 30, keyframeTime: at + 20 }, reading: await reader.read(canvas, language) });
+  }
+  const milliseconds = Math.round(performance.now() - started);
+  const scenes = buildScenes(inputs, options);
+  return { engine: reader.id, milliseconds, scenes, cues: buildCues(scenes, options) };
+}
 
 async function run(video: string, captionsUrl: string | null, language: DescriptionLanguage) {
   const blob = await (await fetch(video)).blob();
@@ -57,4 +80,4 @@ async function runPrevious(video: string, captionsUrl: string | null, language: 
   return { cues: result.cues, milliseconds: Math.round(performance.now() - started) };
 }
 
-Object.assign(globalThis, { analyzeClip: run, analyzeClipPrevious: runPrevious });
+Object.assign(globalThis, { describeStill, analyzeClip: run, analyzeClipPrevious: runPrevious });

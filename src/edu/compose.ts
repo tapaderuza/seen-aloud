@@ -36,6 +36,7 @@ const W = {
   rows: t('filas', 'rows'),
   lines: t('líneas', 'lines'),
   code: t('Código', 'Code'),
+  changes: t('El código cambia', 'The code changes'),
   defines: t('Define', 'It defines'),
   formula: t('Fórmula en pantalla', 'Formula on screen'),
   diagram: t('Diagrama con', 'Diagram with'),
@@ -51,6 +52,21 @@ const W = {
   unread: t('No se han podido leer los valores', 'The values could not be read'),
   also: t('También en pantalla', 'Also on screen'),
 } satisfies Record<string, Words>;
+
+const SHARE: Record<number, Words> = {
+  2: t('la mitad', 'half'),
+  3: t('una tercera parte', 'a third'),
+  4: t('una cuarta parte', 'a quarter'),
+  5: t('una quinta parte', 'a fifth'),
+  10: t('una décima parte', 'a tenth'),
+};
+const MULTIPLE: Record<number, Words> = {
+  2: t('el doble', 'double'),
+  3: t('el triple', 'three times as much'),
+  4: t('multiplicado por cuatro', 'four times as much'),
+  5: t('multiplicado por cinco', 'five times as much'),
+  10: t('multiplicado por diez', 'ten times as much'),
+};
 
 export function compose(input: ComposeInput): Record<DetailLevel, string> {
   const { facts, worth, language: L } = input;
@@ -90,6 +106,7 @@ export function compose(input: ComposeInput): Record<DetailLevel, string> {
     const item = (f: Fact) => (f.label ? `${f.label}, ${say(pick(f), L)}` : say(pick(f), L));
     const every = values.map(item).join('; ');
     const gap = change ? amount(change.quantities[0], L) : '';
+    const share = change?.times ? SHARE[change.times.factor][L] : '';
     const partial = values.length < all.length;
     let main: string;
     let full: string;
@@ -97,14 +114,18 @@ export function compose(input: ComposeInput): Record<DetailLevel, string> {
       const [a, b] = [all[0], all[all.length - 1]];
       const up = pick(b).value > pick(a).value;
       const verb = (up ? W.rises : W.falls)[L];
+      const tail = share ? (up ? MULTIPLE[change.times!.factor][L] : share) : `${gap} ${(up ? W.more : W.less)[L]}`;
       const path =
         L === 'es'
-          ? `${verb} ${fromTo(say(pick(a), L), a.label, say(pick(b), L), b.label)}, ${gap} ${(up ? W.more : W.less)[L]}`
-          : `${verb} from ${say(pick(a), L)} (${a.label}) to ${say(pick(b), L)} (${b.label}), ${gap} ${(up ? W.more : W.less)[L]}`;
+          ? `${verb} ${fromTo(say(pick(a), L), a.label, say(pick(b), L), b.label)}, ${tail}`
+          : `${verb} from ${say(pick(a), L)} (${a.label}) to ${say(pick(b), L)} (${b.label}), ${tail}`;
       main = heading ? `${heading}: ${path}` : cap(path);
       full = all.length > 2 ? `${main}. ${every}` : main;
     } else if (values.length <= 2) {
-      main = `${prefix(heading)}${every}${change && !partial ? `. ${W.difference[L]}: ${gap}` : ''}`;
+      const name = (id: string) => all.find((f) => f.id === id)?.label ?? '';
+      const [less, most] = share && change?.times ? [name(change.times.smaller), name(change.times.larger)] : ['', ''];
+      const relation = less && most ? `${less}, ${share} ${L === 'es' ? 'de' : 'of'} ${most}` : `${W.difference[L]}: ${gap}`;
+      main = `${prefix(heading)}${every}${change && !partial ? `. ${relation}` : ''}`;
       full = main;
     } else {
       const top = values.reduce((a, b) => (pick(b).value > pick(a).value ? b : a));
@@ -139,6 +160,11 @@ export function compose(input: ComposeInput): Record<DetailLevel, string> {
     if (!lines.length) return levels('', '', '');
     const shape = facts.find((f) => f.id === 'code')!;
     const what = !shape.label ? W.code[L] : L === 'es' ? `Código ${shape.label}` : `${shape.label} code`;
+    const edits = facts.filter((f) => f.kind === 'derived' && f.id.startsWith('edit-'));
+    if (edits.length && edits.length <= 4) {
+      const told = `${W.changes[L]}. ${edits.map((f) => f.label).join('. ')}`;
+      return levels(told, told, told);
+    }
     const names = [...new Set(lines.flatMap((f) => [...f.label.matchAll(/\b(?:def|function|class)\s+(\w+)/gu)].map((m) => m[1])))];
     const size = `${prefix(newTitle)}${what}, ${lines.length} ${W.lines[L]}`;
     const brief = `${size}${names.length ? `. ${W.defines[L]} ${list(names)}` : `: ${lines[0].label}`}`;

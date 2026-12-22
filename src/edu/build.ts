@@ -1,6 +1,7 @@
 import type { CaptionCue, DescriptionLanguage, TimeRange } from '../core/types';
 import { wordOverlap } from '../ai/engine';
 import { speechSeconds } from '../track/budget';
+import { codeChanges } from './code';
 import { compose } from './compose';
 import { extract } from './extract';
 import { compareWithSpeech, pointsAtScreen, saidDuring } from './gap';
@@ -43,9 +44,15 @@ export interface BuildOptions {
 
 /** From readings to scenes: facts, what the teacher left unsaid, and where each piece came from. */
 export function buildScenes(inputs: readonly SceneInput[], options: BuildOptions): EduScene[] {
+  let shown: { lines: string[]; facts: Fact[] } | null = null;
   return inputs.map(({ range, reading, model }, index) => {
     const found = extract(reading, options.language);
     const hasTranscript = options.captions.length > 0;
+    if (found.kind === 'code') {
+      const now = found.facts.filter((f) => f.kind === 'code');
+      if (shown) addEdits(found.facts, shown, now, options.language);
+      shown = { lines: now.map((f) => f.label), facts: now };
+    }
     const scene: EduScene = {
       id: `s${index + 1}`,
       index,
@@ -64,6 +71,23 @@ export function buildScenes(inputs: readonly SceneInput[], options: BuildOptions
       if (extra.length) scene.kindReasons.push(`model-read:${extra.join(' ')}`);
     }
     return scene;
+  });
+}
+
+/** The same program with something changed: the change is the news, not the whole program again. */
+function addEdits(facts: Fact[], before: { lines: string[]; facts: Fact[] }, now: readonly Fact[], language: DescriptionLanguage): void {
+  const changes = codeChanges(before.lines, now.map((f) => f.label), language) ?? [];
+  changes.forEach((c, i) => {
+    const pair = [before.facts.find((f) => f.label === c.before), now.find((f) => f.label === c.after)].filter((f) => f !== undefined);
+    facts.push({
+      id: `edit-${i + 1}`,
+      kind: 'derived',
+      label: c.text,
+      quantities: pair.flatMap((f) => f.quantities),
+      boxes: pair.filter((f) => f.label === c.after).flatMap((f) => f.boxes),
+      from: { facts: pair.map((f) => f.id), operation: `${c.before || '∅'} → ${c.after || '∅'}` },
+      doubts: [...new Set(pair.flatMap((f) => f.doubts))],
+    });
   });
 }
 

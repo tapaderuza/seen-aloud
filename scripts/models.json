@@ -1,0 +1,9 @@
+{
+ "note": "Networks fetched once by scripts/copy-ocr.mjs and served with the app. PaddlePaddle PP-OCRv6, Apache-2.0.",
+ "source": "https://huggingface.co/PaddlePaddle/{model}_onnx/resolve/main/{file}",
+ "files": [
+  { "model": "PP-OCRv6_small_det", "file": "inference.onnx", "as": "pp-det.onnx", "bytes": 9880512, "sha256": "d73e0058b7a8086bbd57f3d10b8bcd4ff95363f67e06e2762b5e814fe9c9410e" },
+  { "model": "PP-OCRv6_small_rec", "file": "inference.onnx", "as": "pp-rec.onnx", "bytes": 21159378, "sha256": "5435fd747c9e0efe15a96d0b378d5bd157e9492ed8fd80edf08f30d02fa24634" },
+  { "model": "PP-OCRv6_small_rec", "file": "inference.yml", "as": "pp-dict.json", "characters": 18708, "sha256": "ab078671bb49f06228eadccd34f1bb501e157f7a047095ffb943ba81512c77d1" }
+ ]
+}

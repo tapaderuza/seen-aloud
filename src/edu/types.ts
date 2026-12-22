@@ -21,6 +21,8 @@ export interface Box {
 
 /** One word read from the frame. `conf` is the text recogniser's own score (0..100), never a language model's. */
 export interface OcrWord {
+  /** Words an engine found in one stretch of writing carry the same number. */
+  line?: number;
   text: string;
   conf: number;
   box: Box;
@@ -50,6 +52,8 @@ export interface FrameReading {
   shapes: Shape[];
   /** Marks the size of text that could not be read, even on a second, closer look. */
   unread: Box[];
+  /** Text written upwards, such as the name of a vertical axis. */
+  vertical?: Phrase[];
   /** Share of pixels with the most common colour. Slides are flat; camera footage is not. */
   flatness: number;
   /** Where the slide is, when the recording also shows a camera or black bands around it. */
@@ -76,6 +80,8 @@ export interface Fact {
   boxes: Box[];
   /** For derived facts: the facts and the arithmetic they come from. */
   from?: { facts: string[]; operation: string };
+  /** For a derived fact between two values: how many times the smaller one fits in the larger. */
+  times?: { factor: number; larger: string; smaller: string };
   /** Why a person must check this fact before it is spoken. */
   doubts: DoubtCode[];
 }

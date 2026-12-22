@@ -27,10 +27,14 @@ export function contains(outer: Box, inner: Box, slack = 0): boolean {
 const NOISE = /^[^\p{L}\p{N}%€$=+−\-*/^{}()[\]<>∑∫√πλσμΔ]+$/u;
 
 export function cleanWords(words: readonly OcrWord[]): OcrWord[] {
+  const inLine = new Map<number, number>();
+  for (const w of words) if (w.line !== undefined) inLine.set(w.line, (inLine.get(w.line) ?? 0) + 1);
   return words
     .map((w) => ({ ...w, text: w.text.trim() }))
     .filter((w) => {
       if (!w.text || NOISE.test(w.text)) return false;
+      // Part of a longer stretch of writing: dropping it would leave a sentence that sounds finished and is not.
+      if (w.line !== undefined && inLine.get(w.line)! > 1) return true;
       if (w.conf < 30) return false;
       // One stray letter with a poor score is almost always a piece of a line or an icon.
       return !(w.text.length <= 2 && w.conf < 60);
@@ -93,7 +97,8 @@ export function toPhrases(words: readonly OcrWord[]): Phrase[] {
     for (const word of row) {
       const prev = run[run.length - 1];
       const height = prev ? Math.max(boxHeight(prev.box), boxHeight(word.box)) : 0;
-      if (prev && word.box.x0 - prev.box.x1 > 1.1 * height) flush();
+      const reach = prev && prev.line !== undefined && prev.line === word.line ? 2 : 1.1;
+      if (prev && word.box.x0 - prev.box.x1 > reach * height) flush();
       run.push(word);
     }
     flush();

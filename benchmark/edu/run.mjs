@@ -28,7 +28,7 @@ await Promise.all(
   Array.from({ length: Math.min(4, cpus().length) }, async () => {
     const page = await browser.newPage();
     page.on('request', (r) => { if (!r.url().startsWith(url) && /^https?:/.test(r.url())) outside.add(r.url()); });
-    await page.goto(`${url}/benchmark.html`);
+    await page.goto(`${url}/benchmark.html${process.env.ENGINE ? `?engine=${process.env.ENGINE}` : ''}`);
     for (let clip; (clip = queue.shift()); ) {
       const result = await page.evaluate(([v, c, l]) => window.analyzeClip(v, c, l), [`/clips/${clip.id}.mp4`, useCaptions ? `/clips/${clip.id}.vtt` : null, clip.lang]);
       const previous = await page.evaluate(([v, c, l]) => window.analyzeClipPrevious(v, c, l), [`/clips/${clip.id}.mp4`, useCaptions ? `/clips/${clip.id}.vtt` : null, clip.lang]);

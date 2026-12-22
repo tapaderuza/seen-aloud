@@ -1,57 +1,51 @@
 import type { DescriptionLanguage } from '../core/types';
 import type { FrameSource } from './frames';
 import type { GraySample } from './changes';
+import { PaddleEngine } from './engines/paddle';
+import { TesseractEngine } from './engines/tesseract';
+import type { TextEngine } from './engines/types';
 import { cleanWords, droppedBeside, toPhrases } from './layout';
 import { findShapes, scaleShapes, slideArea, unreadInk } from './pixels';
 import type { Box, FrameReading, OcrWord } from './types';
-
-/**
- * Reads frames in this browser: Tesseract (WebAssembly) for text and pixel
- * grouping for shapes. The program and its language data are served with the
- * app, so opening a video in Private mode contacts no other company.
- */
 
 const SAMPLE_WIDTH = 320;
 export const READ_WIDTH = 1280;
 const SHAPE_WIDTH = 480;
 
-type Tesseract = typeof import('tesseract.js');
-type Worker = Awaited<ReturnType<Tesseract['createWorker']>>;
+export type EngineChoice = 'auto' | TextEngine['id'];
 
-const base = () => new URL(import.meta.env.BASE_URL, location.href).href;
-
+/**
+ * Reads frames in this browser: a text engine for the words and pixel grouping for the shapes. The neural engine
+ * goes first; when its files or WebAssembly are missing, Tesseract does the whole job as it always did.
+ */
 export class FrameReader {
-  private worker: Promise<Worker> | null = null;
-  private language: DescriptionLanguage | null = null;
+  private engine: TextEngine | null = null;
+  private broken = false;
 
-  private open(language: DescriptionLanguage): Promise<Worker> {
-    if (this.worker && this.language === language) return this.worker;
-    void this.close();
-    this.language = language;
-    const opening = import('tesseract.js').then(async (m) => {
-      const { createWorker } = (m as unknown as { default?: Tesseract }).default ?? m;
-      const worker = await createWorker(language === 'es' ? 'spa' : 'eng', 1, {
-        workerPath: `${base()}ocr/worker.min.js`,
-        corePath: `${base()}ocr/`,
-        langPath: `${base()}ocr/`,
-        workerBlobURL: false,
-        gzip: true,
-        cacheMethod: 'none',
-      });
-      // Sparse text: slides, chart labels and table cells are islands of words, not paragraphs.
-      await worker.setParameters({ tessedit_pageseg_mode: '11' as never, user_defined_dpi: '150' });
-      return worker;
-    });
-    this.worker = opening;
-    opening.catch(() => {
-      if (this.worker === opening) this.worker = null;
-    });
-    return opening;
+  constructor(private readonly choice: EngineChoice = 'auto') {}
+
+  /** The program that read the last frame. */
+  get id(): TextEngine['id'] {
+    return this.engine?.id ?? 'tesseract';
+  }
+
+  private async open(language: DescriptionLanguage): Promise<TextEngine> {
+    if (!this.engine) this.engine = this.choice === 'tesseract' || this.broken ? new TesseractEngine() : new PaddleEngine();
+    try {
+      await this.engine.open(language);
+    } catch (error) {
+      if (this.engine.id === 'tesseract' || this.choice === 'pp-ocrv6') throw error;
+      console.warn('The neural text reader is not available; reading with Tesseract.', error);
+      this.broken = true;
+      this.engine = new TesseractEngine();
+      await this.engine.open(language);
+    }
+    return this.engine;
   }
 
   /** `moving`: parts that never stand still (a webcam), as fractions. They are covered before reading. */
   async read(frame: HTMLCanvasElement, language: DescriptionLanguage, moving: readonly Box[] = []): Promise<FrameReading> {
-    const worker = await this.open(language);
+    const engine = await this.open(language);
     let canvas = frame;
     const factor = canvas.width / Math.min(SHAPE_WIDTH, canvas.width);
     const small = document.createElement('canvas');
@@ -84,132 +78,169 @@ export class FrameReader {
     }
     const shapes = scaleShapes(found.shapes, factor);
 
-    // The recogniser takes solid bars for pictures and skips the words beside them. So the page is
-    // read with solid shapes painted out, and the words inside a shape are read on their own.
-    const solid = shapes.filter(
-      (s) => s.fill > 0.6 && (s.box.x1 - s.box.x0) * (s.box.y1 - s.box.y0) < 0.5 * canvas.width * canvas.height,
-    );
-    let clear = canvas;
-    if (solid.length) {
-      clear = document.createElement('canvas');
-      clear.width = canvas.width;
-      clear.height = canvas.height;
-      const p = clear.getContext('2d')!;
-      p.drawImage(canvas, 0, 0);
-      p.fillStyle = `rgb(${found.background.join(' ')})`;
-      for (const { box: b } of solid) p.fillRect(b.x0 - factor, b.y0 - factor, b.x1 - b.x0 + 2 * factor, b.y1 - b.y0 + 2 * factor);
+    const frameOf: Frame = { canvas, small: { pixels, width: small.width, height: small.height }, factor, found, shapes, page };
+    if (engine instanceof TesseractEngine) return readWithTesseract(engine, frameOf);
+    try {
+      return await readDirectly(engine, frameOf);
+    } catch (error) {
+      if (this.choice !== 'auto') throw error;
+      console.warn('The neural text reader stopped; going on with Tesseract.', error);
+      await engine.close();
+      this.engine = null;
+      this.broken = true;
+      return this.read(frame, language, moving);
     }
-    const words = await this.words(worker, clear);
-    for (const s of solid) {
-      const w = s.box.x1 - s.box.x0;
-      const h = s.box.y1 - s.box.y0;
-      if (s.fill > 0.99 || w < 40 || h < 24) continue; // nothing written inside
-      const inset = factor;
-      const crop = document.createElement('canvas');
-      const margin = 16;
-      crop.width = Math.round(w - 2 * inset) + 2 * margin;
-      crop.height = Math.round(h - 2 * inset) + 2 * margin;
-      const c = crop.getContext('2d')!;
-      c.fillStyle = `rgb(${s.color.join(' ')})`;
-      c.fillRect(0, 0, crop.width, crop.height);
-      const [ox, oy] = [s.box.x0 + inset, s.box.y0 + inset];
-      c.drawImage(canvas, ox, oy, w - 2 * inset, h - 2 * inset, margin, margin, w - 2 * inset, h - 2 * inset);
-      for (const word of await this.words(worker, crop)) {
-        const b = word.box;
-        words.push({ ...word, box: { x0: b.x0 + ox - margin, x1: b.x1 + ox - margin, y0: b.y0 + oy - margin, y1: b.y1 + oy - margin } });
-      }
-    }
-    // Second look: whatever is written and was not read is enlarged and read on its own.
-    let unread: Box[] = [];
-    {
-      const down = (b: Box): Box => ({ x0: b.x0 / factor, y0: b.y0 / factor, x1: b.x1 / factor, y1: b.y1 / factor });
-      const kept = cleanWords(words);
-      const missing = unreadInk(pixels, small.width, small.height, found.background, [
-        ...kept.map((w) => down(w.box)),
-        ...found.shapes.filter((s) => s.fill > 0.3).map((s) => s.box),
-      ]).map((b) => ({ x0: b.x0 * factor, y0: b.y0 * factor, x1: b.x1 * factor, y1: b.y1 * factor }));
-      if (missing.length && missing.length <= 16) {
-        await worker.setParameters({ tessedit_pageseg_mode: '7' as never });
-        for (const b of missing) {
-          const read = await this.closeUp(worker, canvas, b, found.background);
-          // The close-up can catch a neighbour that was already read (an accent, an underline).
-          const fresh = read.filter((w) => !kept.some((k) => overlaps(k.box, w.box) || (k.text === w.text && !/[\p{L}\p{N}]/u.test(w.text) && beside(k.box, w.box))));
-          kept.push(...fresh);
-          if (!read.length) unread.push(b);
-        }
-        await worker.setParameters({ tessedit_pageseg_mode: '11' as never });
-      } else unread = missing;
-      // A word or figure read with doubt is read again, larger. Only the same answer twice removes the doubt.
-      const doubtful = kept.filter((w) => w.conf < 85 && /[\p{L}\p{N}]/u.test(w.text)).slice(0, 16);
-      if (doubtful.length) {
-        await worker.setParameters({ tessedit_pageseg_mode: '7' as never });
-        for (const w of doubtful) {
-          const closer = await this.closeUp(worker, canvas, w.box, found.background);
-          const again = closer.every((r) => r.conf >= 75) ? closer.map((r) => r.text).join('') : '';
-          if (again === w.text) w.conf = 90;
-          else if (again) w.conf = Math.min(w.conf, 50); // two looks, two answers: a person decides
-        }
-        await worker.setParameters({ tessedit_pageseg_mode: '11' as never });
-      }
-      // Right beside a phrase, a word dropped for its score or ink nobody read: read again, and if it stays unclear the phrase is not whole.
-      let phrases = toPhrases(kept);
-      const dropped = droppedBeside(phrases, words, kept).slice(0, 16);
-      const broken = [...unread];
-      if (dropped.length) {
-        await worker.setParameters({ tessedit_pageseg_mode: '7' as never });
-        for (const { word } of dropped) {
-          const again = await this.closeUp(worker, canvas, word.box, found.background);
-          if (again.length && again.every((w) => w.conf >= 75 && !kept.some((k) => overlaps(k.box, w.box)))) kept.push(...again);
-          else broken.push(word.box);
-        }
-        await worker.setParameters({ tessedit_pageseg_mode: '11' as never });
-        phrases = toPhrases(kept);
-      }
-      for (const { phrase } of droppedBeside(phrases, broken.map((box) => ({ text: box.x1 - box.x0 > 1.5 * (box.y1 - box.y0) ? 'word' : '1', conf: 0, box })), [])) phrase.conf = Math.min(phrase.conf, 50);
-      return { width: canvas.width, height: canvas.height, phrases, shapes, flatness: found.flatness, unread, ...(page && { page }) };
-    }
-    return { width: canvas.width, height: canvas.height, phrases: toPhrases(words), shapes, flatness: found.flatness, unread, ...(page && { page }) };
-  }
-
-  private async closeUp(worker: Worker, canvas: HTMLCanvasElement, b: Box, background: readonly number[]): Promise<OcrWord[]> {
-    const zoom = Math.max(1, Math.min(4, 48 / (b.y1 - b.y0)));
-    const margin = 24;
-    const crop = document.createElement('canvas');
-    crop.width = Math.round((b.x1 - b.x0) * zoom) + 2 * margin;
-    crop.height = Math.round((b.y1 - b.y0) * zoom) + 2 * margin;
-    const c = crop.getContext('2d')!;
-    c.fillStyle = `rgb(${background.join(' ')})`;
-    c.fillRect(0, 0, crop.width, crop.height);
-    const pad = 4;
-    c.drawImage(canvas, b.x0 - pad, b.y0 - pad, b.x1 - b.x0 + 2 * pad, b.y1 - b.y0 + 2 * pad, margin - pad * zoom, margin - pad * zoom, crop.width - 2 * margin + 2 * pad * zoom, crop.height - 2 * margin + 2 * pad * zoom);
-    return (await this.words(worker, crop))
-      .filter((w) => w.conf >= 45 && /[\p{L}\p{N}]/u.test(w.text))
-      .map((w) => ({
-        ...w,
-        // A weak close-up is still shown to the teacher, with a score that sends the line to review.
-        conf: w.conf >= 75 ? w.conf : 50,
-        box: {
-          x0: b.x0 + (w.box.x0 - margin) / zoom,
-          x1: b.x0 + (w.box.x1 - margin) / zoom,
-          y0: b.y0 + (w.box.y0 - margin) / zoom,
-          y1: b.y0 + (w.box.y1 - margin) / zoom,
-        },
-      }));
-  }
-
-  private async words(worker: Worker, canvas: HTMLCanvasElement): Promise<OcrWord[]> {
-    const { data } = await worker.recognize(canvas, {}, { blocks: true, text: false });
-    return (data.blocks ?? []).flatMap((b) =>
-      b.paragraphs.flatMap((p) => p.lines.flatMap((l) => l.words.map((w) => ({ text: w.text, conf: w.confidence, box: w.bbox })))),
-    );
   }
 
   async close(): Promise<void> {
-    const old = this.worker;
-    this.worker = null;
-    this.language = null;
-    await old?.then((w) => w.terminate()).catch(() => undefined);
+    const old = this.engine;
+    this.engine = null;
+    await old?.close();
   }
+}
+
+interface Frame {
+  canvas: HTMLCanvasElement;
+  small: { pixels: Uint8ClampedArray; width: number; height: number };
+  factor: number;
+  found: ReturnType<typeof findShapes>;
+  shapes: FrameReading['shapes'];
+  page: Box | undefined;
+}
+
+/** An engine that finds text on any background needs no preparation, only a second look at the ink it left out. */
+async function readDirectly(engine: TextEngine, { canvas, small, factor, found, shapes, page }: Frame): Promise<FrameReading> {
+  const { words, lines, vertical } = await engine.words(canvas);
+  const kept = cleanWords(words);
+  // A stretch that was seen but not understood stays on the list, for the second look and for the teacher.
+  const read = lines.filter((l) => kept.concat(vertical).some((w) => overlaps(l, w.box)));
+  const missing = inkLeft(read, { small, factor, found });
+  const unread: Box[] = [];
+  for (const b of missing.slice(0, 12)) {
+    const again = (await engine.area(canvas, b)).filter((w) => w.conf >= 60 && /[\p{L}\p{N}]/u.test(w.text) && !kept.some((k) => overlaps(k.box, w.box)));
+    if (again.length) kept.push(...again);
+    else unread.push(b);
+  }
+  unread.push(...missing.slice(12));
+  return { width: canvas.width, height: canvas.height, phrases: toPhrases(kept), shapes, flatness: found.flatness, unread, ...(vertical.length && { vertical: toPhrases(vertical) }), ...(page && { page }) };
+}
+
+function inkLeft(known: readonly Box[], { small, factor, found }: Pick<Frame, 'small' | 'factor' | 'found'>): Box[] {
+  const down = (b: Box): Box => ({ x0: b.x0 / factor, y0: b.y0 / factor, x1: b.x1 / factor, y1: b.y1 / factor });
+  return unreadInk(small.pixels, small.width, small.height, found.background, [...known.map(down), ...found.shapes.filter((s) => s.fill > 0.3).map((s) => s.box)]).map((b) => ({
+    x0: b.x0 * factor, y0: b.y0 * factor, x1: b.x1 * factor, y1: b.y1 * factor,
+  }));
+}
+
+async function readWithTesseract(engine: TesseractEngine, { canvas, small, factor, found, shapes, page }: Frame): Promise<FrameReading> {
+  // The recogniser takes solid bars for pictures and skips the words beside them. So the page is
+  // read with solid shapes painted out, and the words inside a shape are read on their own.
+  const solid = shapes.filter(
+    (s) => s.fill > 0.6 && (s.box.x1 - s.box.x0) * (s.box.y1 - s.box.y0) < 0.5 * canvas.width * canvas.height,
+  );
+  let clear = canvas;
+  if (solid.length) {
+    clear = document.createElement('canvas');
+    clear.width = canvas.width;
+    clear.height = canvas.height;
+    const p = clear.getContext('2d')!;
+    p.drawImage(canvas, 0, 0);
+    p.fillStyle = `rgb(${found.background.join(' ')})`;
+    for (const { box: b } of solid) p.fillRect(b.x0 - factor, b.y0 - factor, b.x1 - b.x0 + 2 * factor, b.y1 - b.y0 + 2 * factor);
+  }
+  const words = await engine.recognise(clear);
+  for (const s of solid) {
+    const w = s.box.x1 - s.box.x0;
+    const h = s.box.y1 - s.box.y0;
+    if (s.fill > 0.99 || w < 40 || h < 24) continue; // nothing written inside
+    const inset = factor;
+    const crop = document.createElement('canvas');
+    const margin = 16;
+    crop.width = Math.round(w - 2 * inset) + 2 * margin;
+    crop.height = Math.round(h - 2 * inset) + 2 * margin;
+    const c = crop.getContext('2d')!;
+    c.fillStyle = `rgb(${s.color.join(' ')})`;
+    c.fillRect(0, 0, crop.width, crop.height);
+    const [ox, oy] = [s.box.x0 + inset, s.box.y0 + inset];
+    c.drawImage(canvas, ox, oy, w - 2 * inset, h - 2 * inset, margin, margin, w - 2 * inset, h - 2 * inset);
+    for (const word of await engine.recognise(crop)) {
+      const b = word.box;
+      words.push({ ...word, box: { x0: b.x0 + ox - margin, x1: b.x1 + ox - margin, y0: b.y0 + oy - margin, y1: b.y1 + oy - margin } });
+    }
+  }
+  // Second look: whatever is written and was not read is enlarged and read on its own.
+  let unread: Box[] = [];
+  const down = (b: Box): Box => ({ x0: b.x0 / factor, y0: b.y0 / factor, x1: b.x1 / factor, y1: b.y1 / factor });
+  const kept = cleanWords(words);
+  const missing = unreadInk(small.pixels, small.width, small.height, found.background, [
+    ...kept.map((w) => down(w.box)),
+    ...found.shapes.filter((s) => s.fill > 0.3).map((s) => s.box),
+  ]).map((b) => ({ x0: b.x0 * factor, y0: b.y0 * factor, x1: b.x1 * factor, y1: b.y1 * factor }));
+  if (missing.length && missing.length <= 16) {
+    await engine.lines(true);
+    for (const b of missing) {
+      const read = await closeUp(engine, canvas, b, found.background);
+      // The close-up can catch a neighbour that was already read (an accent, an underline).
+      const fresh = read.filter((w) => !kept.some((k) => overlaps(k.box, w.box) || (k.text === w.text && !/[\p{L}\p{N}]/u.test(w.text) && beside(k.box, w.box))));
+      kept.push(...fresh);
+      if (!read.length) unread.push(b);
+    }
+    await engine.lines(false);
+  } else unread = missing;
+  // A word or figure read with doubt is read again, larger. Only the same answer twice removes the doubt.
+  const doubtful = kept.filter((w) => w.conf < 85 && /[\p{L}\p{N}]/u.test(w.text)).slice(0, 16);
+  if (doubtful.length) {
+    await engine.lines(true);
+    for (const w of doubtful) {
+      const closer = await closeUp(engine, canvas, w.box, found.background);
+      const again = closer.every((r) => r.conf >= 75) ? closer.map((r) => r.text).join('') : '';
+      if (again === w.text) w.conf = 90;
+      else if (again) w.conf = Math.min(w.conf, 50); // two looks, two answers: a person decides
+    }
+    await engine.lines(false);
+  }
+  // Right beside a phrase, a word dropped for its score or ink nobody read: read again, and if it stays unclear the phrase is not whole.
+  let phrases = toPhrases(kept);
+  const dropped = droppedBeside(phrases, words, kept).slice(0, 16);
+  const broken = [...unread];
+  if (dropped.length) {
+    await engine.lines(true);
+    for (const { word } of dropped) {
+      const again = await closeUp(engine, canvas, word.box, found.background);
+      if (again.length && again.every((w) => w.conf >= 75 && !kept.some((k) => overlaps(k.box, w.box)))) kept.push(...again);
+      else broken.push(word.box);
+    }
+    await engine.lines(false);
+    phrases = toPhrases(kept);
+  }
+  for (const { phrase } of droppedBeside(phrases, broken.map((box) => ({ text: box.x1 - box.x0 > 1.5 * (box.y1 - box.y0) ? 'word' : '1', conf: 0, box })), [])) phrase.conf = Math.min(phrase.conf, 50);
+  return { width: canvas.width, height: canvas.height, phrases, shapes, flatness: found.flatness, unread, ...(page && { page }) };
+}
+
+async function closeUp(engine: TesseractEngine, canvas: HTMLCanvasElement, b: Box, background: readonly number[]): Promise<OcrWord[]> {
+  const zoom = Math.max(1, Math.min(4, 48 / (b.y1 - b.y0)));
+  const margin = 24;
+  const crop = document.createElement('canvas');
+  crop.width = Math.round((b.x1 - b.x0) * zoom) + 2 * margin;
+  crop.height = Math.round((b.y1 - b.y0) * zoom) + 2 * margin;
+  const c = crop.getContext('2d')!;
+  c.fillStyle = `rgb(${background.join(' ')})`;
+  c.fillRect(0, 0, crop.width, crop.height);
+  const pad = 4;
+  c.drawImage(canvas, b.x0 - pad, b.y0 - pad, b.x1 - b.x0 + 2 * pad, b.y1 - b.y0 + 2 * pad, margin - pad * zoom, margin - pad * zoom, crop.width - 2 * margin + 2 * pad * zoom, crop.height - 2 * margin + 2 * pad * zoom);
+  return (await engine.recognise(crop))
+    .filter((w) => w.conf >= 45 && /[\p{L}\p{N}]/u.test(w.text))
+    .map((w) => ({
+      ...w,
+      // A weak close-up is still shown to the teacher, with a score that sends the line to review.
+      conf: w.conf >= 75 ? w.conf : 50,
+      box: {
+        x0: b.x0 + (w.box.x0 - margin) / zoom,
+        x1: b.x0 + (w.box.x1 - margin) / zoom,
+        y0: b.y0 + (w.box.y0 - margin) / zoom,
+        y1: b.y0 + (w.box.y1 - margin) / zoom,
+      },
+    }));
 }
 
 function beside(a: Box, b: Box): boolean {

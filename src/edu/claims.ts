@@ -54,7 +54,7 @@ export function claimsOf(facts: readonly Fact[], language: DescriptionLanguage, 
       });
     } else if (f.kind === 'text' || f.kind === 'title') {
       f.quantities.forEach((q, i) => out.push({ ...base(f, i), ...q, label: f.label, box: f.boxes[0], binding: 'words' }));
-    } else if (f.kind === 'derived' && f.from) {
+    } else if (f.kind === 'derived' && f.from && f.quantities.length) {
       const q = f.quantities[0];
       out.push({ ...base(f, 0), ...q, label: '', evidence: 'computed', from: { claims: f.from.facts.map((x) => `${scene.id}/${x}/0`), operation: f.from.operation }, binding: 'cell' });
     }
@@ -85,9 +85,9 @@ const RATIOS: Array<[RegExp, number]> = [
   [/\b(?:una cuarta parte|un cuarto|a quarter|one quarter)\b/u, 4],
   [/\b(?:una quinta parte|a fifth|one fifth)\b/u, 5],
   [/\b(?:una decima parte|a tenth|one tenth)\b/u, 10],
-  [/\b(?:cuatro veces|four times)\b/u, 4],
-  [/\b(?:cinco veces|five times)\b/u, 5],
-  [/\b(?:diez veces|ten times)\b/u, 10],
+  [/\b(?:cuatro veces|multiplica\w* por cuatro|four times)\b/u, 4],
+  [/\b(?:cinco veces|multiplica\w* por cinco|five times)\b/u, 5],
+  [/\b(?:diez veces|multiplica\w* por diez|ten times)\b/u, 10],
 ];
 
 const close = (a: number, b: number) => Math.abs(a - b) <= 1e-6 * Math.max(1, Math.abs(a), Math.abs(b));
@@ -325,7 +325,14 @@ function checkCells(
     const m = pattern.exec(own);
     if (!m) continue;
     const near = pairs.some(([a, b]) => a.value !== 0 && Math.abs(Math.abs(b.value / a.value) - ratio) <= 0.05 * ratio);
-    if (!near) add({ code: 'derived-unsupported', excerpt: clause.slice(m.index, m.index + m[0].length) });
+    const excerpt = clause.slice(m.index, m.index + m[0].length);
+    if (!near) add({ code: 'derived-unsupported', excerpt });
+    else if (mentioned.length >= 2 && !numbers.length) {
+      // "A, a quarter of B": A has to be the smaller one.
+      const [a, b] = mentioned;
+      const part = /mitad|parte|tercio|cuarto|half|third|quarter|fifth|tenth/u.test(m[0]);
+      if (part ? a.value >= b.value : a.value <= b.value) add({ code: 'direction-contradiction', excerpt });
+    }
   }
 }
 

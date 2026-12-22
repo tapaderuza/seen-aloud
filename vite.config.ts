@@ -1,6 +1,9 @@
+import { defaultClientConditions } from 'vite';
 import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
+  // ONNX Runtime's own files are served from public/ocr/, so the bundle must not carry a second copy.
+  resolve: { conditions: ['onnxruntime-web-use-extern-wasm', ...defaultClientConditions] },
   server: {
     port: 5173,
     strictPort: true,

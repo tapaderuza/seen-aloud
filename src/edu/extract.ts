@@ -408,6 +408,9 @@ export function deriveChange(facts: Fact[], language: DescriptionLanguage): void
   const difference = Math.round((v(to) - v(from)) * 1e6) / 1e6;
   if (difference === 0) return;
   const derivedUnit = unit === '%' ? 'pp' : unit;
+  const [small, large] = v(from) < v(to) ? [from, to] : [to, from];
+  // Shares of a percentage are easily heard as percentage points, so they are left out.
+  const factor = values.length === 2 && unit !== '%' && v(small) > 0 ? [2, 3, 4, 5, 10].find((k) => Math.abs(v(large) / v(small) - k) <= 0.01 * k) : undefined;
   facts.push({
     id: 'change',
     kind: 'derived',
@@ -418,6 +421,7 @@ export function deriveChange(facts: Fact[], language: DescriptionLanguage): void
       facts: [from.id, to.id],
       operation: `${formatNumber(v(to), language)} − ${formatNumber(v(from), language)} = ${formatNumber(difference, language)}`,
     },
+    ...(factor && { times: { factor, larger: large.id, smaller: small.id } }),
     doubts: [...new Set([...from.doubts, ...to.doubts])],
   });
 }
