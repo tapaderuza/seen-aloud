@@ -98,10 +98,21 @@ const tests = {
     assert.match(await line.textContent(), /62 %.*91 %/u);
     await page.getByRole('button', { name: 'Cambiar 91 por 95' }).click();
     await page.getByText('No se publicaría sin revisión').waitFor();
-    assert.match(await page.locator('.issues').textContent(), /95/u);
+    assert.match(await page.locator('#d4 ~ .issues').textContent(), /95/u);
     await axe(page, 'demo with a caught mistake');
-    await page.getByRole('button', { name: 'Volver al original' }).click();
+    await page.getByRole('button', { name: 'Cambiar los dos valores de sitio' }).click();
+    await page.getByText('«Antes: 91 %» no es lo que hay en pantalla: ahí pone 62 %').waitFor();
+    await page.getByRole('button', { name: 'Aprobar esta descripción' }).click();
+    await page.getByText('Corrige antes los avisos').waitFor();
+    assert.equal(await page.getByRole('button', { name: /WebVTT/u }).count(), 0, 'nothing to download before approving');
+    await page.getByRole('button', { name: 'Volver al original' }).first().click();
     await page.getByText('Todas las cifras de la frase están respaldadas').waitFor();
+    await page.getByRole('button', { name: 'Aprobar esta descripción' }).click();
+    assert.match(readFileSync(await save(page, 'Descargar la descripción (WebVTT)'), 'utf8'), /^WEBVTT[^]*62 %[^]*91 %/u);
+    await page.getByRole('button', { name: 'Cambiar «menor» por «mayor»' }).click();
+    await page.getByText('ahí pone i < 8').waitFor();
+    for (const d of await page.locator('[id^=ex-] ~ details > summary').all()) await d.click();
+    await axe(page, 'demo with the three examples');
     clean(page);
   },
   async 'demo: the analysis repeats live, on this computer, with the same result'() {
@@ -146,6 +157,9 @@ const tests = {
   async 'teacher: unread content waits, and stays out of the exports until approved'() {
     const page = await open('/#/profesor', { acceptDownloads: true });
     await analyse(page, 'en');
+    assert.match(await page.locator('.summary').textContent(), /0 de 3 aprobadas\. Quedan 3: 0 con avisos/u);
+    await page.fill('#scene-3-text', 'Python code. It prints 123.');
+    await page.locator('#scene-3-issues').getByText('123').waitFor();
     assert.match(await page.locator('.summary').textContent(), /0 de 3 aprobadas\. Quedan 3: 1 con avisos/u);
     await page.getByRole('button', { name: /Leer y aprobar juntas las 2/u }).click();
     assert.match(await page.locator('dialog').innerText(), /Queda una con avisos/u);

@@ -26,7 +26,7 @@ export function checkEdits(text: string, facts: readonly Fact[], add: (i: Relati
   for (const c of comparisons(text)) {
     if (known.has(c.all)) continue;
     const expected = [...known].filter((k) => k.startsWith(`${c.name} `));
-    if (expected.length) add({ code: 'label-mismatch', excerpt: c.all, expected: expected.at(-1)! });
+    if (expected.length) add({ code: 'label-mismatch', excerpt: c.all, expected: expected.find((k) => k.endsWith(` ${c.all.split(' ')[2]}`)) ?? expected[0] });
   }
   if (!edits.length) return;
   for (const clause of text.split(/(?<=[.;])\s+/u)) {

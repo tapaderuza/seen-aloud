@@ -45,6 +45,8 @@ export function draftFrom(answer: string, task: SecondTask, scene: Pick<EduScene
   if (task === 'formula') body = `${language === 'es' ? 'Fórmula en pantalla' : 'Formula on screen'}: ${sayFormula(fromLatex(plainAnswer), language)}`;
   else {
     const rows = plainAnswer.split('\n').map((l) => l.replace(/^\||\|$/gu, '').split('|').map((c) => c.trim())).filter((r) => r.length > 1 && !r.every((c) => /^:?-*:?$/u.test(c)));
+    // The same "series" on every line is the title or the first name repeated, and says nothing.
+    if (task === 'chart' && rows.length > 1 && rows.every((r) => r.length > 2 && r[1] === rows[0][1])) for (const r of rows) r.splice(1, 1);
     if (task === 'chart') {
       const groups = new Map<string, string[]>();
       for (const r of rows) {

@@ -1,5 +1,5 @@
 {
- "date": "2026-12-22T12:29:54.436Z",
+ "date": "2026-12-22T14:27:42.771Z",
  "axe": "4.14.1",
  "note": "Automated checks find only part of the barriers. They do not prove conformance.",
  "states": [
@@ -58,21 +58,7 @@
   {
    "state": "teacher, results",
    "violations": [],
-   "passes": 54,
-   "incomplete": [
-    "video-caption"
-   ]
-  },
-  {
-   "state": "teacher, approving several",
-   "violations": [],
-   "passes": 22,
-   "incomplete": []
-  },
-  {
-   "state": "demo with a caught mistake",
-   "violations": [],
-   "passes": 48,
+   "passes": 55,
    "incomplete": [
     "video-caption"
    ]
