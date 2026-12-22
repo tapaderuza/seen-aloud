@@ -17,6 +17,7 @@ export function privacyReport(ledger: PrivacyLedger, mode: AppMode, live: boolea
   const row = (name: string, value: string | number) => h('div', {}, h('dt', {}, name), h('dd', {}, String(value)));
   const hosts = live ? otherHosts(performance.getEntriesByType('resource'), location.origin) : null;
   const sent = ledger.framesSent;
+  const failures = ledger.notes.filter((n) => n !== 'nano-gone' && n !== 'cloud-declined').length;
   return h(
     'div',
     { className: 'privacy' },
@@ -42,6 +43,7 @@ export function privacyReport(ledger: PrivacyLedger, mode: AppMode, live: boolea
       hosts ? row(t('Otros servidores contactados por esta página', 'Other servers this page has contacted'), hosts.length ? hosts.join(', ') : t('ninguno', 'none')) : null,
     ),
     ledger.notes.includes('nano-gone') ? h('p', {}, t('Gemini Nano dejó de estar disponible. El análisis siguió solo con la lectura local.', 'Gemini Nano stopped being available. The analysis went on with local reading only.')) : null,
+    failures ? h('p', {}, t(`El modelo generativo falló en ${failures} de ${ledger.framesRead} imágenes. En ellas solo se usó la lectura local.`, `The generative model failed on ${failures} of ${ledger.framesRead} pictures. Only local reading was used for them.`)) : null,
     ledger.notes.includes('cloud-declined') ? h('p', {}, t('No diste permiso para enviar imágenes. El análisis siguió solo con la lectura local.', 'You did not allow pictures to be sent. The analysis went on with local reading only.')) : null,
     h(
       'details',

@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-22: lecture mode (branch `feature/spinuoc-2027`, not deployed)
+
+The version presented to the hackathon is the tag `hackathon-firebase-2026`; its page is still built as `classic.html`.
+
+- **Finds what the teacher shows and does not say.** Local reading of slides, bar and pie charts, tables, diagrams, code and forms; facts with their evidence; comparison with the captions.
+- **Every number is checked** against the picture and the arithmetic; what cannot be read is held for a person instead of guessed. No confidence percentages.
+- **Exact frames.** Scenes are decoded from the file. Seeking a `<video>` could return the previous slide; the hackathon pipeline still works that way.
+- **Included voice and real exports**: audio, described video, SCORM package, track, script, editable project.
+- **Three experiences**: demo, teacher, student, in Spanish and English.
+- **Benchmark of 80 synthetic lecture clips** with a blind final run ([report](spinuoc/BENCHMARK_EDU.md)).
+- 144 → 189 unit tests; 13 end-to-end tests with axe on 11 states.
+
 ## 2026-11-26: Gemini Nano validation
 
 - **Real runs with Gemini Nano.**

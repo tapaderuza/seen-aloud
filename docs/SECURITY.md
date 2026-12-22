@@ -12,3 +12,10 @@
 | Dependencies | `npm audit --omit=dev` reports `@grpc/grpc-js` advisories through `@firebase/firestore`. That package is the Node.js transport; the browser bundle uses WebChannel and does not include grpc-js. The suggested fix (downgrading Firebase to 9.x) is not applied. CI prints the audit on every push. |
 
 Suggested console settings for the owner (not verifiable from the repository): restrict the browser API key to the HTTP referrers of the site and to `firebasevertexai.googleapis.com` plus the Firebase APIs in use; enable AI monitoring; consider App Check replay protection with limited-use tokens.
+
+## Lecture mode (December 2026)
+
+- Text read from the video is only shown with `textContent` and escaped in the course package and before it reaches the voice engine (tests: `tests/export.test.ts`).
+- Project files are validated before use; anything else is refused.
+- The descriptions are composed from templates and measured facts, so instructions written on a slide have no model to act on in Private mode. In Hybrid and Cloud, the answer of the model is an extra candidate that goes through the same checks.
+- No penetration test or external review has been made.

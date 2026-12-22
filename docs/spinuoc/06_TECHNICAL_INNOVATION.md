@@ -1,0 +1,60 @@
+# Innovación técnica
+
+## La idea
+
+Un modelo generativo que mira una diapositiva devuelve una frase fluida, y no dice si se ha inventado una cifra. Un estudiante ciego no puede comprobarlo. Aquí **el modelo generativo no es la fuente de verdad**: lo son los datos leídos y medidos en la imagen.
+
+```
+vídeo ─► fotogramas exactos ─► cambios de pantalla
+                                   │
+             lectura de texto + medida de formas (en el ordenador)
+                                   │
+                        hechos con su prueba ◄── subtítulos: ¿se ha dicho ya?
+                                   │
+                    frase por reglas ─► verificación ─► publicar
+                                            └────────► preguntar a una persona
+```
+
+## ¿Dónde está la IA?
+
+Es una pregunta legítima en una convocatoria de IA, así que la respondemos sin adornos:
+
+- **Red neuronal local** para leer la pantalla (Tesseract LSTM en WebAssembly). Es ajena.
+- **Visión por computador propia** para barras, sectores, cajas, flechas y tinta sin leer.
+- **Razonamiento por reglas, propio**: qué tipo de pantalla es, qué hechos hay, cuáles se han dicho, si las cuentas salen. Es IA simbólica, no aprendizaje.
+- **Modelo generativo, opcional**: Gemini Nano en el dispositivo, o Gemini en la nube con permiso, para lo que no es texto ni datos. Su frase espera siempre a una persona.
+
+No hemos entrenado ningún modelo. El siguiente paso de aprendizaje es leer fórmulas y curvas ([13_ROADMAP.md](13_ROADMAP.md)).
+
+## Qué hay de propio y dónde está
+
+| Pieza | Qué hace | Código |
+| --- | --- | --- |
+| Hueco entre lo visto y lo dicho | Compara cada hecho con los subtítulos, también con números dichos con letras ("sesenta y dos por ciento") | `src/edu/gap.ts`, `numbers.ts` |
+| Prueba por afirmación | Cada cifra enlaza con su recuadro en la imagen o con la operación que la produce | `src/edu/extract.ts`, `src/ui/evidence.ts` |
+| Doble medida | La altura de la barra debe concordar con la cifra leída sobre ella | `src/edu/extract.ts`, `verify.ts` |
+| Tinta sin leer | Detecta marcas que nadie ha interpretado y no da la escena por completa | `src/edu/pixels.ts` |
+| Segunda lectura | Relee de cerca lo dudoso; si salen dos respuestas, pregunta | `src/edu/reader.ts` |
+| Colocación | La descripción va justo después de "como podéis ver"; si no cabe, para la imagen | `src/edu/build.ts` |
+| Fotogramas exactos | Decodifica el fichero en vez de fiarse del salto del navegador, que a veces devuelve el fotograma anterior | `src/edu/frames.ts` |
+| Voz y montaje | Voz incluida, mezcla y vídeo final sin servidor | `src/voice/`, `src/export/` |
+
+## Abstenerse en vez de dar un porcentaje
+
+No se enseña "93 % de confianza". Se enseña el motivo: "esta cifra no aparece en la imagen", "la barra no concuerda con el número", "hay algo dibujado que no se ha leído". La claridad de lectura que da Tesseract se muestra con ese nombre y se aclara que no es la probabilidad de acierto.
+
+## Resultados
+
+Prueba a ciegas, 36 clips sintéticos, una sola ejecución: 85,7 % de los datos visuales sin revisión humana, 0 cifras erróneas de 101, 5 de 42 líneas para una persona. Primera prueba a ciegas, con clips más difíciles: 60 %. Detalle y fallos: [BENCHMARK_EDU.md](BENCHMARK_EDU.md).
+
+## Antecedentes
+
+Detectar lo que el ponente no describe ya se hizo en Say It All (2021) y Slidecho (2021). Lo que no hemos encontrado junto en otro sistema es: hechos numéricos con prueba, cuentas comprobadas, abstención con motivo y proceso completo en el navegador, hasta el vídeo exportado. **No es una búsqueda de patentes.**
+
+## Madurez
+
+Prototipo completo probado en laboratorio con datos sintéticos: **TRL 4** a nuestro juicio. El piloto con clases y personas reales es lo que permitiría hablar de TRL 5.
+
+## No resuelto
+
+Fórmulas (0 de 6 publicadas solas), gráficos de líneas, escritura a mano, fotos, vídeo con movimiento, pizarras, clases reales, idiomas distintos de español e inglés, y el catalán: no hay voz local en catalán en el motor incluido y las reglas no se han escrito ni revisado por alguien que lo hable. En una candidatura a la UOC es una carencia visible.

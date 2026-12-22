@@ -151,6 +151,28 @@ const tests = {
     await page.getByText('Sin subtítulos no se sabe qué dice el profesor').first().waitFor();
     clean(page);
   },
+  async 'teacher: a Gemini Nano that vanishes in the middle leaves the local analysis standing'() {
+    // A stand-in for Chrome's Prompt API: this Chromium has no Gemini Nano.
+    const page = await open('/');
+    await page.context().addInitScript(() => {
+      let calls = 0;
+      globalThis.LanguageModel = {
+        availability: async () => (calls ? 'unavailable' : 'available'),
+        create: async () => {
+          if (calls) throw new Error('The model is gone.');
+          return { prompt: async () => (calls++, JSON.stringify({ visual: 'Una diapositiva.', onScreenText: '' })), destroy: () => undefined };
+        },
+      };
+    });
+    await page.goto(`${url}/?nano#/profesor`);
+    const box = page.locator('input[type=checkbox]:visible').first();
+    await box.check();
+    await analyse(page);
+    assert.equal(await page.locator('.scene').count(), 3);
+    assert.match(await page.locator('main').textContent(), /El modelo generativo falló en 2 de 3 imágenes/u);
+    assert.match(await page.locator('main').textContent(), /Ninguna imagen, sonido ni texto de este vídeo salió/u);
+    clean(page);
+  },
   async 'teacher: cancelling leaves nothing behind, and a broken file is explained'() {
     const page = await open('/#/profesor');
     await page.setInputFiles('#te-video', join(demo, 'lecture-es.mp4'));
@@ -229,6 +251,7 @@ const tests = {
   async 'the hackathon version still opens'() {
     const page = await open('/classic.html', { locale: 'en-GB' });
     assert.equal(await page.locator('h1').first().textContent(), 'Seen Aloud');
+    await axe(page, 'hackathon version, start screen');
     assert.deepEqual(page.problems.filter((p) => !/Failed to load resource/u.test(p)), []);
   },
 };

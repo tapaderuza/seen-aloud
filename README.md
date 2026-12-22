@@ -1,5 +1,69 @@
 # Seen Aloud
 
+**Audio description for recorded classes: it finds what the teacher shows and does not say, and tells it with evidence, on your own computer.**
+
+*Not affiliated with seenaloud.com, an unrelated commercial audio description service.*
+
+"As you can see, the difference between the two results is obvious." For a blind student that sentence holds no information. Seen Aloud reads the slide, notices that nobody said the figures, and proposes: "Bar chart. Model accuracy: it rises from 62 % (Before) to 91 % (After), 29 percentage points more." It says it where the teacher pauses, or holds the picture when there is no pause.
+
+> This branch (`feature/spinuoc-2027`) is being prepared for SpinUOC 2027 and **is not deployed**. https://seen-aloud.web.app still runs the version presented to #BuildHybridAI 2026, tagged `hackathon-firebase-2026`; its page is also built here as `classic.html`.
+
+## Try it
+
+```bash
+npm ci
+npm run dev        # http://localhost:5173, no keys and no account needed
+```
+
+- **Demo** (`#/demo`): the class above. First only the sound, then with description; see where each figure comes from; put a false figure in it and watch it being held.
+- **Teachers** (`#/profesor`): open a video and its captions, review the lines, download the described video, a course package, the track or the script.
+- **Students** (`#/estudiante`): open a class, choose the level of detail, repeat, move by scenes, or let your screen reader say the lines.
+
+## How it works
+
+1. Finds the changes of screen, on frames decoded exactly from the file.
+2. Reads each screen on the computer: text (Tesseract), and shapes measured in the pixels (bars, sectors, boxes, arrows).
+3. Turns that into **facts with evidence**: charts, tables, slides, diagrams, code, forms. Bar heights are compared with the figures read on them.
+4. Compares the facts with the captions and keeps what was shown and not said.
+5. Composes the line from rules, checks every number against the picture and the arithmetic, and **holds for a person** whatever it could not read well. It shows reasons, never an invented confidence percentage.
+
+No generative model is needed. Gemini Nano, or Gemini in the cloud with your permission, can add what is not text or data; those lines always wait for review.
+
+## What has been measured
+
+On 36 synthetic clips run once, blind: 84 of 98 visual facts heard without any human review (13 of 98 with the previous pipeline using the same local reader), 0 wrong figures among 101 spoken, 5 of 42 lines held for a person, nothing sent to any server. The first blind run, on harder clips, gave 60 %. Formulas and line charts are **not** solved. [Full report, with the failures (Spanish)](docs/spinuoc/BENCHMARK_EDU.md).
+
+**Not measured yet:** real lectures, a professional describer as reference, review time, and whether blind or low-vision students understand more. No one with a visual impairment has tried it.
+
+## Tests
+
+```bash
+npm test             # 189 unit and integration tests
+npm run typecheck
+npm run build && npm run test:e2e   # 13 browser tests, axe on 11 states; needs ffmpeg, python3 and `npx playwright install chromium`
+```
+
+[Privacy](docs/PRIVACY.md) · [Accessibility and manual protocol](docs/ACCESSIBILITY.md) · [Exports and their limits](docs/EXPORT.md) · [Security](docs/SECURITY.md) · [Third-party notices](NOTICE.md) · [SpinUOC 2027 application (Spanish)](docs/spinuoc/PROGRESS.md)
+
+## Layout
+
+```
+src/edu/       reading, facts, comparison with the speech, wording, checks (lecture mode)
+src/voice/     included voice (SVOX Pico, WebAssembly)
+src/export/    timeline, video, audio, course package, project
+src/player/    lecture player; the hackathon player
+src/ui/        demo, teacher and student views
+src/ai, src/media, src/track, src/firebase, src/config    hackathon version, reused where noted
+benchmark/edu/ clips, runner, scorer, raw results
+e2e/           browser tests
+```
+
+---
+
+# The hackathon version (`classic.html`)
+
+What follows describes the version presented to #BuildHybridAI 2026.
+
 **Audio description tracks for your videos, written by Gemini Nano on your own computer, with the cloud as a backup.**
 
 *Not affiliated with seenaloud.com, an unrelated commercial audio description service.*
@@ -83,7 +147,7 @@ The Prompt API is on by default in desktop Google Chrome 148 and later ([Chrome 
 ## Tests
 
 ```bash
-npm test         # 132 tests: hybrid routing, privacy guard, consent, Gemini Nano timeouts and download watch, ledger, player, pause states, cancellation, local review, scene and pause detection, WebVTT
+npm test         # includes: hybrid routing, privacy guard, consent, Gemini Nano timeouts and download watch, ledger, player, pause states, cancellation, local review, scene and pause detection, WebVTT
 npm run typecheck
 ```
 
@@ -110,7 +174,7 @@ tests/         vitest
 
 ## What was built during the contest period
 
-Everything in this repository was written for #BuildHybridAI 2026 starting 11 Nov 2026. It was developed with Claude Code as the coding assistant. No pre-existing application code is included. Third-party code: the Firebase JS SDK (Apache 2.0).
+Everything in this repository was written for #BuildHybridAI 2026 starting 11 Nov 2026. It was developed with Claude Code as the coding assistant. No pre-existing application code is included. Third-party code in that version: the Firebase JS SDK (Apache 2.0). For the current list see [NOTICE.md](NOTICE.md).
 
 ## License
 

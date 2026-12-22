@@ -1,5 +1,25 @@
 # Privacy
 
+## Lecture mode (`index.html`, since December 2026)
+
+| | Private | Hybrid | Cloud |
+| --- | --- | --- | --- |
+| Pictures of the video | never leave | only if Gemini Nano cannot describe one **and** you agree in the dialog | one per scene |
+| Sound, captions, whole video, file name | never leave | never leave | never leave |
+| Firebase | not loaded at all | loaded, with App Check | loaded, with App Check |
+| Reading, measuring, comparing, checking, voice, exports | on the computer | on the computer | on the computer |
+
+- **Private works without Gemini Nano.** The text reader (Tesseract), the measurements and the voice (SVOX Pico) are files of this same site. Test: the end-to-end suite records every request of the browser, workers included, and fails if any goes to another host during analysis, review, playback and export.
+- **No silent change of mode.** If Gemini Nano disappears or you refuse the cloud, the analysis goes on with local reading and the report says so (`tests/analyze.test.ts`, and a browser test with a stand-in for Gemini Nano).
+- **The report shows counters of the code that did the work** and the hosts the page has contacted, as listed by the browser. It cannot see what extensions or the browser itself do.
+- **Nothing is saved by itself.** The work lives in memory until you download it. The project file holds text and evidence, no pictures; it can still contain personal data that was on the slides.
+- "Local" does not mean "offline": the page, the reader and the voice are downloaded from the site the first time.
+- Hybrid and Cloud have **not** been run in lecture mode against the real Gemini or a real Gemini Nano: the tests use a stand-in for the service.
+
+The rest of this page is about the hackathon version (`classic.html`), which is still published.
+
+## Hackathon version
+
 Seen Aloud reads the video file inside the browser; the file itself is never uploaded. What can leave the computer depends on the mode, and the app says so before it happens.
 
 ## What each mode sends
