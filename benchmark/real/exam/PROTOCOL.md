@@ -55,3 +55,9 @@ Until a second person has done it, the figures are to be quoted as "judged by th
 ## After the run
 
 The first run is the one reported. What is learnt from these videos may be used to improve the program; from then on they are development material, and any later figure on them is not blind.
+
+## Notes made during the run, before reading the lines
+
+- **Order of the draw.** `732ebc23`, 19 minutes long, was still being analysed after 80 minutes when the other fourteen had finished. The sample was drawn from the fourteen; if it ends, its own moments are drawn apart with the same seed.
+- **The key** was written from the pictures alone. It quotes the slides of third parties, so it is not published: `key.json` holds its SHA-256, the excluded moment (somebody's e-mail and telephone) and the moments with nothing to teach.
+- **A leak.** While the warnings were being counted, a badly written script printed the pieces of text that had caused them. The judge saw those before writing the key: loose words of *held* lines, with no moment they belonged to. No released line was seen. The verdicts on held lines are therefore less blind than the others.
