@@ -19,7 +19,7 @@ export function spokenFormula(tex) {
   s = s.replace(/\^2/gu, ' al cuadrado ').replace(/\^3/gu, ' al cubo ').replace(/\^\{?(\w)\}?/gu, ' elevado a $1 ').replace(/_(\w)/gu, ' sub $1 ').replaceAll('=', ' igual a ').replaceAll('+', ' mas ').replace(/-/gu, ' menos ');
   return s;
 }
-const formulaKey = (s) => flat(s).replace(/[()«».,:;]/gu, ' ').replace(/\bpor\b|\bpi\b/gu, (m) => (m === 'pi' ? 'π' : ' ')).replace(/\s+/gu, '');
+const formulaKey = (s) => flat(s).replace(/[()«».,:;]/gu, ' ').replace(/, todo entre|\btodo\b/gu, (m) => (m === 'todo' ? '' : ' entre')).replace(/\bpor\b|\bpi\b/gu, (m) => (m === 'pi' ? 'π' : ' ')).replace(/\s+/gu, '');
 
 /** What a listener would be told: right pieces, missing pieces, and false ones. */
 function mark(m, text) {
@@ -38,6 +38,7 @@ function mark(m, text) {
     // Figures that are neither on the slide nor the difference of two that are.
     const have = key.map((k) => k.value).filter((v) => v !== null);
     const allowed = new Set([...numbers(JSON.stringify(m.answer)), ...numbers(m.title), ...have.flatMap((a) => have.map((b) => String(Math.round(Math.abs(a - b) * 1e6) / 1e6))), String(m.answer[0].rows.length), String(new Set(key.map((k) => k.label)).size), ...key.flatMap((k) => numbers(k.label))].map(Number));
+    if (m.answer[0].printed && /no están escritos|not written/u.test(text)) wrong.push('says that the figures are not written');
     if (m.answer[0].printed) wrong.push(...numbers(text).filter((n) => !allowed.has(Number(n))).map((n) => `invented ${n}`));
   } else if (m.tex) {
     want = 1;

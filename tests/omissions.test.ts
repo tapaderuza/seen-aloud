@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { buildCues, buildScenes, type BuildOptions, type SceneInput } from '../src/edu/build';
 import { codeChanges } from '../src/edu/code';
 import { checkRelations } from '../src/edu/claims';
+import { sayFormula } from '../src/edu/compose';
+import { findFractions } from '../src/edu/fractions';
 import type { Fact, FrameReading, Phrase, Shape } from '../src/edu/types';
 
 const box = (x0: number, y0: number, w: number, h: number) => ({ x0, y0, x1: x0 + w, y1: y0 + h });
@@ -87,5 +89,41 @@ describe('what changes between two versions of the code', () => {
     expect(cues[1].status).toBe('supported');
     const change = scenes[1].facts.find((f: Fact) => f.id === 'edit-1')!;
     expect(change.from?.operation).toBe('for i in range(5): → for i in range(8):');
+  });
+});
+
+describe('formulas on two levels', () => {
+  it('says what goes together', () => {
+    expect(sayFormula('x = -b / 2a', 'es')).toBe('x igual a menos b entre 2a');
+    expect(sayFormula('z = (x − 5) / 2', 'es')).toBe('z igual a x menos 5, todo entre 2');
+  });
+  it('finds the line of a fraction and not an equals sign or an underlined word', () => {
+    const [w, h] = [300, 120];
+    const px = new Uint8ClampedArray(w * h * 4).fill(255);
+    const paint = (x0: number, y0: number, x1: number, y1: number) => { for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) px.set([0, 0, 0], (y * w + x) * 4); };
+    paint(40, 52, 60, 55); paint(40, 62, 60, 65); // =
+    paint(100, 58, 150, 61); paint(115, 25, 135, 50); paint(112, 70, 138, 95); // a over b
+    paint(200, 80, 280, 82); paint(205, 50, 275, 74); // underlined
+    const found = findFractions(px, w, h, { x0: 0, y0: 0, x1: w, y1: h }, 30);
+    expect(found).toHaveLength(1);
+    expect(found[0].above).toEqual({ x0: 115, y0: 25, x1: 135, y1: 50 });
+    expect(found[0].below).toEqual({ x0: 112, y0: 70, x1: 138, y1: 95 });
+  });
+});
+
+describe('what is written is never denied', () => {
+  it('waits for a person instead of saying that the values are not written', () => {
+    const [cue] = lines([twoBars('Velocidad', ['Impreso', 'Audio'], ['3O8?1 pal', '9 7l pal'], [400, 100])]);
+    expect(cue.text).not.toContain('no están escritos');
+    expect(cue.status).toBe('review');
+  });
+  it('reads units nobody listed', () => {
+    const [cue] = lines([twoBars('Velocidad', ['Impreso', 'Audio'], ['308 palabras/min', '97 palabras/min'], [400, 126])]);
+    expect(cue.text).toContain('Impreso, 308 palabras/min');
+  });
+  it('reads a console as a console', () => {
+    const [cue] = lines([code(['$ python media.py', 'Media: 7.4'])]);
+    expect(cue.text).toBe('Consola: $ python media.py. Media: 7.4.');
+    expect(cue.status).toBe('supported');
   });
 });

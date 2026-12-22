@@ -67,7 +67,9 @@ function classify(reading: FrameReading, language: DescriptionLanguage): Extract
   if (bars) {
     const legend = legendOf(rest);
     const grouped = legend.length > 0 && bySeries(bars, legend, rest);
-    chartFacts(bars, facts, language);
+    // Something with digits right where a value would be: "not written" would be false.
+    const written = bars.points.some((b) => !b.quantity && rest.some((p) => /\d/u.test(p.text) && !b.labelBoxes.includes(p.box) && (bars.vertical ? Math.abs(centerX(p.box) - centerX(b.shape.box)) < 0.6 * boxWidth(b.shape.box) && centerY(p.box) < b.shape.box.y1 : Math.abs(centerY(p.box) - centerY(b.shape.box)) < 0.6 * boxHeight(b.shape.box) && p.box.x0 > b.shape.box.x0)));
+    chartFacts(bars, facts, language, written);
     const used = new Set(bars.points.flatMap((p) => [p.valuePhrase?.box, ...p.labelBoxes]));
     if (grouped) for (const l of legend) used.add(l.phrase.box);
     // Bars of several colours whose names were not found: which is which is not known.
@@ -78,6 +80,12 @@ function classify(reading: FrameReading, language: DescriptionLanguage): Extract
 
   // Monospaced code has wide spaces, so its lines are rebuilt before looking at the syntax.
   const lines = wholeLines(rest);
+  const prompts = lines.filter((p) => /^\s*(?:\$|>>>?|PS [^>]*>|[A-Z]:\\[^>]*>)\s?\S/u.test(p.text));
+  if (prompts.length && centerY(prompts[0].box) <= centerY(lines[0].box) + 1) {
+    codeFacts(lines, facts);
+    facts[facts.findIndex((f) => f.id === 'code')].label = 'console';
+    return { kind: 'code', reasons: ['prompt', `count:${prompts.length}`], facts };
+  }
   const code = lines.filter((p) => CODE.test(p.text));
   if (code.length >= 2 && code.length >= 0.35 * lines.length) {
     codeFacts(lines, facts);
@@ -182,7 +190,7 @@ function mainPhrases(reading: FrameReading): Phrase[] {
   return reading.phrases.filter((p) => {
     if (/^[*+\-–—•·«»°eo]$/u.test(p.text)) return false; // a bullet mark read as a word
     if (/(©|www\.|https?:)/iu.test(p.text)) return false;
-    const bottom = centerY(p.box) > at(reading, 0.92);
+    const bottom = centerY(p.box) > at(reading, 0.94);
     return !bottom || /^(fuente|source|nota|note)\b/iu.test(p.text);
   });
 }
@@ -298,6 +306,9 @@ function bySeries(bars: Bars, legend: readonly LegendEntry[], phrases: readonly 
 function valueOf(phrase: Phrase, language: DescriptionLanguage): Quantity | null {
   const found = quantitiesIn(phrase.text, language);
   if (found.length !== 1) return null;
+  // Units nobody listed: "212 palabras/min", "5,3 t/ha". Only after the number, and only one word.
+  const own = /^\s*(-?\d[\d.,]*)\s*((?=[^\d\s]*\p{L})[\p{L}\p{M}°µ³²/·]{1,14})\s*$/u.exec(phrase.text);
+  if (own && !found[0].unit) return { ...found[0], unit: own[2] };
   const left = phrase.text.replace(found[0].raw, '').replace(found[0].unit, '').replace(/[\s%.,:()]/gu, '');
   return left.length <= 1 ? found[0] : null;
 }
@@ -421,7 +432,7 @@ function median(values: number[]): number {
   return s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2;
 }
 
-function chartFacts(bars: Bars, facts: Fact[], language: DescriptionLanguage): void {
+function chartFacts(bars: Bars, facts: Fact[], language: DescriptionLanguage, written = false): void {
   const read = bars.points.filter((p) => p.quantity);
   // A unit written on most values belongs to all of them ("62 %, 91" is a missed percent sign, so it is doubted).
   const units = read.map((p) => p.quantity!.unit);
@@ -445,7 +456,7 @@ function chartFacts(bars: Bars, facts: Fact[], language: DescriptionLanguage): v
       doubts,
     });
   });
-  const order = orderFact(bars);
+  const order = orderFact(bars, written);
   if (order) {
     // Nothing to doubt: the line will only state the order, which was measured.
     for (const f of facts) f.doubts = f.doubts.filter((d) => d !== 'no-values');
@@ -509,8 +520,8 @@ export function isOrdered(labels: readonly string[]): boolean {
  * Bars with names but no printed values: their order can still be measured, so
  * the app says which is highest and lowest and that the values are not written.
  */
-function orderFact(bars: Bars): Fact | null {
-  if (bars.points.some((p) => p.quantity || !p.label)) return null;
+function orderFact(bars: Bars, written: boolean): Fact | null {
+  if (bars.points.some((p) => p.quantity || !p.label) || written) return null;
   const length = (p: Point) => (bars.vertical ? boxHeight(p.shape.box) : boxWidth(p.shape.box));
   const sorted = [...bars.points].sort((a, b) => length(b) - length(a));
   const [first, second] = sorted;
@@ -536,7 +547,7 @@ function lineChartTicks(phrases: readonly Phrase[], language: DescriptionLanguag
     const steps = values.slice(1).map((x, i) => values[i] - x);
     if (!steps.every((s) => s > 0 && Math.abs(s - steps[0]) < 0.05 * steps[0])) continue;
     const base = column[column.length - 1].box.y1;
-    const below = phrases.filter((p) => p.box.y0 > base - boxHeight(p.box) * 0.6 && !column.includes(p) && p.text.length <= 8);
+    const below = phrases.filter((p) => p.box.y0 > base - boxHeight(p.box) * 0.6 && !column.includes(p) && p.text.length <= 16);
     if (below.length >= 3) return [...column, ...below];
   }
   return null;
@@ -631,7 +642,8 @@ function codeFacts(lines: readonly Phrase[], facts: Fact[]): void {
       label: tightCode(l.text),
       quantities: quantitiesIn(l.text, 'en'),
       boxes: [l.box],
-      doubts: l.conf < LOW_TEXT || /= =|(\b\w+\b) \1\b/u.test(l.text) ? ['low-ocr'] : [],
+      // A quote that opens and never closes: the reader lost a mark.
+      doubts: l.conf < LOW_TEXT || (l.text.match(/"/gu)?.length ?? 0) % 2 === 1 || /= =|(\b\w+\b) \1\b/u.test(l.text) ? ['low-ocr'] : [],
     }),
   );
 }

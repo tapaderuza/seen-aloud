@@ -38,6 +38,7 @@ const W = {
   rows: t('filas', 'rows'),
   lines: t('líneas', 'lines'),
   code: t('Código', 'Code'),
+  console: t('Consola', 'Console'),
   changes: t('El código cambia', 'The code changes'),
   defines: t('Define', 'It defines'),
   formula: t('Fórmula en pantalla', 'Formula on screen'),
@@ -167,7 +168,7 @@ export function compose(input: ComposeInput): Record<DetailLevel, string> {
     const lines = is('code');
     if (!lines.length) return levels('', '', '');
     const shape = facts.find((f) => f.id === 'code')!;
-    const what = !shape.label ? W.code[L] : L === 'es' ? `Código ${shape.label}` : `${shape.label} code`;
+    const what = shape.label === 'console' ? W.console[L] : !shape.label ? W.code[L] : L === 'es' ? `Código ${shape.label}` : `${shape.label} code`;
     const edits = facts.filter((f) => f.kind === 'derived' && f.id.startsWith('edit-'));
     if (edits.length && edits.length <= 4) {
       const told = `${W.changes[L]}. ${edits.map((f) => f.label).join('. ')}`;
@@ -232,6 +233,8 @@ function amount(q: Quantity, language: DescriptionLanguage): string {
 export function sayFormula(text: string, language: DescriptionLanguage): string {
   const es = language === 'es';
   const map: Array<[RegExp, string]> = [
+    // "x − 5 over 2" is heard two ways; what goes together has to be said.
+    [/\(([^()]*[+\-−][^()]*)\)\s*\//gu, es ? ' $1, todo entre ' : ' $1, all over '],
     [/²/gu, es ? ' al cuadrado' : ' squared'],
     [/³/gu, es ? ' al cubo' : ' cubed'],
     [/√/gu, es ? ' raíz de ' : ' square root of '],
@@ -240,6 +243,7 @@ export function sayFormula(text: string, language: DescriptionLanguage): string 
     [/≈/gu, es ? ' aproximadamente igual a ' : ' approximately equal to '],
     [/=/gu, es ? ' igual a ' : ' equals '],
     [/\+/gu, es ? ' más ' : ' plus '],
+    [/(?<![\p{L}\p{N}])-(?=[\p{L}\p{N}(])/gu, es ? ' menos ' : ' minus '],
     [/[−–]|(?<=\s)-(?=\s)/gu, es ? ' menos ' : ' minus '],
     [/[·×*]/gu, es ? ' por ' : ' times '],
     [/\//gu, es ? ' entre ' : ' over '],

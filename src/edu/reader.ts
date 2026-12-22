@@ -4,7 +4,8 @@ import type { GraySample } from './changes';
 import { PaddleEngine } from './engines/paddle';
 import { TesseractEngine } from './engines/tesseract';
 import type { TextEngine } from './engines/types';
-import { cleanWords, droppedBeside, toPhrases } from './layout';
+import { findFractions } from './fractions';
+import { cleanWords, droppedBeside, toPhrases, union } from './layout';
 import { coloursAt, findShapes, scaleShapes, slideArea, unreadInk } from './pixels';
 import type { Box, FrameReading, OcrWord } from './types';
 
@@ -103,7 +104,11 @@ function withColours(canvas: HTMLCanvasElement, reading: FrameReading): FrameRea
   const { data } = canvas.getContext('2d', { willReadFrequently: true })!.getImageData(0, 0, canvas.width, canvas.height);
   const phrases = reading.phrases.map((p) => ({ ...p, ...coloursAt(data, canvas.width, canvas.height, p.box) }));
   // The patch of colour of a legend entry is understood, so it is not something left to read.
-  const patch = (b: Box) => phrases.some(({ key, box }) => key && b.x1 <= box.x0 + 4 && b.x0 > box.x0 - 3 * (box.y1 - box.y0) && b.y0 < box.y1 && b.y1 > box.y0 && b.y1 - b.y0 < 1.6 * (box.y1 - box.y0));
+  const patch = (b: Box) => {
+    const beside = phrases.filter(({ key, box }) => key && b.x1 <= box.x0 + 4 && b.x0 > box.x0 - 3 * (box.y1 - box.y0) && b.y0 < box.y1 && b.y1 > box.y0);
+    // Two patches one above the other can look like one mark; each line of it needs its own name.
+    return beside.length > 0 && b.y1 - b.y0 < 2.2 * beside.reduce((s, p) => s + p.box.y1 - p.box.y0, 0);
+  };
   return { ...reading, phrases, unread: reading.unread.filter((b) => !patch(b)) };
 }
 
@@ -121,8 +126,9 @@ async function readDirectly(engine: TextEngine, { canvas, small, factor, found, 
   const { words, lines, vertical } = await engine.words(canvas);
   const kept = cleanWords(words);
   // A stretch that was seen but not understood stays on the list, for the second look and for the teacher.
+  await readFractions(engine, canvas, kept);
   const read = lines.filter((l) => kept.concat(vertical).some((w) => overlaps(l, w.box)));
-  const missing = inkLeft(read, { small, factor, found });
+  const missing = inkLeft(read.concat(kept.map((w) => w.box)), { small, factor, found });
   const unread: Box[] = [];
   for (const b of missing.slice(0, 12)) {
     const again = (await engine.area(canvas, b)).filter((w) => w.conf >= 60 && /[\p{L}\p{N}]/u.test(w.text) && !kept.some((k) => overlaps(k.box, w.box)));
@@ -131,6 +137,38 @@ async function readDirectly(engine: TextEngine, { canvas, small, factor, found, 
   }
   unread.push(...missing.slice(12));
   return { width: canvas.width, height: canvas.height, phrases: toPhrases(kept), shapes, flatness: found.flatness, unread, ...(vertical.length && { vertical: toPhrases(vertical) }), ...(page && { page }) };
+}
+
+/** Two stories of a formula read as one line lose their meaning: "F A" for "F / A". Each part is read on its own. */
+async function readFractions(engine: TextEngine, canvas: HTMLCanvasElement, words: OcrWord[]): Promise<void> {
+  const equals = words.filter((w) => /[=≈≤≥]/u.test(w.text));
+  if (!equals.length || equals.length > 6) return;
+  const { data } = canvas.getContext('2d', { willReadFrequently: true })!.getImageData(0, 0, canvas.width, canvas.height);
+  for (const sign of equals) {
+    const mates = words.filter((w) => w.line === sign.line && w.line !== undefined);
+    const box = union((mates.length ? mates : [sign]).map((w) => w.box));
+    const text = Math.min(90, box.y1 - box.y0);
+    const area = { x0: box.x0 - 6 * text, x1: box.x1 + 6 * text, y0: box.y0 - 1.6 * text, y1: box.y1 + 1.6 * text };
+    for (const f of findFractions(data, canvas.width, canvas.height, area, text)) {
+      const whole = union([f.above, f.below]);
+      const part = async (b: Box) => {
+        const found = await engine.area(canvas, b);
+        return { text: found.map((w) => w.text).join(' '), conf: Math.min(...found.map((w) => w.conf)) };
+      };
+      const [up, down] = [await part(f.above), await part(f.below)];
+      if (!up.text || !down.text) continue;
+      const wrap = (s: string) => (/[+\-−=]\s*\S/u.test(s.slice(1)) ? `(${s})` : s);
+      // Whatever was read across the two stories is replaced; the word that holds the equals sign keeps its start.
+      const rest: OcrWord[] = [];
+      for (const w of words.splice(0)) {
+        if (!overlaps(w.box, whole)) rest.push(w);
+        else if (/^[^=]*=/u.test(w.text) && w.box.x0 < whole.x0 - 0.3 * text) rest.push({ ...w, text: /^[^=]*=/u.exec(w.text)![0], box: { ...w.box, x1: whole.x0 - 4 } });
+      }
+      const middle = (f.bar.y0 + f.bar.y1) / 2;
+      const line = sign.line ?? -1;
+      words.push(...rest, { text: `${wrap(up.text)} / ${wrap(down.text)}`, line, conf: Math.min(up.conf, down.conf), box: { x0: whole.x0, x1: whole.x1, y0: middle - text / 2, y1: middle + text / 2 } });
+    }
+  }
 }
 
 function inkLeft(known: readonly Box[], { small, factor, found }: Pick<Frame, 'small' | 'factor' | 'found'>): Box[] {
