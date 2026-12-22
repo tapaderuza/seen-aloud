@@ -205,10 +205,13 @@ export function changeLevel(cue: EduCue, level: DetailLevel, scene: EduScene, op
   return { ...cue, level, text, ...timing(scene, text, options), issues, status: statusOf(issues) };
 }
 
-/** Lines that may be published: backed by the frame, or approved by a person. Everything else waits. */
+/**
+ * Lines that may be published: a person approved them, or wrote them and no check complains. "Supported" alone
+ * is not enough: on recorded lectures the recogniser misreads words with a high score (benchmark/real).
+ */
 export function publishable(cue: EduCue): boolean {
-  if (!cue.text.trim() || cue.review === 'rejected') return false;
-  return cue.review === 'approved' || (cue.status === 'supported');
+  if (!cue.text.trim()) return false;
+  return cue.review === 'approved' || (cue.review === 'edited' && cue.status === 'supported');
 }
 
 export function levelsDiffer(cue: EduCue): boolean {

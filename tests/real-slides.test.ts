@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { publishable } from '../src/edu/build';
 import { droppedBeside, toPhrases } from '../src/edu/layout';
 import { slideArea } from '../src/edu/pixels';
 import type { OcrWord } from '../src/edu/types';
@@ -40,5 +41,15 @@ describe('phrases that are not whole', () => {
   it('one tall mark does not join two lines into one', () => {
     const lines = toPhrases([word('+', 80, 100, 92, 140), word('Markov', 100, 100, 160, 116), word('process', 166, 100, 230, 116), word('gradients', 100, 124, 170, 140)]);
     expect(lines.map((p) => p.text)).toContain('gradients');
+  });
+});
+
+describe('what may leave the app', () => {
+  const cue = { sceneId: 's1', start: 0, end: 1, extended: false, level: 'academic', levels: { essential: '', detailed: '', academic: 'Una frase.', extended: '' }, text: 'Una frase.', status: 'supported', issues: [], review: 'pending' } as const;
+  it('a line without warnings still waits for a person', () => {
+    expect(publishable({ ...cue, issues: [] })).toBe(false);
+    expect(publishable({ ...cue, issues: [], review: 'approved' })).toBe(true);
+    expect(publishable({ ...cue, issues: [], review: 'edited' })).toBe(true);
+    expect(publishable({ ...cue, issues: [], review: 'edited', status: 'review' })).toBe(false);
   });
 });

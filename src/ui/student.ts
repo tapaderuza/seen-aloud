@@ -59,10 +59,11 @@ export function studentView(): View {
   const videoInput = h('input', { type: 'file', id: 'st-video', accept: 'video/*' });
   const trackInput = h('input', { type: 'file', id: 'st-track', accept: '.json,.vtt,application/json,text/vtt' });
 
-  const show = (src: string, tr: EduTrack) => {
+  const show = (src: string, tr: EduTrack, example = false) => {
     panel?.destroy();
     track = tr;
-    panel = lecturePanel(src, () => track);
+    // The example is shown as the app wrote it, with nobody's corrections.
+    panel = lecturePanel(src, () => track, { includePending: example });
     const heading = h('h2', { tabindex: '-1' }, tr.title);
     replace(stage, heading, panel.element);
     heading.focus();
@@ -112,7 +113,7 @@ export function studentView(): View {
           onclick: async () => {
             try {
               const recorded = await loadRecorded(lang);
-              show(`demo/lecture-${lang}.mp4`, recorded.track);
+              show(`demo/lecture-${lang}.mp4`, recorded.track, true);
               announce(t('Clase de ejemplo abierta', 'Example lecture opened'));
             } catch {
               error.textContent = t('La clase de ejemplo no se ha podido cargar.', 'The example lecture could not be loaded.');

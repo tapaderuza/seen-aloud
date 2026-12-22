@@ -71,6 +71,10 @@ function classify(reading: FrameReading, language: DescriptionLanguage): Extract
   if (table) {
     tableFacts(table, facts, language);
     const used = new Set(table.flat());
+    // Lines inside the table that did not fit its columns: rows or halves of rows that would go missing in silence.
+    const area = union(table.flat().map((p) => p.box));
+    const loose = rest.filter((p) => !used.has(p) && contains(area, p.box));
+    if (loose.length) facts[facts.findIndex((f) => f.id === 'table')].doubts.push('unread-cell');
     otherText(rest.filter((p) => !used.has(p)), facts);
     return { kind: 'table', reasons: ['aligned-columns', `count:${table.length}`], facts };
   }
@@ -123,7 +127,7 @@ function classify(reading: FrameReading, language: DescriptionLanguage): Extract
     return { kind: 'diagram', reasons: ['boxes-with-text', `count:${boxes.length}`], facts };
   }
 
-  otherText(rest, facts, language);
+  otherText(byBlocks(rest), facts, language);
   const words = phrases.reduce((n, p) => n + p.text.split(/\s+/u).length, 0);
   if (words >= 3 && reading.flatness > 0.3) return { kind: 'slide', reasons: ['flat-background', `count:${words}`], facts };
   if (words >= 12) return { kind: 'slide', reasons: ['much-text', `count:${words}`], facts };
@@ -182,6 +186,23 @@ function textFact(id: string, kind: 'title' | 'text', phrases: readonly Phrase[]
 
 function stripBullet(text: string): string {
   return text.replace(/^[•·●▪◦*+\-–—»>«]\s*/u, '').replace(/^[eo°]\s+(?=\p{Lu})/u, '').trim();
+}
+
+/**
+ * Lines one under the other belong together, and are read before what stands beside them. Read straight
+ * across, a paragraph and the labels of a picture next to it would be mixed into one nonsense.
+ */
+function byBlocks(phrases: readonly Phrase[]): Phrase[] {
+  const blocks: Phrase[][] = [];
+  for (const p of [...phrases].sort((a, b) => a.box.y0 - b.box.y0)) {
+    const touching = blocks.filter((b) =>
+      b.some((o) => Math.min(o.box.x1, p.box.x1) - Math.max(o.box.x0, p.box.x0) > 0 && p.box.y0 - o.box.y1 < 1.3 * Math.max(boxHeight(o.box), boxHeight(p.box))),
+    );
+    const block = touching.flat().concat(p);
+    for (const t of touching) blocks.splice(blocks.indexOf(t), 1);
+    blocks.push(block);
+  }
+  return readingOrder(blocks.map((b) => ({ items: readingOrder(b), box: union(b.map((p) => p.box)) }))).flatMap((b) => b.items);
 }
 
 /** Bullets and paragraphs. A line that starts in lower case under the same margin continues the one above. */

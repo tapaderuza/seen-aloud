@@ -2,13 +2,13 @@ import type { Cue } from '../core/types';
 import { publishable } from '../edu/build';
 import type { EduCue, EduTrack } from '../edu/types';
 
-/** What leaves the app as a finished description: backed by the frame or approved by a person, nothing else. */
+/** What leaves the app as a finished description: read by a person, nothing else. */
 export function finalCues(track: EduTrack): EduCue[] {
   return track.cues.filter(publishable).sort((a, b) => a.start - b.start);
 }
 
 export function pendingCount(track: EduTrack): number {
-  return track.cues.filter((c) => c.status === 'review' && c.review !== 'approved' && c.review !== 'rejected').length;
+  return track.cues.filter((c) => c.review !== 'rejected' && !publishable(c) && (c.status === 'review' || Boolean(c.text.trim()))).length;
 }
 
 /** The shape the hackathon's WebVTT and script writers take. */

@@ -1,4 +1,4 @@
-"""Builds the sample of real lecture moments outside the repository. Usage: python3 sample.py <work folder> <parquet file> <seed> <how many> [sample.json whose lectures are left out]"""
+"""Builds the sample of real lecture moments outside the repository. Usage: python3 sample.py <work folder> <parquet file> <seed> <how many> [--lectures|--stills sample.json]: leave out the lectures, or only the stills, of an earlier sample"""
 import json, random, subprocess, sys, urllib.request
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
@@ -6,8 +6,9 @@ from pathlib import Path
 import pyarrow.parquet as pq
 
 work, source, seed, many = Path(sys.argv[1]), sys.argv[2], int(sys.argv[3]), int(sys.argv[4])
-seen_before = {m['lecture'] for m in json.loads(Path(sys.argv[5]).read_text())} if len(sys.argv) > 5 else set()
- (work / 'clips').mkdir(parents=True, exist_ok=True); (work / 'stills').mkdir(exist_ok=True)
+earlier = json.loads(Path(sys.argv[6]).read_text()) if len(sys.argv) > 6 else []
+seen_before = {m['lecture'] for m in earlier} if '--lectures' in sys.argv else set()
+(work / "clips").mkdir(parents=True, exist_ok=True); (work / 'stills').mkdir(exist_ok=True)
 moments = {}
 for r in pq.read_table(source).to_pylist():
     m = moments.setdefault(r['moment_id'], {'id': r['moment_id'].replace('#', '-'), 'lecture': r['lecture'], 'type': r['type'], 'still': r['images'][-1] if r['images'] else None, 'prompt': r['prompt'], 'references': []})
@@ -17,7 +18,7 @@ by = defaultdict(list)
 for m in sorted(moments.values(), key=lambda m: m['id']):
     if m['still'] and m['lecture'] not in seen_before: by[m['lecture']].append(m)
 for v in by.values(): rng.shuffle(v)
-sample, seen = [], set()
+sample, seen = [], {m['still'] for m in earlier}
 while len(sample) < many and any(by.values()):
     for lecture in sorted(by):
         while by[lecture]:

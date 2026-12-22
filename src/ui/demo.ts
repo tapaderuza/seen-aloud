@@ -85,7 +85,7 @@ export async function demoView(): Promise<View> {
   const unsure = t('Exacto: con el sonido no se puede saber. El dato solo estaba en la pantalla. Escúchalo ahora con audiodescripción.', 'Right: the sound does not tell. The figure was only on the screen. Now listen with audio description.');
   const guess = t('Puede ser, pero el sonido no lo dice: el dato solo estaba en la pantalla. Compruébalo ahora con audiodescripción.', 'Maybe, but the sound does not say it: the figure was only on the screen. Check it now with audio description.');
 
-  panel = lecturePanel(src, () => track, {});
+  panel = lecturePanel(src, () => track, { includePending: true });
   replace(withDescription, panel.element);
 
   // 3. Try to break it.

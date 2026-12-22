@@ -121,7 +121,7 @@ export class FrameReader {
     }
     // Second look: whatever is written and was not read is enlarged and read on its own.
     let unread: Box[] = [];
-    if (found.flatness > 0.3) {
+    {
       const down = (b: Box): Box => ({ x0: b.x0 / factor, y0: b.y0 / factor, x1: b.x1 / factor, y1: b.y1 / factor });
       const kept = cleanWords(words);
       const missing = unreadInk(pixels, small.width, small.height, found.background, [
@@ -165,7 +165,7 @@ export class FrameReader {
         await worker.setParameters({ tessedit_pageseg_mode: '11' as never });
         phrases = toPhrases(kept);
       }
-      for (const { phrase } of droppedBeside(phrases, broken.map((box) => ({ text: '1', conf: 0, box })), [])) phrase.conf = Math.min(phrase.conf, 50);
+      for (const { phrase } of droppedBeside(phrases, broken.map((box) => ({ text: box.x1 - box.x0 > 1.5 * (box.y1 - box.y0) ? 'word' : '1', conf: 0, box })), [])) phrase.conf = Math.min(phrase.conf, 50);
       return { width: canvas.width, height: canvas.height, phrases, shapes, flatness: found.flatness, unread, ...(page && { page }) };
     }
     return { width: canvas.width, height: canvas.height, phrases: toPhrases(words), shapes, flatness: found.flatness, unread, ...(page && { page }) };

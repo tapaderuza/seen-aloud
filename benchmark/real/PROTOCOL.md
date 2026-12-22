@@ -16,3 +16,10 @@ Added on 2026-12-22 after the first run, whose results led to changes in the cod
 
 - **Sample:** 60 moments of the training split, seed 2028, from lectures that are not in the first sample.
 - The code is committed before the sample is drawn, and it is run once. Everything else is as above.
+
+## Third sample
+
+Added on 2026-12-22 after the second run, whose results led to more changes: the second sample is a development sample too.
+
+- **Sample:** 60 moments of the training split, seed 2029, with stills that are in no earlier sample. The dataset has no lectures left that were not used, so they come from the lectures of the second sample. It is a weaker test than the second one.
+- Committed before drawing, and run once.

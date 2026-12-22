@@ -120,9 +120,14 @@ const tests = {
     await axe(page, 'teacher, results');
     await page.fill('#scene-1-text', 'La precisión sube del 62 % al 97 %.');
     await page.locator('#scene-1-issues').getByText('97').waitFor();
-    assert.match(await page.locator('.summary').textContent(), /1 por revisar/u);
+    assert.match(await page.locator('.summary').textContent(), /0 descripciones listas\. 3 por revisar/u);
+    await page.getByRole('button', { name: 'Vídeo con audiodescripción' }).click();
+    await page.getByText('No hay ninguna descripción lista').waitFor();
     await page.fill('#scene-1-text', 'La precisión sube del 62 % al 91 %, 29 puntos porcentuales más.');
     await page.getByText('Editada por ti y comprobada').waitFor();
+    await page.getByRole('button', { name: 'He leído las 2 sin avisos' }).click();
+    assert.match(await page.locator('.summary').textContent(), /3 descripciones listas\. Nada pendiente/u);
+    assert.equal(await page.evaluate(() => document.activeElement.textContent), 'Revisa las descripciones', 'focus is not lost with the button');
     const video = await save(page, 'Vídeo con audiodescripción');
     const info = JSON.parse(probe(video, '-show_entries', 'format=duration:stream=codec_type'));
     assert.deepEqual(info.streams.map((s) => s.codec_type).sort(), ['audio', 'video']);
@@ -135,6 +140,8 @@ const tests = {
   async 'teacher: unread content waits, and stays out of the exports until approved'() {
     const page = await open('/#/profesor', { acceptDownloads: true });
     await analyse(page, 'en');
+    assert.match(await page.locator('.summary').textContent(), /0 descripciones listas\. 3 por revisar/u);
+    await page.getByRole('button', { name: 'He leído las 2 sin avisos' }).click();
     assert.match(await page.locator('.summary').textContent(), /2 descripciones listas\. 1 por revisar/u);
     assert.doesNotMatch(readFileSync(await save(page, 'Pista de descripciones'), 'utf8'), /print/u);
     await page.fill('#scene-3-text', 'Python code. The model is loaded and evaluated, and the score is printed.');

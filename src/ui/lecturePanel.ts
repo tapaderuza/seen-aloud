@@ -1,4 +1,3 @@
-import { publishable } from '../edu/build';
 import { DETAIL_LEVELS, type DetailLevel, type EduTrack } from '../edu/types';
 import { audible, DEFAULT_LECTURE_OPTIONS, LecturePlayer, lineFor, type LectureOptions } from '../player/lecture';
 import { speakerFor, SystemSpeaker, wakeAudio, type VoiceChoice } from '../voice/speaker';
@@ -234,4 +233,3 @@ export function lecturePanel(src: string, track: () => EduTrack | null, start: P
   };
 }
 
-export const publishedCount = (track: EduTrack): number => track.cues.filter(publishable).length;

@@ -189,11 +189,27 @@ export function teacherView(): View {
 
   const summary = h('p', { role: 'status', className: 'summary' });
   const exportsBox = h('div', {});
+  const redraw: Array<() => void> = [];
+  const clearLine = (c: EduCue) => c.status === 'supported' && c.review === 'pending' && Boolean(c.text.trim());
+  const approveAll = h('button', { type: 'button', className: 'button', onclick: () => {
+    if (!track) return;
+    const count = track.cues.filter(clearLine).length;
+    track.cues = track.cues.map((c) => (clearLine(c) ? { ...c, review: 'approved' } : c));
+    unsaved(true);
+    redraw.forEach((draw) => draw());
+    refresh();
+    announce(t(`${count} aprobadas`, `${count} approved`));
+    results.querySelector('h2')?.focus(); // the button is gone
+  } });
+  const bulk = h('div', {}, h('p', {}, t('Sin avisos no quiere decir sin errores: léelas y compáralas con la imagen antes de aprobarlas.', 'No warnings does not mean no mistakes: read them and compare them with the picture before you approve them.')), h('p', {}, approveAll));
   function refresh() {
     if (!track) return;
     const pending = pendingCount(track);
     const ready = track.cues.filter(publishable).length;
     summary.textContent = `${t(`${ready} ${ready === 1 ? 'descripción lista' : 'descripciones listas'}`, `${ready} ${ready === 1 ? 'description' : 'descriptions'} ready`)}. ${pending ? t(`${pending} por revisar: no se publicarán hasta que las apruebes.`, `${pending} to review: they will not be published until you approve them.`) : t('Nada pendiente de revisar.', 'Nothing left to review.')}`;
+    const clean = track.cues.filter(clearLine).length;
+    bulk.hidden = !clean;
+    approveAll.textContent = t(`He leído las ${clean} sin avisos: aprobar`, `I have read the ${clean} without warnings: approve`);
     panel?.refresh();
   }
 
@@ -204,6 +220,7 @@ export function teacherView(): View {
       url = URL.createObjectURL(video);
       panel = lecturePanel(url, () => track, { includePending: true });
     }
+    redraw.length = 0;
     const list = h('div', { className: 'scenes' }, track.cues.map((_, i) => sceneEditor(i)));
     replace(
       exportsBox,
@@ -217,6 +234,7 @@ export function teacherView(): View {
       results,
       heading,
       summary,
+      bulk,
       track.speechFrom === 'unknown' ? h('p', { className: 'note' }, t('No se ha podido medir dónde habla el profesor. Las descripciones pararán el vídeo.', 'It was not possible to measure when the teacher speaks. Descriptions will pause the video.')) : null,
       list,
       panel ? h('section', {}, h('h2', {}, t('Escúchala como un estudiante', 'Listen to it as a student')), h('p', { className: 'help' }, t('Aquí suenan también las descripciones pendientes, para que puedas juzgarlas.', 'Descriptions still to review are also played here, so you can judge them.')), panel.element) : null,
@@ -272,12 +290,12 @@ export function teacherView(): View {
               ? t('Necesita tu revisión.', 'It needs your review.')
               : c.review === 'edited'
                 ? t('Editada por ti y comprobada.', 'Edited by you and checked.')
-                : t('Comprobada con la pantalla.', 'Checked against the screen.');
+                : t('Sin avisos. Compárala con la imagen y apruébala.', 'No warnings. Compare it with the picture and approve it.');
       replace(issues, c.issues.length && !out ? h('ul', {}, c.issues.map((x) => h('li', {}, issueText(x)))) : null);
       approve.textContent = approved ? t('Quitar la aprobación', 'Withdraw approval') : t('Aprobar', 'Approve');
       reject.textContent = out ? t('Recuperar', 'Bring back') : t('Descartar', 'Leave out');
-      // A line the app has already checked needs no approval, and an empty one has nothing to approve.
-      approve.hidden = out || !c.text.trim() || (c.status === 'supported' && !approved);
+      // A line the person wrote and no check complains about needs no approval, and an empty one has nothing to approve.
+      approve.hidden = out || !c.text.trim() || (c.review === 'edited' && c.status === 'supported');
       reject.hidden = !c.text.trim();
       place.textContent = c.text.trim() ? (c.extended ? t(`Se dirá en ${clock(c.start)}, con el vídeo parado.`, `It will be said at ${clock(c.start)}, with the video paused.`) : t(`Se dirá en ${clock(c.start)}, en una pausa de la voz.`, `It will be said at ${clock(c.start)}, in a pause of the voice.`)) : '';
     };
@@ -289,6 +307,7 @@ export function teacherView(): View {
     });
     const speaker = speakerFor('included', track!.language);
     draw();
+    redraw.push(draw);
     return h(
       'article',
       { className: 'scene', 'aria-labelledby': `${id}-title` },
