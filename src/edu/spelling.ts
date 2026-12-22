@@ -7,7 +7,9 @@
 const NEVER = /í(?=(?:dad(?:es)?|ent[eo]s?|entos?|v[oa]s?|ones|[oa]s?)$)/iu;
 
 export function plainAccents(text: string): string {
-  return text.replace(/\p{L}*í\p{L}+/giu, (word) => {
+  // Letters with a comma below belong to Romanian; the reader sees them in ligatures ("einștellung").
+  const latin = text.replace(/[șş]/gu, 's').replace(/[țţ]/gu, 't');
+  return latin.replace(/\p{L}*í\p{L}+/giu, (word) => {
     const at = word.search(NEVER);
     if (at < 0) return word;
     const [before, rest] = [word.slice(0, at).toLowerCase(), word.slice(at + 1).toLowerCase()];

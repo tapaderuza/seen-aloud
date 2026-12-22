@@ -19,7 +19,7 @@
   },
   "dependencies": {
     "@fontsource/atkinson-hyperlegible": "^5.3.1",
-    "firebase": "13.4.0",
+    "firebase": "^13.5.1",
     "mediabunny": "^1.66.8",
     "onnxruntime-web": "^1.31.1",
     "tesseract.js": "^7.0.0"
