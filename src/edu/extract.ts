@@ -74,7 +74,7 @@ export function extract(source: FrameReading, language: DescriptionLanguage): Ex
     // In a table, a chart, code or a formula a missing piece changes the meaning, and a slide with more
     // unread than read is not understood. A person must look.
     const read = found.facts.filter((f) => f.kind !== 'title' && f.kind !== 'structure').length;
-    const strict = ['table', 'chart', 'code', 'formula'].includes(found.kind) || unread.length > read;
+    const strict = ['table', 'chart', 'code', 'formula'].includes(found.kind) || unread.length > read || (found.kind === 'general' && read <= 1);
     found.facts.push({ id: 'unread', kind: 'structure', label: '', quantities: [], boxes: unread, doubts: [strict ? 'unread-cell' : 'unread-area'] });
   }
   if (reading.pictures?.length && found.facts.length) found.facts.push({ id: 'picture', kind: 'structure', label: '', quantities: [], boxes: reading.pictures, doubts: ['picture-untold'] });

@@ -1,0 +1,21 @@
+{
+ "id": "practice",
+ "title": "Clase de práctica",
+ "seconds": 7.515,
+ "moments": [
+  0
+ ],
+ "questions": [
+  {
+   "id": "p1",
+   "about": "screen",
+   "ask": "¿Qué día hubo más sol?",
+   "options": [
+    "Lunes",
+    "Martes",
+    "Miércoles"
+   ],
+   "right": 1
+  }
+ ]
+}

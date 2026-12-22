@@ -60,3 +60,10 @@ describe('two programs that agree', () => {
     expect(showTex(parseTex('E = \\frac{1}{2} m v^2')!)).toBe('E = 1 / 2m v²'.replace('m v', 'mv'));
   });
 });
+describe('half a formula', () => {
+  it('is never sure', () => {
+    expect(sameMarks(parseTex('E =')!, 'E =')).toBe(false);
+    expect(sameMarks(parseTex('= m c')!, '= mc')).toBe(false);
+    expect(sameMarks(parseTex('- x + 1')!, '−x + 1')).toBe(true);
+  });
+});

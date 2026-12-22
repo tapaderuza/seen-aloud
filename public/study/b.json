@@ -1,0 +1,98 @@
+{
+ "id": "b",
+ "title": "Cómo vamos al trabajo",
+ "seconds": 56.57,
+ "moments": [
+  0,
+  16.835,
+  25.58,
+  37.235,
+  46.425
+ ],
+ "questions": [
+  {
+   "id": "v1",
+   "about": "screen",
+   "ask": "¿Con qué medio se tarda más?",
+   "options": [
+    "Coche",
+    "Metro",
+    "Autobús",
+    "Bicicleta"
+   ],
+   "right": 2
+  },
+  {
+   "id": "v2",
+   "about": "screen",
+   "ask": "¿Cuánto cuesta el abono trimestral?",
+   "options": [
+    "40 euros",
+    "105 euros",
+    "180 euros",
+    "360 euros"
+   ],
+   "right": 1
+  },
+  {
+   "id": "v3",
+   "about": "screen",
+   "ask": "¿Cuánto baja el retraso con el carril propio?",
+   "options": [
+    "5 minutos",
+    "9 minutos",
+    "14 minutos",
+    "20 minutos"
+   ],
+   "right": 0
+  },
+  {
+   "id": "v4",
+   "about": "screen",
+   "ask": "¿Qué hay que hacer justo después de registrarse?",
+   "options": [
+    "Pagar",
+    "Pedalear",
+    "Devolver la bicicleta",
+    "Escanear"
+   ],
+   "right": 3
+  },
+  {
+   "id": "v5",
+   "about": "screen",
+   "ask": "¿En qué estación hay más viajes en bicicleta?",
+   "options": [
+    "Invierno",
+    "Primavera",
+    "Verano",
+    "Otoño"
+   ],
+   "right": 1
+  },
+  {
+   "id": "h1",
+   "about": "voice",
+   "ask": "¿A quién se preguntó en la encuesta?",
+   "options": [
+    "A estudiantes",
+    "A quien vive a menos de diez kilómetros",
+    "A conductores de autobús",
+    "A turistas"
+   ],
+   "right": 1
+  },
+  {
+   "id": "h2",
+   "about": "voice",
+   "ask": "¿Cuánto se tardó en construir el carril?",
+   "options": [
+    "Unas dos semanas",
+    "Un año",
+    "Unos siete meses",
+    "Tres años"
+   ],
+   "right": 2
+  }
+ ]
+}

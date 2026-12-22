@@ -300,6 +300,14 @@ const SIGNS = /[<>≤≥≠≈±∈∉∪∩⊂⊆∅∀∃→∞]/gu;
 /** It states something: an equation, an inequality, a membership. */
 export const isStatement = (tree: Node) => parts(tree).some((n) => n.t === 'sym' && RELATIONS.has(n.v));
 
+/** "E =" is half a formula, and so is one with an empty place in it. */
+export function isWhole(tree: Node): boolean {
+  const p = parts(tree);
+  const [a, b] = [p[0], p[p.length - 1]];
+  const sign = (n: Node | undefined) => n?.t === 'sym' && OPERATORS.has(n.v);
+  return p.length > 0 && !sign(b) && !(sign(a) && !(a.t === 'sym' && ['-', 'pm', 'mp'].includes(a.v)));
+}
+
 /** Signs of the formula that the text reader did not see there: for these there is one witness and not two. */
 export function unseenSigns(tree: Node, read: string): string[] {
   const seen: string[] = [...(read.match(SIGNS) ?? [])];
@@ -322,7 +330,7 @@ export function sameMarks(tree: Node, read: string): boolean {
   }
   const seen = marks(read.replace(/[∑∫∏√∂]/gu, ''));
   const said = marks(showTex(tree));
-  if (!said.length || seen.length !== said.length) return false;
+  if (!said.length || seen.length !== said.length || !isWhole(tree)) return false;
   const greek = said.filter((c) => LOOKS[c]);
   for (const c of said.filter((x) => !LOOKS[x])) {
     const i = seen.indexOf(c);

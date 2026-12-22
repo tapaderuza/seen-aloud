@@ -17,6 +17,7 @@ await page.goto(`${url}/benchmark.html`);
 export function key(tex) {
   let t = tex.replace(/\\operatorname\*?\s*\{([^{}]*)\}/gu, (_, x) => `\\${x.replace(/\s/gu, '')} `);
   t = t.replace(/\\(?:left|right|mathrm|mathbf|mathit|bf|rm|limits|displaystyle|[,;!: ])(?![A-Za-z])|~/gu, ' ').replace(/\\[dt]frac/gu, '\\frac');
+  t = t.replace(/\\underset\s*\{([^{}]*)\}\s*\{\s*\\overset\s*\{([^{}]*)\}\s*\{\s*\\sum\s*\}\s*\}/gu, '\\sum_{$1}^{$2}').replace(/\\mathop\s*\{([^{}]*)\}/gu, '$1').replace(/\\O(?![A-Za-z])/gu, '\\emptyset');
   for (const [a, b] of [['ne', 'neq'], ['le', 'leq'], ['ge', 'geq'], ['bar', 'overline'], ['varnothing', 'emptyset'], ['rightarrow', 'to'], ['mid', '|'], ['vert', '|'], ['Vert', '|\\!|'], ['prime', "'"]]) t = t.replace(new RegExp(`\\\\${a}(?![A-Za-z])`, 'gu'), b.length > 2 && /^[a-z]/u.test(b) ? `\\${b}` : b === 'to' ? '\\to' : b);
   t = t.replace(/\\\|/gu, '||').replace(/\|\\!\|/gu, '||').replace(/\s+/gu, '').replace(/\^\{('+)\}|\^(')/gu, '$1$2');
   for (let i = 0; i < 6; i++) t = t.replace(/\{([^{}\\]|\\[A-Za-z]+)\}/gu, '$1').replace(/(^|[=+(])\{((?:[^{}]|\{[^{}]*\})*)\}(?=$|[=+)\\A-Za-z0-9])/gu, '$1$2').replace(/\{(\\frac(?:[^{}]|\{[^{}]*\})*)\}(?=$|=|\+)/gu, '$1');

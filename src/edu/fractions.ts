@@ -118,9 +118,11 @@ export function formulaAreas(rgba: Uint8ClampedArray, width: number, height: num
     const page = shades.indexOf(Math.max(...shades)) * 4 + 2;
     const wall = (x: number, y: number) => walls.some((b) => x >= b.x0 && x <= b.x1 && y >= b.y0 && y <= b.y1);
     const ink = (x: number, y: number) => Math.abs(luma(x, y) - page) > 60 && !wall(x, y);
+    // "E =" goes on after a gap: the fraction beside it stands apart.
+    const [open, end] = [/^\s*[=<>≤≥≈+\-−]/u.test(seed.text) ? 2.5 : 0.9, /[=<>≤≥≈+\-−]\s*$/u.test(seed.text) ? 2.5 : 0.9];
     let box = { x0: Math.floor(seed.box.x0), x1: Math.ceil(seed.box.x1), y0: Math.floor(seed.box.y0), y1: Math.ceil(seed.box.y1) };
     for (let turn = 0; turn < 12; turn++) {
-      const wide = { x0: Math.max(near.x0, Math.round(box.x0 - 0.9 * text)), x1: Math.min(near.x1, Math.round(box.x1 + 0.9 * text)), y0: Math.max(near.y0, Math.round(box.y0 - 0.45 * text)), y1: Math.min(near.y1, Math.round(box.y1 + 0.45 * text)) };
+      const wide = { x0: Math.max(near.x0, Math.round(box.x0 - (turn < 2 ? open : 0.9) * text)), x1: Math.min(near.x1, Math.round(box.x1 + (turn < 2 ? end : 0.9) * text)), y0: Math.max(near.y0, Math.round(box.y0 - 0.45 * text)), y1: Math.min(near.y1, Math.round(box.y1 + 0.45 * text)) };
       const found = { x0: Infinity, x1: -Infinity, y0: Infinity, y1: -Infinity };
       for (let y = wide.y0; y < wide.y1; y++) {
         for (let x = wide.x0; x < wide.x1; x++) {

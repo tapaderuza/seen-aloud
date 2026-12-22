@@ -1,0 +1,98 @@
+{
+ "id": "a",
+ "title": "El agua que usamos en casa",
+ "seconds": 55.895,
+ "moments": [
+  0,
+  16.11,
+  25.71,
+  37.305,
+  46.62
+ ],
+ "questions": [
+  {
+   "id": "v1",
+   "about": "screen",
+   "ask": "¿En qué uso se va más agua cada día?",
+   "options": [
+    "Ducha",
+    "Inodoro",
+    "Cocina",
+    "Lavadora"
+   ],
+   "right": 0
+  },
+  {
+   "id": "v2",
+   "about": "screen",
+   "ask": "¿Cuánta agua gasta una ducha larga?",
+   "options": [
+    "50 litros",
+    "90 litros",
+    "120 litros",
+    "200 litros"
+   ],
+   "right": 2
+  },
+  {
+   "id": "v3",
+   "about": "screen",
+   "ask": "¿Cuánto baja el consumo al poner el reductor?",
+   "options": [
+    "12 litros",
+    "32 litros",
+    "60 litros",
+    "96 litros"
+   ],
+   "right": 1
+  },
+  {
+   "id": "v4",
+   "about": "screen",
+   "ask": "¿Por dónde pasa el agua justo después del embalse?",
+   "options": [
+    "El depósito",
+    "El grifo",
+    "El alcantarillado",
+    "La depuradora"
+   ],
+   "right": 3
+  },
+  {
+   "id": "v5",
+   "about": "screen",
+   "ask": "¿En qué estación se gasta más agua?",
+   "options": [
+    "Invierno",
+    "Primavera",
+    "Verano",
+    "Otoño"
+   ],
+   "right": 2
+  },
+  {
+   "id": "h1",
+   "about": "voice",
+   "ask": "¿De dónde salen los datos?",
+   "options": [
+    "De una encuesta por teléfono",
+    "De contadores en viviendas",
+    "De las facturas",
+    "De un cálculo"
+   ],
+   "right": 1
+  },
+  {
+   "id": "h2",
+   "about": "voice",
+   "ask": "¿Cuánto cuesta el reductor?",
+   "options": [
+    "Unos dos euros",
+    "Unos seis euros",
+    "Unos quince euros",
+    "Es gratis"
+   ],
+   "right": 1
+  }
+ ]
+}
