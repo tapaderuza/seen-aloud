@@ -189,6 +189,8 @@ const at = (r: FrameReading, share: number) => (r.page ? r.page.y0 + share * (r.
 function mainPhrases(reading: FrameReading): Phrase[] {
   return reading.phrases.filter((p) => {
     if (/^[*+\-–—•·«»°eo]$/u.test(p.text)) return false; // a bullet mark read as a word
+    // The number of the page, alone in a corner.
+    if (/^\d{1,3}$/u.test(p.text) && centerY(p.box) > at(reading, 0.86) && (p.box.x0 > 0.86 * reading.width || p.box.x1 < 0.14 * reading.width)) return false;
     if (/(©|www\.|https?:)/iu.test(p.text)) return false;
     const bottom = centerY(p.box) > at(reading, 0.94);
     return !bottom || /^(fuente|source|nota|note)\b/iu.test(p.text);
@@ -231,7 +233,7 @@ function textFact(id: string, kind: 'title' | 'text', phrases: readonly Phrase[]
 }
 
 function stripBullet(text: string): string {
-  return text.replace(/^[•·●▪◦*+\-–—»>«]\s*/u, '').replace(/^[eo°]\s+(?=\p{Lu})/u, '').trim();
+  return text.replace(/^(?:[•·●▪◦*+\-–—»>«✓✔➢►]|[√Λ](?=\s*\p{Lu}\p{Ll}))\s*/u, '').replace(/^[eo°]\s+(?=\p{Lu})/u, '').trim();
 }
 
 /**

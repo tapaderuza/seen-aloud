@@ -1,3 +1,5 @@
+import type { DescriptionLanguage } from '../../core/types';
+import { plainAccents } from '../spelling';
 import type { Box, OcrWord } from '../types';
 import { base } from './base';
 import type { ReadLine } from './paddle.worker';
@@ -9,11 +11,13 @@ export class PaddleEngine implements TextEngine {
   private worker: Worker | null = null;
   private opening: Promise<void> | null = null;
   private next = 0;
+  private spanish = true;
   private readonly waiting = new Map<number, { done: (lines: ReadLine[]) => void; fail: (e: Error) => void }>();
 
   constructor(private readonly side = 960) {}
 
-  open(): Promise<void> {
+  open(language: DescriptionLanguage = 'es'): Promise<void> {
+    this.spanish = language === 'es';
     this.opening ??= (async () => {
       const worker = new Worker(new URL('./paddle.worker.ts', import.meta.url), { type: 'module' });
       this.worker = worker;
@@ -38,15 +42,17 @@ export class PaddleEngine implements TextEngine {
   async words(canvas: HTMLCanvasElement): Promise<EngineWords> {
     const image = await createImageBitmap(canvas);
     const lines = await this.ask({ type: 'read', image, side: this.side }, [image]);
-    return { lines: lines.map((l) => l.box), words: lines.filter((l) => !l.vertical).flatMap(toWords), vertical: lines.filter((l) => l.vertical).flatMap(asOne) };
+    return { lines: lines.map((l) => l.box), words: lines.filter((l) => !l.vertical).flatMap(toWords).map(this.spell), vertical: lines.filter((l) => l.vertical).flatMap(asOne) };
   }
 
   async area(canvas: HTMLCanvasElement, box: Box): Promise<OcrWord[]> {
     const pad = 0.15 * (box.y1 - box.y0) + 2;
     const image = await createImageBitmap(canvas);
     const b = { x0: Math.max(0, box.x0 - pad), y0: Math.max(0, box.y0 - pad), x1: Math.min(canvas.width, box.x1 + pad), y1: Math.min(canvas.height, box.y1 + pad) };
-    return (await this.ask({ type: 'lines', image, boxes: [b] }, [image])).filter((l) => !l.vertical).flatMap(toWords).map(({ line: _, ...w }) => w);
+    return (await this.ask({ type: 'lines', image, boxes: [b] }, [image])).filter((l) => !l.vertical).flatMap(toWords).map(({ line: _, ...w }) => this.spell(w));
   }
+
+  private readonly spell = (w: OcrWord): OcrWord => (this.spanish ? { ...w, text: plainAccents(w.text) } : w);
 
   async close(): Promise<void> {
     this.worker?.terminate();

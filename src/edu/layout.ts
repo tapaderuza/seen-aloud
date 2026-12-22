@@ -88,7 +88,8 @@ export function toPhrases(words: readonly OcrWord[]): Phrase[] {
       if (run.length) {
         phrases.push({
           text: run.map((w) => w.text).join(' '),
-          conf: Math.min(...run.map((w) => w.conf)),
+          // How sure the reader is of a bullet mark says nothing about the words after it.
+          conf: Math.min(...(run.length > 1 && /^(?:[^\p{L}\p{N}($€\-−+=]|[oev])$/u.test(run[0].text) ? run.slice(1) : run).map((w) => w.conf)),
           box: union(run.map((w) => w.box)),
         });
       }

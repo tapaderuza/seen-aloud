@@ -2,6 +2,7 @@ import { changeLevel, editCue, timing, type BuildOptions } from '../edu/build';
 import { claimsOf } from '../edu/claims';
 import { Effort } from '../edu/effort';
 import { union } from '../edu/layout';
+import { askSecond, draftFrom, isLocal, taskFor } from '../edu/second';
 import { approve, approveLonger, publishable, reject, sameWords, stateOf, withdraw, type ReviewState } from '../edu/review';
 import { DETAIL_LEVELS, NOTICES, type Box, type DetailLevel, type EduCue, type EduScene, type EduTrack, type Issue } from '../edu/types';
 import { baseName } from '../export/project';
@@ -66,6 +67,12 @@ export function reviewPanel({ track, set, frames, build, onListen, onVoiceError 
   };
   const undo = h('button', { type: 'button', className: 'button', onclick: () => travel(past, future, t('Deshecho', 'Undone')) }, t('Deshacer', 'Undo'));
   const redo = h('button', { type: 'button', className: 'button', onclick: () => travel(future, past, t('Rehecho', 'Redone')) }, t('Rehacer', 'Redo'));
+
+  // ---------------------------------------------------------------- second reading (optional)
+  const address = h('input', { id: 'second-address', type: 'url', value: 'http://127.0.0.1:8765', autocomplete: 'off', oninput: () => showSecond() });
+  const secret = h('input', { id: 'second-key', type: 'password', autocomplete: 'off', oninput: () => showSecond() });
+  const canAsk = () => secret.value.trim().length > 0 && isLocal(address.value.trim());
+  const showSecond = () => editors.forEach((e, i) => (e.second.hidden = !canAsk() || !taskFor(scenes[i].kind) || !frames.has(scenes[i].id)));
 
   // ---------------------------------------------------------------- one scene
   const editors = scenes.map((scene, i) => {
@@ -146,6 +153,34 @@ export function reviewPanel({ track, set, frames, build, onListen, onVoiceError 
     const longer = h('input', { type: 'checkbox', onchange: () => update(approveLonger(get(i), longer.checked)) });
     const longerRow = h('div', {}, h('label', { className: 'check' }, longer, t('Aprobar también esta versión larga, para quien pida más detalle:', 'Also approve this longer version, for those who ask for more:')), h('p', { lang: track().language }, get(i).levels.extended));
     const picture = h('div', {});
+    const answer = h('p', { className: 'help', role: 'status' });
+    const second = h('button', { type: 'button', className: 'button', hidden: true, onclick: async () => {
+      const task = taskFor(scene.kind);
+      if (!task || second.getAttribute('aria-disabled') === 'true') return;
+      flush();
+      const asked = get(i).text;
+      second.setAttribute('aria-disabled', 'true');
+      answer.textContent = t('Leyendo otra vez en este ordenador. Puede tardar un minuto.', 'Reading again on this computer. It can take a minute.');
+      try {
+        const image = await (await fetch(frames.get(scene.id)!)).blob();
+        const draft = draftFrom(await askSecond(image, task, { address: address.value.trim(), key: secret.value.trim() }), task, scene, track().language);
+        flush();
+        if (!draft.text) answer.textContent = t('La segunda lectura no ha encontrado nada útil.', 'The second reading found nothing useful.');
+        else if (get(i).text !== asked) answer.textContent = t('Has cambiado el texto mientras tanto y no se ha tocado. La segunda lectura propone: ', 'You changed the text in the meantime, so it was left alone. The second reading proposes: ') + draft.text;
+        else {
+          const c = editCue(get(i), draft.text, scene, track().language);
+          store(i, { ...c, ...timing(scene, c.text, build) });
+          draw();
+          refresh();
+          answer.textContent = t('Borrador de la segunda lectura. Compáralo con la imagen: un modelo puede inventar.', 'Draft by the second reading. Compare it with the picture: a model can make things up.') + (draft.unseen.length ? t(` La primera lectura no vio: ${draft.unseen.join('; ')}.`, ` The first reading did not see: ${draft.unseen.join('; ')}.`) : '');
+        }
+      } catch (e) {
+        const code = (e as Error).message;
+        answer.textContent = code === 'key' ? t('El servicio no acepta esa clave. Copia la que muestra al arrancar.', 'The service does not accept that key. Copy the one it shows when it starts.') : code === 'busy' ? t('El servicio está con otra imagen. Prueba en un momento.', 'The service is busy with another picture. Try again in a moment.') : t('No responde. Comprueba que el servicio está en marcha y que admite la dirección de esta página. Todo lo demás funciona sin él.', 'No answer. Check that the service is running and accepts the address of this page. Everything else works without it.');
+      } finally {
+        second.removeAttribute('aria-disabled');
+      }
+    } }, t('Pedir una segunda lectura', 'Ask for a second reading'));
 
     const draw = (syncText = true) => {
       const c = get(i);
@@ -193,7 +228,8 @@ export function reviewPanel({ track, set, frames, build, onListen, onVoiceError 
           {},
           h('div', { className: 'field wide' }, h('label', { for: text.id }, t('Descripción', 'Description')), text),
           issues,
-          h('div', { className: 'actions' }, approveButton, rejectButton, listen),
+          h('div', { className: 'actions' }, approveButton, rejectButton, listen, second),
+          answer,
           original,
           longerRow,
           place,
@@ -203,7 +239,7 @@ export function reviewPanel({ track, set, frames, build, onListen, onVoiceError 
       h('details', {}, h('summary', {}, t('Por qué dice esto', 'Why it says this')), saidAndSeen(scene, track().language), provenance(scene, track().language)),
     );
     draw();
-    return { article, title, text, draw, flush, accept, leaveOut };
+    return { article, title, text, second, draw, flush, accept, leaveOut };
   });
   const commit = () => editors.forEach((e) => e.flush());
 
@@ -331,6 +367,14 @@ export function reviewPanel({ track, set, frames, build, onListen, onVoiceError 
       h('summary', {}, t('Atajos de teclado', 'Keyboard shortcuts')),
       h('p', {}, t('Dentro de la lista: N siguiente pendiente, A aprobar y seguir, X descartar, E escribir, Z deshacer. Mientras escribes: Control y Entrar aprueba y sigue.', 'Inside the list: N next one waiting, A approve and go on, X leave out, E write, Z undo. While writing: Control and Enter approves and goes on.')),
       h('label', { className: 'check' }, keys, t('Usar los atajos de una tecla', 'Use the single-key shortcuts')),
+    ),
+    h(
+      'details',
+      {},
+      h('summary', {}, t('Segunda lectura en este ordenador (opcional, en pruebas)', 'Second reading on this computer (optional, experimental)')),
+      h('p', {}, t('Para gráficos, tablas y fórmulas que la aplicación no lee bien. Hace falta arrancar aparte el programa de la carpeta «local-service», que usa unos 4,5 GB de memoria. La imagen va solo a ese programa, en este mismo ordenador. Lo que proponga es un borrador que tienes que aprobar.', 'For charts, tables and formulas the app does not read well. You have to start the program in the “local-service” folder, which uses about 4.5 GB of memory. The picture goes only to that program, on this same computer. What it proposes is a draft you have to approve.')),
+      h('div', { className: 'field' }, h('label', { for: address.id }, t('Dirección (solo de este ordenador)', 'Address (this computer only)')), address),
+      h('div', { className: 'field' }, h('label', { for: secret.id }, t('Clave que muestra el programa', 'Key shown by the program')), secret),
     ),
     list,
     h(

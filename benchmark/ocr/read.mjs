@@ -17,7 +17,8 @@ await Promise.all(Array.from({ length: Number(workers) }, async () => {
   for (let s = todo.shift(); s; s = todo.shift()) {
     const r = await page.evaluate((i) => window.describeStill(i, '', 'es'), `/${s.image}`);
     if (process.argv.includes('-v')) console.log(s.id, r.milliseconds, 'ms');
-    out[s.id] = { ms: r.milliseconds, phrases: r.scenes[0].reading.phrases.map((p) => ({ text: p.text, conf: p.conf, box: p.box })), unread: r.scenes[0].reading.unread.length, issues: r.cues.flatMap((c) => c.issues.map((i) => i.code)), reading: r.scenes[0].reading };
+    const cue = r.cues[0];
+    out[s.id] = { ms: r.milliseconds, kind: r.scenes[0].kind, status: cue.status, text: cue.text, phrases: r.scenes[0].reading.phrases.map((p) => ({ text: p.text, conf: p.conf, box: p.box })), unread: r.scenes[0].reading.unread.length, issues: cue.issues.map((i) => `${i.code}:${i.excerpt}`), reading: r.scenes[0].reading };
   }
 }));
 await browser.close();

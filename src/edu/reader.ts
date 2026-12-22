@@ -80,9 +80,9 @@ export class FrameReader {
     const shapes = scaleShapes(found.shapes, factor);
 
     const frameOf: Frame = { canvas, small: { pixels, width: small.width, height: small.height }, factor, found, shapes, page };
-    if (engine instanceof TesseractEngine) return withColours(canvas, await readWithTesseract(engine, frameOf));
+    if (engine instanceof TesseractEngine) return { ...withColours(canvas, await readWithTesseract(engine, frameOf)), engine: 'tesseract' };
     try {
-      return withColours(canvas, await readDirectly(engine, frameOf));
+      return { ...withColours(canvas, await readDirectly(engine, frameOf)), engine: engine.id };
     } catch (error) {
       if (this.choice !== 'auto') throw error;
       console.warn('The neural text reader stopped; going on with Tesseract.', error);

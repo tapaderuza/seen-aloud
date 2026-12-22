@@ -18,6 +18,7 @@ import {
   type SilentReason,
 } from './types';
 import { changed, sameWords } from './review';
+import { withoutFurniture } from './furniture';
 import { disagreement, verifyLine } from './verify';
 
 /** What a generative model added for a scene, when one was allowed to run. */
@@ -45,7 +46,9 @@ export interface BuildOptions {
 /** From readings to scenes: facts, what the teacher left unsaid, and where each piece came from. */
 export function buildScenes(inputs: readonly SceneInput[], options: BuildOptions): EduScene[] {
   let shown: { lines: string[]; facts: Fact[] } | null = null;
-  return inputs.map(({ range, reading, model }, index) => {
+  const readings = withoutFurniture(inputs.map((i) => i.reading));
+  return inputs.map(({ range, model }, index) => {
+    const reading = readings[index];
     const found = extract(reading, options.language);
     const hasTranscript = options.captions.length > 0;
     if (found.kind === 'code') {
@@ -62,7 +65,7 @@ export function buildScenes(inputs: readonly SceneInput[], options: BuildOptions
       reading,
       facts: found.facts,
       gap: compareWithSpeech(found.facts, saidDuring(range, options.captions), hasTranscript, options.language),
-      producers: ['tesseract', 'pixels', 'rules'],
+      producers: [reading.engine ?? 'tesseract', 'pixels', 'rules'],
     };
     if (model?.visual) {
       scene.modelVisual = model.visual;

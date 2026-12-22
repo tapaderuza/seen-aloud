@@ -67,10 +67,17 @@ export interface Piece {
 /** Characters that a slide in a European language can hold. The networks know eighteen thousand more. */
 export const usable = (char: string) => !char || char === ' ' || /^[\p{Script=Latin}\p{Script=Greek}\p{Script=Common}]+$/u.test(char) && !/[\u3000-\u33ff\ufe00-\uffef]/u.test(char);
 
+/** Ticks, dots and arrows that open a point of a list, often stuck to its first word. */
+const BULLET = /^[√✓✔•·●▪■□◦○►▶➢➤→»Λ◆❖]$/u;
+
 export function decode(scores: Float32Array, steps: number, classes: number, dictionary: readonly string[], used = 1, allowed?: Uint8Array): Piece[] {
   const pieces: Piece[] = [];
   let word: { text: string; scores: number[]; from: number; to: number } | null = null;
   const flush = () => {
+    if (word && !pieces.length && [...word.text].length > 3 && BULLET.test([...word.text][0]) && /^.\p{Lu}\p{Ll}/u.test(word.text)) {
+      word.text = [...word.text].slice(1).join('');
+      word.scores.shift();
+    }
     if (word) pieces.push({ text: word.text, low: Math.min(...word.scores), mean: word.scores.reduce((a, b) => a + b, 0) / word.scores.length, from: Math.min(1, word.from / steps / used), to: Math.min(1, word.to / steps / used) });
     word = null;
   };

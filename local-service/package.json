@@ -1,0 +1,11 @@
+{
+  "name": "seen-aloud-second-reading",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Optional: a second reading of a slide by an open multimodal model, on this same computer.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": { "start": "node server.mjs" },
+  "dependencies": { "@huggingface/transformers": "4.3.2" },
+  "engines": { "node": ">=20" }
+}

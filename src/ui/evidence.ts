@@ -78,6 +78,7 @@ export function saidAndSeen(scene: EduScene, language: 'es' | 'en', heading: 'h3
 
 const producerName = (p: string): string =>
   ({
+    'pp-ocrv6': t('Lectura de texto en este ordenador (PP-OCRv6)', 'Text recognition on this computer (PP-OCRv6)'),
     tesseract: t('Lectura de texto en este ordenador (Tesseract)', 'Text recognition on this computer (Tesseract)'),
     pixels: t('Medida de formas en los píxeles', 'Shapes measured in the pixels'),
     rules: t('Reglas y aritmética, sin modelo generativo', 'Rules and arithmetic, no generative model'),

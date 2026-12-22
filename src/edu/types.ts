@@ -49,6 +49,8 @@ export interface Shape {
 
 /** Everything read from one key frame, on this computer, with no language model. */
 export interface FrameReading {
+  /** The program that read the text. Projects saved before there were two do not have it. */
+  engine?: 'pp-ocrv6' | 'tesseract';
   width: number;
   height: number;
   phrases: Phrase[];

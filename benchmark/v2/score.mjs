@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { judge, keyOf } from '../edu/judge.mjs';
+import { wilson } from './wilson.mjs';
 const [folder, file] = process.argv.slice(2);
 const verbose = process.argv.includes('-v');
 const moments = JSON.parse(readFileSync(join(folder, 'moments.json'), 'utf8'));
@@ -72,12 +73,6 @@ function mark(m, text) {
   return { want, got, wrong };
 }
 
-/** 95 % interval of Wilson for a share. */
-export const wilson = (k, n) => {
-  if (!n) return '–';
-  const z = 1.96, p = k / n, d = 1 + (z * z) / n, c = p + (z * z) / (2 * n), e = z * Math.sqrt((p * (1 - p)) / n + (z * z) / (4 * n * n));
-  return `${Math.round((100 * (c - e)) / d)}–${Math.round((100 * (c + e)) / d)} %`;
-};
 const types = {};
 const all = { n: 0, right: 0, partial: 0, wrong: 0, held: 0, heldRight: 0, omitted: 0, quiet: 0, noisy: 0, want: 0, told: 0, toldHeld: 0, figures: 0 };
 const add = (o, k, v = 1) => { o[k] = (o[k] ?? 0) + v; };

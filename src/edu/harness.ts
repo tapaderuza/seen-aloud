@@ -4,7 +4,7 @@ import { DEFAULT_SETTINGS } from '../config/settings';
 import type { CaptionCue, DescriptionLanguage } from '../core/types';
 import { parseCaptions } from '../track/vtt';
 import { analyzeLecture } from './analyze';
-import { buildCues, buildScenes, type BuildOptions, type SceneInput } from './build';
+import { buildCues, buildScenes, editCue, type BuildOptions, type SceneInput } from './build';
 import { FrameReader, READ_WIDTH, type EngineChoice } from './reader';
 
 /**
@@ -34,6 +34,22 @@ async function describeStill(image: string, said: string, language: DescriptionL
   const milliseconds = Math.round(performance.now() - started);
   const scenes = buildScenes(inputs, options);
   return { engine: reader.id, milliseconds, scenes, cues: buildCues(scenes, options) };
+}
+
+/** What the app would say of a whole presentation already read, one slide every 30 seconds, nobody speaking. */
+function describeDeck(readings: SceneInput['reading'][], language: DescriptionLanguage) {
+  const end = readings.length * 30;
+  const options: BuildOptions = { language, level: 'academic', captions: [], gaps: [{ start: 0, end }], wordsPerSecond: 2.6 };
+  const scenes = buildScenes(readings.map((reading, i) => ({ range: { start: i * 30, end: (i + 1) * 30, keyframeTime: i * 30 + 20 }, reading })), options);
+  return { scenes, cues: buildCues(scenes, options) };
+}
+
+/** The warnings a teacher would get after writing each of these texts for a slide already read. */
+function checkTexts(reading: SceneInput['reading'], texts: string[], language: DescriptionLanguage) {
+  const options: BuildOptions = { language, level: 'academic', captions: [], gaps: [{ start: 0, end: 30 }], wordsPerSecond: 2.6 };
+  const scenes = buildScenes([{ range: { start: 0, end: 30, keyframeTime: 20 }, reading }], options);
+  const [cue] = buildCues(scenes, options);
+  return { text: cue.text, issues: texts.map((x) => editCue(cue, x, scenes[0], language).issues.map((i) => i.code)) };
 }
 
 async function run(video: string, captionsUrl: string | null, language: DescriptionLanguage) {
@@ -80,4 +96,4 @@ async function runPrevious(video: string, captionsUrl: string | null, language: 
   return { cues: result.cues, milliseconds: Math.round(performance.now() - started) };
 }
 
-Object.assign(globalThis, { describeStill, analyzeClip: run, analyzeClipPrevious: runPrevious });
+Object.assign(globalThis, { describeStill, describeDeck, checkTexts, analyzeClip: run, analyzeClipPrevious: runPrevious });
