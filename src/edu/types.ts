@@ -57,6 +57,8 @@ export interface FrameReading {
   pictures?: Box[];
   /** The program that read the text. Projects saved before there were two do not have it. */
   engine?: 'pp-ocrv6' | 'tesseract';
+  /** A coarse print of the whole picture, so that another picture with the same words is noticed. */
+  look?: string;
   width: number;
   height: number;
   phrases: Phrase[];
@@ -165,6 +167,8 @@ export interface Approval {
   text: string;
   level: DetailLevel;
   evidence: string;
+  /** When the line is said, in seconds: at another moment it may be about something else. */
+  start: number;
   at: string;
   /** Warnings that were on the page when it was approved. */
   warnings: IssueCode[];

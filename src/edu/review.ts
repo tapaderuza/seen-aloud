@@ -18,15 +18,36 @@ export function stateOf(cue: EduCue, scene: EduScene | undefined): ReviewState {
 export const sameWords = (a: string, b: string) => tidy(a) === tidy(b);
 const tidy = (s: string) => s.normalize('NFC').replace(/\s+/gu, ' ').trim();
 
-/** What the picture was read to contain. It notices changes; it is not a signature against forgery. */
+/**
+ * What can change without changing what the line means: how sure the reader was, colours, which program did it,
+ * and the exact words of the teacher (whether they already say each fact is kept, in `gap.status`).
+ * Everything else counts, also what is added to the scene in the future: the first version listed what to look at
+ * instead, and an approval outlived two series that swapped their names.
+ */
+const IRRELEVANT = new Set(['index', 'kindReasons', 'producers', 'said', 'pointers', 'conf', 'line', 'ground', 'key', 'color', 'fill', 'flatness', 'engine', 'raw']);
+
+/** The whole of what the picture was read to contain. It notices changes; it is not a signature against forgery. */
 export function evidenceOf(scene: EduScene): string {
-  const facts = scene.facts.map((f) => [f.kind, f.label, f.quantities.map((q) => [q.value, q.unit]), f.boxes.map((b) => [b.x0, b.y0, b.x1, b.y1].map(Math.round))]);
-  return hash(JSON.stringify([scene.kind, scene.start, scene.end, scene.keyframeTime, scene.modelVisual ?? '', facts]));
+  const { id: _, ...rest } = scene;
+  return hash(JSON.stringify(canonical(rest)));
+}
+
+function canonical(v: unknown, field = ''): unknown {
+  if (typeof v === 'string') return tidy(v);
+  // Times to a hundredth of a second, factors to a hundredth, places to a pixel; values as they are.
+  if (typeof v === 'number') return field === 'value' ? v : /^[xy][01]$/u.test(field) ? Math.round(v) : Math.round(v * 100) / 100;
+  if (Array.isArray(v)) return v.map((x) => canonical(x, field));
+  if (typeof v !== 'object' || v === null) return v;
+  return Object.keys(v).filter((k) => !IRRELEVANT.has(k)).sort().flatMap((k) => {
+    const x = (v as Record<string, unknown>)[k];
+    // An empty list and a missing one say the same.
+    return x === undefined || x === null || (Array.isArray(x) && !x.length) ? [] : [[k, canonical(x, k)]];
+  });
 }
 
 export function approve(cue: EduCue, scene: EduScene, at = new Date().toISOString()): EduCue {
   if (!cue.text.trim()) return cue;
-  const approval: Approval = { text: cue.text, level: cue.level, evidence: evidenceOf(scene), at, warnings: [...new Set(cue.issues.map((i) => i.code))] };
+  const approval: Approval = { text: cue.text, level: cue.level, evidence: evidenceOf(scene), start: cue.start, at, warnings: [...new Set(cue.issues.map((i) => i.code))] };
   return { ...cue, review: 'approved', approval };
 }
 
@@ -53,14 +74,15 @@ export function changed(cue: EduCue, by: 'person' | 'app'): EduCue {
 /** The only gate to every export and to the student's player. */
 export function publishable(cue: EduCue, scene: EduScene | undefined): boolean {
   const a = cue.approval;
-  return Boolean(cue.text.trim()) && cue.review === 'approved' && a !== undefined && scene?.id === cue.sceneId && sameWords(a.text, cue.text) && a.level === cue.level && a.evidence === evidenceOf(scene);
+  return Boolean(cue.text.trim()) && cue.review === 'approved' && a !== undefined && scene?.id === cue.sceneId && sameWords(a.text, cue.text) && a.level === cue.level && a.start === cue.start && a.evidence === evidenceOf(scene);
 }
 
 export const sceneOf = (track: EduTrack, cue: EduCue) => track.scenes.find((s) => s.id === cue.sceneId);
 
 /** Text a listener may hear at a level: what was approved, and nothing nobody read. */
 export function approvedText(cue: EduCue, level?: DetailLevel | 'auto'): string {
-  return level === 'extended' && cue.approval?.longer ? cue.approval.longer : cue.text;
+  const longer = cue.approval?.longer;
+  return level === 'extended' && longer && sameWords(longer, cue.levels.extended) ? longer : cue.text;
 }
 
 /** A project read from a file: approvals that do not match what they were given to stop counting. */
