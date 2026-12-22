@@ -13,7 +13,6 @@ import {
   type EduCue,
   type EduScene,
   type Fact,
-  type ContentKind,
   type FrameReading,
   type Issue,
   type SilentReason,
@@ -67,7 +66,7 @@ export function buildScenes(inputs: readonly SceneInput[], options: BuildOptions
       reading,
       facts: found.facts,
       gap: compareWithSpeech(found.facts, saidDuring(range, options.captions), hasTranscript, options.language),
-      changeUnread: index > 0 && !camera(reading, found.kind) && newUnread(reading, readings[index - 1]).length > 0,
+      changeUnread: index > 0 && !reading.camera && reading.flatness > 0.3 && newUnread(reading, readings[index - 1]).length > 0,
       producers: [reading.engine ?? 'tesseract', 'pixels', 'rules'],
     };
     if (model?.visual) {
@@ -78,12 +77,6 @@ export function buildScenes(inputs: readonly SceneInput[], options: BuildOptions
     }
     return scene;
   });
-}
-
-/** A person or an object filmed, not a screen: marks there are not writing left to read. */
-function camera(r: FrameReading, kind: ContentKind): boolean {
-  const shown = (r.pictures ?? []).reduce((s, b) => s + (b.x1 - b.x0) * (b.y1 - b.y0), 0);
-  return r.flatness <= 0.3 || (kind === 'general' && shown > 0.12 * r.width * r.height);
 }
 
 /** The same program with something changed: the change is the news, not the whole program again. */

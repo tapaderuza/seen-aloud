@@ -45,11 +45,11 @@ function describeDeck(readings: SceneInput['reading'][], language: DescriptionLa
 }
 
 /** The warnings a teacher would get after writing each of these texts for a slide already read. */
-function checkTexts(reading: SceneInput['reading'], texts: string[], language: DescriptionLanguage) {
+function checkTexts(reading: SceneInput['reading'], texts: string[], language: DescriptionLanguage, before?: SceneInput['reading']) {
   const options: BuildOptions = { language, level: 'academic', captions: [], gaps: [{ start: 0, end: 30 }], wordsPerSecond: 2.6 };
-  const scenes = buildScenes([{ range: { start: 0, end: 30, keyframeTime: 20 }, reading }], options);
-  const [cue] = buildCues(scenes, options);
-  return { text: cue.text, issues: texts.map((x) => editCue(cue, x, scenes[0], language).issues.map((i) => i.code)) };
+  const scenes = buildScenes([before, reading].flatMap((r, i) => (r ? [{ range: { start: i * 30, end: i * 30 + 30, keyframeTime: i * 30 + 20 }, reading: r }] : [])), options);
+  const cue = buildCues(scenes, options).at(-1)!;
+  return { text: cue.text, issues: texts.map((x) => editCue(cue, x, scenes.at(-1)!, language).issues.map((i) => i.code)) };
 }
 
 async function run(video: string, captionsUrl: string | null, language: DescriptionLanguage) {

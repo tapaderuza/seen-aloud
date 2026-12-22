@@ -1,3 +1,4 @@
+import { checkEdits, checkSteps } from './order';
 import type { DescriptionLanguage } from '../core/types';
 import { contentStems } from './gap';
 import { isOrdered } from './extract';
@@ -109,6 +110,8 @@ export function checkRelations(source: string, facts: readonly Fact[], language:
   const add = (issue: RelationIssue) => {
     if (!issues.some((i) => i.code === issue.code && i.excerpt === issue.excerpt)) issues.push(issue);
   };
+  checkEdits(text, facts, add);
+  checkSteps(text, facts, language, add);
   for (const clause of clausesOf(text)) {
     const tokens = tokensOf(clause, cells, language);
     if (cells.length) checkCells(clause, tokens, cells, words, facts, language, add);

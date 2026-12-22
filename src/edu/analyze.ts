@@ -52,7 +52,6 @@ export async function analyzeLecture(file: Blob, options: AnalyzeOptions, reader
     const interval = options.sampleIntervalSec ?? (duration > 1800 ? 2 : duration > 600 ? 1 : 0.5);
     const { samples, width, height } = await sampleGray(source, interval, (f) => stage('changes', f), signal);
     const ranges = stableScenes(samples, width, height, duration);
-    const moving = movingRegions(samples, width, height);
 
     stage('speech', 0);
     let gaps: TimeRange[];
@@ -76,7 +75,8 @@ export async function analyzeLecture(file: Blob, options: AnalyzeOptions, reader
       const range = ranges[++i];
       signal?.throwIfAborted();
       stage('read', i / ranges.length);
-      const reading = await reader.read(canvas, options.language, moving);
+      // Only what moves during this very scene is left out of the reading.
+      const reading = await reader.read(canvas, options.language, movingRegions(samples, width, height, range.start, range.end));
       ledger.framesRead++;
       ledger.localRequests++;
       frames.set(`s${i + 1}`, canvas.toDataURL('image/jpeg', 0.8));

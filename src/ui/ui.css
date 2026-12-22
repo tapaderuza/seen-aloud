@@ -175,6 +175,9 @@ th, td { text-align: start; vertical-align: top; padding: .45rem .8rem .45rem 0;
 .privacy dl > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .1rem 2rem; padding-block: .4rem; border-bottom: 1px solid var(--hair); }
 .privacy dd { margin: 0; font-weight: 700; }
 .demo section { max-width: 60rem; }
+.told { padding: .75rem 1rem; border-left: 4px solid var(--hair); font-size: 1.2rem; }
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1rem; }
+.pair img { width: 100%; height: auto; border: 1px solid var(--hair); }
 .answer { font-size: 1.2rem; }
 dialog { background: var(--paper); color: var(--ink); border: 2px solid var(--ink); border-radius: 8px; padding: 1.5rem; max-width: min(38rem, calc(100vw - 2rem)); }
 dialog h2 { margin-top: 0; }

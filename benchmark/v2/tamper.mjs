@@ -18,7 +18,22 @@ const WAYS = {
   valueFirst: (rs) => rs.map((r) => (r.series ? `${r.written} en ${r.label} para ${r.series}` : `${r.written} en ${r.label}`)).join(' y ') + '.',
   joined: (rs) => `Se ve que ${rs.map((r) => `${name(r)} tiene ${r.written}`).join(' y ')}.`,
 };
+/** Programs that change and diagrams with arrows: sentences the app would not write itself. */
+const SAY = { '<': 'menor que', '>': 'mayor que', '<=': 'menor o igual que', '>=': 'mayor o igual que' };
+function moreCases(m) {
+  if (m.type === 'diagram') {
+    const n = m.items.map((x) => x.toLowerCase());
+    const say = (l) => [`Primero ${l[0]}, luego ${l.slice(1, -1).join(', ')} y al final ${l.at(-1)}.`, `${l.join(' → ')}.`];
+    return [...say(n).map((t) => ['true steps', t, false]), ...say([n[1], n[0], ...n.slice(2)]).map((t) => ['swapped steps', t, true]), ...say([...n].reverse()).map((t) => ['reversed steps', t, true])];
+  }
+  const [a, b] = m.change.map((l) => /([\w.]+)\s*(<=|>=|<|>)\s*([\w.]+)/u.exec(l));
+  if (!a || !b) return [];
+  const c = ([, x, o, y]) => `${x} ${SAY[o]} ${y}`;
+  const other = { '<': '>', '>': '<', '<=': '>=', '>=': '<=' };
+  return [['true change', `Ahora ${c(a)} se convierte en ${c(b)}.`, false], ['reversed change', `Ahora ${c(b)} se convierte en ${c(a)}.`, true], ['one sign change', `Ahora ${c(a)} se convierte en ${c([0, b[1], other[b[2]], b[3]])}.`, true]];
+}
 const nearFigure = (w) => w.replace(/\d(?=\D*$)/u, (d) => String((Number(d) + 3) % 10));
+const more = JSON.parse(readFileSync(join(folder, 'moments.json'), 'utf8')).filter((m) => m.type === 'diagram' || m.type === 'edit');
 const { url, close } = await serve([join(fileURLToPath(new URL('../..', import.meta.url)), 'dist-bench'), folder]);
 const browser = await chromium.launch();
 const page = await browser.newPage();
@@ -39,7 +54,13 @@ for (const m of moments) {
       cases.push(['true comparison', `${name(hi)} es mayor que ${name(lo)}.`, false], ['reversed comparison', `${name(lo)} es mayor que ${name(hi)}.`, true]);
     }
   }
-  const { issues } = await page.evaluate(([r, t]) => window.checkTexts(r, t, 'es'), [by.get(m.id).reading, cases.map((c) => c[1])]);
+  await judgeAll(m, cases);
+}
+for (const m of more) await judgeAll(m, moreCases(m));
+async function judgeAll(m, cases) {
+  if (!cases.length) return;
+  const r = by.get(m.id);
+  const { issues } = await page.evaluate(([r, t, b]) => window.checkTexts(r, t, 'es', b), [r.reading, cases.map((c) => c[1]), r.readingBefore]);
   cases.forEach(([k, text, bad], i) => {
     const warned = issues[i].length > 0;
     add(k, warned); add(bad ? `ALL FALSE (${k.split(' ')[0]})` : 'ALL TRUE', warned);

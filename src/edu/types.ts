@@ -51,6 +51,8 @@ export interface Shape {
 export interface FrameReading {
   /** Arrows between two boxes, with their direction. */
   arrows?: Array<{ from: Box; to: Box }>;
+  /** A camera shot of a person or a room, and not a screen. */
+  camera?: boolean;
   /** Photographs and detailed drawings nobody has described. */
   pictures?: Box[];
   /** The program that read the text. Projects saved before there were two do not have it. */

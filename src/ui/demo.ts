@@ -1,9 +1,12 @@
 import { editCue } from '../edu/build';
 import type { PrivacyLedger } from '../edu/ledger';
-import type { EduTrack } from '../edu/types';
+import { approve } from '../edu/review';
+import { NOTICES, type EduCue, type EduScene, type EduTrack } from '../edu/types';
+import { serializeDescriptionsVtt } from '../track/vtt';
+import { speakerFor, wakeAudio } from '../voice/speaker';
 import { parseCaptions } from '../track/vtt';
 import type { View } from './app';
-import { announce, h, replace } from './dom';
+import { announce, download, h, replace } from './dom';
 import { frameWithBoxes, provenance, saidAndSeen } from './evidence';
 import { issueText, lang, t } from './i18n';
 import { lecturePanel, type LecturePanel } from './lecturePanel';
@@ -20,6 +23,55 @@ export async function loadRecorded(language: 'es' | 'en'): Promise<Recorded> {
   const response = await fetch(`demo/lecture-${language}.json`);
   if (!response.ok) throw new Error('demo-missing');
   return (await response.json()) as Recorded;
+}
+
+interface Example {
+  id: 'code' | 'diagram';
+  said: string;
+  hasBefore: boolean;
+  edits: Array<[string, string]>;
+  scene: EduScene;
+  cue: EduCue;
+}
+
+/** Two more moments, made by scripts/demo/examples.mjs. The page works without them. */
+async function loadExamples(language: 'es' | 'en'): Promise<Example[]> {
+  try {
+    const response = await fetch(`demo/examples-${language}.json`);
+    return response.ok ? ((await response.json()) as Example[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+function exampleView(e: Example): HTMLElement {
+  const result = h('div', { className: 'issues', role: 'status' });
+  const line = h('p', { className: 'told', lang }, e.cue.text);
+  const put = (text: string) => {
+    line.textContent = text;
+    const { issues } = editCue(e.cue, text, e.scene, lang);
+    const stops = issues.filter((i) => !NOTICES.has(i.code));
+    replace(result, stops.length ? [h('p', { className: 'stop' }, t('No se publicaría sin revisión:', 'It would not be published without review:')), h('ul', {}, stops.map((i) => h('li', {}, issueText(i))))] : text === e.cue.text ? null : h('p', { className: 'ok' }, t('Nada en contra.', 'Nothing against it.')));
+  };
+  const title = e.id === 'code' ? t('Programación: ¿qué ha cambiado?', 'Programming: what changed?') : t('Un diagrama: ¿en qué orden?', 'A diagram: in what order?');
+  const shown = e.id === 'code' ? t('Programa en pantalla', 'Program on screen') : t('Diagrama en pantalla', 'Diagram on screen');
+  return h(
+    'section',
+    { 'aria-labelledby': `ex-${e.id}` },
+    h('h3', { id: `ex-${e.id}` }, title),
+    h('p', {}, h('strong', {}, t('El profesor dice: ', 'The teacher says: ')), h('q', { lang }, e.said)),
+    h('p', {}, h('strong', {}, t('Falta saber:', 'What is missing:'))),
+    line,
+    h(
+      'p',
+      { className: 'actions' },
+      h('button', { type: 'button', className: 'button', onclick: () => { wakeAudio(); void speakerFor('included', lang).speak(line.textContent ?? '', { rate: 1, volume: 1 }).catch(() => announce(line.textContent ?? '')); } }, t('Escuchar', 'Listen')),
+      e.edits.map(([a, b]) => h('button', { type: 'button', className: 'button', onclick: () => put(e.cue.text.replace(new RegExp(`${a}(?!.*${a})`, 'u'), b)) }, t(`Cambiar «${a}» por «${b}»`, `Change “${a}” to “${b}”`))),
+      e.edits.length ? h('button', { type: 'button', className: 'button', onclick: () => put(e.cue.text) }, t('Volver al original', 'Back to the original')) : null,
+    ),
+    result,
+    h('details', {}, h('summary', {}, t('Ver la pantalla', 'See the screen')), h('div', { className: 'pair' }, [e.hasBefore ? '-before' : null, ''].filter((x) => x !== null).map((x) => h('img', { src: `demo/${lang}-${e.id}${x}.jpg`, width: 1280, height: 720, loading: 'lazy', alt: x ? t('Programa antes del cambio', 'Program before the change') : `${shown}. ${e.cue.text}` })))),
+  );
 }
 
 export async function demoView(): Promise<View> {
@@ -89,10 +141,12 @@ export async function demoView(): Promise<View> {
   replace(withDescription, panel.element);
 
   // 3. Try to break it.
+  const examples = await loadExamples(lang);
   const issues = h('div', { className: 'issues', role: 'status' });
   const edit = h('textarea', { id: 'demo-edit', rows: 3, lang });
   edit.value = cue.text;
   const verify = () => {
+    replace(approved, null);
     const checked = editCue(cue, edit.value, scene, track.language);
     replace(
       issues,
@@ -101,6 +155,15 @@ export async function demoView(): Promise<View> {
         : h('p', { className: 'ok' }, t('Todas las cifras de la frase están respaldadas por la pantalla.', 'Every figure in the sentence is backed by the screen.')),
     );
   };
+  const approved = h('div', { role: 'status' });
+  // The same decision, in small, that the teacher's page asks for: a person approves, and only then there is a file.
+  const approveButton = h('button', { type: 'button', className: 'button primary', onclick: () => {
+    verify();
+    const checked = editCue(cue, edit.value, scene, track.language);
+    if (checked.issues.length || !edit.value.trim()) return replace(approved, h('p', {}, t('Corrige antes los avisos. En la zona del profesor también puedes aprobar pese a ellos, y queda anotado.', 'Fix the warnings first. In the teacher area you can also approve despite them, and it is noted.')));
+    const line = approve(checked, scene);
+    replace(approved, h('p', {}, t('Aprobada. Ya se puede publicar: ', 'Approved. It can be published now: '), h('button', { type: 'button', className: 'button', onclick: () => download(new Blob([serializeDescriptionsVtt([{ sceneId: scene.id, budgetWords: 0, start: line.start, end: line.end, text: line.text, extended: line.extended, source: 'manual' }], track.title)], { type: 'text/vtt' }), t('ejemplo-descripcion.vtt', 'example-description.vtt')) }, t('Descargar la descripción (WebVTT)', 'Download the description (WebVTT)'))));
+  } }, t('Aprobar esta descripción', 'Approve this description'));
   let timer: ReturnType<typeof setTimeout>;
   edit.addEventListener('input', () => {
     clearTimeout(timer);
@@ -162,12 +225,16 @@ export async function demoView(): Promise<View> {
         'p',
         { className: 'actions' },
         h('button', { type: 'button', className: 'button', onclick: () => put(cue.text.replace('91', '95')) }, t('Cambiar 91 por 95', 'Change 91 to 95')),
+        h('button', { type: 'button', className: 'button', onclick: () => put(cue.text.replace(/62|91/gu, (n) => (n === '62' ? '91' : '62'))) }, t('Cambiar los dos valores de sitio', 'Swap the two values')),
         h('button', { type: 'button', className: 'button', onclick: () => put(cue.text.replace(/\bsube\b/u, 'baja').replace(/\brises\b/u, 'falls')) }, t('Decir que baja', 'Say it falls')),
         h('button', { type: 'button', className: 'button', onclick: () => put(cue.text) }, t('Volver al original', 'Back to the original')),
       ),
       issues,
+      h('p', { className: 'actions' }, approveButton),
+      approved,
     ),
-    h('section', { 'aria-labelledby': 'd5' }, h('h2', { id: 'd5' }, t('5. Qué ha salido de tu ordenador', '5. What left your computer')), report, h('p', {}, again), progress),
+    ...(examples.length ? [h('section', { 'aria-labelledby': 'd4b' }, h('h2', { id: 'd4b' }, t('5. Otros dos momentos', '5. Two more moments')), examples.map(exampleView))] : []),
+    h('section', { 'aria-labelledby': 'd5' }, h('h2', { id: 'd5' }, t(examples.length ? '6. Qué ha salido de tu ordenador' : '5. Qué ha salido de tu ordenador', examples.length ? '6. What left your computer' : '5. What left your computer')), report, h('p', {}, again), progress),
   );
   const element = h(
     'div',

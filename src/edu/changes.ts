@@ -17,6 +17,8 @@ const CELL = 8;
 const PIXEL_STEP = 28;
 /** Cells that changed in more than this share of samples hold moving pictures, not text. */
 const MOVING_SHARE = 0.35;
+/** Steps looked at around each moment to tell what moves: 20 s at the usual pace of two pictures a second. */
+const WINDOW = 40;
 
 function changedCells(a: Uint8Array, b: Uint8Array, width: number, height: number): Uint16Array {
   const cols = Math.ceil(width / CELL);
@@ -38,8 +40,12 @@ export interface StableScene extends TimeRange {
  * per region in fractions of the frame. A region that fills most of the frame is
  * the content itself, so it is not reported.
  */
-export function movingRegions(samples: readonly GraySample[], width: number, height: number): Box[] {
-  const steps = samples.slice(1).map((s, i) => changedCells(samples[i].luma, s.luma, width, height));
+export function movingRegions(samples: readonly GraySample[], width: number, height: number, from = -Infinity, to = Infinity): Box[] {
+  const inside = samples.filter((s) => s.time >= from && s.time <= to);
+  return regionsOf(inside.slice(1).map((s, i) => changedCells(inside[i].luma, s.luma, width, height)), width, height);
+}
+
+function regionsOf(steps: readonly Uint16Array[], width: number, height: number): Box[] {
   if (steps.length < 8) return [];
   const cols = Math.ceil(width / CELL);
   const moving = new Set<number>();
@@ -82,22 +88,36 @@ export function stableScenes(
   if (!(duration > 0) || samples.length === 0) return [];
   const steps = samples.slice(1).map((s, i) => changedCells(samples[i].luma, s.luma, width, height));
   const cells = steps[0]?.length ?? 0;
-  const moving = new Uint8Array(cells);
-  if (steps.length >= 8) {
-    for (let c = 0; c < cells; c++) {
-      let n = 0;
-      for (const s of steps) if (s[c] >= 3) n++;
-      if (n / steps.length > MOVING_SHARE) moving[c] = 1;
-    }
-  }
   const cols = Math.ceil(width / CELL);
-  for (const r of movingRegions(samples, width, height)) {
-    for (let y = Math.max(0, Math.floor((r.y0 * height) / CELL) - 1); y <= Math.min(cells / cols - 1, Math.ceil((r.y1 * height) / CELL)); y++)
-      for (let x = Math.max(0, Math.floor((r.x0 * width) / CELL) - 1); x <= Math.min(cols - 1, Math.ceil((r.x1 * width) / CELL)); x++) moving[y * cols + x] = 1;
-  }
-  const still = moving.reduce((n, m) => n + (m ? 0 : 1), 0);
+  // What moves is judged around each moment: in a lesson that cuts between a camera and full slides, the place
+  // where the lecturer was a minute ago now holds words.
+  const windows = new Map<number, { moving: Uint8Array; still: number }>();
+  const around = (i: number) => {
+    const w = Math.floor(i / (WINDOW / 2));
+    const known = windows.get(w);
+    if (known) return known;
+    const middle = Math.floor(((w + 0.5) * WINDOW) / 2);
+    const from = Math.max(0, Math.min(middle - WINDOW / 2, steps.length - WINDOW));
+    const part = steps.slice(from, from + WINDOW);
+    const moving = new Uint8Array(cells);
+    if (part.length >= 8) {
+      for (let c = 0; c < cells; c++) {
+        let n = 0;
+        for (const s of part) if (s[c] >= 3) n++;
+        if (n / part.length > MOVING_SHARE) moving[c] = 1;
+      }
+    }
+    for (const r of regionsOf(part, width, height)) {
+      for (let y = Math.max(0, Math.floor((r.y0 * height) / CELL) - 1); y <= Math.min(cells / cols - 1, Math.ceil((r.y1 * height) / CELL)); y++)
+        for (let x = Math.max(0, Math.floor((r.x0 * width) / CELL) - 1); x <= Math.min(cols - 1, Math.ceil((r.x1 * width) / CELL)); x++) moving[y * cols + x] = 1;
+    }
+    const found = { moving, still: moving.reduce((n, m) => n + (m ? 0 : 1), 0) };
+    windows.set(w, found);
+    return found;
+  };
   const starts = [0];
   for (let i = 0; i < steps.length; i++) {
+    const { moving, still } = around(i);
     let touched = 0;
     let pixels = 0;
     for (let c = 0; c < cells; c++) {

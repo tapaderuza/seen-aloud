@@ -23,7 +23,7 @@ await Promise.all(Array.from({ length: Number(process.env.PAGES ?? 4) }, async (
     const r = await page.evaluate(([i, s, l, b]) => window.describeStill(i, s, l, b), [`/${m.image}`, m.said, m.lang, m.before && `/${m.before}`]);
     const cue = r.cues.at(-1);
     const scene = r.scenes.at(-1);
-    runs.push({ id: m.id, engine: r.engine, ms: Math.round(r.milliseconds / r.scenes.length), kind: scene.kind, text: cue.text, longest: cue.levels.extended, status: cue.status, silentReason: cue.silentReason, issues: cue.issues, seconds: Math.max(0, cue.end - cue.start), facts: scene.facts.length, said: scene.reading.phrases.map((p) => p.text), reading: scene.reading });
+    runs.push({ id: m.id, engine: r.engine, ms: Math.round(r.milliseconds / r.scenes.length), kind: scene.kind, text: cue.text, longest: cue.levels.extended, status: cue.status, silentReason: cue.silentReason, issues: cue.issues, seconds: Math.max(0, cue.end - cue.start), facts: scene.facts.length, said: scene.reading.phrases.map((p) => p.text), reading: scene.reading, readingBefore: r.scenes.length > 1 ? r.scenes[0].reading : undefined });
   }
 }));
 runs.sort((a, b) => a.id.localeCompare(b.id));
