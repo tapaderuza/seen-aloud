@@ -148,6 +148,8 @@ describe('what the reserved lessons showed', () => {
     expect(cue.text).toMatch(/^Elasticsearch: tutorial\. /u);
     const [cover] = cues([flat([phrase('Trabajo de Fin de Grado', 490, 70, 25), phrase('PRODUCCIÓN VIRTUAL CON', 360, 119, 50), phrase('UNREAL ENGINE', 470, 185, 48), phrase('Autor de la grabación', 180, 581, 22), phrase('Grado en Técnicas', 180, 612, 20), phrase('Curso 2025-2026', 180, 642, 20)])]);
     expect(cover.text).toMatch(/PRODUCCIÓN VIRTUAL CON UNREAL ENGINE/u);
+    const [many] = cues([flat([phrase('PRODUCCIÓN VIRTUAL CON', 360, 119, 50), phrase('UNREAL ENGINE', 470, 185, 48), ...['Uso de composure', 'para realizar un croma', 'y asignarlo a un objeto'].map((x, i) => phrase(x, 100, 330 + i * 70, 45)), ...['Autor', 'Grado', 'Curso', 'Centro', 'Fecha', 'Lugar'].map((x, i) => phrase(x, 700, 330 + i * 40, 20))])]);
+    expect(many.text).toMatch(/PRODUCCIÓN VIRTUAL CON UNREAL ENGINE/u);
   });
   it('points as large as the title are not swallowed by it', () => {
     const [cue] = cues([flat([phrase('Bases de datos', 100, 60, 40), phrase('Hadoop', 100, 110, 40), phrase('Spark', 100, 160, 40), phrase('Kafka', 100, 210, 40), phrase('Nifi', 100, 260, 40)])]);

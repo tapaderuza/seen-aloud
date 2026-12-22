@@ -262,6 +262,9 @@ function mainPhrases(reading: FrameReading): Phrase[] {
   });
 }
 
+/** No title ends in one of these: the next line goes with it. */
+const LINKS = /\s(?:a|al|con|de|del|e|el|en|la|las|los|o|para|por|sin|sobre|un|una|y|an|and|for|from|in|of|on|or|the|to|with)$/iu;
+
 function findTitle(phrases: readonly Phrase[], reading: FrameReading): Phrase[] | null {
   if (phrases.length === 0) return null;
   const heights = phrases.map((p) => boxHeight(p.box)).sort((a, b) => a - b);
@@ -284,8 +287,9 @@ function findTitle(phrases: readonly Phrase[], reading: FrameReading): Phrase[] 
     if (p === last || gap < -2 || gap >= 0.8 * tall || !alike(p)) continue;
     const aligned = Math.abs(p.box.x0 - last.box.x0) < 0.5 * tall || Math.abs(centerX(p.box) - centerX(last.box)) < 0.5 * tall;
     const goesOn = /^\p{Ll}/u.test(p.text) && (tall >= 1.15 * median || (large && aligned && few));
+    const hanging = LINKS.test(last.text) && large;
     // "PRODUCCIÓN VIRTUAL CON" over "UNREAL ENGINE": one title in two lines, and not two things.
-    if (goesOn || (large && aligned && few && !/[.?!]$/u.test(last.text))) lines.push(p);
+    if (goesOn || (aligned && hanging) || (large && aligned && few && !/[.?!]$/u.test(last.text))) lines.push(p);
   }
   return lines;
 }

@@ -1,5 +1,5 @@
 {
- "date": "2026-12-22T22:43:53.613Z",
+ "date": "2026-12-22T23:46:25.225Z",
  "axe": "4.14.1",
  "note": "Automated checks find only part of the barriers. They do not prove conformance.",
  "states": [
@@ -36,18 +36,18 @@
    ]
   },
   {
+   "state": "home en-GB dark",
+   "violations": [],
+   "passes": 37,
+   "incomplete": []
+  },
+  {
    "state": "examples",
    "violations": [],
    "passes": 53,
    "incomplete": [
     "video-caption"
    ]
-  },
-  {
-   "state": "home en-GB dark",
-   "violations": [],
-   "passes": 37,
-   "incomplete": []
   },
   {
    "state": "demo, question en-GB dark",
@@ -58,7 +58,7 @@
   {
    "state": "limits",
    "violations": [],
-   "passes": 36,
+   "passes": 43,
    "incomplete": []
   },
   {

@@ -47,6 +47,7 @@ const open = async (path, ready = 'h1') => {
 };
 /** A button by its words, as a person finds it. */
 const press = async (words) => {
+  await until(`button ${words}`, `return [...document.querySelectorAll('button')].some((b) => b.offsetParent && b.textContent.trim() === ${JSON.stringify(words)})`);
   await run(`[...document.querySelectorAll('button')].find((b) => b.offsetParent && b.textContent.trim() === arguments[0]).setAttribute('data-hit', '')`, words);
   await click('[data-hit]');
   await run(`document.querySelectorAll('[data-hit]').forEach((b) => b.removeAttribute('data-hit'))`);
