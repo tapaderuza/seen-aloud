@@ -30,7 +30,7 @@ export function withoutRoom(readings: readonly FrameReading[]): FrameReading[] {
     const words = clear.flatMap(wordsOf);
     const fresh = new Set(words.filter((w) => !known.some((k) => alike(k, w))));
     known.push(...words);
-    if (!r.camera || clear.filter((p) => p.conf >= 80 && p.text.replace(/\s/gu, '').length >= 4).length >= BOARD_LINES) return r;
+    if (!r.camera || clear.filter((p) => p.conf >= 80 && p.text.replace(/\s/gu, '').length >= 3).length >= BOARD_LINES) return r;
     const { arrows: _arrows, pictures: _pictures, ...rest } = r;
     const phrases = clear.filter((p) => wordsOf(p).some((w) => fresh.has(w))).map((p) => ({ ...p, conf: Math.min(p.conf, 50) }));
     return { ...rest, phrases, shapes: [], unread: [] };

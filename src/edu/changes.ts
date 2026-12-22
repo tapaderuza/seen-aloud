@@ -150,8 +150,10 @@ const round = (n: number) => Math.round(n * 1000) / 1000;
  */
 export function isFilmed(samples: readonly GraySample[], width: number, height: number, from: number, to: number): boolean {
   const inside = samples.filter((s) => s.time >= from && s.time <= to);
-  // The cut itself changes everything and says nothing about movement.
-  const steps = inside.slice(1).map((s, i) => changedCells(inside[i].luma, s.luma, width, height, 12)).filter((s) => s.reduce((n, c) => n + Number(c >= 3), 0) < 0.35 * s.length);
+  const all = inside.slice(1).map((s, i) => changedCells(inside[i].luma, s.luma, width, height, 12));
+  // The cut itself changes everything and says nothing about movement; a camera carried by hand changes everything all the time.
+  const calm = all.filter((s) => s.reduce((n, c) => n + Number(c >= 3), 0) < 0.35 * s.length);
+  const steps = calm.length >= 0.75 * all.length ? calm : all;
   if (steps.length < 2) return false;
   let moving = 0;
   for (let c = 0; c < steps[0].length; c++) if (steps.filter((s) => s[c] >= 3).length > 0.2 * steps.length) moving++;
