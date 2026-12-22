@@ -1,21 +1,40 @@
 import type { AppMode } from '../ai/engine';
-import type { AnalyzeResult } from '../edu/analyze';
+import type { AnalyzeResult, EduStage } from '../edu/analyze';
 import type { BuildOptions } from '../edu/build';
 import type { PrivacyLedger } from '../edu/ledger';
 import { DETAIL_LEVELS, type DetailLevel, type EduCue, type EduTrack } from '../edu/types';
-import { parseProject } from '../export/project';
+import { baseName, parseProject } from '../export/project';
+import { captionsVtt, speechReady, transcribe } from '../edu/speech';
 import { readFirebaseEnv } from '../firebase/env';
 import { parseCaptions } from '../track/vtt';
 import type { View } from './app';
-import { announce, h, replace } from './dom';
+import { announce, download, h, replace } from './dom';
 import { exportSection } from './exports';
 import { lang, levelName, t } from './i18n';
 import { lecturePanel, type LecturePanel } from './lecturePanel';
+import { localService } from './localService';
 import { modeHelp, modeName, privacyReport } from './privacy';
 import { forget, keep, kept } from './recovery';
 import { reviewPanel, type ReviewPanel } from './review';
 
 const unsaved = (on: boolean) => (document.body.dataset.unsaved = on ? 'yes' : 'no');
+
+class SpeechError extends Error {}
+
+function speechFailure(e: unknown): string {
+  switch (e instanceof Error ? e.message : '') {
+    case 'key':
+      return t('El programa no acepta esa clave. Copia la que muestra al arrancar.', 'The program does not accept that key. Copy the one it shows when it starts.');
+    case 'not-local':
+      return t('Esa dirección no es de este ordenador. Usa la que muestra el programa.', 'That address is not on this computer. Use the one the program shows.');
+    case 'no-speech':
+      return t('El programa ha arrancado sin la parte de voz. Arráncalo con «--only speech».', 'The program was started without the speech part. Start it with “--only speech”.');
+    case 'busy':
+      return t('El programa está ocupado con otra petición. Prueba dentro de un momento.', 'The program is busy with another request. Try again in a moment.');
+    default:
+      return t('El programa de este ordenador no responde. Comprueba que está arrancado, o quita la opción y analiza sin subtítulos.', 'The program on this computer does not answer. Check that it is running, or turn the option off and analyse without captions.');
+  }
+}
 
 export function teacherView(): View {
   let track: EduTrack | null = null;
@@ -27,6 +46,8 @@ export function teacherView(): View {
   let url: string | null = null;
   let panel: LecturePanel | null = null;
   let abort: AbortController | null = null;
+  /** The words come from the program on this computer, not from captions made by a person. */
+  let heard = false;
 
   const cloudReady = readFirebaseEnv() !== null;
   const error = h('p', { role: 'alert', className: 'error' });
@@ -36,6 +57,15 @@ export function teacherView(): View {
   const projectInput = h('input', { type: 'file', id: 'te-project', accept: '.json,application/json' });
   const language = h('select', { id: 'te-language' }, h('option', { value: 'es', selected: lang === 'es' }, 'Español'), h('option', { value: 'en', selected: lang === 'en' }, 'English'));
   const level = h('select', { id: 'te-level' }, DETAIL_LEVELS.map((l) => h('option', { value: l, selected: l === 'academic' }, levelName(l))));
+  const speechAddress = h('input', { id: 'te-speech-address', type: 'url', value: localService.address, autocomplete: 'off', oninput: () => (localService.address = speechAddress.value.trim()) });
+  const speechKey = h('input', { id: 'te-speech-key', type: 'password', value: localService.key, autocomplete: 'off', oninput: () => (localService.key = speechKey.value.trim()) });
+  const speechFields = h(
+    'div',
+    { hidden: true },
+    h('div', { className: 'field' }, h('label', { for: 'te-speech-address' }, t('Dirección (solo de este ordenador)', 'Address (this computer only)')), speechAddress),
+    h('div', { className: 'field' }, h('label', { for: 'te-speech-key' }, t('Clave que muestra el programa', 'Key shown by the program')), speechKey),
+  );
+  const listen = h('input', { type: 'checkbox', id: 'te-speech', 'aria-describedby': 'te-speech-help', onchange: () => (speechFields.hidden = !listen.checked) });
   const nano = h('input', { type: 'checkbox', id: 'te-nano', 'aria-describedby': 'te-nano-help' });
   const nanoRow = h(
     'div',
@@ -113,13 +143,22 @@ export function teacherView(): View {
       captions = parseCaptions(await captionsFile.text());
       if (!captions.length) return fail(t('El fichero de subtítulos no contiene ninguna frase con tiempos. Usa WebVTT o SRT.', 'The caption file has no timed lines. Use WebVTT or SRT.'), captionsInput);
     }
+    const hear = listen.checked && !captions.length;
+    if (hear) {
+      try {
+        await speechReady(localService);
+      } catch (e) {
+        return fail(speechFailure(e), speechKey);
+      }
+    }
     clear();
+    heard = false;
     abort = new AbortController();
     go.disabled = true;
     working.hidden = false;
     bar.value = 0;
     const consents: PrivacyLedger['consents'] = [];
-    const stages = { changes: [0, 0.35, t('Buscando cambios en la pantalla', 'Looking for changes on screen')], speech: [0.35, 0.02, t('Buscando pausas en la voz', 'Looking for pauses in the voice')], read: [0.37, 0.6, t('Leyendo la pantalla', 'Reading the screen')], write: [0.97, 0.03, t('Redactando y comprobando', 'Writing and checking')], done: [1, 0, ''] } as const;
+    const stages: Record<EduStage, [from: number, share: number, text: string]> = { changes: [0, 0.35, t('Buscando cambios en la pantalla', 'Looking for changes on screen')], speech: hear ? [0.35, 0.3, t('Escribiendo lo que se dice', 'Writing down what is said')] : [0.35, 0.02, t('Buscando pausas en la voz', 'Looking for pauses in the voice')], read: [hear ? 0.65 : 0.37, hear ? 0.32 : 0.6, t('Leyendo la pantalla', 'Reading the screen')], write: [0.97, 0.03, t('Redactando y comprobando', 'Writing and checking')], done: [1, 0, ''] };
     try {
       const [{ analyzeLecture }, engine] = await Promise.all([import('../edu/analyze'), engineFor((granted) => consents.push({ what: 'cloud-frames', granted, at: new Date().toISOString() }))]);
       let last = '';
@@ -129,6 +168,7 @@ export function teacherView(): View {
         language: language.value as 'es' | 'en',
         level: level.value as DetailLevel,
         captions,
+        ...(hear && { transcribe: (sound: Float32Array, onProgress: (f: number) => void) => transcribe(sound, language.value as 'es' | 'en', localService, abort?.signal, onProgress).catch((e: Error) => Promise.reject(new SpeechError(e.message))) }),
         engine,
         signal: abort.signal,
         onStage: (s, f) => {
@@ -140,6 +180,7 @@ export function teacherView(): View {
       });
       result.ledger.consents.push(...consents);
       ({ track, build, frames, ledger } = result);
+      heard = hear && result.build.captions.length > 0;
       video = file;
       unsaved(true);
       replace(recovery);
@@ -147,6 +188,7 @@ export function teacherView(): View {
       keep(result.track);
     } catch (e) {
       if (abort.signal.aborted) announce(t('Análisis cancelado', 'Analysis cancelled'));
+      else if (e instanceof SpeechError) fail(speechFailure(e), speechKey);
       else {
         console.error(e);
         fail(t('No se ha podido analizar este vídeo. Suele deberse al formato: prueba con un MP4 (H.264) o un WebM.', 'This video could not be analysed. The format is the usual cause: try an MP4 (H.264) or a WebM.'), go);
@@ -171,6 +213,7 @@ export function teacherView(): View {
   }
   function openTrack(opened: EduTrack) {
     clear();
+    heard = false;
     track = opened;
     language.value = opened.language;
     video = videoInput.files?.[0] ?? null;
@@ -234,6 +277,10 @@ export function teacherView(): View {
     replace(
       results,
       track.speechFrom === 'unknown' ? h('p', { className: 'note' }, t('No se ha podido medir dónde habla el profesor. Las descripciones pararán el vídeo.', 'It was not possible to measure when the teacher speaks. Descriptions will pause the video.')) : null,
+      heard ? h('div', { className: 'note' },
+        h('p', {}, t('Lo que se dice lo ha escrito un programa y puede tener errores, sobre todo en nombres y cifras. Puedes descargarlo como borrador de subtítulos y corregirlo.', 'What is said was written down by a program and may have mistakes, above all in names and figures. You can download it as a draft of captions and correct it.')),
+        h('button', { type: 'button', className: 'button', onclick: () => download(new Blob([captionsVtt(build!.captions)], { type: 'text/vtt' }), `${baseName(track!.fileName)}${t('-subtitulos-sin-revisar.vtt', '-captions-unchecked.vtt')}`) }, t('Descargar el borrador de subtítulos (.vtt)', 'Download the draft captions (.vtt)')),
+      ) : null,
       review.element,
       panel ? h('section', {}, h('h2', {}, t('Escúchala como un estudiante', 'Listen to it as a student')), h('p', { className: 'help' }, t('Aquí suenan también las descripciones pendientes, para que puedas juzgarlas.', 'Descriptions still to review are also played here, so you can judge them.')), panel.element) : null,
       h('section', {}, h('h2', {}, t('Descárgala', 'Download it')), exportsBox),
@@ -289,6 +336,12 @@ export function teacherView(): View {
         h('div', { className: 'field' }, h('label', { for: 'te-captions' }, t('Subtítulos (.vtt o .srt), recomendados', 'Captions (.vtt or .srt), recommended')), captionsInput, h('p', { className: 'help', id: 'te-captions-help' }, t('Con ellos la aplicación sabe qué dice el profesor y evita repetirlo.', 'They tell the app what the teacher says, so it is not repeated.'))),
         h('div', { className: 'field' }, h('label', { for: 'te-language' }, t('Idioma de la clase', 'Language of the lecture')), language),
         h('div', { className: 'field' }, h('label', { for: 'te-level' }, t('Nivel de detalle', 'Level of detail')), level),
+      ),
+      h('details', {},
+        h('summary', {}, t('¿No tienes subtítulos? (opcional, en pruebas)', 'No captions? (optional, experimental)')),
+        h('label', { className: 'check' }, listen, t('Escribir lo que se dice, en este ordenador', 'Write down what is said, on this computer')),
+        h('p', { className: 'help', id: 'te-speech-help' }, t('Hace falta arrancar aparte el programa de la carpeta «local-service» con «npm start -- --only speech». Usa 1,5 GB de memoria y tarda alrededor de un tercio de lo que dura la clase. El sonido va solo a ese programa, en este mismo ordenador.', 'You need to start the program in the “local-service” folder with “npm start -- --only speech”. It uses 1.5 GB of memory and takes about a third of the length of the lecture. The sound goes only to that program, on this same computer.')),
+        speechFields,
       ),
       modes,
       nanoRow,

@@ -25,7 +25,7 @@ describe('the draft of the second reading', () => {
 
 describe('the service on this computer', () => {
   const origin = 'http://localhost:5173';
-  const { server, key } = createService({ read: async (b: Buffer) => `read ${b.length}` });
+  const { server, key } = createService({ read: async (b: Buffer) => `read ${b.length}`, hear: async (b: Buffer, l: string) => [{ start: 0, end: 1, text: `${l} ${b.length}` }] });
   let port = 0;
   beforeAll(() => new Promise<void>((ok) => server.listen(0, '127.0.0.1', () => ((port = (server.address() as AddressInfo).port), ok()))));
   afterAll(() => server.close());
@@ -51,6 +51,14 @@ describe('the service on this computer', () => {
     const r = await ask(headers);
     expect(r.status).toBe(status);
     expect(r.body).not.toContain('read');
+  });
+  it('writes down sound with the same key, and says what it can do', async () => {
+    const sound = { ...good, 'content-type': 'audio/l16' };
+    expect(JSON.parse((await ask(sound, 'POST', '/v1/transcribe?language=es')).body).lines[0].text).toBe('spanish 3');
+    expect(JSON.parse((await ask(good, 'GET', '/v1/status')).body)).toEqual({ pictures: true, speech: true });
+    expect((await ask({ origin }, 'GET', '/v1/status')).status).toBe(401);
+    expect((await ask(sound, 'POST', '/v1/transcribe?language=__proto__')).status).toBe(404);
+    expect((await ask(good, 'POST', '/v1/transcribe?language=es')).status).toBe(415);
   });
   it('refuses an unknown task and a huge picture', async () => {
     expect((await ask(good, 'POST', '/v1/read?task=constructor')).status).toBe(404);

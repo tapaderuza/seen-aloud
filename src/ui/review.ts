@@ -1,3 +1,4 @@
+import { localService } from './localService';
 import { changeLevel, editCue, timing, type BuildOptions } from '../edu/build';
 import { claimsOf } from '../edu/claims';
 import { Effort } from '../edu/effort';
@@ -69,8 +70,8 @@ export function reviewPanel({ track, set, frames, build, onListen, onVoiceError 
   const redo = h('button', { type: 'button', className: 'button', onclick: () => travel(future, past, t('Rehecho', 'Redone')) }, t('Rehacer', 'Redo'));
 
   // ---------------------------------------------------------------- second reading (optional)
-  const address = h('input', { id: 'second-address', type: 'url', value: 'http://127.0.0.1:8765', autocomplete: 'off', oninput: () => showSecond() });
-  const secret = h('input', { id: 'second-key', type: 'password', autocomplete: 'off', oninput: () => showSecond() });
+  const address = h('input', { id: 'second-address', type: 'url', value: localService.address, autocomplete: 'off', oninput: () => ((localService.address = address.value.trim()), showSecond()) });
+  const secret = h('input', { id: 'second-key', type: 'password', value: localService.key, autocomplete: 'off', oninput: () => ((localService.key = secret.value.trim()), showSecond()) });
   const canAsk = () => secret.value.trim().length > 0 && isLocal(address.value.trim());
   const showSecond = () => editors.forEach((e, i) => (e.second.hidden = !canAsk() || !taskFor(scenes[i]) || !frames.has(scenes[i].id)));
 

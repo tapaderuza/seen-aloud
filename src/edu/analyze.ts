@@ -24,6 +24,8 @@ export interface AnalyzeOptions {
   sampleIntervalSec?: number;
   /** Optional generative model. Without it the app describes only what it can read and measure. */
   engine?: Pick<DescriptionEngine, 'describeFrame' | 'startVideo' | 'ledger'> | null;
+  /** Writes down what is said when there are no captions. The pauses are still measured on the sound. */
+  transcribe?: (samples: Float32Array, onProgress: (fraction: number) => void) => Promise<CaptionCue[]>;
   signal?: AbortSignal;
   onStage?: (stage: EduStage, fraction: number) => void;
 }
@@ -56,11 +58,14 @@ export async function analyzeLecture(file: Blob, options: AnalyzeOptions, reader
     stage('speech', 0);
     let gaps: TimeRange[];
     let from: PausesFrom;
+    let { captions } = options;
     if (options.captions.length) {
       gaps = gapsFromCaptions(options.captions, duration, 0.1);
       from = 'captions';
     } else {
-      ({ gaps, from } = pausesFromSoundtrack(await decodeSoundtrack(file), duration));
+      const sound = await decodeSoundtrack(file);
+      ({ gaps, from } = pausesFromSoundtrack(sound, duration));
+      if (options.transcribe && sound.status === 'decoded') captions = await options.transcribe(sound.samples, (f) => stage('speech', f));
     }
     signal?.throwIfAborted();
 
@@ -118,7 +123,7 @@ export async function analyzeLecture(file: Blob, options: AnalyzeOptions, reader
     const build: BuildOptions = {
       language: options.language,
       level: options.level,
-      captions: options.captions,
+      captions,
       gaps,
       wordsPerSecond: options.wordsPerSecond ?? DEFAULT_WORDS_PER_SECOND,
     };
