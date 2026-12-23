@@ -50,7 +50,7 @@ No fallan todos por igual. En ningún vídeo salieron bien más de dos de las tr
 
 **Por qué va peor que la muestra anterior.** En AD4Edu, la versión 2 acertó 42 de 180 momentos (23 %) y 42 de 55 frases. No se pueden restar: son otras clases, en otro idioma, y aquí se cuenta como fallo repetir el logotipo o cambiar el orden. Además, buena parte de estos vídeos graba un programa en uso.
 
-**El vídeo que falta.** El decimoquinto, de 19 minutos y con unas 275 pantallas de un programa, no había acabado a la hora y 50 minutos y se paró. No entra en las cuentas. Con el código actual: @@732@@
+**El vídeo que falta.** El decimoquinto, de 19 minutos y con unas 275 pantallas de un programa, no había acabado a la hora y 50 minutos y se paró. No entra en las cuentas. Con el código actual, un trozo de 100 segundos de ese vídeo se analiza en unos 2 minutos; antes no acababa en 280 segundos. **El vídeo entero no se ha llegado a completar**, así que este tipo de clase sigue desaconsejado.
 
 **Límites de este examen**
 - El juez es quien escribió el código. Hace falta una persona ajena.
@@ -66,13 +66,13 @@ No fallan todos por igual. En ningún vídeo salieron bien más de dos de las tr
 | Título en dos líneas leído como dos cosas | Se une si está alineado y es del mismo tamaño, o si acaba en «con», «de»… | Los ocho títulos desordenados de la muestra cambian; siete quedan en su orden |
 | Restos de una frase ya dicha | No se repiten | Incluido arriba |
 | Rótulos sobre imagen filmada tomados por diagramas | No se buscan diagramas ahí | Desaparece la frase falsa |
-| **Horas para analizar un programa en uso** | Lo que no ha cambiado no se vuelve a leer | Una pasada sin cambios baja de unos 6 s a menos de 1 |
+| **Horas para analizar un programa en uso** | Lo que no ha cambiado no se vuelve a leer; a partir de 40 líneas se reparte entre tres lectores (unos 2 GB de memoria en total). Se avisa pronto si la espera será larga | Una pasada sin cambios baja de unos 6 s a menos de 1 |
 
 Los conjuntos sintéticos dan exactamente lo mismo antes y después de estos arreglos.
 
 ## 3. Diapositivas dibujadas
 
-Respuesta conocida, corrección automática. **Ya no son a ciegas:** se han corregido fallos vistos en ellas. Código `334b4ab`; [salidas](evidence/v3/).
+Respuesta conocida, corrección automática. **Ya no son a ciegas:** se han corregido fallos vistos en ellas. Código `334b4ab`; [salidas](evidence/v3/). Repetido con `ad22964`, con los mismos totales en los 132 momentos y en los 127 difíciles.
 
 | 132 momentos | Versión 2, a ciegas | Versión 2, corregida | **Ahora** |
 | --- | ---: | ---: | ---: |

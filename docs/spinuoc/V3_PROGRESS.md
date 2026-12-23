@@ -25,6 +25,7 @@
 | Sesiones con personas y con docentes | Hacen falta personas, y que la UOC diga qué pasos exige |
 | NVDA, JAWS, VoiceOver, Safari, teléfonos | No hay Windows, Mac ni teléfonos aquí |
 | Equipo de referencia (GTX 1050) | No está conectado |
+| El vídeo reservado de 19 minutos que graba un programa | No se ha completado su análisis: tarda demasiado en este ordenador |
 | Vista previa en internet | Preparada; publicarla necesita autorización |
 | Error de la transcripción | Faltan clases con transcripción revisada por una persona |
 
