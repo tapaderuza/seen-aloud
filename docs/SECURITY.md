@@ -19,3 +19,4 @@ Suggested console settings for the owner (not verifiable from the repository): r
 - Project files are validated before use; anything else is refused.
 - The descriptions are composed from templates and measured facts, so instructions written on a slide have no model to act on in Private mode. In Hybrid and Cloud, the answer of the model is an extra candidate that goes through the same checks.
 - No penetration test or external review has been made.
+- **A PDF is only text and positions.** PDF.js runs in a worker, no page is drawn, no script or form in it is run, no link is followed and no font is fetched. At most 500 pages are read.
