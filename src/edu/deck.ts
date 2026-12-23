@@ -258,7 +258,7 @@ export function withPage(reading: FrameReading, match: PageMatch, source: string
   }
   // Looked at again in the right place, the picture shows the very line of the page. Nothing there: it has not appeared.
   for (const look of looks) {
-    const l = lines.find((x) => !taken.has(x) && touching(x.box, look.box) && Math.abs(x.box.x0 - look.box.x0) < 2 && Math.abs(x.box.y0 - look.box.y0) < 2);
+    const l = lines.find((x) => !taken.has(x) && touching(x.box, look.box) && Math.abs(centerY(x.box) - centerY(look.box)) < 0.5 * boxHeight(x.box) && Math.abs(x.box.x0 - look.box.x0) < 2 * boxHeight(x.box));
     const verdict = l && compareLines(look.text, l.l.text);
     if (!l || !verdict || verdict === 'other') continue;
     taken.add(l);

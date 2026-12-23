@@ -350,6 +350,32 @@ const tests = {
     assert.match(names, /imsmanifest\.xml index\.html descriptions\.vtt video\./u);
     clean(page);
   },
+  async 'teacher: the PDF of the slides corrects nothing by itself, asks when it differs, and keeps notes out'() {
+    // The second slide of the sample, with one figure changed and a line that never appears in the video.
+    const at = [['Precisión del modelo', 89, 59, 34, 1], ['Antes', 382, 604, 24, 1], ['Después', 876, 604, 24, 1], ['62 %', 381, 309, 28, 1], ['91 %', 895, 197, 28, 1], ['Tiempo por imagen', 92, 60, 40, 2], ['Modelo', 123, 206, 32, 2], ['Tiempo', 426, 206, 32, 2], ['Memoria', 826, 206, 32, 2], ['Base', 116, 280, 30, 2], ['48 ms', 424, 280, 30, 2], ['310 MB', 820, 280, 30, 2], ['Ajustado', 118, 352, 30, 2], ['57 ms', 424, 352, 30, 2], ['325 MB', 820, 352, 30, 2], ['Reducido', 117, 424, 30, 2], ['19 ms', 424, 424, 30, 2], ['120 MB', 822, 424, 30, 2], ['Nota privada: preguntar a Marta', 116, 600, 30, 2]];
+    const maker = await browser.newPage();
+    await maker.setContent(`<style>@page{size:1280px 720px;margin:0}body{margin:0;font-family:sans-serif}section{position:relative;width:1280px;height:720px;overflow:hidden;break-after:page}p{position:absolute;margin:0;white-space:nowrap;line-height:1}</style>${[1, 2].map((n) => `<section>${at.filter((x) => x[4] === n).map(([text, x, y, h]) => `<p style="left:${x}px;top:${y}px;font-size:${h}px">${text}</p>`).join('')}</section>`).join('')}`);
+    const slides = await maker.pdf({ width: '1280px', height: '720px', printBackground: true });
+    await maker.close();
+    const page = await open('/#/profesor', { acceptDownloads: true });
+    await page.getByText('¿Tienes las diapositivas en PDF?').click();
+    await axe(page, 'teacher, slides field open');
+    await page.setInputFiles('#te-video', join(demo, 'lecture-es.mp4'));
+    await page.setInputFiles('#te-deck', { name: 'clase.pdf', mimeType: 'application/pdf', buffer: Buffer.from('not a pdf') });
+    await page.getByRole('button', { name: 'Buscar lo que la voz no cuenta' }).click();
+    await page.getByText('No se ha podido abrir ese PDF').waitFor();
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'te-deck', 'focus goes to the file that failed');
+    page.problems.length = 0;
+    await page.setInputFiles('#te-deck', { name: 'clase.pdf', mimeType: 'application/pdf', buffer: slides });
+    await analyse(page);
+    await page.getByText('Tu PDF se ha reconocido en 2 de 3 momentos').waitFor();
+    await page.locator('#scene-2-issues').getByText('en tu PDF pone «57 ms»').waitFor();
+    assert.match(await page.inputValue('#scene-2-text'), /52 ms/u, 'the figure on the screen stays');
+    const project = readFileSync(await save(page, /Proyecto|proyecto/u), 'utf8');
+    assert.doesNotMatch(project, /Marta/u, 'a line of the PDF that is not in the video is not kept');
+    await axe(page, 'teacher, PDF and recording differ');
+    clean(page);
+  },
   async 'teacher: unread content waits, and stays out of the exports until approved'() {
     const page = await open('/#/profesor', { acceptDownloads: true });
     await analyse(page, 'en');
