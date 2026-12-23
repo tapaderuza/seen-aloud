@@ -585,6 +585,7 @@ export function studyView(): View {
         [t('Cifras que no salen en la pantalla', 'Figures that are not on the screen'), ...c.map((p) => String(p.strangeFigures))],
       ]),
       table(t('Los dos errores puestos a propósito', 'The two mistakes put on purpose'), OUTCOME_NAMES().map(([o, name]): [string, ...string[]] => [name, ...c.map((p) => (p.outcomes ? t(`${p.outcomes.filter((x) => x === o).length} de ${p.planted}`, `${p.outcomes.filter((x) => x === o).length} of ${p.planted}`) : t('no había', 'none')))])),
+      h('p', { className: 'note' }, t('Contado por un programa, que puede equivocarse con las palabras. Antes de concluir nada, una persona que no sepa cómo se hizo cada frase tiene que leerlas.', 'Counted by a program, which can get the words wrong. Before concluding anything, a person who does not know how each line was made has to read them.')),
       table(t('Cómo has trabajado', 'How you worked'), [
         [t('Frases cambiadas o escritas por ti', 'Sentences changed or written by you'), ...c.map((p) => String(p.changed))],
         [t('Frases aprobadas sin cambios', 'Sentences approved unchanged'), ...c.map((p) => String(p.unchanged))],

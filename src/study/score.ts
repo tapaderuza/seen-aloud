@@ -56,6 +56,8 @@ export function figureOutcome(text: string, key: FigureKey): Outcome {
   }
   // Either figure is there and it is not clear whose it is: "the first one, 45".
   if (status[own.id] === 'unclear' || has(right) || has(key.put)) return 'unclear';
+  // "Fifteen more than the shower", "nearly an hour": it says something of how much, and not the figure.
+  if (names(text, key.label) && numbers.length) return 'unclear';
   return 'omitted';
 }
 
@@ -69,15 +71,19 @@ const isStep = (word: string, name: string) => {
 };
 interface Mention { step: number; at: number; end: number }
 
-const LINK = '(?: ?(?:el|la|los|las|al|del|de|que|un|una|paso|se|te|hay que|hace falta|the|toca|viene|va))*';
-const AFTER = new RegExp(`\\b(?:despues|detras|luego|a continuacion|posterior|justo despues) (?:del|de|al|a)\\b${LINK} ?$|\\b(?:tras|after|following)\\b${LINK} ?$`, 'u');
+const LINK = '(?: ?(?:el|la|los|las|al|del|de|que|un|una|haber|paso|se|te|hay que|hace falta|the|toca|viene|va))*';
+const AFTER = new RegExp(`\\b(?:despues|detras|luego|a continuacion|posterior|justo despues) (?:del|de|al|a)\\b${LINK} ?$|\\b(?:tras|after|following|una vez|once)\\b${LINK} ?$|\\bcuando\\b[^,.;:]*\\bha(?:n|s|ya|yan|yas)?\\b[^,.;:]*$`, 'u');
 const BEFORE = new RegExp(`\\b(?:antes|previo|anterior|justo antes) (?:del|de|al|a|que)\\b${LINK} ?$|\\bbefore\\b${LINK} ?$`, 'u');
 /** "Cloro, pero antes Filtro", "Cloro, y primero Filtro": what comes now goes before what was just said. */
 const EARLIER = new RegExp(`\\b(?:antes|previamente|primero|en primer lugar|first|earlier)\\b(?! de| del| que)[ ,:]*${LINK} ?$`, 'u');
 const COMES_FROM = new RegExp(`\\b(?:viene|procede|parte|sale) (?:de|del)\\b${LINK} ?$|\\bprecedid[oa]s? (?:por|de|del)\\b${LINK} ?$|\\b(?:preceded by|comes from)\\b${LINK} ?$`, 'u');
 const FOLLOWS = new RegExp(`(?<!\\ble )\\bsigue (?:al|a)\\b${LINK} ?$|\\bfollows\\b${LINK} ?$`, 'u');
+/** "To ride, first you have to scan". */
+const NEEDS = /^\s*(?:para|to|in order to)(?: poder)?\s*$/u;
+/** "You cannot ride without scanning", "do not ride until you scan". */
+const NOT_WITHOUT = /\b(?:sin|hasta|without|until)\b[^,.;:]*$/u;
 const LAST = new RegExp(`\\b(?:por ultimo|al final|finalmente|para terminar|lastly|finally)\\b[ ,:]*${LINK} ?$`, 'u');
-const ORDERED = /\b(?:despues|luego|primero|segundo|tercero|al final|finalmente|por ultimo|antes|pasos?|orden|sigue|lleva a|pasa a|va a|hacia|hasta|then|next|first|finally|lastly|steps?)\b|→|->|;|,|\bdel?\b.*\bal?\b/u;
+const ORDERED = /\b(?:preceden?|empiezas?|despues|luego|primero|segundo|tercero|al final|finalmente|por ultimo|antes|pasos?|orden|sigue|lleva a|pasa a|va a|hacia|hasta|then|next|first|finally|lastly|steps?)\b|→|->|;|,|\bdel?\b.*\bal?\b/u;
 const DENIES = /\b(?:no|nunca|tampoco|not|never)\b/u;
 
 export type Order = 'right' | 'reversed' | 'unclear' | 'absent';
@@ -113,14 +119,17 @@ export function orderOf(text: string, steps: readonly string[]): (a: number, b: 
       const kind = AFTER.test(lead) || COMES_FROM.test(lead) || FOLLOWS.test(lead) ? 'after' : BEFORE.test(lead) ? 'before' : null;
       const marker = kind ? /(?:^|[.;:]|\by\b|\bpero\b)\s*(?:justo |inmediatamente |ya )?(?:despues|detras|luego|a continuacion|antes|tras|after|before|previo)\b[^.;:]*$/u.test(lead) : false;
       // "Después de Filtro, Cloro": it speaks of what comes next, not of what was said.
-      const fronted = kind && next && (!prev || marker) && /^\s*,|^\s*(?:va|viene|esta|se|hay|toca|comes|goes)\b/u.test(low.slice(m.end, next.at));
-      if (told) {
+      const fronted = kind && next && (!prev || (marker && /^\s*,|^\s*(?:va|viene|esta|se|hay|toca|comes|goes)\b/u.test(low.slice(m.end, next.at))));
+      // What it takes to do the first thing comes before it.
+      const required = !prev ? false : (DENIES.test(low.slice(all[i - 2]?.end ?? 0, prev.at)) && NOT_WITHOUT.test(lead)) || (i === 1 && NEEDS.test(low.slice(0, prev.at)) && /\b(?:antes|primero|first)\b/u.test(lead));
+      if (required && !told) put(m.step, prev.step);
+      else if (told) {
         if (denied) unsure(told.step, m.step);
         else if (told.kind === 'after') put(told.step, m.step);
         else put(m.step, told.step);
       }
       if (fronted) pending.push({ step: m.step, kind });
-      else if (prev && !told) {
+      else if (prev && !told && !required) {
         const [a, b] = [prev.step, m.step];
         if (denied) unsure(a, b);
         else if (kind === 'after') {

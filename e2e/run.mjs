@@ -413,7 +413,7 @@ const tests = {
     await page.getByText('Corrige antes los avisos').waitFor();
     assert.equal(await page.getByRole('button', { name: /WebVTT/u }).count(), 0, 'nothing to download before approving');
     await page.getByRole('button', { name: 'Volver al original' }).first().click();
-    await page.getByText('Todas las cifras de la frase están respaldadas').waitFor();
+    await page.locator('#main').getByText('Todas las cifras de la frase están respaldadas').waitFor();
     await page.getByRole('button', { name: 'Aprobar esta descripción' }).click();
     assert.match(readFileSync(await save(page, 'Descargar la descripción (WebVTT)'), 'utf8'), /^WEBVTT[^]*62 %[^]*91 %/u);
     await page.getByRole('button', { name: 'Cambiar «menor» por «mayor»' }).click();

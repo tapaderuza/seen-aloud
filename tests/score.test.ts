@@ -111,3 +111,13 @@ describe('sessions scored in two ways', () => {
     expect(counted([now, old, trial, session({ finished: false }, { scoring: 2 })])).toEqual({ use: [now], rehearsals: 1, unfinished: 1, old: 1 });
   });
 });
+
+describe('answers written before the count was tried on them, now a regression', () => {
+  const all = ['answers', 'answers2'].flatMap((f) => JSON.parse(readFileSync(`benchmark/study/${f}.json`, 'utf8')) as Array<[Clip, 'figure' | 'order', string, string]>);
+  it.each(all)('%s, %s: %s', (clip, kind, text, want) => {
+    const p = PLANTED[clip][kind === 'figure' ? 0 : 1];
+    const got = p.figure ? figureOutcome(text, p.figure) : orderOutcome(text, p.order!.steps, p.order!.pair);
+    // It may leave a line for a person. It may not count as put right what was not, nor the other way round.
+    if (got !== 'unclear') expect(got === 'corrected').toBe(want === 'corrected');
+  });
+});

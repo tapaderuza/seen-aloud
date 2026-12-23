@@ -1,0 +1,19 @@
+db8e25aeecd3bf48c17e3cbb71cc0361cbda58eaec3a40b3ad5b878540a710ad  benchmark/study/answers.json
+corrected -> unclear: Con 45 litros, el inodoro es el que más agua se lleva.
+unclear -> omitted: El inodoro usa quince litros más que la ducha, que gasta 30.
+wrong -> unclear: Los 45 litros son de la ducha.
+unclear -> omitted: El metro tarda casi una hora.
+corrected -> unclear: El cloro se añade cuando el agua ha pasado por el filtro.
+kept -> corrected: Antes de filtrar el agua se le añade cloro.
+corrected -> kept: Para poder pedalear, antes tienes que escanear.
+corrected -> kept: No se puede pedalear sin escanear antes.
+24/32 as written down beforehand; left for a person: 3; counted as put right or not, and it was the other: 3
+
+699583a8f80faf61ad8b88bb9c5a2e572f6044160aba4d62282b93b7c8a73944  benchmark/study/answers2.json
+corrected -> unclear: El inodoro gasta el triple que la lavadora: 45 frente a 15.
+wrong -> unclear: En la cocina se van 45 litros.
+unclear -> wrong: El metro tarda entre 40 y 50 minutos.
+corrected -> unclear: El filtro precede al cloro.
+corrected -> unclear: Escanea la bici y empieza a pedalear.
+corrected -> kept: Pedalea después de haber escaneado el código.
+26/32 as written down beforehand; left for a person: 4; counted as put right or not, and it was the other: 1

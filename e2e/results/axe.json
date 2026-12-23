@@ -1,5 +1,5 @@
 {
- "date": "2026-12-23T12:27:57.780Z",
+ "date": "2026-12-23T22:47:22.207Z",
  "axe": "4.14.1",
  "note": "Automated checks find only part of the barriers. They do not prove conformance.",
  "states": [
@@ -42,18 +42,18 @@
    "incomplete": []
   },
   {
-   "state": "demo, question en-GB dark",
-   "violations": [],
-   "passes": 38,
-   "incomplete": []
-  },
-  {
    "state": "examples",
    "violations": [],
    "passes": 53,
    "incomplete": [
     "video-caption"
    ]
+  },
+  {
+   "state": "demo, question en-GB dark",
+   "violations": [],
+   "passes": 38,
+   "incomplete": []
   },
   {
    "state": "limits",
@@ -116,9 +116,41 @@
    "incomplete": []
   },
   {
+   "state": "90 seconds, faithful",
+   "violations": [],
+   "passes": 46,
+   "incomplete": [
+    "video-caption"
+   ]
+  },
+  {
    "state": "examples on a phone (emulated)",
    "violations": [],
    "passes": 42,
+   "incomplete": [
+    "video-caption"
+   ]
+  },
+  {
+   "state": "90 seconds, crossed",
+   "violations": [],
+   "passes": 48,
+   "incomplete": [
+    "video-caption"
+   ]
+  },
+  {
+   "state": "90 seconds, missing and approved",
+   "violations": [],
+   "passes": 47,
+   "incomplete": [
+    "video-caption"
+   ]
+  },
+  {
+   "state": "teacher, voice and screen differ",
+   "violations": [],
+   "passes": 50,
    "incomplete": [
     "video-caption"
    ]
@@ -156,6 +188,14 @@
    ]
   },
   {
+   "state": "demo with a caught mistake",
+   "violations": [],
+   "passes": 48,
+   "incomplete": [
+    "video-caption"
+   ]
+  },
+  {
    "state": "teacher, PDF and recording differ",
    "violations": [],
    "passes": 49,
@@ -165,31 +205,9 @@
    ]
   },
   {
-   "state": "demo with a caught mistake",
-   "violations": [],
-   "passes": 48,
-   "incomplete": [
-    "video-caption"
-   ]
-  },
-  {
-   "state": "demo with the three examples",
-   "violations": [],
-   "passes": 48,
-   "incomplete": [
-    "video-caption"
-   ]
-  },
-  {
    "state": "teacher, approving several",
    "violations": [],
    "passes": 22,
-   "incomplete": []
-  },
-  {
-   "state": "teacher, unfinished review",
-   "violations": [],
-   "passes": 39,
    "incomplete": []
   },
   {
@@ -201,18 +219,24 @@
    ]
   },
   {
-   "state": "student, settings open",
+   "state": "teacher, unfinished review",
    "violations": [],
-   "passes": 45,
-   "incomplete": [
-    "video-caption"
-   ]
+   "passes": 39,
+   "incomplete": []
   },
   {
    "state": "hackathon version, start screen",
    "violations": [],
    "passes": 46,
    "incomplete": []
+  },
+  {
+   "state": "student, settings open",
+   "violations": [],
+   "passes": 45,
+   "incomplete": [
+    "video-caption"
+   ]
   }
  ]
 }
