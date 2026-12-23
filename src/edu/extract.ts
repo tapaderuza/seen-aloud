@@ -287,7 +287,8 @@ function findTitle(phrases: readonly Phrase[], reading: FrameReading): Phrase[] 
   for (const p of readingOrder(phrases.filter((q) => centerY(q.box) < at(reading, /^\p{Ll}/u.test(q.text) ? 0.6 : 0.45) && /\p{L}{2}/u.test(q.text)))) {
     const last = lines[lines.length - 1];
     const gap = p.box.y0 - last.box.y1;
-    if (p === last || gap < -2 || gap >= 0.8 * tall || !alike(p)) continue;
+    const next = follows(last, p);
+    if (p === last || gap < -2 || gap >= (next || (/^\p{Ll}/u.test(p.text) && large) ? 1.2 : 0.8) * tall || !alike(p)) continue;
     const aligned = Math.abs(p.box.x0 - last.box.x0) < 0.5 * tall || Math.abs(centerX(p.box) - centerX(last.box)) < 0.5 * tall;
     const goesOn = /^\p{Ll}/u.test(p.text) && (tall >= 1.15 * median || (large && aligned && few));
     const hanging = LINKS.test(last.text) && large;
@@ -324,6 +325,9 @@ function stripBullet(text: string): string {
   return text.replace(/^(?:[•·●▪◦*+\-–—»>«✓✔➢►]|[√Λ](?=\s*\p{Lu}\p{Ll}))\s*/u, '').replace(/^[eo°]\s+(?=\p{Lu})/u, '').trim();
 }
 
+/** The teacher's PDF writes one right after the other. */
+const follows = (a: Phrase, b: Phrase) => a.turn !== undefined && b.turn === a.turn + 1;
+
 /**
  * Lines one under the other belong together, and are read before what stands beside them. Read straight
  * across, a paragraph and the labels of a picture next to it would be mixed into one nonsense.
@@ -332,7 +336,7 @@ function byBlocks(phrases: readonly Phrase[]): Phrase[] {
   const blocks: Phrase[][] = [];
   for (const p of [...phrases].sort((a, b) => a.box.y0 - b.box.y0)) {
     const touching = blocks.filter((b) =>
-      b.some((o) => Math.min(o.box.x1, p.box.x1) - Math.max(o.box.x0, p.box.x0) > 0 && p.box.y0 - o.box.y1 < 1.3 * Math.max(boxHeight(o.box), boxHeight(p.box))),
+      b.some((o) => Math.min(o.box.x1, p.box.x1) - Math.max(o.box.x0, p.box.x0) > 0 && p.box.y0 - o.box.y1 < (follows(o, p) ? 2.5 : 1.3) * Math.max(boxHeight(o.box), boxHeight(p.box))),
     );
     const block = touching.flat().concat(p);
     for (const t of touching) blocks.splice(blocks.indexOf(t), 1);
@@ -353,7 +357,13 @@ function otherText(phrases: readonly Phrase[], facts: Fact[], language: Descript
     if (/^\p{L}{1,2}$/u.test(p.text) && p.conf < 80) continue; // a scrap of a picture
     const last = groups[groups.length - 1];
     const above = last?.[last.length - 1];
+    // "SISTEMA DE" over "MONITORIZACIÓN REMOTA": no line ends there, whatever side they are aligned to.
+    const hanging =
+      above && !above.tex && LINKS.test(above.text) && Math.abs(boxHeight(p.box) - boxHeight(above.box)) < 0.3 * boxHeight(above.box) &&
+      p.box.y0 > above.box.y0 && p.box.y0 - above.box.y1 < 1.2 * boxHeight(above.box) &&
+      Math.min(p.box.x1, above.box.x1) - Math.max(p.box.x0, above.box.x0) > 0.5 * Math.min(boxWidth(p.box), boxWidth(above.box));
     const continues =
+      hanging ||
       above &&
       !above.tex &&
       /^[\p{Ll}(]/u.test(p.text) &&
@@ -427,6 +437,9 @@ export function findBars(reading: FrameReading, phrases: readonly Phrase[], lang
     const lengths = b.points.map((p) => (b.vertical ? boxHeight(p.shape.box) : boxWidth(p.shape.box)));
     const varied = Math.max(...lengths) > 1.04 * Math.min(...lengths);
     const labelled = b.points.filter((p) => p.label).length;
+    // The stripes over a heading: they share one name, the heading, and none has a figure.
+    const names = new Set(b.points.flatMap((p) => p.labelBoxes)).size;
+    if (!values && names < 2 && b.points.every((p) => p.shape.box.y1 < at(reading, 0.2))) return false;
     // Equal boxes in a row are cards or a diagram, unless each one carries a value outside it.
     return varied && (values >= 2 || labelled >= 2);
   };

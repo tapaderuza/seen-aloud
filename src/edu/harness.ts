@@ -55,12 +55,13 @@ function checkTexts(reading: SceneInput['reading'], texts: string[], language: D
   return { text: cue.text, issues: texts.map((x) => editCue(cue, x, scenes.at(-1)!, language).issues.map((i) => i.code)) };
 }
 
-async function run(video: string, captionsUrl: string | null, language: DescriptionLanguage) {
+async function run(video: string, captionsUrl: string | null, language: DescriptionLanguage, deckUrl?: string) {
   const blob = await (await fetch(video)).blob();
   const captions: CaptionCue[] = captionsUrl ? parseCaptions(await (await fetch(captionsUrl)).text()) : [];
+  const deck = deckUrl ? await readDeck(await (await fetch(deckUrl)).blob()).catch(() => undefined) : undefined;
   const result = await analyzeLecture(
     blob,
-    { title: video, fileName: video, language, level: 'academic', captions, onStage: (stage, share) => { document.title = `${stage} ${share.toFixed(3)}`; } },
+    { title: video, fileName: video, language, level: 'academic', captions, ...(deck && { deck }), onStage: (stage, share) => { document.title = `${stage} ${share.toFixed(3)}`; } },
     reader,
   );
   return { track: result.track, inputs: result.inputs, gaps: result.build.gaps, ledger: result.ledger, milliseconds: result.milliseconds };

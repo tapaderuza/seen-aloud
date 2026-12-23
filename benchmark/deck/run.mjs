@@ -22,7 +22,7 @@ await Promise.all(Array.from({ length: Number(many) }, async () => {
       await page.goto(`${url}/benchmark.html`);
       const kept = join(out, `${id}.read.json`);
       if (!existsSync(kept)) {
-        const r = await page.evaluate((v) => window.analyzeClip(v, null, 'es'), `/${id}.mp4`);
+        const r = await page.evaluate((v) => window.analyzeClip(`/${v}.mp4`, null, 'es', `/${v}.pdf`), id);
         writeFileSync(kept, JSON.stringify({ inputs: r.inputs, gaps: r.gaps, duration: r.track.duration, milliseconds: r.milliseconds }));
       }
       const { inputs, gaps, duration, milliseconds } = JSON.parse(readFileSync(kept, 'utf8'));

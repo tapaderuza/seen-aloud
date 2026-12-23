@@ -11,7 +11,8 @@ import { clearest, doubtful, greyOf, samePixels, withoutLabels, withoutWindow, t
 import { emptyPrivacyLedger, type PrivacyLedger } from './ledger';
 import { openFrames } from './frames';
 import { FrameReader, READ_WIDTH, sampleGray } from './reader';
-import { withDeck, type Deck } from './deck';
+import { withoutFurniture } from './furniture';
+import { findPage, missedPlaces, repeated, withDeck, type Deck, type Look } from './deck';
 import { settle } from './settle';
 import type { DetailLevel, EduTrack, FrameReading } from './types';
 
@@ -50,7 +51,7 @@ export const DEFAULT_WORDS_PER_SECOND = 2.6;
 
 /** From what was read to what is said. It reads nothing, so it can be done again with another PDF or without it. */
 export function writeLecture(inputs: readonly SceneInput[], build: BuildOptions, deck?: Deck) {
-  const readings = deck ? withDeck(inputs.map((x) => x.reading), deck) : null;
+  const readings = deck ? withDeck(withoutFurniture(inputs.map((x) => x.reading)), deck, inputs.map((x) => x.looks)) : null;
   const settled = settle(readings ? inputs.map((x, k) => ({ ...x, reading: readings[k] })) : inputs);
   const scenes = buildScenes(settled, build);
   return { settled, scenes, cues: buildCues(scenes, build) };
@@ -91,6 +92,8 @@ export async function analyzeLecture(file: Blob, options: AnalyzeOptions, reader
     let previous: string | undefined;
     stage('read', 0);
     let i = -1;
+    let page = 0;
+    const footers = options.deck && repeated(options.deck);
     let last: { grey: Grey; reading: FrameReading } | undefined;
     for await (const canvas of source.at(ranges.map((r) => r.keyframeTime), READ_WIDTH)) {
       const range = ranges[++i];
@@ -123,6 +126,13 @@ export async function analyzeLecture(file: Blob, options: AnalyzeOptions, reader
       }
       last = { grey, reading };
       reading = withoutLabels(withoutWindow(reading));
+      let looks: Look[] | undefined;
+      const match = options.deck && !whole ? findPage(reading, options.deck, page, footers) : null;
+      if (match) {
+        page = match.page.number;
+        const missed = missedPlaces(reading, match, footers);
+        if (missed.length) looks = await reader.look(canvas, missed);
+      }
       let model: ModelNote | undefined;
       if (engine) {
         try {
@@ -143,14 +153,14 @@ export async function analyzeLecture(file: Blob, options: AnalyzeOptions, reader
           if (error instanceof PrivacyGuardError || error instanceof CloudConsentDeclinedError) {
             engine = null;
             ledger.notes.push(error instanceof PrivacyGuardError ? 'nano-gone' : 'cloud-declined');
-            inputs.push({ range, reading });
+            inputs.push({ range, reading, ...(looks && { looks }) });
             continue;
           }
           // The local reading stands on its own; a failed model call only means less visual detail.
           ledger.notes.push(`${i + 1}: ${error instanceof Error ? error.message : String(error)}`);
         }
       }
-      inputs.push({ range, reading, model });
+      inputs.push({ range, reading, model, ...(looks && { looks }) });
     }
     signal?.throwIfAborted();
     stage('write', 0);

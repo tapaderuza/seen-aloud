@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { compareLines, essence, findPage, toLines, withDeck, type Deck, type DeckLine, type DeckPage } from '../src/edu/deck';
+import { compareLines, essence, findPage, missedPlaces, toLines, withDeck, withPage, type Deck, type DeckLine, type DeckPage } from '../src/edu/deck';
 import { buildCues, buildScenes, type BuildOptions } from '../src/edu/build';
 import { evidenceOf } from '../src/edu/review';
 import type { FrameReading, Phrase } from '../src/edu/types';
@@ -107,6 +107,31 @@ describe('what the PDF may change', () => {
     const [r] = withDeck([reading([...[title, one, two].map((l) => seen(l)), seen(f, 'E = mc²', 88)])], deck(page(1, title, one, two, f)));
     expect(r.phrases.map((p) => p.text)).toContain('E = mc²');
   });
+  it('does not call a difference a sentence that breaks at another word', () => {
+    const wide = [line('El prototipo mide el nivel del agua y', 0.6), line('avisa al ayuntamiento por mensaje', 0.68)];
+    const [r] = withDeck([reading([...[title, one, two].map((l) => seen(l)), seen({ ...wide[0], text: 'El prototipo mide el nivel del agua y avisa' }), seen({ ...wide[1], text: 'al ayuntamiento por mensaje' })])], deck(page(1, title, one, two, ...wide)));
+    expect(r.deck?.differs).toEqual([]);
+    expect(told(r).cue.status).toBe('supported');
+  });
+  it('tells a line the reader had missed only when a second look finds it there', () => {
+    const base = reading([title, one, two].map((l) => seen(l)));
+    const match = findPage(base, lesson)!;
+    const [place] = missedPlaces(base, match);
+    expect(missedPlaces(base, match)).toHaveLength(1);
+    const cueOf = (text: string) => told(withPage(base, match, 'file', text ? [{ box: place, text }] : [])).cue;
+    expect(cueOf('El coste por alumno baja con el tamano del grupo')).toMatchObject({ status: 'supported', text: expect.stringContaining(three.text) });
+    expect(cueOf('').text).not.toContain('coste');
+    expect(cueOf('Un paisaje cualquiera').text).not.toContain('coste');
+    expect(cueOf('El coste por alumno sube con el tamaño del grupo').status).toBe('review');
+  });
+  it('leaves out a logo read badly, and says there is something unread', () => {
+    const logo: Phrase = { text: 'Uoc Univ Oberta', conf: 48, box: { x0: 1100, y0: 640, x1: 1250, y1: 690 } };
+    const [r] = withDeck([reading([...[title, one, two, three].map((l) => seen(l)), logo])], lesson);
+    expect(told(r).cue.text).not.toContain('Univ');
+    expect(told(r).cue.issues.map((i) => i.code)).toEqual(['unread-area']);
+    const [figure] = withDeck([reading([...[title, one, two, three].map((l) => seen(l)), { ...logo, text: '250 alumnos' }])], lesson);
+    expect(told(figure).cue.status).toBe('review');
+  });
   it('without a page it changes nothing', () => {
     const r = reading([seen(line('Otra cosa que no está en el fichero', 0.4))]);
     expect(withDeck([r], lesson)[0]).toBe(r);
@@ -124,6 +149,9 @@ describe('from the pieces of a PDF to lines', () => {
   it('joins words, and letters that come one by one', () => {
     expect(toLines([piece('Hola', 0.1, 0.16), piece('mundo', 0.17, 0.25)], W / H).map((l) => l.text)).toEqual(['Hola mundo']);
     expect(toLines([piece('T', 0.1, 0.112), piece('ema', 0.112, 0.15)], W / H).map((l) => l.text)).toEqual(['Tema']);
+  });
+  it('does not count the mark of a list as part of the line', () => {
+    expect(toLines([piece('\uF0FC', 0.05, 0.07), piece('Primer punto', 0.1, 0.3)], W / H)).toMatchObject([{ text: 'Primer punto', box: { x0: 0.1 } }]);
   });
   it('keeps columns and rows apart, and leaves out what is written upwards', () => {
     expect(toLines([piece('Antes', 0.1, 0.2), piece('Después', 0.6, 0.7), piece('Eje', 0.02, 0.03, 0.3, false), piece('Otra fila', 0.1, 0.2, 0.6)], W / H).map((l) => l.text)).toEqual(['Antes', 'Después', 'Otra fila']);

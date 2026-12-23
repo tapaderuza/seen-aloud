@@ -36,6 +36,8 @@ export interface Phrase {
   text: string;
   /** A whole formula, in LaTeX, put in the place of the scraps that the text reader saw of it. */
   tex?: string;
+  /** Its turn in the teacher's PDF, when it was found there. Two that follow each other belong together. */
+  turn?: number;
   /** Lowest word score in the phrase. */
   conf: number;
   box: Box;
@@ -57,6 +59,8 @@ export interface DeckNote {
   /** Lines the page spells better than the reader, and lines both have alike. */
   corrected: number;
   confirmed: number;
+  /** Lines the reader had missed, found by looking again where the page has them. */
+  recovered: number;
   /** The page and the picture do not say the same there. Empty `seen`: there is something and it could not be read. */
   differs: Array<{ seen: string; written: string; boxes: Box[] }>;
 }

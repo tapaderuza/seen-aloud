@@ -174,3 +174,28 @@ describe('what the reserved lessons showed', () => {
     expect(cues([{ ...reading(phrases, shapes), flatness: 0.16 }])[0].text).not.toMatch(/Diagrama/u);
   });
 });
+
+describe('found on recorded lessons with their slides', () => {
+  const stripe = (x: number, y: number, w: number, h: number): Shape => ({ box: box(x, y, w, h), color: [0, 140, 190], fill: 0.9 });
+  const say = (r: FrameReading) => {
+    const scenes = buildScenes([at(r)], options());
+    return { scene: scenes[0], cue: buildCues(scenes, options())[0] };
+  };
+  it('does not take the stripes over a heading for a bar chart', () => {
+    const r = reading([phrase('1. Índice', 560, 70, 46), phrase('Introducción', 225, 261, 30), phrase('Objetivos del trabajo', 225, 311, 30), phrase('Material y método', 225, 361, 30)], [stripe(171, 3, 498, 26), stripe(635, 3, 474, 21)]);
+    const { scene, cue } = say(r);
+    expect(scene.kind).toBe('slide');
+    expect(cue.text).not.toMatch(/barra/iu);
+    expect(cue.text).toContain('Material y método');
+  });
+  it('still sees a chart whose bars have a name each and no figures', () => {
+    const { scene } = say(reading([phrase('Ventas', 100, 20, 40), phrase('Norte', 320, 620), phrase('Sur', 720, 620)], [stripe(300, 200, 160, 400), stripe(700, 400, 160, 200)]));
+    expect(scene.kind).toBe('chart');
+  });
+  it('joins a sentence that cannot end where the line does, whatever its margin', () => {
+    const h = 40;
+    const right = (text: string, y: number): Phrase => ({ text, conf: 96, box: { x0: 1140 - text.length * h * 0.5, x1: 1140, y0: y, y1: y + h } });
+    const { cue } = say(reading([phrase('Curso de verano', 100, 40, 30), right('DISEÑO DE UN SISTEMA DE', 300), right('MONITORIZACIÓN REMOTA', 370), phrase('Segundo semestre', 100, 600)]));
+    expect(cue.text).toContain('DISEÑO DE UN SISTEMA DE MONITORIZACIÓN REMOTA');
+  });
+});

@@ -58,6 +58,17 @@ export class FrameReader {
     return { ...reading, look: lookOf(frame) };
   }
 
+  /** A second look at places where something should be written. Only after `read`, on the same picture. */
+  async look(frame: HTMLCanvasElement, places: readonly Box[]): Promise<Array<{ box: Box; text: string }>> {
+    const out: Array<{ box: Box; text: string }> = [];
+    if (!this.engine) return out;
+    for (const box of places) {
+      const text = (await this.engine.area(frame, box)).filter((w) => w.conf >= 30).map((w) => w.text).join(' ').trim();
+      if (text) out.push({ box, text });
+    }
+    return out;
+  }
+
   private async readWords(frame: HTMLCanvasElement, language: DescriptionLanguage, moving: readonly Box[]): Promise<FrameReading> {
     const engine = await this.open(language);
     let canvas = frame;

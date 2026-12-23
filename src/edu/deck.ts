@@ -42,6 +42,11 @@ export interface PageMatch {
   share: number;
 }
 
+export interface Look {
+  box: Box;
+  text: string;
+}
+
 const DASHES = /[‐‑‒–—−]/gu;
 const tidy = (s: string) => s.normalize('NFC').replace(/[\uFB00-\uFB06]/gu, (c) => c.normalize('NFKC')).replace(/[\uE000-\uF8FF\u200B-\u200F\uFEFF\u00AD]/gu, '').replace(/[\u00A0\s]+/gu, ' ').trim();
 
@@ -160,16 +165,17 @@ export function findPage(reading: FrameReading, deck: Deck, last = 0, everywhere
     const at = locate(phrases, page, reading);
     if (!at) continue;
     const slide = place({ x0: 0, y0: 0, x1: 1, y1: 1 }, at);
-    let [read, known] = [0, 0];
+    let [read, known, all] = [0, 0, 0];
     const used = new Set<DeckLine>();
     for (const { p, e } of phrases) {
+      all += e.length;
       if (!contains(slide, p.box)) continue; // the camera or the window beside the slide
       read += e.length;
       const near: DeckLine[] = page.lines.filter((l) => touching(place(l.box, at), p.box));
       const text = essence(near.map((l) => l.text).join(' '));
       if (near.length && (alike(e, text) >= 0.7 || near.some((l) => alike(e, essence(l.text)) >= 0.7))) (known += e.length), near.forEach((l) => used.add(l));
     }
-    if (known < 8 || known < 0.6 * read) continue;
+    if (known < 8 || known < 0.6 * read || known < 0.4 * all) continue;
     const letters = (list: Iterable<DeckLine>) => [...list].reduce((n, l) => n + (everywhere.has(essence(l.text)) ? 0 : essence(l.text).length), 0);
     // A slide that builds up is several pages: the one with least still to appear. Between equals, the next one.
     const rank = known / read + 0.3 * (letters(used) / Math.max(1, letters(page.lines))) - 0.0001 * Math.abs(page.number - last - 0.5);
@@ -184,15 +190,26 @@ const shared = (a0: number, a1: number, b0: number, b1: number) => Math.min(a1, 
 const touching = (a: Box, b: Box) => shared(a.y0, a.y1, b.y0, b.y1) > 0.45 * Math.min(boxHeight(a), boxHeight(b)) && shared(a.x0, a.x1, b.x0, b.x1) > 0.2 * Math.min(boxWidth(a), boxWidth(b));
 const MATHS = /[=<>≤≥≈∑∫√±×÷^∈∀∂∇\u0370-\u03FF²³]|\b(?:lim|log|sin|cos|exp)\b/u;
 
+const placed = ({ page, place: at }: PageMatch) => page.lines.map((l, turn) => ({ l, turn, box: place(l.box, at) })).filter(({ l }) => essence(l.text));
+
+/** Where the page has a line and nothing was read: it has not appeared yet, or the reader missed it. */
+export function missedPlaces(reading: FrameReading, match: PageMatch, everywhere: ReadonlySet<string> = new Set()): Box[] {
+  return placed(match)
+    .filter(({ l, box }) => essence(l.text).length >= 3 && !everywhere.has(essence(l.text)) && !MATHS.test(l.text) && box.x0 >= 0 && box.y0 >= 0 && box.x1 <= reading.width && box.y1 <= reading.height && !reading.phrases.some((p) => touching(p.box, box)))
+    .map(({ box }) => box)
+    .slice(0, 24);
+}
+
 /** The reading with the spelling of the page wherever the two are the same line, and a note of what it did. */
-export function withPage(reading: FrameReading, match: PageMatch, source: string): FrameReading {
-  const { page, place: at } = match;
-  const lines = page.lines.map((l) => ({ l, box: place(l.box, at) })).filter(({ l }) => essence(l.text));
+export function withPage(reading: FrameReading, match: PageMatch, source: string, looks: readonly Look[] = []): FrameReading {
+  const { page } = match;
+  const lines = placed(match);
   const formula = (b: Box) => (reading.formulas ?? []).some((f) => touching(f.box, b) || contains(f.box, b));
-  const note: DeckNote = { source, page: page.number, corrected: 0, confirmed: 0, differs: [] };
+  const note: DeckNote = { source, page: page.number, corrected: 0, confirmed: 0, recovered: 0, differs: [] };
   const out: Phrase[] = [];
   const free = new Set(reading.phrases);
   const taken = new Set<(typeof lines)[number]>();
+  const pending: Array<{ seen: Phrase[]; written: Array<{ turn: number; text: string }>; text: string; verdict: 'differs' | 'other' }> = [];
   for (const start of reading.phrases) {
     if (!free.has(start)) continue;
     // What one of them has in one piece the other can have in two, so they are compared in groups.
@@ -216,37 +233,68 @@ export function withPage(reading: FrameReading, match: PageMatch, source: string
     if (verdict === 'same') {
       if (tidy(a) === tidy(b)) note.confirmed++;
       else note.corrected++;
-      if (written.length === 1 && seen.length === 1) out.push({ ...seen[0], text: tidy(b), conf: 100 });
+      if (written.length === 1 && seen.length === 1) out.push({ ...seen[0], text: tidy(b), conf: 100, turn: written[0].turn });
       // As many pieces as the reader saw: columns stay columns.
-      else if (written.length === seen.length) out.push(...seen.map((p, i) => ({ ...p, text: tidy(written[i].l.text), conf: 100 })));
-      else if (seen.length === 1) out.push({ ...seen[0], text: tidy(b), conf: 100 });
-      else out.push(...written.map(({ l, box }) => ({ ...seen[0], text: tidy(l.text), conf: 100, box: { x0: box.x0, x1: box.x1, y0: union(seen.map((p) => p.box)).y0, y1: union(seen.map((p) => p.box)).y1 } })));
+      else if (written.length === seen.length) out.push(...seen.map((p, i) => ({ ...p, text: tidy(written[i].l.text), conf: 100, turn: written[i].turn })));
+      else if (seen.length === 1) out.push({ ...seen[0], text: tidy(b), conf: 100, turn: written[0].turn });
+      else out.push(...written.map(({ l, box, turn }) => ({ ...seen[0], text: tidy(l.text), conf: 100, turn, box: { x0: box.x0, x1: box.x1, y0: union(seen.map((p) => p.box)).y0, y1: union(seen.map((p) => p.box)).y1 } })));
     } else {
-      if (verdict === 'differs') note.differs.push({ seen: a, written: tidy(b), boxes: seen.map((p) => p.box) });
+      pending.push({ seen, written: written.map((l) => ({ turn: l.turn, text: tidy(l.l.text) })), text: a, verdict });
       out.push(...seen);
     }
+  }
+  // The same sentence can break at another word in the PDF. Whole paragraphs are compared before calling it a difference.
+  pending.sort((x, y) => x.written[0].turn - y.written[0].turn);
+  while (pending.length) {
+    let many = Math.min(5, pending.length);
+    for (; many > 1; many--) {
+      const some = pending.slice(0, many);
+      const down = some.every((x, k) => !k || (x.seen[0].box.y0 > some[k - 1].seen[0].box.y0 && x.written[0].turn - some[k - 1].written[0].turn <= 2));
+      if (down && compareLines(some.map((x) => x.text).join(' '), some.flatMap((x) => x.written.map((w) => w.text)).join(' ')) === 'same') break;
+    }
+    const some = pending.splice(0, Math.max(1, many));
+    if (some.length > 1) for (const x of some) (x.seen.forEach((p) => out.splice(out.indexOf(p), 1, { ...p, conf: Math.max(p.conf, 90), turn: x.written[0].turn })), note.confirmed++);
+    else if (some[0].verdict === 'differs') note.differs.push({ seen: some[0].text, written: some[0].written.map((w) => w.text).join(' '), boxes: some[0].seen.map((p) => p.box) });
+  }
+  // Looked at again in the right place, the picture shows the very line of the page. Nothing there: it has not appeared.
+  for (const look of looks) {
+    const l = lines.find((x) => !taken.has(x) && touching(x.box, look.box) && Math.abs(x.box.x0 - look.box.x0) < 2 && Math.abs(x.box.y0 - look.box.y0) < 2);
+    const verdict = l && compareLines(look.text, l.l.text);
+    if (!l || !verdict || verdict === 'other') continue;
+    taken.add(l);
+    // The box of a font is taller than its letters, which is what the reader measures.
+    const h = boxHeight(l.box);
+    const box = { ...l.box, y0: l.box.y0 + 0.1 * h, y1: l.box.y1 - 0.05 * h };
+    out.push({ text: tidy(l.l.text), conf: 100, box, turn: l.turn });
+    if (verdict === 'same') note.recovered++;
+    else note.differs.push({ seen: tidy(look.text), written: tidy(l.l.text), boxes: [box] });
   }
   // Marks on the picture that nobody could read, right where the page has a line: proposed, and never on its own.
   const unread = reading.unread.filter((u) => {
     const l = lines.find((x) => !taken.has(x) && touching(x.box, u) && boxWidth(u) > 0.6 * boxWidth(x.box) && boxWidth(u) < 1.5 * boxWidth(x.box));
     if (!l || MATHS.test(l.l.text) || formula(u)) return true;
     taken.add(l);
-    out.push({ text: tidy(l.l.text), conf: 100, box: u });
+    out.push({ text: tidy(l.l.text), conf: 100, box: u, turn: l.turn });
     note.differs.push({ seen: '', written: tidy(l.l.text), boxes: [u] });
     return false;
   });
-  return { ...reading, phrases: out, unread, deck: note };
+  // On a page that is otherwise recognised, letters read badly that the page does not have belong to a logo or a photograph.
+  const sure = note.confirmed + note.corrected + note.recovered >= 3 && match.share >= 0.6;
+  const inPicture = (p: Phrase) => sure && p.turn === undefined && !p.tex && p.conf < 70 && !/[\d%€$=<>]/u.test(p.text) && !note.differs.some((d) => d.boxes.includes(p.box));
+  unread.push(...out.filter(inPicture).map((p) => p.box));
+  out.splice(0, out.length, ...out.filter((p) => !inPicture(p)));
+  return { ...reading, phrases: out, unread: unread.filter((u) => !out.some((p) => p.turn !== undefined && contains(p.box, u, 2))), deck: note };
 }
 
 /** Every reading of a lesson, in order, with the pages that were recognised. */
-export function withDeck(readings: readonly FrameReading[], deck: Deck): FrameReading[] {
+export function withDeck(readings: readonly FrameReading[], deck: Deck, looks: ReadonlyArray<readonly Look[] | undefined> = []): FrameReading[] {
   const everywhere = repeated(deck);
   let last = 0;
-  return readings.map((r) => {
+  return readings.map((r, i) => {
     const match = findPage(r, deck, last, everywhere);
     if (!match) return r;
     last = match.page.number;
-    return withPage(r, match, deck.source);
+    return withPage(r, match, deck.source, looks[i]);
   });
 }
 
@@ -264,7 +312,9 @@ export function toLines(pieces: readonly Piece[], ratio: number): DeckLine[] {
     const tall = Math.max(boxHeight(piece.box), last ? boxHeight(last.box) : 0) / ratio;
     const gap = last ? piece.box.x0 - last.box.x1 : 0;
     const level = last && Math.abs(piece.box.y1 - last.box.y1) < 0.35 * boxHeight(last.box) && boxHeight(piece.box) > 0.75 * boxHeight(last.box) && boxHeight(piece.box) < 1.35 * boxHeight(last.box);
-    if (last && level && gap > -0.3 * tall && gap < 1.1 * tall) {
+    // The mark of a list is not where the line starts for whoever reads the picture.
+    if (last && level && !/[\p{L}\p{N}($€]/u.test(tidy(last.text)) && gap > -0.3 * tall && gap < 4 * tall) out[out.length - 1] = { text: piece.text, box: { ...piece.box } };
+    else if (last && level && gap > -0.3 * tall && gap < 1.1 * tall) {
       last.text += (gap > 0.12 * tall && !/\s$/u.test(last.text) && !/^\s/u.test(piece.text) ? ' ' : '') + piece.text;
       last.box = union([last.box, piece.box]);
     } else out.push({ text: piece.text, box: { ...piece.box } });

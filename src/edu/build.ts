@@ -19,6 +19,7 @@ import {
   type SilentReason,
 } from './types';
 import { changed, sameWords } from './review';
+import type { Look } from './deck';
 import { withoutFurniture } from './furniture';
 import { newUnread } from './settle';
 import { disagreement, verifyLine } from './verify';
@@ -33,6 +34,8 @@ export interface ModelNote {
 export interface SceneInput {
   range: StableScene;
   reading: FrameReading;
+  /** What was read on a second look, at the places where the PDF has a line and the first reading had nothing. */
+  looks?: Look[];
   model?: ModelNote;
 }
 
