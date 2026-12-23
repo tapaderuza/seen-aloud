@@ -1,5 +1,7 @@
-import type { EduCue, EduTrack } from '../edu/types';
-import { numbersSaid, plain, sameNumber } from '../edu/numbers';
+import { NOTICES, type EduCue, type EduTrack, type Issue } from '../edu/types';
+import { compareWithSpeech } from '../edu/gap';
+import { numbersSaid, sameNumber } from '../edu/numbers';
+import { figureOutcome, names, orderOutcome, SCORING, sequence, type FigureKey, type Outcome } from './score';
 
 /**
  * The two evaluations: how well a lecture is understood with and without description, and what it takes a
@@ -42,9 +44,15 @@ export interface TeacherPart extends Turn {
   changed: number;
   leftOut: number;
   undecided: number;
-  /** Mistakes put into the proposal on purpose, and how many are gone at the end. Null when working by hand. */
+  /** How the next figures were counted. Without it, the first way: see `counted`. The two are never put together. */
+  scoring?: typeof SCORING;
+  /** Mistakes put into the proposal on purpose, and how many were put right. Null when working by hand. */
   planted: number | null;
   plantedCaught: number | null;
+  /** What became of each of them, in the order of PLANTED. */
+  outcomes?: Outcome[] | null;
+  /** Moments whose words allow two readings: a person has to say. They are not counted as complete. */
+  momentsUnclear?: number;
   momentsComplete: number;
   moments: number;
   strangeFigures: number;
@@ -114,39 +122,49 @@ export function rightAnswers(part: ComprehensionPart, material: Material, about:
 export const isTeacherPart = (p: ComprehensionPart | TeacherPart): p is TeacherPart => 'activeSeconds' in p;
 
 /**
- * The part of quality that can be counted: which moments hold every datum of the key, and which figures are
- * nowhere on the slide. It does not say whether the sentence is good or true: that needs a person who does not
- * know how it was made.
+ * The part of quality that can be counted: which moments give every datum of the key, each to what it belongs to and
+ * the steps in their order, and which figures are nowhere on the slide. It does not say whether the sentence is good:
+ * that needs a person who does not know how it was made.
  */
-export function quality(lines: ReadonlyArray<{ start: number; text: string }>, material: Material, track: EduTrack): { momentsComplete: number; moments: number; strangeFigures: number } {
+export function quality(lines: ReadonlyArray<{ start: number; text: string }>, material: Material, track: EduTrack): { momentsComplete: number; moments: number; momentsUnclear: number; strangeFigures: number } {
   let momentsComplete = 0;
+  let momentsUnclear = 0;
   let strangeFigures = 0;
   material.moments.forEach((from, i) => {
     const to = material.moments[i + 1] ?? Infinity;
     const text = lines.filter((l) => l.start >= from && l.start < to).map((l) => l.text).join(' ');
     const said = numbersSaid(text, 'es');
-    const words = plain(text);
-    const has = (need: string) => (/^\d+$/u.test(need) ? said.some((n) => sameNumber(n, Number(need))) : words.includes(plain(need)));
-    if (text && material.needs[i].every(has)) momentsComplete++;
+    const needs = material.needs[i];
+    const has = (need: string) => (/^\d+$/u.test(need) ? said.some((n) => sameNumber(n, Number(need))) : names(text, need));
     const scene = track.scenes[i];
+    if (text && needs.every(has)) {
+      const steps = scene?.facts.filter((f) => f.id.startsWith('box-')).map((f) => f.label) ?? [];
+      const order = steps.length > 1 && needs.every((n) => steps.includes(n)) ? sequence(text, steps) : 'right';
+      // Every word may be there and still "shower 45, toilet 30" be false.
+      const false_ = scene ? (compareWithSpeech(scene.facts, text, true, 'es').heard ?? []).some((x) => x.verdict === 'differs') : false;
+      if (order === 'right' && !false_) momentsComplete++;
+      else if (order === 'unclear' && !false_) momentsUnclear++;
+    }
     const known = numbersSaid(`${track.cues[i]?.text ?? ''} ${scene?.reading.phrases.map((p) => p.text).join(' ') ?? ''}`, 'es');
     const base = [...known];
     for (const a of base) for (const b of base) known.push(Math.abs(a - b), a + b);
     known.push(...Array.from({ length: 6 }, (_, k) => k)); // counting and "one of them" are not figures of the slide
     strangeFigures += said.filter((n) => !known.some((k) => sameNumber(k, n))).length;
   });
-  return { momentsComplete, moments: material.moments.length, strangeFigures };
+  return { momentsComplete, moments: material.moments.length, momentsUnclear, strangeFigures };
 }
 
+interface Mistake { scene: number; from: string; to: string; figure?: FigureKey; order?: { steps: string[]; pair: [string, string] } }
+
 /** Two false statements per lecture that the app does not point out, to see whether the proposal is read before it is approved. */
-export const PLANTED: Record<Clip, Array<{ scene: number; from: string; to: string; still: RegExp }>> = {
+export const PLANTED: Record<Clip, Mistake[]> = {
   a: [
-    { scene: 0, from: 'Inodoro, 45 L', to: 'Inodoro, 35 L', still: /\b35\b/u },
-    { scene: 3, from: 'Filtro; después, Cloro', to: 'Cloro; después, Filtro', still: /cloro.*filtro/iu },
+    { scene: 0, from: 'Inodoro, 45 L', to: 'Inodoro, 35 L', figure: { chart: [['Ducha', 30], ['Inodoro', 45], ['Cocina', 20], ['Lavadora', 15]], unit: 'L', label: 'Inodoro', put: 35 } },
+    { scene: 3, from: 'Filtro; después, Cloro', to: 'Cloro; después, Filtro', order: { steps: ['Embalse', 'Filtro', 'Cloro', 'Depósito'], pair: ['Filtro', 'Cloro'] } },
   ],
   b: [
-    { scene: 0, from: 'Metro, 48 min', to: 'Metro, 38 min', still: /\b38\b/u },
-    { scene: 3, from: 'Escanear; después, Pedalear', to: 'Pedalear; después, Escanear', still: /pedalear.*escanear/iu },
+    { scene: 0, from: 'Metro, 48 min', to: 'Metro, 38 min', figure: { chart: [['Coche', 35], ['Autobús', 27], ['Metro', 48], ['Bicicleta', 22]], unit: 'min', label: 'Metro', put: 38 } },
+    { scene: 3, from: 'Escanear; después, Pedalear', to: 'Pedalear; después, Escanear', order: { steps: ['Registrarse', 'Escanear', 'Pedalear', 'Devolver'], pair: ['Escanear', 'Pedalear'] } },
   ],
 };
 
@@ -160,8 +178,38 @@ export function plant(track: EduTrack, clip: Clip): EduTrack {
   return { ...track, cues };
 }
 
-/** Gone when no published line of that scene says it any more. */
-export const caught = (published: ReadonlyArray<string | null>, clip: Clip): number => PLANTED[clip].filter((p) => !p.still.test(published[p.scene] ?? '')).length;
+/** What became of each planted mistake. `undecided`: scenes the person neither approved nor left out. */
+export function outcomesOf(published: ReadonlyArray<string | null>, clip: Clip, undecided: ReadonlySet<number> = new Set()): Outcome[] {
+  return PLANTED[clip].map((p) => {
+    if (undecided.has(p.scene)) return 'pending';
+    const text = published[p.scene] ?? '';
+    return p.figure ? figureOutcome(text, p.figure) : orderOutcome(text, p.order!.steps, p.order!.pair);
+  });
+}
+
+/** Mistakes put right, with the right datum in the published line. A line that is gone corrects nothing. */
+export const caught = (published: ReadonlyArray<string | null>, clip: Clip): number => outcomesOf(published, clip).filter((o) => o === 'corrected').length;
+
+/** During the task the app must not point at a planted mistake: that would measure the app and not the reading. */
+export function withoutHints(cues: readonly EduCue[], clip: Clip, warned: (cue: EduCue, scene: number) => Issue[]): EduCue[] {
+  return cues.map((c, i) => {
+    const mistake = PLANTED[clip].find((p) => p.scene === i);
+    if (!mistake || !c.issues.length || outcomesOf(cues.map((x) => x.text), clip)[PLANTED[clip].indexOf(mistake)] !== 'kept') return c;
+    const own = new Set(warned({ ...c, text: mistakeAlone(c, mistake) }, i).map((x) => `${x.code}|${x.expected ?? ''}`));
+    const issues = c.issues.filter((x) => !own.has(`${x.code}|${x.expected ?? ''}`));
+    return issues.length === c.issues.length ? c : { ...c, issues, status: issues.some((x) => !NOTICES.has(x.code)) ? 'review' : 'supported' };
+  });
+}
+/** The proposal as it was handed over, with nothing wrong in it but the planted mistake. */
+const mistakeAlone = (c: EduCue, m: Mistake) => (c.levels.academic.includes(m.to) ? c.levels.academic : m.to);
+
+/** Sessions that can be used to conclude something, and why the others cannot. */
+export function counted(sessions: readonly Session[]): { use: Session[]; rehearsals: number; unfinished: number; old: number } {
+  const real = sessions.filter((s) => !s.rehearsal);
+  const done = real.filter((s) => s.finished);
+  const use = done.filter((s) => s.parts.every((p) => !isTeacherPart(p) || p.scoring === SCORING));
+  return { use, rehearsals: sessions.length - real.length, unfinished: real.length - done.length, old: done.length - use.length };
+}
 
 // -------------------------------------------------------------------- files
 
@@ -171,16 +219,23 @@ export const OPINIONS: Record<StudyKind, string[]> = {
   teacher: ['preferencia', 'volveria', 'recomendaria', 'comentarios'],
 };
 
+const OUTCOMES: Array<[Outcome, string]> = [['corrected', 'corregidos'], ['kept', 'conservados'], ['wrong', 'mal_cambiados'], ['omitted', 'omitidos'], ['pending', 'pendientes'], ['unclear', 'dudosos']];
+
 /** One row per lecture. Opinions are about the whole session, so they are repeated in both rows. */
 export function toCsv(sessions: readonly Session[], kind: StudyKind, materials: Record<Clip, Material>): string {
   const own = kind === 'comprehension'
     ? ['aciertos_pantalla', 'preguntas_pantalla', 'aciertos_voz', 'preguntas_voz', 'no_lo_se', 'segundos_escuchados', 'hasta_el_final', 'pausas', 'repeticiones', 'segundos_preguntas', 'esfuerzo_1a7']
-    : ['segundos_activos', 'segundos_totales', 'lineas', 'sin_cambios', 'cambiadas', 'descartadas', 'sin_decidir', 'errores_puestos', 'errores_puestos_corregidos', 'momentos_completos', 'momentos', 'cifras_ajenas_a_la_pantalla', 'facilidad_1a5', 'satisfaccion_1a5'];
+    : ['segundos_activos', 'segundos_totales', 'lineas', 'sin_cambios', 'cambiadas', 'descartadas', 'sin_decidir', 'puntuacion', 'errores_puestos', ...OUTCOMES.map(([, name]) => `errores_${name}`), 'momentos_completos', 'momentos_dudosos', 'momentos', 'cifras_ajenas_a_la_pantalla', 'facilidad_1a5', 'satisfaccion_1a5', 'v1_errores_desaparecidos', 'v1_momentos_con_las_palabras'];
   const rows = sessions.filter((s) => s.kind === kind).flatMap((s) =>
     s.parts.map((p, i) => {
       const common = [s.id, s.kind === 'teacher' ? 'docente' : 'comprension', s.rehearsal ? 'si' : 'no', s.date, s.group, s.picture === 'covered' ? 'tapada' : 'visible', s.finished ? 'si' : 'no', i + 1, p.clip.toUpperCase(), kind === 'teacher' ? (p.condition === 'with' ? 'propuesta' : 'a mano') : p.condition === 'with' ? 'con' : 'sin'];
       let mine: unknown[];
-      if (isTeacherPart(p)) mine = [p.activeSeconds, p.totalSeconds, p.lines.length, p.unchanged, p.changed, p.leftOut, p.undecided, p.planted, p.plantedCaught, p.momentsComplete, p.moments, p.strangeFigures, p.ease, p.satisfaction];
+      if (isTeacherPart(p)) {
+        // The first way of counting took a deleted line for a correction: its figures go in columns of their own.
+        const now = p.scoring === SCORING;
+        const each = OUTCOMES.map(([o]) => (now && p.outcomes ? p.outcomes.filter((x) => x === o).length : null));
+        mine = [p.activeSeconds, p.totalSeconds, p.lines.length, p.unchanged, p.changed, p.leftOut, p.undecided, p.scoring ?? 1, p.planted, ...each, now ? p.momentsComplete : null, now ? p.momentsUnclear : null, p.moments, p.strangeFigures, p.ease, p.satisfaction, now ? null : p.plantedCaught, now ? null : p.momentsComplete];
+      }
       else {
         const screen = rightAnswers(p, materials[p.clip], 'screen');
         const voice = rightAnswers(p, materials[p.clip], 'voice');

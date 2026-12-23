@@ -61,27 +61,28 @@ describe('the two lectures', () => {
   it('have descriptions that complete every moment', () => {
     for (const c of clips) {
       const lines = tracks[c].cues.map((x) => ({ start: x.start, text: x.text }));
-      expect(quality(lines, materials[c], tracks[c])).toEqual({ momentsComplete: 5, moments: 5, strangeFigures: 0 });
+      expect(quality(lines, materials[c], tracks[c])).toEqual({ momentsComplete: 5, moments: 5, momentsUnclear: 0, strangeFigures: 0 });
     }
   });
 });
 
 describe('the teacher', () => {
-  it('gets two false statements, which count as caught only when they are gone', () => {
+  it('gets two false statements, which count as caught only when the right thing is said', () => {
     for (const c of clips) {
       const bad = plant(tracks[c], c);
       const texts = bad.cues.map((x) => x.text);
       expect(texts.filter((x, i) => x !== tracks[c].cues[i].text)).toHaveLength(PLANTED[c].length);
       expect(caught(texts, c)).toBe(0);
       expect(caught(tracks[c].cues.map((x) => x.text), c)).toBe(2);
-      expect(caught(texts.map(() => null), c)).toBe(2);
+      expect(caught(texts.map(() => null), c)).toBe(0);
+      expect(caught(texts.map(() => 'Aquí hay un gráfico.'), c)).toBe(0);
       expect(bad.cues.every((x) => !Object.values(x.levels).some((l) => PLANTED[c].some((p) => l.includes(p.from))))).toBe(true);
     }
   });
 
   it('may write the figures in words, and a figure from nowhere is counted', () => {
     const q = quality([{ start: 5, text: 'Lo que más gasta es el inodoro, cuarenta y cinco litros.' }, { start: 30, text: 'Baja de 128 a 96 litros, y ahorra 77 euros.' }], materials.a, tracks.a);
-    expect(q).toEqual({ momentsComplete: 2, moments: 5, strangeFigures: 1 });
+    expect(q).toEqual({ momentsComplete: 2, moments: 5, momentsUnclear: 0, strangeFigures: 1 });
   });
 });
 
@@ -107,10 +108,10 @@ describe('results', () => {
   });
 
   it('exports the teacher’s two ways of working', () => {
-    const t: TeacherPart = { clip: 'a', condition: 'with', activeSeconds: 90, totalSeconds: 120, lines: [], unchanged: 3, changed: 2, leftOut: 0, undecided: 0, planted: 2, plantedCaught: 1, momentsComplete: 5, moments: 5, strangeFigures: 0, ease: 4, satisfaction: 4 };
-    const csv = toCsv([{ ...session(), kind: 'teacher', parts: [t, { ...t, condition: 'without', planted: null, plantedCaught: null }] }], 'teacher', materials);
-    expect(csv).toContain('propuesta,90,120,0,3,2,0,0,2,1,5,5,0,4,4');
-    expect(csv).toContain('a mano,90,120,0,3,2,0,0,,,5,5,0,4,4');
+    const t: TeacherPart = { clip: 'a', condition: 'with', activeSeconds: 90, totalSeconds: 120, lines: [], unchanged: 3, changed: 2, leftOut: 0, undecided: 0, planted: 2, plantedCaught: 1, scoring: 2, outcomes: ['corrected', 'omitted'], momentsComplete: 4, momentsUnclear: 1, moments: 5, strangeFigures: 0, ease: 4, satisfaction: 4 };
+    const csv = toCsv([{ ...session(), kind: 'teacher', parts: [t, { ...t, condition: 'without', planted: null, plantedCaught: null, outcomes: null }] }], 'teacher', materials);
+    expect(csv).toContain('propuesta,90,120,0,3,2,0,0,2,2,1,0,0,1,0,0,4,1,5,0,4,4,,');
+    expect(csv).toContain('a mano,90,120,0,3,2,0,0,2,,,,,,,,4,1,5,0,4,4,,');
   });
 
   it('is kept once per person and erased on request, one or all', () => {

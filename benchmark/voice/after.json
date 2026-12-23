@@ -1,0 +1,138 @@
+{
+  "clip": "a",
+  "cases": 23,
+  "hidden": 0,
+  "missed": 0,
+  "badNoWarning": 0,
+  "matrix": {
+    "valid": 24,
+    "correctlySilent": 24,
+    "invalid": 552,
+    "hidden": 0,
+    "noWarning": 0,
+    "wrongSpoken": 0,
+    "wrongSubset": 0
+  },
+  "control": {
+    "silent": true,
+    "status": "silent",
+    "issues": [],
+    "text": "",
+    "spoken": [
+      "Ducha",
+      "Inodoro",
+      "Cocina",
+      "Lavadora"
+    ]
+  },
+  "controlsReordered": {
+    "silent": true,
+    "status": "silent",
+    "issues": [],
+    "text": "",
+    "spoken": [
+      "Ducha",
+      "Inodoro",
+      "Cocina",
+      "Lavadora"
+    ]
+  },
+  "wrongUnit": {
+    "silent": false,
+    "status": "supported",
+    "issues": [],
+    "text": "Gráfico de barras. Litros por persona y día. Ducha, 30 L; Inodoro, 45 L; Cocina, 20 L; Lavadora, 15 L. Diferencia: 30 L.",
+    "spoken": []
+  },
+  "unrelated": {
+    "silent": false,
+    "status": "supported",
+    "issues": [],
+    "text": "Gráfico de barras. Litros por persona y día. Ducha, 30 L; Inodoro, 45 L; Cocina, 20 L; Lavadora, 15 L. Diferencia: 30 L.",
+    "spoken": []
+  },
+  "allEmpty": 0,
+  "corrected": 2,
+  "stillWrong": 1,
+  "good": {
+    "momentsComplete": 5,
+    "moments": 5,
+    "momentsUnclear": 0,
+    "strangeFigures": 0
+  },
+  "wrongOrder": {
+    "momentsComplete": 4,
+    "moments": 5,
+    "momentsUnclear": 0,
+    "strangeFigures": 0
+  }
+}
+{
+  "clip": "b",
+  "cases": 23,
+  "hidden": 0,
+  "missed": 0,
+  "badNoWarning": 0,
+  "matrix": {
+    "valid": 24,
+    "correctlySilent": 24,
+    "invalid": 552,
+    "hidden": 0,
+    "noWarning": 0,
+    "wrongSpoken": 0,
+    "wrongSubset": 0
+  },
+  "control": {
+    "silent": true,
+    "status": "silent",
+    "issues": [],
+    "text": "",
+    "spoken": [
+      "Coche",
+      "Autobús",
+      "Metro",
+      "Bicicleta"
+    ]
+  },
+  "controlsReordered": {
+    "silent": true,
+    "status": "silent",
+    "issues": [],
+    "text": "",
+    "spoken": [
+      "Coche",
+      "Autobús",
+      "Metro",
+      "Bicicleta"
+    ]
+  },
+  "wrongUnit": {
+    "silent": false,
+    "status": "supported",
+    "issues": [],
+    "text": "Gráfico de barras. Minutos de viaje según el medio. Coche, 35 min; Autobús, 27 min; Metro, 48 min; Bicicleta, 22 min. Diferencia: 26 min.",
+    "spoken": []
+  },
+  "unrelated": {
+    "silent": false,
+    "status": "supported",
+    "issues": [],
+    "text": "Gráfico de barras. Minutos de viaje según el medio. Coche, 35 min; Autobús, 27 min; Metro, 48 min; Bicicleta, 22 min. Diferencia: 26 min.",
+    "spoken": []
+  },
+  "allEmpty": 0,
+  "corrected": 2,
+  "stillWrong": 1,
+  "good": {
+    "momentsComplete": 5,
+    "moments": 5,
+    "momentsUnclear": 0,
+    "strangeFigures": 0
+  },
+  "wrongOrder": {
+    "momentsComplete": 4,
+    "moments": 5,
+    "momentsUnclear": 0,
+    "strangeFigures": 0
+  }
+}

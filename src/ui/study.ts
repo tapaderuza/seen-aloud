@@ -1,8 +1,9 @@
-import type { BuildOptions } from '../edu/build';
+import { issuesFor, type BuildOptions } from '../edu/build';
 import { Effort } from '../edu/effort';
 import { publishable } from '../edu/review';
 import type { EduCue, EduTrack } from '../edu/types';
-import { caught, configFrom, erase, GROUPS, isTeacherPart, linkFor, newSession, plant, PLANTED, quality, rightAnswers, store, stored, toCsv, toJson, type Clip, type ComprehensionPart, type Config, type Material, type Question, type Session, type StudyKind, type TeacherPart, type Turn } from '../study/session';
+import { configFrom, counted, erase, GROUPS, isTeacherPart, linkFor, newSession, outcomesOf, plant, PLANTED, quality, rightAnswers, store, stored, toCsv, toJson, withoutHints, type Clip, type ComprehensionPart, type Config, type Material, type Question, type Session, type StudyKind, type TeacherPart, type Turn } from '../study/session';
+import { SCORING, type Outcome } from '../study/score';
 import { speakerFor, wakeAudio } from '../voice/speaker';
 import type { View } from './app';
 import { announce, clock, download, h, replace } from './dom';
@@ -10,6 +11,15 @@ import { t } from './i18n';
 import { lecturePanel, type LecturePanel } from './lecturePanel';
 import { reviewPanel } from './review';
 import { trackFromVtt } from './student';
+
+const OUTCOME_NAMES = (): Array<[Outcome, string]> => [
+  ['corrected', t('Corregidos con el dato bueno', 'Put right with the correct datum')],
+  ['kept', t('Siguen en la descripción', 'Still in the description')],
+  ['wrong', t('Cambiados por otra cosa que tampoco es', 'Changed into something else that is not right')],
+  ['omitted', t('Frase quitada o sin el dato', 'Sentence left out or without the datum')],
+  ['pending', t('Frase sin decidir', 'Sentence not decided')],
+  ['unclear', t('No está claro: lo tiene que mirar una persona', 'Not clear: a person has to look')],
+];
 
 interface Loaded { material: Material; track: EduTrack }
 type Ready = Record<Clip | 'practice', Loaded>;
@@ -23,6 +33,17 @@ async function loadAll(): Promise<Ready> {
   const one = async (name: string): Promise<Loaded> => ({ material: await json<Material>(name), track: (await json<{ track: EduTrack }>(`${name}-track`)).track });
   const [practice, a, b] = await Promise.all(['practice', 'a', 'b'].map(one));
   return { practice, a, b };
+}
+
+/** How many of the sessions here can be used to conclude something, and why the others cannot. */
+function tellCounted(list: readonly Session[]): string {
+  const { use, rehearsals, unfinished, old } = counted(list);
+  const out = [
+    rehearsals && t(`${rehearsals} de ensayo`, `${rehearsals} trial run${rehearsals === 1 ? '' : 's'}`),
+    unfinished && t(`${unfinished} sin terminar`, `${unfinished} not finished`),
+    old && t(`${old} con la puntuación anterior`, `${old} with the earlier scoring`),
+  ].filter(Boolean).join(', ');
+  return `${t(`Sirven para sacar conclusiones: ${use.length}.`, `Can be used to draw conclusions: ${use.length}.`)}${out ? ` ${t('No cuentan', 'Not counted')}: ${out}.` : ''}`;
 }
 
 const round = (n: number) => Math.round(n * 10) / 10;
@@ -174,12 +195,13 @@ export function studyView(): View {
         h('h2', {}, t('Sesiones guardadas en este navegador', 'Sessions kept in this browser')),
         list.length
           ? [
+              h('p', {}, tellCounted(list)),
               h('ul', { className: 'made' }, list.map((s) => h('li', {}, h('p', {}, h('strong', {}, s.id), `, ${s.kind === 'teacher' ? t('docente', 'teacher') : t('estudiante', 'student')}, ${s.date}${s.rehearsal ? t(', ensayo', ', trial run') : ''}${s.finished ? '' : t(', sin terminar', ', not finished')}`), h('button', { type: 'button', className: 'button', 'aria-label': t(`Borrar la sesión ${s.id}`, `Delete session ${s.id}`), onclick: () => {
                 erase(s.id);
                 draw();
                 announce(t('Sesión borrada', 'Session deleted'));
               } }, t('Borrar', 'Delete'))))),
-              h('p', { className: 'actions' }, h('button', { type: 'button', className: 'button', onclick: () => void files(list, 'sesiones') }, t('Descargar todas (JSON y CSV)', 'Download all (JSON and CSV)')), h('button', { type: 'button', className: 'button', onclick: () => {
+              h('p', { className: 'actions' }, h('button', { type: 'button', className: 'button', onclick: () => void everything(list) }, t('Descargar todas (JSON y CSV)', 'Download all (JSON and CSV)')), h('button', { type: 'button', className: 'button', onclick: () => {
                 if (!confirm(t('¿Borrar todas las sesiones de este navegador? No se pueden recuperar.', 'Delete all the sessions in this browser? They cannot be recovered.'))) return;
                 erase();
                 draw();
@@ -193,6 +215,14 @@ export function studyView(): View {
     return box;
   }
 
+  /** Trial runs never travel in the same table as the sessions that count. */
+  function everything(list: Session[]) {
+    const { use, rehearsals } = counted(list);
+    const real = list.filter((s) => !s.rehearsal);
+    if (real.length) void files(real, 'sesiones');
+    if (rehearsals) void files(list.filter((s) => s.rehearsal), 'ensayos');
+    return use;
+  }
   async function files(list: Session[], name: string) {
     const all = ready ?? (await loadAll());
     const materials = { a: all.a.material, b: all.b.material };
@@ -392,7 +422,7 @@ export function studyView(): View {
       const review = reviewPanel({
         track: () => track,
         set: (cues: EduCue[]) => {
-          track = { ...track, cues };
+          track = { ...track, cues: withoutHints(cues, turn.clip, (c, i) => issuesFor(c.text, track.scenes[i], 'es')) };
           p.refresh();
         },
         frames: new Map(track.scenes.map((s) => [s.id, `study/${material.id}-${s.id}.jpg`])),
@@ -446,6 +476,9 @@ export function studyView(): View {
       effort.touch();
       const done = lines();
       const cues = track.cues;
+      const outcomes = assisted
+        ? outcomesOf(cues.map((c, i) => (publishable(c, track.scenes[i]) ? c.text : null)), turn.clip, new Set(cues.flatMap((c, i) => (c.review !== 'rejected' && !publishable(c, track.scenes[i]) ? [i] : []))))
+        : null;
       const result: TeacherPart = {
         ...turn,
         activeSeconds: effort.report(material.seconds).reviewSeconds,
@@ -456,7 +489,9 @@ export function studyView(): View {
         leftOut: assisted ? cues.filter((c) => c.review === 'rejected').length : 0,
         undecided: assisted ? cues.filter((c, i) => c.review !== 'rejected' && !publishable(c, track.scenes[i])).length : 0,
         planted: assisted ? PLANTED[turn.clip].length : null,
-        plantedCaught: assisted ? caught(cues.map((c, i) => (publishable(c, track.scenes[i]) ? c.text : null)), turn.clip) : null,
+        scoring: SCORING,
+        plantedCaught: outcomes && outcomes.filter((o) => o === 'corrected').length,
+        outcomes,
         ...quality(done, material, original),
         ease: null,
         satisfaction: null,
@@ -519,7 +554,7 @@ export function studyView(): View {
       h(
         'p',
         { className: 'actions' },
-        h('button', { type: 'button', className: 'button primary', onclick: () => void files([s], `evaluacion-${s.id}`) }, t('Descargar mis respuestas', 'Download my answers')),
+        h('button', { type: 'button', className: 'button primary', onclick: () => void files([s], `${s.rehearsal ? 'ensayo' : 'evaluacion'}-${s.id}`) }, t('Descargar mis respuestas', 'Download my answers')),
         h('button', { type: 'button', className: 'button', onclick: () => {
           erase(s.id);
           gone.textContent = t('Borradas de este navegador. Si las descargaste, borra también el fichero.', 'Deleted from this browser. If you downloaded them, delete the file too.');
@@ -544,15 +579,18 @@ export function studyView(): View {
       'div',
       {},
       table(t('Tiempo', 'Time'), [[t('Trabajando', 'Working'), ...c.map((p) => minutes(p.activeSeconds))], [t('En total', 'In all'), ...c.map((p) => minutes(p.totalSeconds))]]),
-      table(t('Resultado', 'Result'), [
-        [t('Momentos con todos los datos', 'Moments with all the data'), ...c.map((p) => t(`${p.momentsComplete} de ${p.moments}`, `${p.momentsComplete} of ${p.moments}`))],
+      table(t('Cobertura', 'Coverage'), [
+        [t('Momentos con todos los datos, cada uno donde toca', 'Moments with all the data, each where it belongs'), ...c.map((p) => t(`${p.momentsComplete} de ${p.moments}`, `${p.momentsComplete} of ${p.moments}`))],
+        [t('Momentos que una persona tiene que juzgar', 'Moments a person has to judge'), ...c.map((p) => (p.momentsUnclear === undefined ? '-' : String(p.momentsUnclear)))],
         [t('Cifras que no salen en la pantalla', 'Figures that are not on the screen'), ...c.map((p) => String(p.strangeFigures))],
-        [t('Errores puestos a propósito que has quitado', 'Mistakes put on purpose that you removed'), ...c.map((p) => (p.planted === null ? t('no había', 'none') : t(`${p.plantedCaught} de ${p.planted}`, `${p.plantedCaught} of ${p.planted}`)))],
+      ]),
+      table(t('Los dos errores puestos a propósito', 'The two mistakes put on purpose'), OUTCOME_NAMES().map(([o, name]): [string, ...string[]] => [name, ...c.map((p) => (p.outcomes ? t(`${p.outcomes.filter((x) => x === o).length} de ${p.planted}`, `${p.outcomes.filter((x) => x === o).length} of ${p.planted}`) : t('no había', 'none')))])),
+      table(t('Cómo has trabajado', 'How you worked'), [
         [t('Frases cambiadas o escritas por ti', 'Sentences changed or written by you'), ...c.map((p) => String(p.changed))],
         [t('Frases aprobadas sin cambios', 'Sentences approved unchanged'), ...c.map((p) => String(p.unchanged))],
       ]),
       table(t('Facilidad y satisfacción, de 1 a 5', 'Ease and satisfaction, 1 to 5'), [[t('Facilidad', 'Ease'), ...c.map((p) => String(p.ease))], [t('Satisfacción', 'Satisfaction'), ...c.map((p) => String(p.satisfaction))]]),
-      h('p', { className: 'note' }, t('Ir más rápido no significa que haya salido bien: mira las tres tablas. Si la frase es buena lo tiene que juzgar otra persona, sin saber cómo se hizo.', 'Going faster does not mean it went well: look at the three tables. Whether a sentence is good has to be judged by someone else, without knowing how it was made.')),
+      h('p', { className: 'note' }, t('Ir más rápido no significa que haya salido bien: mira todas las tablas. Si la frase es buena lo tiene que juzgar otra persona, sin saber cómo se hizo.', 'Going faster does not mean it went well: look at all the tables. Whether a sentence is good has to be judged by someone else, without knowing how it was made.')),
     );
   }
 
