@@ -5,7 +5,7 @@ import { lumaOf, Remembered } from './remember';
 /** PP-OCRv6 small (Apache-2.0, PaddlePaddle), run by ONNX Runtime (MIT) in WebAssembly, off the page's own thread. */
 type Ask =
   | { id: number; type: 'open'; base: string }
-  | { id: number; type: 'read'; image: ImageBitmap; side: number }
+  | { id: number; type: 'read'; image: ImageBitmap; side: number; most: number }
   | { id: number; type: 'lines'; image: ImageBitmap; boxes: Region[] };
 export interface ReadLine {
   box: Region;
@@ -111,9 +111,12 @@ self.addEventListener('message', ({ data }: MessageEvent<Ask>) => {
         await open(data.base);
         postMessage({ id: data.id, ok: true });
       } else {
-        const lines = await recognise(data.image, data.type === 'read' ? await detect(data.image, data.side) : data.boxes);
+        const boxes = data.type === 'read' ? await detect(data.image, data.side) : data.boxes;
+        // More lines than one reader should take: whoever asked shares them out.
+        const many = data.type === 'read' && boxes.length > data.most;
+        const lines = many ? boxes.map((box) => ({ box, vertical: false, pieces: [] })) : await recognise(data.image, boxes);
         data.image.close();
-        postMessage({ id: data.id, ok: true, lines });
+        postMessage({ id: data.id, ok: true, lines, many });
       }
     } catch (error) {
       postMessage({ id: data.id, ok: false, error: String(error) });

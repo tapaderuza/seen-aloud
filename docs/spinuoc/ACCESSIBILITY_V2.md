@@ -4,7 +4,7 @@
 
 | Tipo de prueba | Hecha | Qué demuestra |
 | --- | --- | --- |
-| **Inspección automática** | Sí: axe-core 4.14.1 en 17 estados, 0 infracciones | Que no hay los fallos que una regla puede ver |
+| **Inspección automática** | Sí: axe-core 4.14.1 en 29 estados (versión 3), 0 infracciones | Que no hay los fallos que una regla puede ver |
 | **Simulación técnica** | Sí: teclado, zoom y el lector Orca 46.1 manejado por un programa | Qué texto recibe un lector de pantalla y en qué orden |
 | **Prueba manual con lector** | **No** | – |
 | **Evaluación con personas ciegas** | **No** | – |

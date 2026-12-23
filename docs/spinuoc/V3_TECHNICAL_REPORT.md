@@ -17,7 +17,7 @@
 | **Plantillas vacías y restos** | Se leía el logotipo, o un trozo de algo ya dicho | Silencio | `isPlate`, `src/edu/build.ts` |
 | **Títulos en dos líneas** | Partidos, con el autor en medio | Unidos y delante | `findTitle`, `src/edu/extract.ts` |
 | **Rótulos sobre vídeo** | Podían contarse como un diagrama | No se buscan diagramas sobre imagen filmada | `src/edu/extract.ts` |
-| **Vídeos con mucho texto** | Se releía entera cada pantalla | Solo se lee lo que ha cambiado | `src/edu/engines/remember.ts` |
+| **Vídeos con mucho texto** | Se releía entera cada pantalla, con un solo lector | Solo se lee lo que ha cambiado, y a partir de 40 líneas se reparte entre tres | `src/edu/engines/remember.ts`, `paddle.ts` |
 | **Ordenadores sin sonido** | El reproductor se quedaba parado esperando la voz | Detecta que no avanza y sigue con el texto | `src/ui/` |
 
 ## Cómo se decide que una aprobación ya no vale
@@ -77,4 +77,4 @@ Probado en un contenedor Linux de 4 núcleos y sin tarjeta gráfica. **Sin proba
 1. Gráficos de líneas, fotografías, pizarras y grabaciones de programas.
 2. La transcripción no tiene medida su tasa de error.
 3. No hay catalán.
-4. El lector de texto trabaja con un solo hilo; con varios iría más rápido, pero las cabeceras que hacen falta chocan con reCAPTCHA.
+4. Cada lector de texto trabaja con un solo hilo; con varios iría más rápido, pero las cabeceras que hacen falta chocan con reCAPTCHA.

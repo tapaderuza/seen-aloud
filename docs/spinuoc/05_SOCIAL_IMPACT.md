@@ -13,7 +13,7 @@ Tampoco es ajeno a la UOC. De 579 estudiantes suyos con discapacidad encuestados
 | Paso | Qué ocurre | Cómo se sabrá | Estado |
 | --- | --- | --- | --- |
 | Actividad | Se analizan y revisan clases | Minutos revisados | Funciona con clases sintéticas |
-| Producto | El estudiante oye los datos que faltaban | Cobertura de datos | 329 de 448 en material sintético; 42 de 180 momentos bien sin ayuda en clases reales |
+| Producto | El estudiante oye los datos que faltaban | Cobertura de datos | 342 de 448 en material sintético; 9 de 63 momentos resueltos sin ayuda en clases reales de la UOC |
 | Resultado | Entiende la clase sin pedir ayuda | Test de comprensión con y sin descripción | **Sin medir** |
 | Impacto | Estudia en igualdad y no abandona | Seguimiento con la universidad | **Sin medir** |
 
