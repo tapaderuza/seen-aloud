@@ -1,7 +1,7 @@
 import { formatQuantity } from '../edu/numbers';
-import type { Box, EduScene, Fact } from '../edu/types';
-import { h } from './dom';
-import { kindName, reasons, t } from './i18n';
+import type { Box, EduScene, Fact, Issue } from '../edu/types';
+import { clock, h } from './dom';
+import { clashText, kindName, reasons, t } from './i18n';
 
 const NS = 'http://www.w3.org/2000/svg';
 
@@ -48,11 +48,28 @@ const factText = (f: Fact, scene: EduScene, language: 'es' | 'en'): string => {
   return f.label || q || scene.kind;
 };
 
+/** The warning about the voice: every datum with its two readings, the words heard and a way to go and listen. */
+export function clashList(issue: Issue, language: 'es' | 'en', seek?: (second: number) => void): HTMLElement {
+  const items = issue.items ?? [];
+  return h(
+    'div',
+    { className: 'clash' },
+    h('p', {}, h('strong', {}, t('La voz y la pantalla no coinciden.', 'The voice and the screen do not agree.')), ' ', t('Escucha el momento y decide. La transcripción también puede estar mal.', 'Listen to the moment and decide. The transcript may be wrong too.')),
+    h('ul', {}, items.map((x) => h('li', {},
+      clashText(x),
+      x.at === undefined ? null : h('span', { className: 'when' }, ' ', seek
+        ? h('button', { type: 'button', className: 'link', 'aria-label': t(`Ir al ${clock(x.at)}, donde se habla de ${x.label}`, `Go to ${clock(x.at)}, where ${x.label} is mentioned`), onclick: () => seek(x.at!) }, t(`Ir al ${clock(x.at)}`, `Go to ${clock(x.at)}`))
+        : t(`Minuto ${clock(x.at)}.`, `At ${clock(x.at)}.`)),
+      x.relation ? null : h('blockquote', { lang: language }, x.quote)))),
+  );
+}
+
 /** Two lists: what the voice already tells, and what only someone looking at the screen would know. */
 export function saidAndSeen(scene: EduScene, language: 'es' | 'en', heading: 'h3' | 'h4' = 'h4'): HTMLElement {
   const facts = scene.facts.filter((f) => f.kind !== 'structure');
   const seen = facts.filter((f) => scene.gap.status[f.id] !== 'spoken');
   const said = facts.filter((f) => scene.gap.status[f.id] === 'spoken');
+  const note = (f: Fact) => ({ contradicted: t(' (la voz dice otra cosa)', ' (the voice says something else)'), unclear: t(' (puede que la voz hable de esto, pero no queda claro)', ' (the voice may mention this, but it is not clear)') })[scene.gap.status[f.id] as string] ?? '';
   return h(
     'div',
     { className: 'compare' },
@@ -70,7 +87,7 @@ export function saidAndSeen(scene: EduScene, language: 'es' | 'en', heading: 'h3
       {},
       h(heading, {}, t('Lo que solo está en la pantalla', 'What is only on the screen')),
       seen.length
-        ? h('ul', { className: 'seen', lang: language }, seen.map((f) => h('li', {}, h('mark', {}, factText(f, scene, language)))))
+        ? h('ul', { className: 'seen', lang: language }, seen.map((f) => h('li', {}, h('mark', {}, factText(f, scene, language)), h('span', { lang: t('es', 'en') }, note(f)))))
         : h('p', {}, t('Nada nuevo.', 'Nothing new.')),
     ),
   );
@@ -94,6 +111,13 @@ export function provenance(scene: EduScene, language: 'es' | 'en'): HTMLElement 
     const low = words.length ? Math.round(Math.min(...words.map((w) => w.conf))) : null;
     return low === null ? t('leído en pantalla', 'read on screen') : t(`leído en pantalla; claridad de lectura ${low} de 100`, `read on screen; reading clarity ${low} of 100`);
   };
+  const voice = (f: Fact) => {
+    const own = (scene.gap.heard ?? []).filter((x) => x.facts.includes(f.id) && (f.kind !== 'derived' || x.relation));
+    const status = scene.gap.status[f.id];
+    const what = status === 'spoken' ? t('Lo dice', 'It says it') : status === 'contradicted' ? t('Dice otra cosa', 'It says something else') : status === 'unclear' ? t('No queda claro', 'Not clear') : status === 'unknown' ? t('No hay transcripción', 'No transcript') : t('No lo dice', 'It does not say it');
+    const quotes = [...new Set(own.map((x) => x.quote))];
+    return quotes.length ? [`${what}: `, ...quotes.map((q) => h('q', { lang: language }, q))] : [what];
+  };
   return h(
     'div',
     { className: 'provenance' },
@@ -102,8 +126,8 @@ export function provenance(scene: EduScene, language: 'es' | 'en'): HTMLElement 
       'table',
       {},
       h('caption', {}, t('Datos usados y su origen', 'Data used and where it comes from')),
-      h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, t('Dato', 'Datum')), h('th', { scope: 'col' }, t('Origen', 'Origin')))),
-      h('tbody', {}, scene.facts.filter((f) => f.kind !== 'structure').map((f) => h('tr', {}, h('td', { lang: language }, factText(f, scene, language)), h('td', {}, read(f))))),
+      h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, t('Dato', 'Datum')), h('th', { scope: 'col' }, t('Origen', 'Origin')), h('th', { scope: 'col' }, t('En la voz', 'In the voice')))),
+      h('tbody', {}, scene.facts.filter((f) => f.kind !== 'structure').map((f) => h('tr', {}, h('td', { lang: language }, factText(f, scene, language)), h('td', {}, read(f)), h('td', {}, voice(f))))),
     ),
     h('p', {}, t('Hecho con: ', 'Made with: '), `${scene.producers.map(producerName).join('; ')}.`),
     h('p', { className: 'note' }, t('La claridad de lectura es la puntuación del lector de texto, no la probabilidad de que la frase sea correcta.', 'Reading clarity is the score of the text recogniser, not the chance that the sentence is right.')),

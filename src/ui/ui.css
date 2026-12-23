@@ -206,3 +206,5 @@ dialog::backdrop { background: rgb(0 0 0 / .6); }
 .study .made { list-style: none; padding: 0; }
 .study .made li { border-top: 1px solid var(--hair); padding-block: 1rem; }
 .leave { border-top: 1px solid var(--line); margin-top: 3rem; padding-top: 1rem; }
+.clash p { margin: .25rem 0; color: var(--ink, inherit); }
+.clash blockquote { margin: .25rem 0 .5rem; padding-left: .75rem; border-left: 3px solid currentColor; color: var(--ink, inherit); }

@@ -398,6 +398,7 @@ export function studyView(): View {
         frames: new Map(track.scenes.map((s) => [s.id, `study/${material.id}-${s.id}.jpg`])),
         build,
         onListen: () => p.video.pause(),
+        seek: (second) => { p.video.currentTime = Math.max(0, second - 0.5); p.video.focus(); },
         onVoiceError: () => announce(t('La voz no ha podido cargarse.', 'The voice could not be loaded.')),
       });
       work = review.element;

@@ -10,7 +10,7 @@ import { DETAIL_LEVELS, NOTICES, type Box, type DetailLevel, type EduCue, type E
 import { baseName } from '../export/project';
 import { speakerFor, wakeAudio } from '../voice/speaker';
 import { announce, clock, download, h, replace } from './dom';
-import { frameWithBoxes, provenance, saidAndSeen } from './evidence';
+import { clashList, frameWithBoxes, provenance, saidAndSeen } from './evidence';
 import { issueText, kindName, levelName, silentText, t } from './i18n';
 
 export interface ReviewPanel {
@@ -18,6 +18,8 @@ export interface ReviewPanel {
   heading: HTMLElement;
   /** Takes in whatever is typed and not yet processed. Every export calls it before reading the track. */
   commit(): void;
+  /** Takes the person to one scene, by its position. */
+  goTo(scene: number): void;
 }
 
 interface Options {
@@ -27,13 +29,15 @@ interface Options {
   build: BuildOptions;
   onListen: () => void;
   onVoiceError: () => void;
+  /** Goes to a second of the video, when there is one on the page. */
+  seek?: (second: number) => void;
 }
 
 const WAITING = new Set<ReviewState>(['draft', 'needs-review', 'edited', 'outdated']);
 const PRIORITY: ReviewState[] = ['needs-review', 'outdated', 'edited', 'draft', 'rejected', 'approved'];
 
 /** One line at a time: the picture, the sentence, what is doubtful in it, and a decision only a person can make. */
-export function reviewPanel({ track, set, frames, build, onListen, onVoiceError }: Options): ReviewPanel {
+export function reviewPanel({ track, set, frames, build, onListen, onVoiceError, seek }: Options): ReviewPanel {
   const effort = new Effort();
   const scenes = track().scenes;
   const get = (i: number) => track().cues[i];
@@ -196,7 +200,7 @@ export function reviewPanel({ track, set, frames, build, onListen, onVoiceError 
       const key = s === 'rejected' ? '' : JSON.stringify(c.issues);
       if (key !== shown) {
         shown = key;
-        replace(issues, key && found.length ? h('ul', {}, found.map(({ x, box }) => h('li', {}, issueText(x), box ? closeUp(box, scene, frames.get(scene.id)) : null))) : null);
+        replace(issues, key && found.length ? h('ul', {}, found.map(({ x, box }) => h('li', {}, x.code === 'voice-differs' ? clashList(x, track().language, seek) : issueText(x), box ? closeUp(box, scene, frames.get(scene.id)) : null))) : null);
         // As one sentence and once: with Orca, a list that appeared here was read in pieces and twice.
         if (document.activeElement === text) announce(found.map(({ x }) => issueText(x)).join(' ') || t('Sin avisos.', 'No warnings.'));
         replace(picture, frameWithBoxes(scene, frames.get(scene.id), found.flatMap(({ box }) => (box ? [box] : []))));
@@ -409,7 +413,11 @@ export function reviewPanel({ track, set, frames, build, onListen, onVoiceError 
   );
   effort.touch();
   refresh();
-  return { element, heading, commit };
+  const goTo = (i: number) => {
+    editors[i]?.title.focus();
+    editors[i]?.article.scrollIntoView({ block: 'start' });
+  };
+  return { element, heading, commit, goTo };
 }
 
 const minutes = (s: number) => (s < 60 ? `${Math.round(s)} s` : `${Math.floor(s / 60)} min ${Math.round(s % 60)} s`);
@@ -436,6 +444,11 @@ export function regionOf(issue: Issue, scene: EduScene): Box | null {
   if (issue.code === 'unread-cell' || issue.code === 'unread-area' || issue.code === 'change-unread') return scene.reading.unread.length ? union(scene.reading.unread) : null;
   if (issue.code === 'picture-untold') return scene.reading.pictures?.length ? union(scene.reading.pictures) : null;
   if (issue.code === 'deck-differs') return union(scene.reading.deck?.differs.find((d) => d.written === issue.expected)?.boxes ?? [{ x0: 0, y0: 0, x1: scene.reading.width, y1: scene.reading.height }]);
+  if (issue.code === 'voice-differs') {
+    const about = new Set(issue.items?.flatMap((x) => x.facts));
+    const boxes = scene.facts.filter((f) => about.has(f.id)).flatMap((f) => f.boxes);
+    return boxes.length ? union(boxes) : null;
+  }
   const x = issue.excerpt.toLowerCase();
   if (!x) return null;
   const doubted = scene.facts.filter((f) => f.boxes.length && f.kind !== 'structure' && (f.doubts as string[]).includes(issue.code));

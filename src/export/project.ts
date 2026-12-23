@@ -11,6 +11,11 @@ export function pendingCount(track: EduTrack): number {
   return track.cues.filter((c) => c.review !== 'rejected' && !publishable(c, sceneOf(track, c)) && (c.status === 'review' || Boolean(c.text.trim()))).length;
 }
 
+/** Scenes where the voice and the screen differ and nobody has decided. A finished file is not made while there is one. */
+export function openClashes(track: EduTrack): number[] {
+  return track.cues.flatMap((c, i) => (c.review !== 'rejected' && !publishable(c, sceneOf(track, c)) && c.issues.some((x) => x.code === 'voice-differs') ? [i] : []));
+}
+
 /** The shape the hackathon's WebVTT and script writers take. */
 export function toCues(track: EduTrack): Cue[] {
   return finalCues(track).map((c) => ({

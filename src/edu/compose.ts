@@ -146,6 +146,8 @@ export function compose(input: ComposeInput): Record<DetailLevel, string> {
       const ends = `${W.highest[L]} ${item(top)}. ${W.lowest[L]} ${item(low)}`;
       main = `${prefix(heading)}${heading ? lower(ends) : ends}`;
       full = `${prefix(heading)}${every}${change && !partial ? `. ${W.difference[L]}: ${gap}` : ''}`;
+      // The highest of those the voice left out may not be the highest of the chart.
+      if (partial) main = full;
     }
     return levels(main, full, `${chart}. ${full}`, `${chart}. ${full}. ${others}`);
   }

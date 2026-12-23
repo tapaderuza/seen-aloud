@@ -1,4 +1,4 @@
-import type { ContentKind, EduScene, Issue, SilentReason } from '../edu/types';
+import type { ContentKind, EduScene, Issue, SilentReason, Heard } from '../edu/types';
 
 export type Lang = 'es' | 'en';
 const KEY = 'seen-aloud-ui-language';
@@ -84,9 +84,21 @@ export function reasons(scene: EduScene): string {
     .join('; ');
 }
 
+/** Both readings of one datum, side by side. The transcript may be the one that is wrong, so it is called by its name. */
+export function clashText(x: Heard): string {
+  // A figure of a chart: "Shower 45 L". A comparison or a sentence of a slide: the words themselves.
+  if (x.relation) return t(`En pantalla, ${x.seen}. En la transcripción, «${x.quote}».`, `On screen, ${x.seen}. In the transcript, “${x.quote}”.`);
+  if (!x.cell) return t(`En pantalla, «${x.seen}». En la transcripción, ${x.heard}.`, `On screen, “${x.seen}”. In the transcript, ${x.heard}.`);
+  return t(`En pantalla, ${x.label} ${x.seen}. En la transcripción, ${x.label} ${x.heard}.`, `On screen, ${x.label} ${x.seen}. In the transcript, ${x.label} ${x.heard}.`);
+}
+
 export function issueText(issue: Issue): string {
   const x = issue.excerpt;
   switch (issue.code) {
+    case 'voice-differs': {
+      const all = issue.items ?? [];
+      return `${t('La voz y la pantalla no coinciden.', 'The voice and the screen do not agree.')} ${all.map(clashText).join(' ')} ${all.length === 1 ? t('Revisa la diferencia.', 'Check the difference.') : t('Revisa las diferencias.', 'Check the differences.')}`;
+    }
     case 'number-unsupported':
       return t(`«${x}» no aparece en la pantalla ni se deduce de ella.`, `“${x}” is not on the screen and does not follow from it.`);
     case 'unit-mismatch':

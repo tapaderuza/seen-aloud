@@ -6,12 +6,13 @@ import type { BuildOptions } from '../edu/build';
 import { fingerprint, sameVideo, withVideo } from '../edu/fingerprint';
 import type { PrivacyLedger } from '../edu/ledger';
 import { DETAIL_LEVELS, type DetailLevel, type EduCue, type EduTrack } from '../edu/types';
+import { recheckOld } from '../edu/recheck';
 import { baseName, parseProject } from '../export/project';
 import { captionsVtt, speechReady, transcribe } from '../edu/speech';
 import { readFirebaseEnv } from '../firebase/env';
 import { parseCaptions } from '../track/vtt';
 import type { View } from './app';
-import { announce, download, h, replace } from './dom';
+import { announce, clock, download, h, replace } from './dom';
 import { exportSection } from './exports';
 import { lang, levelName, t } from './i18n';
 import { lecturePanel, type LecturePanel } from './lecturePanel';
@@ -276,10 +277,10 @@ export function teacherView(): View {
     clear();
     heard = false;
     paged = null;
-    track = next;
     language.value = opened.language;
     video = file;
     build = { language: opened.language, level: 'academic', captions: [], gaps: opened.gaps ?? [], wordsPerSecond: 2.6 };
+    track = recheckOld(next, build);
     ledger = null;
     frames = new Map();
     unsaved(false);
@@ -323,6 +324,13 @@ export function teacherView(): View {
       build,
       onListen: () => panel?.video.pause(),
       onVoiceError: () => fail(t('La voz incluida no ha podido cargarse.', 'The included voice could not be loaded.')),
+      ...(panel && { seek: (second: number) => {
+        // A little before, to hear the sentence from its beginning.
+        panel!.video.currentTime = Math.max(0, second - 0.5);
+        panel!.video.focus();
+        panel!.element.scrollIntoView({ block: 'nearest' });
+        announce(t(`Vídeo en ${clock(second)}. Pulsa reproducir para oírlo.`, `Video at ${clock(second)}. Press play to hear it.`));
+      } }),
     });
     replace(
       exportsBox,
@@ -330,6 +338,7 @@ export function teacherView(): View {
         // What was typed a moment ago is taken in first, so the file never holds something else than the page.
         track: () => (review?.commit(), track!),
         video: () => video,
+        goTo: (i) => review?.goTo(i),
         saved: () => {
           unsaved(false);
           forget();

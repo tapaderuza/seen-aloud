@@ -1,16 +1,18 @@
-import { baseName, finalCues, pendingCount, serializeProject, toCues } from '../export/project';
+import { baseName, finalCues, openClashes, pendingCount, serializeProject, toCues } from '../export/project';
 import type { EduTrack } from '../edu/types';
 import { serializeDescriptionsVtt, serializeScript } from '../track/vtt';
-import { announce, download, h } from './dom';
+import { announce, download, h, replace } from './dom';
 import { t } from './i18n';
 
 interface Source {
   track: () => EduTrack;
   video: () => File | null;
   saved: () => void;
+  /** Takes the person to a scene that stops the export. */
+  goTo: (scene: number) => void;
 }
 
-export function exportSection({ track, video, saved }: Source): HTMLElement {
+export function exportSection({ track, video, saved, goTo }: Source): HTMLElement {
   const status = h('p', { role: 'status' });
   const bar = h('progress', { max: '1', value: '0', hidden: true, 'aria-label': t('Progreso de la exportación', 'Export progress') });
   const cancel = h('button', { type: 'button', className: 'button', hidden: true, onclick: () => abort?.abort() }, t('Cancelar', 'Cancel'));
@@ -21,6 +23,7 @@ export function exportSection({ track, video, saved }: Source): HTMLElement {
   /** Voice, exact places, and the finished video or sound. All of it runs in this page. */
   async function render(what: 'audio' | 'video' | 'course') {
     const tr = track();
+    if (stopped(tr)) return;
     const file = video();
     const cues = finalCues(tr);
     if (!cues.length) return void nothing();
@@ -66,8 +69,21 @@ export function exportSection({ track, video, saved }: Source): HTMLElement {
 
   const item = (label: string, help: string, act: () => void) => h('li', {}, h('button', { type: 'button', className: 'button', onclick: act }, label), h('p', { className: 'help' }, help));
   const nothing = () => (status.textContent = t('No hay ninguna descripción aprobada. Aprueba al menos una.', 'No description is approved. Approve at least one.'));
+  /** A finished file would carry the difference to a student who cannot see it. A draft can always be saved. */
+  const stopped = (tr: EduTrack): boolean => {
+    const open = openClashes(tr);
+    if (!open.length) return false;
+    const which = open.map((i) => i + 1).join(', ');
+    replace(status,
+      open.length === 1
+        ? t(`Falta decidir una cosa: en la escena ${which}, la voz y la pantalla no coinciden. Corrígela, apruébala o descártala. Mientras tanto puedes guardar el proyecto editable. `, `One thing is still to decide: in scene ${which}, the voice and the screen do not agree. Correct it, approve it or leave it out. In the meantime you can save the editable project. `)
+        : t(`Falta decidir en las escenas ${which}: la voz y la pantalla no coinciden. Corrígelas, apruébalas o descártalas. Mientras tanto puedes guardar el proyecto editable. `, `Scenes ${which} are still to decide: the voice and the screen do not agree. Correct them, approve them or leave them out. In the meantime you can save the editable project. `),
+      h('button', { type: 'button', className: 'button', onclick: () => goTo(open[0]) }, t(`Ir a la escena ${open[0] + 1}`, `Go to scene ${open[0] + 1}`)));
+    return true;
+  };
   const ready = (act: (tr: EduTrack) => void) => {
     const tr = track();
+    if (stopped(tr)) return;
     if (!finalCues(tr).length) return void nothing();
     warnPending();
     act(tr);
@@ -89,9 +105,9 @@ export function exportSection({ track, video, saved }: Source): HTMLElement {
         text(serializeProject(tr), name(`${pendingCount(tr) ? t('-borrador', '-draft') : ''}.seenaloud.json`), 'application/json');
         saved();
       }),
-      item(t('Vídeo con audiodescripción', 'Video with audio description'), t('La voz va mezclada y la imagen se detiene cuando hace falta. Se crea aquí y tarda más o menos como el vídeo.', 'The voice is mixed in and the picture is held when needed. It is made here and takes about as long as the video.'), () => (warnPending(), void render('video'))),
-      item(t('Paquete para el campus virtual (SCORM 1.2)', 'Package for the virtual campus (SCORM 1.2)'), t('El vídeo descrito y el texto de las descripciones en una página accesible. Pruébalo en tu campus antes de publicarlo.', 'The described video and the text of the descriptions in an accessible page. Try it on your campus before publishing.'), () => (warnPending(), void render('course'))),
-      item(t('Solo la voz (WAV)', 'Voice only (WAV)'), t('Las descripciones en su sitio y silencio entre ellas, con los tiempos del vídeo exportado.', 'The descriptions in place with silence between them, timed to the exported video.'), () => (warnPending(), void render('audio'))),
+      item(t('Vídeo con audiodescripción', 'Video with audio description'), t('La voz va mezclada y la imagen se detiene cuando hace falta. Se crea aquí y tarda más o menos como el vídeo.', 'The voice is mixed in and the picture is held when needed. It is made here and takes about as long as the video.'), () => (openClashes(track()).length || warnPending(), void render('video'))),
+      item(t('Paquete para el campus virtual (SCORM 1.2)', 'Package for the virtual campus (SCORM 1.2)'), t('El vídeo descrito y el texto de las descripciones en una página accesible. Pruébalo en tu campus antes de publicarlo.', 'The described video and the text of the descriptions in an accessible page. Try it on your campus before publishing.'), () => (openClashes(track()).length || warnPending(), void render('course'))),
+      item(t('Solo la voz (WAV)', 'Voice only (WAV)'), t('Las descripciones en su sitio y silencio entre ellas, con los tiempos del vídeo exportado.', 'The descriptions in place with silence between them, timed to the exported video.'), () => (openClashes(track()).length || warnPending(), void render('audio'))),
       item(t('Pista de descripciones (WebVTT)', 'Description track (WebVTT)'), t('Para reproductores que la admiten. Tiempos del vídeo original.', 'For players that support it. Timed to the original video.'), () => ready((tr) => text(serializeDescriptionsVtt(toCues(tr), tr.title), name(`.${tr.language}.descriptions.vtt`), 'text/vtt'))),
       item(t('Guion', 'Script'), t('Texto con tiempos, para una locución profesional.', 'Text with times, for a professional voice.'), () => ready((tr) => text(serializeScript(toCues(tr)), name(t('-guion.txt', '-script.txt')), 'text/plain'))),
     ),
