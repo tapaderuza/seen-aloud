@@ -1,0 +1,1417 @@
+[
+{
+"id": "m01",
+"video": "014d26af",
+"at": 9.5,
+"drawn": true,
+"page": null,
+"paged": {
+"status": "review",
+"issues": [
+"unread-cell"
+],
+"verdict": "partial"
+},
+"plain": {
+"status": "review",
+"issues": [
+"unread-cell"
+],
+"verdict": "partial"
+}
+},
+{
+"id": "m02",
+"video": "014d26af",
+"at": 46.5,
+"drawn": true,
+"page": null,
+"plain": {
+"status": "review",
+"issues": [
+"change-unread"
+],
+"verdict": "s-ok"
+},
+"paged": {
+"status": "review",
+"issues": [
+"change-unread"
+],
+"verdict": "s-ok"
+}
+},
+{
+"id": "m03",
+"video": "014d26af",
+"at": 152.5,
+"drawn": true,
+"page": null,
+"paged": {
+"status": "supported",
+"issues": [
+"unread-area"
+],
+"verdict": "right"
+},
+"plain": {
+"status": "supported",
+"issues": [
+"unread-area"
+],
+"verdict": "right"
+}
+},
+{
+"id": "m04",
+"video": "014d26af",
+"at": 160.5,
+"drawn": true,
+"page": null,
+"paged": {
+"status": "silent",
+"issues": [],
+"verdict": "s-miss"
+},
+"plain": {
+"status": "silent",
+"issues": [],
+"verdict": "s-miss"
+}
+},
+{
+"id": "m05",
+"video": "1d848ae8",
+"at": 3,
+"drawn": true,
+"page": null,
+"plain": {
+"status": "supported",
+"issues": [],
+"verdict": "noise"
+},
+"paged": {
+"status": "supported",
+"issues": [],
+"verdict": "noise"
+}
+},
+{
+"id": "m06",
+"video": "1d848ae8",
+"at": 141.5,
+"drawn": true,
+"page": null,
+"plain": {
+"status": "review",
+"issues": [
+"relation-unverified",
+"low-ocr",
+"picture-untold"
+],
+"verdict": "partial"
+},
+"paged": {
+"status": "review",
+"issues": [
+"relation-unverified",
+"low-ocr",
+"picture-untold"
+],
+"verdict": "partial"
+}
+},
+{
+"id": "m07",
+"video": "1d848ae8",
+"at": 155.5,
+"drawn": true,
+"page": null,
+"plain": {
+"status": "supported",
+"issues": [],
+"verdict": "right"
+},
+"paged": {
+"status": "supported",
+"issues": [],
+"verdict": "right"
+}
+},
+{
+"id": "m08",
+"video": "44ad78b7",
+"at": 86,
+"drawn": true,
+"page": null,
+"plain": {
+"status": "supported",
+"issues": [
+"picture-untold"
+],
+"verdict": "right"
+},
+"paged": {
+"status": "supported",
+"issues": [
+"picture-untold"
+],
+"verdict": "right"
+}
+},
+{
+"id": "m09",
+"video": "44ad78b7",
+"at": 154,
+"drawn": true,
+"page": null,
+"plain": {
+"status": "supported",
+"issues": [],
+"verdict": "minor"
+},
+"paged": {
+"status": "supported",
+"issues": [],
+"verdict": "minor"
+}
+},
+{
+"id": "m10",
+"video": "44ad78b7",
+"at": 254.5,
+"drawn": true,
+"page": null,
+"plain": {
+"status": "supported",
+"issues": [],
+"verdict": "minor"
+},
+"paged": {
+"status": "supported",
+"issues": [],
+"verdict": "minor"
+}
+},
+{
+"id": "m11",
+"video": "44ad78b7",
+"at": 300,
+"drawn": true,
+"page": null,
+"paged": {
+"status": "silent",
+"issues": [],
+"verdict": "s-ok"
+},
+"plain": {
+"status": "silent",
+"issues": [],
+"verdict": "s-ok"
+}
+},
+{
+"id": "m12",
+"video": "63b3bf08",
+"at": 14.5,
+"drawn": false,
+"page": 1,
+"paged": {
+"status": "supported",
+"issues": [
+"unread-area"
+],
+"verdict": "minor"
+},
+"plain": {
+"status": "supported",
+"issues": [
+"unread-area"
+],
+"verdict": "minor"
+}
+},
+{
+"id": "m13",
+"video": "63b3bf08",
+"at": 81,
+"drawn": true,
+"page": 4,
+"paged": {
+"status": "supported",
+"issues": [
+"unread-area"
+],
+"verdict": "minor"
+},
+"plain": {
+"status": "supported",
+"issues": [
+"unread-area"
+],
+"verdict": "minor"
+}
+},
+{
+"id": "m14",
+"video": "63b3bf08",
+"at": 91.5,
+"drawn": true,
+"page": 4,
+"paged": {
+"status": "supported",
+"issues": [
+"unread-area"
+],
+"verdict": "right"
+},
+"plain": {
+"status": "supported",
+"issues": [
+"unread-area"
+],
+"verdict": "right"
+}
+},
+{
+"id": "m15",
+"video": "63b3bf08",
+"at": 100,
+"drawn": true,
+"page": 5,
+"plain": {
+"status": "silent",
+"issues": [],
+"verdict": "s-miss"
+},
+"paged": {
+"status": "silent",
+"issues": [],
+"verdict": "s-miss"
+}
+},
+{
+"id": "m16",
+"video": "63b3bf08",
+"at": 208.5,
+"drawn": false,
+"page": 5,
+"paged": {
+"status": "supported",
+"issues": [
+"unread-area"
+],
+"verdict": "minor"
+},
+"plain": {
+"status": "supported",
+"issues": [
+"unread-area"
+],
+"verdict": "disorder"
+}
+},
+{
+"id": "m17",
+"video": "63b3bf08",
+"at": 400,
+"drawn": true,
+"page": 8,
+"plain": {
+"status": "review",
+"issues": [
+"low-ocr",
+"loose-figures"
+],
+"verdict": "minor"
+},
+"paged": {
+"status": "review",
+"issues": [
+"deck-differs",
+"low-ocr",
+"loose-figures",
+"unread-area"
+],
+"verdict": "minor"
+}
+},
+{
+"id": "m18",
+"video": "6a1f40c9",
+"at": 104,
+"drawn": true,
+"page": 3,
+"plain": {
+"status": "review",
+"issues": [
+"unread-cell",
+"low-ocr"
+],
+"verdict": "partial"
+},
+"paged": {
+"status": "review",
+"issues": [
+"low-ocr",
+"unread-cell"
+],
+"verdict": "partial"
+}
+},
+{
+"id": "m19",
+"video": "6a1f40c9",
+"at": 128,
+"drawn": false,
+"page": 4,
+"paged": {
+"status": "supported",
+"issues": [
+"unread-area"
+],
+"verdict": "minor"
+},
+"plain": {
+"status": "review",
+"issues": [
+"low-ocr",
+"unread-area"
+],
+"verdict": "disorder"
+}
+},
+{
+"id": "m20",
+"video": "6a1f40c9",
+"at": 131,
+"drawn": true,
+"page": 3,
+"paged": {
+"status": "review",
+"issues": [
+"change-unread"
+],
+"verdict": "s-ok"
+},
+"plain": {
+"status": "review",
+"issues": [
+"change-unread"
+],
+"verdict": "s-ok"
+}
+},
+{
+"id": "m21",
+"video": "6a1f40c9",
+"at": 290.5,
+"drawn": true,
+"page": null,
+"paged": {
+"status": "review",
+"issues": [
+"relation-unverified",
+"relation-unverified",
+"relation-unverified",
+"unread-cell",
+"low-ocr"
+],
+"verdict": "disorder"
+},
+"plain": {
+"status": "review",
+"issues": [
+"relation-unverified",
+"relation-unverified",
+"relation-unverified",
+"unread-cell",
+"low-ocr"
+],
+"verdict": "disorder"
+}
+},
+{
+"id": "m22",
+"video": "6a1f40c9",
+"at": 334,
+"drawn": false,
+"page": 11,
+"paged": {
+"status": "supported",
+"issues": [
+"unread-area"
+],
+"verdict": "partial"
+},
+"plain": {
+"status": "supported",
+"issues": [
+"unread-area"
+],
+"verdict": "partial"
+}
+},
+{
+"id": "m23",
+"video": "6a1f40c9",
+"at": 419.5,
+"drawn": true,
+"page": 13,
+"plain": {
+"status": "review",
+"issues": [
+"low-ocr",
+"unread-area"
+],
+"verdict": "partial"
+},
+"paged": {
+"status": "review",
+"issues": [
+"deck-differs",
+"low-ocr",
+"unread-area"
+],
+"verdict": "partial"
+}
+},
+{
+"id": "m24",
+"video": "90bda6d0",
+"at": 6.5,
+"drawn": true,
+"page": 1,
+"plain": {
+"status": "supported",
+"issues": [
+"unread-area",
+"picture-untold"
+],
+"verdict": "right"
+},
+"paged": {
+"status": "supported",
+"issues": [
+"unread-area",
+"picture-untold"
+],
+"verdict": "right"
+}
+},
+{
+"id": "m25",
+"video": "90bda6d0",
+"at": 44.5,
+"drawn": true,
+"page": 2,
+"plain": {
+"status": "review",
+"issues": [
+"low-ocr"
+],
+"verdict": "minor"
+},
+"paged": {
+"status": "supported",
+"issues": [],
+"verdict": "right"
+}
+},
+{
+"id": "m26",
+"video": "90bda6d0",
+"at": 176.5,
+"drawn": true,
+"page": 6,
+"paged": {
+"status": "review",
+"issues": [
+"low-ocr"
+],
+"verdict": "right"
+},
+"plain": {
+"status": "review",
+"issues": [
+"low-ocr"
+],
+"verdict": "right"
+}
+},
+{
+"id": "m27",
+"video": "90bda6d0",
+"at": 390.5,
+"drawn": false,
+"page": 11,
+"paged": {
+"status": "supported",
+"issues": [],
+"verdict": "right"
+},
+"plain": {
+"status": "supported",
+"issues": [],
+"verdict": "disorder"
+}
+},
+{
+"id": "m28",
+"video": "90bda6d0",
+"at": 398.5,
+"drawn": false,
+"page": 11,
+"plain": {
+"status": "supported",
+"issues": [],
+"verdict": "minor"
+},
+"paged": {
+"status": "supported",
+"issues": [],
+"verdict": "right"
+}
+},
+{
+"id": "m29",
+"video": "90bda6d0",
+"at": 419.5,
+"drawn": true,
+"page": 12,
+"plain": {
+"status": "supported",
+"issues": [],
+"verdict": "minor"
+},
+"paged": {
+"status": "supported",
+"issues": [],
+"verdict": "minor"
+}
+},
+{
+"id": "m30",
+"video": "9a91d3ed",
+"at": 24,
+"drawn": true,
+"page": 1,
+"plain": {
+"status": "supported",
+"issues": [],
+"verdict": "minor"
+},
+"paged": {
+"status": "supported",
+"issues": [],
+"verdict": "minor"
+}
+},
+{
+"id": "m31",
+"video": "9a91d3ed",
+"at": 33.5,
+"drawn": false,
+"page": 2,
+"plain": {
+"status": "review",
+"issues": [
+"low-ocr",
+"unread-area"
+],
+"verdict": "minor"
+},
+"paged": {
+"status": "review",
+"issues": [
+"low-ocr",
+"unread-area"
+],
+"verdict": "minor"
+}
+},
+{
+"id": "m32",
+"video": "9a91d3ed",
+"at": 62,
+"drawn": true,
+"page": null,
+"plain": {
+"status": "review",
+"issues": [
+"low-ocr",
+"ambiguous-number"
+],
+"verdict": "minor"
+},
+"paged": {
+"status": "review",
+"issues": [
+"low-ocr",
+"ambiguous-number"
+],
+"verdict": "minor"
+}
+},
+{
+"id": "m33",
+"video": "9a91d3ed",
+"at": 74.5,
+"drawn": false,
+"page": 4,
+"plain": {
+"status": "supported",
+"issues": [],
+"verdict": "minor"
+},
+"paged": {
+"status": "supported",
+"issues": [
+"unread-area"
+],
+"verdict": "right"
+}
+},
+{
+"id": "m34",
+"video": "9a91d3ed",
+"at": 80.5,
+"drawn": true,
+"page": 4,
+"paged": {
+"status": "silent",
+"issues": [],
+"verdict": "s-miss"
+},
+"plain": {
+"status": "silent",
+"issues": [],
+"verdict": "s-miss"
+}
+},
+{
+"id": "m35",
+"video": "9a91d3ed",
+"at": 419.5,
+"drawn": true,
+"page": 8,
+"paged": {
+"status": "supported",
+"issues": [
+"unread-area"
+],
+"verdict": "disorder"
+},
+"plain": {
+"status": "supported",
+"issues": [
+"unread-area"
+],
+"verdict": "disorder"
+}
+},
+{
+"id": "m36",
+"video": "b8cc7ca0",
+"at": 41,
+"drawn": true,
+"page": null,
+"plain": {
+"status": "supported",
+"issues": [],
+"verdict": "right"
+},
+"paged": {
+"status": "supported",
+"issues": [],
+"verdict": "right"
+}
+},
+{
+"id": "m37",
+"video": "b8cc7ca0",
+"at": 161.5,
+"drawn": false,
+"page": 5,
+"paged": {
+"status": "review",
+"issues": [
+"unread-cell"
+],
+"verdict": "right"
+},
+"plain": {
+"status": "review",
+"issues": [
+"unread-cell"
+],
+"verdict": "minor"
+}
+},
+{
+"id": "m38",
+"video": "b8cc7ca0",
+"at": 293,
+"drawn": true,
+"page": 6,
+"paged": {
+"status": "supported",
+"issues": [
+"unread-area"
+],
+"verdict": "right"
+},
+"plain": {
+"status": "supported",
+"issues": [
+"unread-area"
+],
+"verdict": "minor"
+}
+},
+{
+"id": "m39",
+"video": "b8cc7ca0",
+"at": 315,
+"drawn": false,
+"page": 8,
+"paged": {
+"status": "supported",
+"issues": [
+"unread-area"
+],
+"verdict": "partial"
+},
+"plain": {
+"status": "supported",
+"issues": [
+"unread-area"
+],
+"verdict": "partial"
+}
+},
+{
+"id": "m40",
+"video": "b8cc7ca0",
+"at": 345.5,
+"drawn": true,
+"page": 8,
+"plain": {
+"status": "supported",
+"issues": [
+"unread-area"
+],
+"verdict": "partial"
+},
+"paged": {
+"status": "supported",
+"issues": [
+"unread-area"
+],
+"verdict": "partial"
+}
+},
+{
+"id": "m41",
+"video": "b8cc7ca0",
+"at": 419.5,
+"drawn": true,
+"page": 9,
+"plain": {
+"status": "supported",
+"issues": [
+"unread-area",
+"picture-untold"
+],
+"verdict": "minor"
+},
+"paged": {
+"status": "review",
+"issues": [
+"unread-cell",
+"picture-untold"
+],
+"verdict": "right"
+}
+},
+{
+"id": "m42",
+"video": "c0901113",
+"at": 71.5,
+"drawn": true,
+"page": null,
+"paged": {
+"status": "supported",
+"issues": [],
+"verdict": "right"
+},
+"plain": {
+"status": "supported",
+"issues": [],
+"verdict": "right"
+}
+},
+{
+"id": "m43",
+"video": "c0901113",
+"at": 77,
+"drawn": true,
+"page": null,
+"plain": {
+"status": "supported",
+"issues": [],
+"verdict": "right"
+},
+"paged": {
+"status": "supported",
+"issues": [],
+"verdict": "right"
+}
+},
+{
+"id": "m44",
+"video": "c0901113",
+"at": 155.5,
+"drawn": false,
+"page": 3,
+"paged": {
+"status": "supported",
+"issues": [],
+"verdict": "minor"
+},
+"plain": {
+"status": "review",
+"issues": [
+"low-ocr"
+],
+"verdict": "disorder"
+}
+},
+{
+"id": "m45",
+"video": "c0901113",
+"at": 295.5,
+"drawn": true,
+"page": 8,
+"paged": {
+"status": "review",
+"issues": [
+"unread-cell"
+],
+"verdict": "disorder"
+},
+"plain": {
+"status": "review",
+"issues": [
+"unread-cell"
+],
+"verdict": "disorder"
+}
+},
+{
+"id": "m46",
+"video": "c0901113",
+"at": 321.5,
+"drawn": false,
+"page": 8,
+"plain": {
+"status": "review",
+"issues": [
+"arrows-unread",
+"low-ocr",
+"unread-cell"
+],
+"verdict": "minor"
+},
+"paged": {
+"status": "review",
+"issues": [
+"low-ocr",
+"loose-figures",
+"unread-cell"
+],
+"verdict": "minor"
+}
+},
+{
+"id": "m47",
+"video": "c0901113",
+"at": 375.5,
+"drawn": true,
+"page": null,
+"paged": {
+"status": "supported",
+"issues": [
+"unread-area"
+],
+"verdict": "disorder"
+},
+"plain": {
+"status": "supported",
+"issues": [
+"unread-area"
+],
+"verdict": "disorder"
+}
+},
+{
+"id": "m48",
+"video": "c68adac0",
+"at": 1.5,
+"drawn": false,
+"page": 1,
+"plain": {
+"status": "review",
+"issues": [
+"loose-figures",
+"low-ocr",
+"unread-area"
+],
+"verdict": "noise"
+},
+"paged": {
+"status": "review",
+"issues": [
+"loose-figures",
+"low-ocr",
+"deck-differs",
+"deck-differs",
+"unread-area"
+],
+"verdict": "noise"
+}
+},
+{
+"id": "m49",
+"video": "c68adac0",
+"at": 26.5,
+"drawn": false,
+"page": 1,
+"plain": {
+"status": "silent",
+"issues": [],
+"verdict": "s-ok"
+},
+"paged": {
+"status": "supported",
+"issues": [],
+"verdict": "minor"
+}
+},
+{
+"id": "m50",
+"video": "c68adac0",
+"at": 109,
+"drawn": true,
+"page": 3,
+"paged": {
+"status": "review",
+"issues": [
+"low-ocr",
+"loose-figures"
+],
+"verdict": "minor"
+},
+"plain": {
+"status": "review",
+"issues": [
+"low-ocr",
+"loose-figures"
+],
+"verdict": "partial"
+}
+},
+{
+"id": "m51",
+"video": "c68adac0",
+"at": 212.5,
+"drawn": true,
+"page": 5,
+"paged": {
+"status": "supported",
+"issues": [
+"unread-area"
+],
+"verdict": "minor"
+},
+"plain": {
+"status": "supported",
+"issues": [
+"unread-area"
+],
+"verdict": "partial"
+}
+},
+{
+"id": "m52",
+"video": "c68adac0",
+"at": 238,
+"drawn": true,
+"page": 5,
+"plain": {
+"status": "review",
+"issues": [
+"label-mismatch",
+"low-ocr",
+"loose-figures",
+"unread-area"
+],
+"verdict": "noise"
+},
+"paged": {
+"status": "review",
+"issues": [
+"label-mismatch",
+"low-ocr",
+"deck-differs",
+"loose-figures",
+"unread-area"
+],
+"verdict": "noise"
+}
+},
+{
+"id": "m53",
+"video": "c68adac0",
+"at": 419.5,
+"drawn": true,
+"page": 8,
+"paged": {
+"status": "review",
+"issues": [
+"low-ocr",
+"loose-figures",
+"unread-area"
+],
+"verdict": "minor"
+},
+"plain": {
+"status": "review",
+"issues": [
+"change-unread"
+],
+"verdict": "s-ok"
+}
+},
+{
+"id": "m54",
+"video": "eba83272",
+"at": 4.5,
+"drawn": false,
+"page": 1,
+"plain": {
+"status": "review",
+"issues": [
+"low-ocr"
+],
+"verdict": "disorder"
+},
+"paged": {
+"status": "review",
+"issues": [
+"deck-differs",
+"unread-area"
+],
+"verdict": "disorder"
+}
+},
+{
+"id": "m55",
+"video": "eba83272",
+"at": 134,
+"drawn": false,
+"page": null,
+"plain": {
+"status": "review",
+"issues": [
+"low-ocr",
+"picture-untold"
+],
+"verdict": "partial"
+},
+"paged": {
+"status": "review",
+"issues": [
+"low-ocr",
+"picture-untold"
+],
+"verdict": "partial"
+}
+},
+{
+"id": "m56",
+"video": "eba83272",
+"at": 158.5,
+"drawn": true,
+"page": null,
+"paged": {
+"status": "supported",
+"issues": [
+"picture-untold"
+],
+"verdict": "noise"
+},
+"plain": {
+"status": "supported",
+"issues": [
+"picture-untold"
+],
+"verdict": "noise"
+}
+},
+{
+"id": "m57",
+"video": "eba83272",
+"at": 169,
+"drawn": true,
+"page": null,
+"plain": {
+"status": "silent",
+"issues": [],
+"verdict": "s-ok"
+},
+"paged": {
+"status": "silent",
+"issues": [],
+"verdict": "s-ok"
+}
+},
+{
+"id": "m58",
+"video": "eba83272",
+"at": 324.5,
+"drawn": true,
+"page": 6,
+"plain": {
+"status": "silent",
+"issues": [],
+"verdict": "s-ok"
+},
+"paged": {
+"status": "supported",
+"issues": [],
+"verdict": "minor"
+}
+},
+{
+"id": "m59",
+"video": "eba83272",
+"at": 411,
+"drawn": true,
+"page": 8,
+"paged": {
+"status": "review",
+"issues": [
+"no-values"
+],
+"verdict": "s-miss"
+},
+"plain": {
+"status": "review",
+"issues": [
+"no-values"
+],
+"verdict": "s-miss"
+}
+},
+{
+"id": "m60",
+"video": "f5bdafcc",
+"at": 40.5,
+"drawn": true,
+"page": null,
+"plain": {
+"status": "review",
+"issues": [
+"label-mismatch",
+"unread-area"
+],
+"verdict": "disorder"
+},
+"paged": {
+"status": "review",
+"issues": [
+"label-mismatch",
+"unread-area"
+],
+"verdict": "disorder"
+}
+},
+{
+"id": "m61",
+"video": "f5bdafcc",
+"at": 92.5,
+"drawn": true,
+"page": null,
+"paged": {
+"status": "supported",
+"issues": [
+"unread-area",
+"picture-untold"
+],
+"verdict": "right"
+},
+"plain": {
+"status": "supported",
+"issues": [
+"unread-area",
+"picture-untold"
+],
+"verdict": "right"
+}
+},
+{
+"id": "m62",
+"video": "f5bdafcc",
+"at": 142,
+"drawn": true,
+"page": null,
+"paged": {
+"status": "review",
+"issues": [
+"no-values"
+],
+"verdict": "s-miss"
+},
+"plain": {
+"status": "review",
+"issues": [
+"no-values"
+],
+"verdict": "s-miss"
+}
+},
+{
+"id": "m63",
+"video": "f5bdafcc",
+"at": 217.5,
+"drawn": true,
+"page": null,
+"plain": {
+"status": "review",
+"issues": [
+"low-ocr",
+"loose-figures",
+"unread-area"
+],
+"verdict": "severe"
+},
+"paged": {
+"status": "review",
+"issues": [
+"low-ocr",
+"loose-figures",
+"unread-area"
+],
+"verdict": "severe"
+}
+},
+{
+"id": "m64",
+"video": "f9357b25",
+"at": 117,
+"drawn": true,
+"page": 9,
+"paged": {
+"status": "supported",
+"issues": [],
+"verdict": "minor"
+},
+"plain": {
+"status": "review",
+"issues": [
+"low-ocr"
+],
+"verdict": "right"
+}
+},
+{
+"id": "m65",
+"video": "f9357b25",
+"at": 124,
+"drawn": true,
+"page": 10,
+"paged": {
+"status": "supported",
+"issues": [],
+"verdict": "right"
+},
+"plain": {
+"status": "supported",
+"issues": [],
+"verdict": "right"
+}
+},
+{
+"id": "m66",
+"video": "f9357b25",
+"at": 168,
+"drawn": true,
+"page": 18,
+"paged": {
+"status": "supported",
+"issues": [],
+"verdict": "right"
+},
+"plain": {
+"status": "supported",
+"issues": [],
+"verdict": "right"
+}
+},
+{
+"id": "m67",
+"video": "f9357b25",
+"at": 304.5,
+"drawn": true,
+"page": 28,
+"plain": {
+"status": "review",
+"issues": [
+"change-unread"
+],
+"verdict": "s-?"
+},
+"paged": {
+"status": "review",
+"issues": [
+"change-unread"
+],
+"verdict": "s-?"
+}
+},
+{
+"id": "m68",
+"video": "f9357b25",
+"at": 328,
+"drawn": false,
+"page": 31,
+"plain": {
+"status": "supported",
+"issues": [],
+"verdict": "right"
+},
+"paged": {
+"status": "supported",
+"issues": [],
+"verdict": "minor"
+}
+},
+{
+"id": "m69",
+"video": "f9357b25",
+"at": 336.5,
+"drawn": false,
+"page": 32,
+"paged": {
+"status": "supported",
+"issues": [],
+"verdict": "minor"
+},
+"plain": {
+"status": "supported",
+"issues": [],
+"verdict": "right"
+}
+}
+]
