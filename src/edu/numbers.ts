@@ -105,7 +105,8 @@ export function spelledAt(text: string, language: DescriptionLanguage): Array<{ 
     const w = tokens[i];
     const start = () => { if (!open) from = i; to = i; };
     const next = tokens[i + 1] ?? '';
-    if (w in table) {
+    // "Fifteen per cent" is not "fifteen, a hundred".
+    if (w in table && !(w === 'ciento' && tokens[i - 1] === 'por')) {
       const v = table[w];
       // "sesenta dos" is two numbers; "sesenta y dos" and "sixty two" are one.
       const joins =

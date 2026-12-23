@@ -25,8 +25,11 @@ const FUNCTION = set(`el la los las lo un una uno unos unas de del al a ante con
 const TELLING = set(`muestra muestran mostrar mostrando aparece aparecen aparecer ve ven vemos ver veis observa observan pantalla diapositiva imagen figura titulo titulado titulada subtitulo texto pone dice indica indican explica presenta presentan compara comparan incluye incluyen lista listado enumera enumeran punto puntos apartado apartados frase linea lineas llama llamado llamada llamados llamadas denomina siguiente siguientes anterior ahora luego despues primero primera segundo segunda ultimo ultima finalmente final izquierda derecha arriba abajo centro lado parte resto respectivamente decir ejemplo caso tipo tipos nuevo nueva cambia cambian cambio antes sigue siguen queda quedan pregunta respuesta opcion opciones nota resumen trata paso pasos tiene tienen general escrito escritos escrita escritas aproximadamente persona hace hacen sirve sirven
   shows show shown showing appears appear see seen screen slide picture image figure title titled text says say reads states indicates explains presents compares compare includes include list lists listed point points line lines called named next previous now first second last finally left right top bottom centre center side part rest respectively example case type types new changes change before after question answer option options note summary step steps read written kind order general approximately speaker person back`);
 /** The same for charts, tables, programs and diagrams, where the relations themselves are checked elsewhere. */
-const TELLING_DATA = set(`grafico grafica graficos barra barras columna columnas fila filas tabla eje ejes valor valores serie series dato datos cifra cifras categoria categorias elemento elementos vertical verticales horizontal horizontales diagrama esquema caja cajas flecha flechas nodo nodos ciclo codigo programa formula ecuacion total media tarda tardan tiempo diferencia mayor mayores menor menores alto alta altos altas bajo baja bajos bajas maximo maxima minimo minima sube suben subio subida baja bajan bajo bajada aumenta aumentan aumento crece crecen crecio crecimiento disminuye disminuyen cae caen cayo caida desciende descienden reduce reducen supera superan llega llegan alcanza alcanzan pasa pasan va van tiene tienen usa usan utiliza cuesta cuestan admite admiten obtiene obtienen registra registran representa representan supone suponen corresponde frente respecto comparado mitad doble triple tercio cuarto tercera cuarta quinta decima veces relativo relativos terminos porcentual porcentuales ciento igual convierte sustituye reemplaza anade elimina desaparece vuelve lleva empieza termina larga corta largo corto define consola interfaz sectores multiplicado multiplicada dividido cuadrado cubo raiz pp cero superior inferior encima debajo proporcion diez cuatro cinco tres dos ano anos mes meses
-  chart graph bar bars column columns row rows table axis axes value values series data figure figures category categories item items element elements vertical horizontal diagram box boxes arrow arrows node nodes cycle code program formula equation total average takes time difference higher highest lower lowest greater greatest larger largest smaller smallest longest shortest maximum minimum rises rise rose increases increase increased grows grew growth falls fall fell decreases decrease decreased drops drop dropped declines reaches reach goes go has uses use costs cost gets stands represents accounts half double doubles twice triple third quarter fifth tenth times relative percentage percent equal becomes turns replaces adds removes starts ends console interface define defines derived edit join path pie plus minus squared cubed square root equals pp zero above below exceeds year years month months`);
+const TELLING_DATA = set(`grafico grafica graficos barra barras columna columnas fila filas tabla eje ejes valor valores serie series dato datos cifra cifras categoria categorias elemento elementos vertical verticales horizontal horizontales diagrama esquema caja cajas flecha flechas nodo nodos ciclo codigo programa formula ecuacion total media tarda tardan tiempo diferencia mayor mayores menor menores alto alta altos altas bajo baja bajos bajas maximo maxima minimo minima sube suben subio subida baja bajan bajo bajada aumenta aumentan aumento crece crecen crecio crecimiento disminuye disminuyen cae caen cayo caida desciende descienden reduce reducen supera superan llega llegan alcanza alcanzan pasa pasan va van tiene tienen usa usan utiliza cuesta cuestan admite admiten obtiene obtienen registra registran representa representan supone suponen corresponde frente respecto comparado mitad doble triple tercio cuarto tercera cuarta quinta decima veces relativo relativos terminos porcentual porcentuales ciento igual convierte sustituye reemplaza anade elimina desaparece vuelve lleva empieza termina condicion bucle distinto python java javascript sql larga corta largo corto define consola interfaz sectores multiplicado multiplicada dividido cuadrado cubo raiz pp cero superior inferior encima debajo proporcion diez cuatro cinco tres dos ano anos mes meses
+  chart graph bar bars column columns row rows table axis axes value values series data figure figures category categories item items element elements vertical horizontal diagram box boxes arrow arrows node nodes cycle code program formula equation total average takes time difference higher highest lower lowest greater greatest larger largest smaller smallest longest shortest maximum minimum rises rise rose increases increase increased grows grew growth falls fall fell decreases decrease decreased drops drop dropped declines reaches reach goes go has uses use costs cost gets stands represents accounts half double doubles twice triple third quarter fifth tenth times relative percentage percent equal becomes turns replaces adds removes starts ends condition loop different gone console interface define defines derived edit join path pie plus minus squared cubed square root equals pp zero above below exceeds year years month months`);
+
+/** Words the app may write by itself, in any kind of scene. A test keeps this in step with the files that write lines. */
+export const isOwnWord = (w: string) => FUNCTION.has(w) || TELLING.has(w) || TELLING_DATA.has(w) || NOT.test(w) || isNumberWord(w) || TREND.test(w) || w.length < 2;
 
 const TREND = /^(?:sub|baj|aument|crec|disminu|desciend|descend|cay|cae|reduj|reduc|increment|alcanz|lleg|super|ris|rose|fall|fell|grow|grew|increas|decreas|drop|reach|exceed)/u;
 
@@ -156,6 +159,7 @@ export function checkWording(text: string, facts: readonly Fact[], reading: Pick
     ...written.flatMap((f) => [f.label, ...sentences(f.label)]),
     ...facts.filter((f) => f.from).map((f) => f.from!.operation),
     ...reading.phrases.map((p) => p.text),
+    ...spokenFormulas(facts, language),
   ];
   // A sentence that goes on in the next line.
   reading.phrases.forEach((p, i) => {
@@ -244,13 +248,17 @@ function compare(part: Part, source: Part, titles: readonly Part[], prose: boole
   const line = source.raw.slice(0, 90);
   // "No" in front of the same word, or no longer there.
   const gained = part.denied.filter((w) => has(source.words, w) && !source.denied.some((d) => same(d, w)));
-  const lost = source.denied.filter((w) => has(part.words, w) && !part.denied.some((d) => same(d, w)));
+  // A word the sentence both says and denies ("functional and not functional") proves nothing.
+  const always = (w: string) => source.words.filter((x) => same(x.w, w)).length <= source.denied.filter((d) => same(d, w)).length;
+  const lost = source.denied.filter((w) => always(w) && has(part.words, w) && !part.denied.some((d) => same(d, w)));
   if (gained.length || lost.length) out.push({ code: 'negation-mismatch', excerpt: part.raw, expected: line });
 
   if (prose) for (const g of GROUPS) {
     const mine = part.groups.get(g.name) ?? new Set<string>();
     const theirs = source.groups.get(g.name) ?? new Set<string>();
-    const wrong = [...mine].some((v) => !theirs.has(v) && (theirs.size > 0 || (g.strict.has(v) && !titles.some((t) => t.groups.get(g.name)?.has(v)))));
+    // "Use gloves always", "observar el fenómeno": an order needs no "must".
+    const order = g.name === 'duty' && (source.groups.has('often') || /^(?:\d+[.)] )?(?:no )?\p{L}+[aei]r(?:se)? /u.test(source.low));
+    const wrong = [...mine].some((v) => !(order && v === 'must' && !theirs.size) && !theirs.has(v) && (theirs.size > 0 || (g.strict.has(v) && !titles.some((t) => t.groups.get(g.name)?.has(v)))));
     const whole = source.words.filter((x) => has(part.words, x.w)).length >= 0.8 * source.words.length;
     const dropped = whole && !mine.size && [...theirs].some((v) => g.keep.has(v));
     if ((wrong || dropped) && !out.length) out.push({ code: 'wording-mismatch', excerpt: part.raw, expected: line });
@@ -268,7 +276,10 @@ function compare(part: Part, source: Part, titles: readonly Part[], prose: boole
     const doubled = /^(?:el \p{L}+ lo|la \p{L}+ la|los \p{L}+ los|las \p{L}+ las) \p{L}+/u.test(part.low);
     // "Keys are kept on the server" and "the server keeps the keys": with "se" the doer is not said, so nothing is judged.
     const nobody = /\bse \p{L}+/u.test(part.low) !== /\bse \p{L}+/u.test(source.low) && !turned;
-    const order = doubled || nobody ? 'unclear' : arrangement(part.words, source.words);
+    // "In October the battle began": when and where may go first.
+    const first = /^(?:en|durante|desde|in|on|at|during|since) (?:\p{L}{1,3} )?(\p{L}{3,})/u.exec(part.low);
+    const fronted = first !== null && new RegExp(`(?:en|durante|desde|in|on|at|during|since) (?:\\p{L}{1,3} )?${first[1]}`, 'u').test(source.low.slice(1));
+    const order = doubled || nobody || fronted ? 'unclear' : arrangement(part.words, source.words);
     const way = (p: Part) => (MORE.test(p.low) ? 1 : LESS.test(p.low) ? -1 : 0);
     const flipped = way(part) * way(source) === -1;
     if (turned || flipped ? order === 'kept' : order === 'swapped') out.push({ code: 'roles-swapped', excerpt: part.raw, expected: line });
@@ -290,13 +301,15 @@ function arrangement(mine: readonly Word[], theirs: readonly Word[]): 'kept' | '
   return a.here < b.here ? 'kept' : 'unclear';
 }
 
+const spokenFormulas = (facts: readonly Fact[], language: DescriptionLanguage): string[] => facts.flatMap((f) => {
+  const tree = f.tex ? parseTex(f.tex) : null;
+  return tree ? [sayTex(tree, language)] : [];
+});
+
 /** A formula in words: what the sentence says has to be in the formula, and in that order. */
 function checkFormulas(text: string, facts: readonly Fact[], language: DescriptionLanguage, add: Add): void {
   const marks = (s: string) => normal(s).match(/\b(?:igual|equals|mas|plus|menos|minus|por|times|entre|over|dividido|divided|cuadrado|squared|cubo|cubed|raiz|root)\b|(?<!\p{L})\p{L}(?!\p{L})|\d+(?:[.,]\d+)?/gu)?.filter((m) => !/^[ayoe]$/u.test(m) || new RegExp(`(?<!\\p{L})${m.toUpperCase()}(?!\\p{L})`, 'u').test(s)) ?? [];
-  const spoken = facts.flatMap((f) => {
-    const tree = f.tex ? parseTex(f.tex) : null;
-    return tree ? [sayTex(tree, language)] : [];
-  });
+  const spoken = spokenFormulas(facts, language);
   if (!spoken.length) return;
   for (const sentence of sentences(text)) {
     if (!/\b(?:igual a|equals|is equal to)\b/u.test(normal(sentence))) continue;

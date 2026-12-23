@@ -334,6 +334,9 @@ const tests = {
     assert.match(await page.locator('.summary').textContent(), /0 de 3 aprobadas\. Quedan 3: 1 con avisos/u);
     await page.getByRole('button', { name: 'Vídeo con audiodescripción' }).click();
     await page.getByText('No hay ninguna descripción aprobada').waitFor();
+    await page.fill('#scene-1-text', 'La sensibilidad sube del sesenta y dos al noventa y uno por ciento.');
+    await page.locator('#scene-1-issues').getByText('No se ha leído en pantalla: sensibilidad').waitFor();
+    assert.doesNotMatch(await page.locator('#scene-1-issues').innerText(), /62|91/u, 'figures said in words are understood');
     await page.fill('#scene-1-text', 'La precisión sube del 62 % al 91 %, 29 puntos porcentuales más.');
     await page.getByText('Editada por ti. Falta aprobarla').waitFor();
     await page.getByRole('button', { name: 'Vídeo con audiodescripción' }).click();
