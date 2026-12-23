@@ -1,0 +1,454 @@
+[
+ {
+  "id": "s01",
+  "group": "clear",
+  "about": "talk around the figures",
+  "ok": true,
+  "seen": {
+   "Primero": "spoken",
+   "Segundo": "open",
+   "Tercero": "spoken",
+   "Cuarto": "open"
+  },
+  "silent": false,
+  "issues": []
+ },
+ {
+  "id": "s02",
+  "group": "clear",
+  "about": "talk around the figures, two crossed",
+  "ok": true,
+  "seen": {
+   "Primero": "open",
+   "Segundo": "conflict",
+   "Tercero": "open",
+   "Cuarto": "conflict"
+  },
+  "silent": false,
+  "issues": [
+   "voice-differs"
+  ]
+ },
+ {
+  "id": "s03",
+  "group": "clear",
+  "about": "no full stops, no commas",
+  "ok": true,
+  "seen": {
+   "Primero": "spoken",
+   "Segundo": "spoken",
+   "Tercero": "spoken",
+   "Cuarto": "spoken"
+  },
+  "silent": true,
+  "issues": []
+ },
+ {
+  "id": "s04",
+  "group": "clear",
+  "about": "no full stops, one wrong",
+  "ok": true,
+  "seen": {
+   "Primero": "spoken",
+   "Segundo": "spoken",
+   "Tercero": "conflict",
+   "Cuarto": "spoken"
+  },
+  "silent": false,
+  "issues": [
+   "voice-differs"
+  ]
+ },
+ {
+  "id": "s05",
+  "group": "clear",
+  "about": "another figure of the same name, other thing",
+  "ok": true,
+  "seen": {
+   "Pediatría": "spoken",
+   "Cardiología": "open",
+   "Urgencias": "open"
+  },
+  "silent": false,
+  "issues": []
+ },
+ {
+  "id": "s06",
+  "group": "clear",
+  "about": "title noun as unit, wrong",
+  "ok": true,
+  "seen": {
+   "Pediatría": "open",
+   "Cardiología": "conflict",
+   "Urgencias": "open"
+  },
+  "silent": false,
+  "issues": [
+   "voice-differs"
+  ]
+ },
+ {
+  "id": "s07",
+  "group": "clear",
+  "about": "decimal in words",
+  "ok": true,
+  "seen": {
+   "Grupo A": "spoken",
+   "Grupo B": "open",
+   "Grupo C": "spoken"
+  },
+  "silent": false,
+  "issues": []
+ },
+ {
+  "id": "s08",
+  "group": "clear",
+  "about": "names that differ in one letter",
+  "ok": true,
+  "seen": {
+   "Grupo A": "open",
+   "Grupo B": "conflict",
+   "Grupo C": "open"
+  },
+  "silent": false,
+  "issues": [
+   "voice-differs"
+  ]
+ },
+ {
+  "id": "s09",
+  "group": "clear",
+  "about": "thousands said in full",
+  "ok": true,
+  "seen": {
+   "Teatro": "spoken",
+   "Cine": "spoken",
+   "Danza": "open"
+  },
+  "silent": false,
+  "issues": []
+ },
+ {
+  "id": "s10",
+  "group": "clear",
+  "about": "negative",
+  "ok": false,
+  "seen": {
+   "Soria": "open",
+   "Cádiz": "open",
+   "León": "open"
+  },
+  "silent": false,
+  "issues": [
+   "no-values"
+  ]
+ },
+ {
+  "id": "s11",
+  "group": "clear",
+  "about": "corrects itself in the next sentence",
+  "ok": true,
+  "seen": {
+   "Primero": "open",
+   "Segundo": "open",
+   "Tercero": "spoken",
+   "Cuarto": "open"
+  },
+  "silent": false,
+  "issues": []
+ },
+ {
+  "id": "s12",
+  "group": "clear",
+  "about": "comparison the wrong way round",
+  "ok": true,
+  "seen": {
+   "Primero": "conflict",
+   "Segundo": "conflict",
+   "Tercero": "open",
+   "Cuarto": "open"
+  },
+  "silent": false,
+  "issues": [
+   "voice-differs"
+  ]
+ },
+ {
+  "id": "s13",
+  "group": "clear",
+  "about": "wrong difference",
+  "ok": true,
+  "seen": {
+   "Primero": "open",
+   "Segundo": "open",
+   "Tercero": "conflict",
+   "Cuarto": "conflict"
+  },
+  "silent": false,
+  "issues": [
+   "voice-differs"
+  ]
+ },
+ {
+  "id": "s14",
+  "group": "clear",
+  "about": "right difference, values not said",
+  "ok": true,
+  "seen": {
+   "Primero": "open",
+   "Segundo": "open",
+   "Tercero": "open",
+   "Cuarto": "open"
+  },
+  "silent": false,
+  "issues": []
+ },
+ {
+  "id": "s15",
+  "group": "clear",
+  "about": "two series, one column only",
+  "ok": true,
+  "seen": {
+   "Álgebra/Teoría": "open",
+   "Álgebra/Prácticas": "spoken",
+   "Cálculo/Teoría": "open",
+   "Cálculo/Prácticas": "spoken",
+   "Física/Teoría": "open",
+   "Física/Prácticas": "spoken"
+  },
+  "silent": false,
+  "issues": []
+ },
+ {
+  "id": "s16",
+  "group": "clear",
+  "about": "two series, the other column's figures",
+  "ok": true,
+  "seen": {
+   "Álgebra/Teoría": "open",
+   "Álgebra/Prácticas": "conflict",
+   "Cálculo/Teoría": "open",
+   "Cálculo/Prácticas": "conflict",
+   "Física/Teoría": "open",
+   "Física/Prácticas": "open"
+  },
+  "silent": false,
+  "issues": [
+   "voice-differs"
+  ]
+ },
+ {
+  "id": "s17",
+  "group": "clear",
+  "about": "two series, both in one breath",
+  "ok": true,
+  "seen": {
+   "Álgebra/Teoría": "open",
+   "Álgebra/Prácticas": "open",
+   "Cálculo/Teoría": "open",
+   "Cálculo/Prácticas": "open",
+   "Física/Teoría": "spoken",
+   "Física/Prácticas": "spoken"
+  },
+  "silent": false,
+  "issues": []
+ },
+ {
+  "id": "s18",
+  "group": "clear",
+  "about": "English in a long sentence",
+  "ok": true,
+  "seen": {
+   "Bus": "spoken",
+   "Tram": "spoken",
+   "Walking": "conflict"
+  },
+  "silent": false,
+  "issues": [
+   "voice-differs"
+  ]
+ },
+ {
+  "id": "s19",
+  "group": "clear",
+  "about": "English comparison the wrong way round",
+  "ok": true,
+  "seen": {
+   "Bus": "conflict",
+   "Tram": "conflict",
+   "Walking": "open"
+  },
+  "silent": false,
+  "issues": [
+   "voice-differs"
+  ]
+ },
+ {
+  "id": "s20",
+  "group": "clear",
+  "about": "English two series",
+  "ok": true,
+  "seen": {
+   "Small/Training": "open",
+   "Small/Test": "open",
+   "Large/Training": "conflict",
+   "Large/Test": "conflict"
+  },
+  "silent": false,
+  "issues": [
+   "voice-differs"
+  ]
+ },
+ {
+  "id": "s21",
+  "group": "clear",
+  "about": "sentence of a slide with two figures",
+  "ok": true,
+  "seen": {
+   "Visitamos 14 granjas en 6 provincias": "spoken",
+   "Hablamos con 82 agricultores": "open"
+  },
+  "silent": false,
+  "issues": []
+ },
+ {
+  "id": "s22",
+  "group": "clear",
+  "about": "figure of a slide in another sentence",
+  "ok": true,
+  "seen": {
+   "El curso dura 40 horas": "open",
+   "La matrícula cuesta 95 euros": "spoken"
+  },
+  "silent": false,
+  "issues": []
+ },
+ {
+  "id": "s23",
+  "group": "clear",
+  "about": "same number, both names, one denied",
+  "ok": true,
+  "seen": {
+   "Primero": "open",
+   "Segundo": "open",
+   "Tercero": "open",
+   "Cuarto": "spoken"
+  },
+  "silent": false,
+  "issues": []
+ },
+ {
+  "id": "s24",
+  "group": "clear",
+  "about": "no olvidéis is not a no",
+  "ok": true,
+  "seen": {
+   "Primero": "open",
+   "Segundo": "spoken",
+   "Tercero": "open",
+   "Cuarto": "open"
+  },
+  "silent": false,
+  "issues": []
+ },
+ {
+  "id": "s25",
+  "group": "clear",
+  "about": "table with a column of money",
+  "ok": true,
+  "seen": {
+   "Básico": "spoken",
+   "Equipo": "conflict",
+   "Centro": "open"
+  },
+  "silent": false,
+  "issues": [
+   "voice-differs",
+   "relation-unverified"
+  ]
+ },
+ {
+  "id": "s26",
+  "group": "clear",
+  "about": "rises and falls with names of moments",
+  "ok": true,
+  "seen": {
+   "Enero": "spoken",
+   "Junio": "spoken"
+  },
+  "silent": true,
+  "issues": []
+ },
+ {
+  "id": "s27",
+  "group": "review",
+  "about": "rounded with about",
+  "ok": true,
+  "seen": {
+   "Primero": "open",
+   "Segundo": "open",
+   "Tercero": "open",
+   "Cuarto": "open"
+  },
+  "silent": false,
+  "issues": []
+ },
+ {
+  "id": "s28",
+  "group": "review",
+  "about": "another school",
+  "ok": true,
+  "seen": {
+   "Primero": "open",
+   "Segundo": "open",
+   "Tercero": "open",
+   "Cuarto": "open"
+  },
+  "silent": false,
+  "issues": []
+ },
+ {
+  "id": "s29",
+  "group": "review",
+  "about": "right and wrong, neither taken back",
+  "ok": true,
+  "seen": {
+   "Primero": "open",
+   "Segundo": "open",
+   "Tercero": "open",
+   "Cuarto": "open"
+  },
+  "silent": false,
+  "issues": []
+ },
+ {
+  "id": "s30",
+  "group": "review",
+  "about": "first as an ordinal",
+  "ok": true,
+  "seen": {
+   "Primero": "open",
+   "Segundo": "open",
+   "Tercero": "open",
+   "Cuarto": "open"
+  },
+  "silent": false,
+  "issues": []
+ },
+ {
+  "id": "s31",
+  "group": "review",
+  "about": "a wish",
+  "ok": false,
+  "seen": {
+   "Primero": "open",
+   "Segundo": "open",
+   "Tercero": "conflict",
+   "Cuarto": "open"
+  },
+  "silent": false,
+  "issues": [
+   "voice-differs"
+  ]
+ }
+]

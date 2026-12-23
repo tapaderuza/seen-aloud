@@ -6,3 +6,15 @@ clear: 34/35 cases, 99/101 data; taken as said and it was not: 2; warned without
 
 review: 9/9 cases, 27/27 data; taken as said and it was not: 0; warned without reason: 0
 
+s10 negative
+   said En Soria bajaron a 7 grados bajo cero y en Cádiz se quedaron en 9 grados.
+   want {"Soria":"spoken","Cádiz":"spoken","León":"open"}
+   got  {"Soria":"open","Cádiz":"open","León":"open"}
+clear: 25/26 cases, 93/95 data; taken as said and it was not: 0; warned without reason: 0
+
+s31 a wish
+   said Me gustaría que tercero generase 10 kilos.
+   want {"Primero":"open","Segundo":"open","Tercero":"open","Cuarto":"open"}
+   got  {"Primero":"open","Segundo":"open","Tercero":"conflict","Cuarto":"open"}
+review: 4/5 cases, 19/20 data; taken as said and it was not: 0; warned without reason: 1
+

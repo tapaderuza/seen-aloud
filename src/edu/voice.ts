@@ -76,7 +76,7 @@ const NEGATION = /\b(?:no|ni|nunca|jamas|tampoco|not|never|dont|doesnt|didnt|isn
 const NOT_A_NO = /\bno (?:es mas que|son mas que|solo|solamente|olvid\p{L}*|dud\p{L}*|only|just|doubt)\b|\bdo(?:nt| not) forget\b/gu;
 /** Something said just before is taken back. */
 const CORRECTS = /(?:\b(?:perdon|perdonad|digo|quiero decir|mejor dicho|rectifico|corrijo|me he equivocado|miento|sorry|i mean|correction|or rather|let me correct)\b|[,.]\s*no,)/u;
-const UNREAL = /\b(?:imagin\p{L}+|supon(?:ga|ed|iendo|gamos)\p{L}*|suppose|supposing|what if|que pasaria|would)\b|\bsi\b(?:(?![,.]).){0,60}\b\p{L}{2,}(?:ara|iera|aran|ieran|aramos|ieramos|ase|iese)\b/u;
+const UNREAL = /\b(?:imagin\p{L}+|supon(?:ga|ed|iendo|gamos)\p{L}*|suppose|supposing|what if|que pasaria|would|ojala|gustaria|deberian?|should|i wish)\b|\bsi\b(?:(?![,.]).){0,60}\b\p{L}{2,}(?:ara|iera|aran|ieran|aramos|ieramos|ase|iese)\b/u;
 /** Another year, another study: the figure is of something that is not on the screen. */
 const ELSEWHERE = /\b(?:el (?:ano|curso|mes|trimestre|siglo) pasado|la (?:semana|decada) pasada|hace (?:\p{L}+|\d+) (?:anos|meses|decadas)|en otr[oa]s? \p{L}+|last (?:year|month|week|term)|(?:\p{L}+|\d+) (?:years|months|decades) ago|in (?:another|other) \p{L}+)\b/u;
 const TOTAL = /\b(?:suman|sumamos|sumando|en total|juntos|juntas|entre (?:los|las) (?:dos|tres|cuatro)|entre todos|entre todas|together|combined|altogether|in all|add up)\b/u;
@@ -187,6 +187,7 @@ export function figuresIn(said: string, language: DescriptionLanguage): Figure[]
     const after = u.unit ? null : /^\s*(?:de |of )?(\p{L}{3,})/u.exec(low.slice(end));
     const noun = after && !FUNCTION.has(after[1]) && !/mente$/u.test(after[1]) ? after[1] : '';
     if (n.spelled && value === 1 && !u.unit) continue;
+    if (value === 0 && /\b(?:bajo|sobre|below|above)\s+$/u.test(low.slice(0, n.at))) continue;
     if (n.spelled && value <= 10 && !u.unit && /\b(?:los|las|estos|estas|the|these|those)\s+$/u.test(low.slice(0, n.at))) continue;
     const lead = low.slice(0, n.at);
     if (value > 0 && (/\b(?:minus|negative)\s+$/u.test(lead) || (u.unit.startsWith('°') && (/\bmenos\s+$/u.test(lead) || /^\s*(?:bajo cero|below zero)\b/u.test(low.slice(end + u.length)))))) value = -value;
