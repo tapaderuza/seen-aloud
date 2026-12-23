@@ -20,6 +20,7 @@ vídeo ─► fotogramas exactos ─► cambios de pantalla
 Es una pregunta legítima en una convocatoria que exige que la IA sea "esencial y diferencial" y excluye su uso auxiliar (anexo I, punto 2), así que la respondemos sin adornos:
 
 - **Red neuronal local** para leer la pantalla (PP-OCRv6 en WebAssembly; Tesseract de reserva). Es ajena.
+- **Segunda red local, para fórmulas** (Pix2Text-MFR), que se descarga solo si hace falta. También es ajena.
 - **Visión por computador propia** para barras, sectores, cajas y tinta sin leer.
 - **Razonamiento por reglas, propio**: qué tipo de pantalla es, qué hechos hay, cuáles se han dicho, si las cuentas salen. Es IA simbólica, no aprendizaje.
 - **Modelo generativo, opcional**: Gemini Nano en el dispositivo, o Gemini en la nube con permiso, para lo que no es texto ni datos. Su frase espera siempre a una persona.
@@ -37,6 +38,8 @@ Es una pregunta legítima en una convocatoria que exige que la IA sea "esencial 
 | Segunda lectura | Relee de cerca lo dudoso; si salen dos respuestas, pregunta | `src/edu/reader.ts` |
 | Colocación | La descripción va justo después de "como podéis ver"; si no cabe, para la imagen | `src/edu/build.ts` |
 | Fotogramas exactos | Decodifica el fichero en vez de fiarse del salto del navegador, que a veces devuelve el fotograma anterior | `src/edu/frames.ts` |
+| Vigilancia entre dos lectores | En las fórmulas, el signo que solo ve uno de los dos se señala | `src/edu/formula.ts` |
+| Aprobación ligada a la prueba | Si cambia la frase, la imagen o el vídeo, la aprobación se pierde | `src/edu/fingerprint.ts`, `review.ts` |
 | Voz y montaje | Voz incluida, mezcla y vídeo final sin servidor | `src/voice/`, `src/export/` |
 
 ## Abstenerse en vez de dar un porcentaje
@@ -45,9 +48,13 @@ No se enseña "93 % de confianza". Se enseña el motivo: "esta cifra no aparece 
 
 ## Resultados
 
-Prueba a ciegas, 36 clips sintéticos, una sola ejecución: 85,7 % de los datos visuales en frases sin avisos, 0 cifras erróneas de 101, 5 de 42 líneas con avisos. Primera prueba a ciegas, con clips más difíciles: 60 %. Detalle y fallos: [BENCHMARK_EDU.md](BENCHMARK_EDU.md).
+| | Clases reales, a ciegas | Diapositivas dibujadas, no a ciegas |
+| --- | ---: | ---: |
+| Frases sin aviso sin nada falso | 34 de 35 | 99 de 99 |
+| Frases sin aviso, listas para publicar | **9 de 35** | 96 de 99 |
+| Datos alterados que se detectan | – | 1.268 de 1.270 |
 
-**Con diapositivas reales** (60 momentos de clases universitarias en inglés, código actual): 12 frases sin avisos, 2 de ellas mal; 46 para revisar; 2 en silencio. El lector se equivoca aunque puntúe alto, así que las comprobaciones **reducen** errores, no los eliminan. Por eso aprueba siempre una persona. [Resultados](../../benchmark/real/RESULTS.md).
+La distancia entre las dos columnas es el problema técnico del proyecto. Las comprobaciones evitan casi todo lo falso; no arreglan una lectura incompleta. Por eso aprueba siempre una persona. [Cifras y límites](V3_BENCHMARK.md).
 
 ## Antecedentes
 
@@ -59,4 +66,4 @@ Prototipo completo probado en laboratorio, con datos sintéticos y fotogramas de
 
 ## No resuelto
 
-Fórmulas (0 de 6 publicadas solas), gráficos de líneas, dirección de las flechas, escritura a mano, fotos, vídeo con movimiento, pizarras, buena parte de las diapositivas reales, idiomas distintos de español e inglés, y el catalán: no hay voz local en catalán en el motor incluido y las reglas no se han escrito ni revisado por alguien que lo hable. En una candidatura a la UOC es una carencia visible.
+Grabaciones de programas en uso, gráficos de líneas, flechas curvas o cruzadas, pizarra y letra a mano, fotografías, y vídeo en movimiento. Tampoco otros idiomas: no hay catalán, porque falta una voz local y alguien que revise las reglas. En una candidatura a la UOC es una carencia visible.

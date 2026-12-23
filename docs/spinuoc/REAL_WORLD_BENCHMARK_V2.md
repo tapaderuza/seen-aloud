@@ -1,5 +1,7 @@
 # Resultados, versión 2
 
+**Hay una versión posterior:** [V3_BENCHMARK](V3_BENCHMARK.md). Este documento se conserva sin cambios.
+
 22/12/2026. **Dónde:** contenedor Linux, 4 núcleos a 2,1 GHz, sin GPU, Chromium 159. No se ha medido en el equipo de referencia (Windows 11, 16 GB).
 
 **Quién juzga:** el programa, cuando la verdad es conocida (sintético, capa de texto del PDF); **el asistente que escribió el código**, cuando hay que mirar la imagen. Ninguna persona independiente ha evaluado nada. No hay referencia humana.

@@ -1,0 +1,1322 @@
+{
+"meta": {
+"commit": "334b4ab",
+"uncommittedChanges": false,
+"engine": "pp-ocrv6",
+"browser": "Chromium 159.0.8154.112",
+"cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+"cores": 4,
+"requestsToOtherHosts": []
+},
+"runs": [
+{
+"id": "blur-0",
+"kind": "chart",
+"status": "review",
+"silentReason": null,
+"text": "Gráfico de barras. Aciertos del clasificador. Arbol, 73 %; Bosque, 68 %; Red, 88 %.",
+"issues": [
+"low-ocr:Arbol"
+],
+"ms": 4418
+},
+{
+"id": "blur-1",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de barras. Consumo por sala. Aula 2, 626 kWh; Aula 3, 42 kWh; Laboratorio, 487 kWh.",
+"issues": [],
+"ms": 4712
+},
+{
+"id": "blur-2",
+"kind": "chart",
+"status": "review",
+"silentReason": null,
+"text": "Gráfico de barras. Error por modelo. Lineal: Entrenamiento 18 %, Prueba 43 %. Árbol: Entrenamiento 66 %, Prueba 60 %. Red: Entrenamiento 91 %, Prueba 78 %.",
+"issues": [
+"unread-cell:"
+],
+"ms": 5262
+},
+{
+"id": "blur-3",
+"kind": "table",
+"status": "supported",
+"silentReason": null,
+"text": "Resultados del experimento. Tabla, 4 filas. Columnas: Muestra, Peso, Altura. A1: peso 146 kg, altura 416 cm. A2: peso 441 kg, altura 442 cm. B1: peso 404 kg, altura 229 cm. B2: peso 131 kg, altura 12 cm.",
+"issues": [],
+"ms": 4987
+},
+{
+"id": "blur-4",
+"kind": "chart",
+"status": "review",
+"silentReason": null,
+"text": "Gráfico de línea. Tiempo medio de consulta. Sin índice, 418 ms; indice simple, 441 ms; Caché, 591 ms. Diferencia: 173 ms.",
+"issues": [
+"geometry-mismatch:Sin índice"
+],
+"ms": 2515
+},
+{
+"id": "blur-5",
+"kind": "slide",
+"status": "review",
+"silentReason": null,
+"text": "Participación en el foro. 32 %. 33 %. 2021. 2022. 2023. 2024. 28 %.",
+"issues": [
+"loose-figures:32 %",
+"unread-area:"
+],
+"ms": 2293
+},
+{
+"id": "blur-6",
+"kind": "code",
+"status": "supported",
+"silentReason": null,
+"text": "Código SQL, 4 líneas: SELECT nombre, nota. FROM alumnos. WHERE nota >= 5. ORDER BY nota DESC;.",
+"issues": [],
+"ms": 1521
+},
+{
+"id": "blur-7",
+"kind": "code",
+"status": "review",
+"silentReason": null,
+"text": "Consola, 4 líneas: >>> 7 1/ 2. 3. >>> 7 % 2. 1.",
+"issues": [
+"low-ocr:>>> 7 1/ 2"
+],
+"ms": 1665
+},
+{
+"id": "blur-strong-0",
+"kind": "slide",
+"status": "supported",
+"silentReason": null,
+"text": "Aciertos del clasificador.",
+"issues": [],
+"ms": 1355
+},
+{
+"id": "blur-strong-1",
+"kind": "slide",
+"status": "supported",
+"silentReason": null,
+"text": "Consumo por sala.",
+"issues": [],
+"ms": 1187
+},
+{
+"id": "blur-strong-2",
+"kind": "slide",
+"status": "supported",
+"silentReason": null,
+"text": "Notas medias por prueba.",
+"issues": [],
+"ms": 1618
+},
+{
+"id": "blur-strong-3",
+"kind": "table",
+"status": "review",
+"silentReason": null,
+"text": "Comparación de algoritmos. Tabla, 4 filas. Columnas: Algoritmo, Tiempo, Memoria. Burbuja: tiempo 225 ms, memoria 627 MB. Mezcla: tiempo 608 ms, memoria 389 MB. Rápida: tiempo 260 ms, memoria 392 MB. Monticulo: tiempo 27 ms, memoria 476 MB.",
+"issues": [
+"unread-cell:"
+],
+"ms": 2673
+},
+{
+"id": "blur-strong-4",
+"kind": "slide",
+"status": "review",
+"silentReason": null,
+"text": "Aciertos del clasificador. 59 %. 21.",
+"issues": [
+"loose-figures:59 %",
+"unread-area:"
+],
+"ms": 1926
+},
+{
+"id": "blur-strong-5",
+"kind": "slide",
+"status": "review",
+"silentReason": null,
+"text": "Consumo por sala. Aula. Aula 2. Aula.",
+"issues": [
+"unread-cell:"
+],
+"ms": 1914
+},
+{
+"id": "blur-strong-6",
+"kind": "code",
+"status": "review",
+"silentReason": null,
+"text": "Código Python, 4 líneas. Define factorial. def factorial(n): if n == 0: return 1. return n*factorial(n - 1).",
+"issues": [
+"low-ocr:if n == 0:"
+],
+"ms": 5018
+},
+{
+"id": "blur-strong-7",
+"kind": "slide",
+"status": "review",
+"silentReason": null,
+"text": "ls. datos.csvinforme.txt. $ wc-1 datos.csv. 128datos.csv.",
+"issues": [
+"low-ocr:ls"
+],
+"ms": 2297
+},
+{
+"id": "compressed-0",
+"kind": "chart",
+"status": "review",
+"silentReason": null,
+"text": "Gráfico de barras. Aciertos del clasificador. Red, 88.",
+"issues": [
+"no-values:Árbol",
+"low-ocr:Red",
+"unread-cell:"
+],
+"ms": 2759
+},
+{
+"id": "compressed-1",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de barras. Aciertos del clasificador. Bayes, 16 %; Arbol, 15 %; Bosque, 12 %; Red, 32 %. Diferencia: 20 puntos porcentuales.",
+"issues": [],
+"ms": 1926
+},
+{
+"id": "compressed-2",
+"kind": "chart",
+"status": "review",
+"silentReason": null,
+"text": "Gráfico de barras. Asistencia por grupo. Grupo A: Prácticas 119. Grupo B: Teania 739, Prácticas 16 %. Grupe C: Teania 44.",
+"issues": [
+"no-values:Grupo A",
+"low-ocr:Grupo A",
+"geometry-mismatch:Grupo A",
+"unread-cell:"
+],
+"ms": 2611
+},
+{
+"id": "compressed-3",
+"kind": "table",
+"status": "review",
+"silentReason": null,
+"text": "Comparación de algoritmos. Tabla, 4 filas. Columnas: Algoritmo, Tiempo, Memoria. Burbuja: tiempo 213 ms, memoria 92 MB. Mezcla: tiempo 409 ms, memoria 443 MB. Rápida: tiempo 506 ms, memoria 60 MB. Monticulo: tiempo 630 ms, memoria 118 MB.",
+"issues": [
+"unread-cell:"
+],
+"ms": 2681
+},
+{
+"id": "compressed-4",
+"kind": "chart",
+"status": "review",
+"silentReason": null,
+"text": "Gráfico de línea. Tiempo medio de consulta. Sin indice:, 418 ms; Inrice simple, 441 ms; Cache, 591 ms. Diferencia: 173 ms.",
+"issues": [
+"low-ocr:Sin indice:",
+"geometry-mismatch:Sin indice:",
+"unread-cell:"
+],
+"ms": 2490
+},
+{
+"id": "compressed-5",
+"kind": "slide",
+"status": "review",
+"silentReason": null,
+"text": "Alumnado por turno. 115. 125. Mañana. Tarde. Noche.",
+"issues": [
+"loose-figures:115",
+"low-ocr:125"
+],
+"ms": 1943
+},
+{
+"id": "compressed-6",
+"kind": "slide",
+"status": "review",
+"silentReason": null,
+"text": "const total = precios,reduce((a, b) => a + b, θ); console. log(total);.",
+"issues": [
+"formula:const total = precios,reduce((a, b) => a + b, θ);"
+],
+"ms": 2022
+},
+{
+"id": "compressed-7",
+"kind": "code",
+"status": "review",
+"silentReason": null,
+"text": "Consola, 4 líneas: >>> 7 11 2. 3. >>> 7 % 2. 1.",
+"issues": [
+"low-ocr:>>> 7 11 2"
+],
+"ms": 1611
+},
+{
+"id": "covered-0",
+"kind": "chart",
+"status": "review",
+"silentReason": null,
+"text": "Gráfico de barras. Tiempo medio de consulta. Sin índice, 475 ms; Índice, 585 ms; Índice doble, 488 ms; Caché, 474 ms. Diferencia: 111 ms.",
+"issues": [
+"low-ocr:Índice"
+],
+"ms": 1738
+},
+{
+"id": "covered-1",
+"kind": "chart",
+"status": "review",
+"silentReason": null,
+"text": "Gráfico de barras. Alumnado por turno. Mañana, 630; Tarde, 711; Noche, 30. Diferencia: 681.",
+"issues": [
+"geometry-mismatch:Noche"
+],
+"ms": 1783
+},
+{
+"id": "covered-3",
+"kind": "chart",
+"status": "review",
+"silentReason": null,
+"text": "Gráfico de barras. Tiempo medio de consulta. Sin índice, 563 ms; Índice simple, 54 ms; Caché, 417 ms.",
+"issues": [
+"no-values:Índice doble",
+"low-ocr:ms"
+],
+"ms": 2091
+},
+{
+"id": "covered-4",
+"kind": "chart",
+"status": "review",
+"silentReason": null,
+"text": "Gráfico de barras. Alumnado por turno. Mañana, 125; Ta, 961; Noche, 651. Diferencia: 836.",
+"issues": [
+"low-ocr:Ta"
+],
+"ms": 1659
+},
+{
+"id": "covered-5",
+"kind": "chart",
+"status": "review",
+"silentReason": null,
+"text": "Gráfico de barras. Aciertos del clasificador. Bayes, 16; Árbol, 15 %; Bosque, 12 %; Red, 32 %.",
+"issues": [
+"low-ocr:Bayes"
+],
+"ms": 1877
+},
+{
+"id": "covered-6",
+"kind": "chart",
+"status": "review",
+"silentReason": null,
+"text": "Gráfico de barras. Notas medias por prueba. Álgebra, 444; Álgebra, 972; Cálculo, 561; Cálculo, 310; Física, 715; Física, 641. Diferencia: 662.",
+"issues": [
+"loose-figures:Álgebra",
+"unread-cell:"
+],
+"ms": 2290
+},
+{
+"id": "covered-7",
+"kind": "chart",
+"status": "review",
+"silentReason": null,
+"text": "Gráfico de barras. Asistencia por grupo. Grupo A: Teoría 37 %. Grupo B: Teoría 89 %, Prácticas 8. Grupo C: Teoría 45 %, Prácticas 92 %.",
+"issues": [
+"no-values:Grupo A",
+"low-ocr:Grupo B",
+"unread-cell:"
+],
+"ms": 2013
+},
+{
+"id": "covered-8",
+"kind": "chart",
+"status": "review",
+"silentReason": null,
+"text": "Gráfico de barras. Asistencia por grupo. Grupo A, 37 %; Grupo A, 11 %; Grupo B, 73 %; Grupo B Práctic, 16 %; Grupo C, 44 %; Grupo C, 80 %. Diferencia: 69 puntos porcentuales.",
+"issues": [
+"loose-figures:Grupo A",
+"low-ocr:Grupo B Práctic"
+],
+"ms": 2433
+},
+{
+"id": "covered-9",
+"kind": "chart",
+"status": "review",
+"silentReason": null,
+"text": "Gráfico de línea. Aciertos del clasificador. Bayes, 21 %; Árbol, 59; Bosque, 45 %; Red, 57 %.",
+"issues": [
+"low-ocr:Árbol"
+],
+"ms": 2220
+},
+{
+"id": "crushed-0",
+"kind": "slide",
+"status": "review",
+"silentReason": null,
+"text": "Consumo por sala. II.",
+"issues": [
+"low-ocr:Consumo por sala",
+"unread-cell:"
+],
+"ms": 2798
+},
+{
+"id": "crushed-1",
+"kind": "chart",
+"status": "review",
+"silentReason": null,
+"text": "Gráfico de barras. Cortsumo por sala. Aul, 219 wn.",
+"issues": [
+"low-ocr:Aul",
+"no-values:",
+"unread-cell:"
+],
+"ms": 3054
+},
+{
+"id": "crushed-2",
+"kind": "chart",
+"status": "review",
+"silentReason": null,
+"text": "Gráfico de barras. Asistencia por grupo. Cmpv à, 71 h.",
+"issues": [
+"no-values:",
+"loose-figures:",
+"low-ocr:Cmpv à",
+"unread-cell:"
+],
+"ms": 2274
+},
+{
+"id": "crushed-3",
+"kind": "slide",
+"status": "review",
+"silentReason": null,
+"text": "Matrícula por facultad. 2V23. Perecha. Medicia. 2021. 767. 700. 212. 157. T25.",
+"issues": [
+"low-ocr:2V23",
+"loose-figures:2V23",
+"unread-area:"
+],
+"ms": 3072
+},
+{
+"id": "crushed-4",
+"kind": "slide",
+"status": "review",
+"silentReason": null,
+"text": "Partiulpación en el toro. 20.",
+"issues": [
+"low-ocr:Partiulpación en el toro",
+"unread-cell:"
+],
+"ms": 2281
+},
+{
+"id": "crushed-5",
+"kind": "slide",
+"status": "review",
+"silentReason": null,
+"text": "Consumo por sala. Auln I. Aul d.",
+"issues": [
+"low-ocr:Auln I",
+"unread-cell:"
+],
+"ms": 2269
+},
+{
+"id": "crushed-6",
+"kind": "code",
+"status": "review",
+"silentReason": null,
+"text": "Código, 4 líneas. Define factarjal. def factarjal(nti. 1f =0. ra LLM 1. ratern nf factorial(n 1).",
+"issues": [
+"low-ocr:def factarjal(nti"
+],
+"ms": 3626
+},
+{
+"id": "crushed-7",
+"kind": "slide",
+"status": "review",
+"silentReason": null,
+"text": "datos.cnv informe.ixt. w -1 dato».csy. 128 datos,ESV.",
+"issues": [
+"low-ocr:datos.cnv informe.ixt"
+],
+"ms": 1737
+},
+{
+"id": "cursor-0",
+"kind": "chart",
+"status": "silent",
+"silentReason": "already-spoken",
+"text": "",
+"issues": [],
+"ms": 1448
+},
+{
+"id": "cursor-1",
+"kind": "chart",
+"status": "review",
+"silentReason": null,
+"text": "Gráfico de barras. Aciertos del clasificador. Bayes, 16 %; Árbol, 15 %; Bosque, 12 %; Red, 32 %. Diferencia: 20 puntos porcentuales.",
+"issues": [
+"unread-cell:"
+],
+"ms": 2124
+},
+{
+"id": "cursor-2",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de barras. Notas medias por prueba. Álgebra: Parcial 444, Final 972. Cálculo: Parcial 561, Final 310. Física: Parcial 715, Final 641.",
+"issues": [],
+"ms": 2658
+},
+{
+"id": "cursor-3",
+"kind": "table",
+"status": "review",
+"silentReason": null,
+"text": "Comparación de algoritmos. Tabla, 4 filas. Columnas: Algoritmo, Tiempo, Memoria. Burbuja: tiempo 288 ms, memoria 227 MB. Mezcla: tiempo 618 ms, memoria 203 MB. Rápida: tiempo 323 ms, memoria 415 MB. Montículo: tiempo 32 ms, memoria 628 MB.",
+"issues": [
+"low-ocr:Montículo | 32 ms | 628 MB"
+],
+"ms": 2655
+},
+{
+"id": "cursor-4",
+"kind": "chart",
+"status": "review",
+"silentReason": null,
+"text": "Gráfico de línea. Consumo por sala. Aula 1, 80 kWh; Aula 2, 29 kWh; Aula 3, 12 kW; Laboratorio, 230 kWh.",
+"issues": [
+"low-ocr:Aula 3"
+],
+"ms": 2646
+},
+{
+"id": "cursor-5",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de sectores. Alumnado por turno. Mañana, 12 %; Tarde, 77 %; Noche, 11 %. Diferencia: 66 puntos porcentuales.",
+"issues": [],
+"ms": 1197
+},
+{
+"id": "cursor-6",
+"kind": "code",
+"status": "review",
+"silentReason": null,
+"text": "Código Python, 4 líneas. Define factorial. def factorial(n): if n == 0: return 1. return n * factorial(n - 1).",
+"issues": [
+"unread-cell:"
+],
+"ms": 5535
+},
+{
+"id": "cursor-7",
+"kind": "code",
+"status": "review",
+"silentReason": null,
+"text": "Consola, 3 líneas: $ python media.py. Media: 7.4. Desviación: 1.2.",
+"issues": [
+"unread-cell:"
+],
+"ms": 1937
+},
+{
+"id": "fade-0",
+"kind": "chart",
+"status": "review",
+"silentReason": null,
+"text": "Gráfico con ejes. Participación en el foro. Eje horizontal, de 2021 a 2024. No se han podido leer los valores.",
+"issues": [
+"no-values:2021 | 2024",
+"unread-cell:"
+],
+"ms": 3517
+},
+{
+"id": "fade-1",
+"kind": "chart",
+"status": "review",
+"silentReason": null,
+"text": "Gráfico de barras. Error por modelo. Lineal, 18 %; Árbol, 60 %; Red, 91 %; Red, 78 %. Diferencia: 73 puntos porcentuales.",
+"issues": [
+"loose-figures:Lineal",
+"unread-cell:"
+],
+"ms": 3988
+},
+{
+"id": "fade-2",
+"kind": "chart",
+"status": "review",
+"silentReason": null,
+"text": "Gráfico de barras. Comiparación de algoritmos. 2021, 65 %; 2023, 476 MB; 2024, 19 %.",
+"issues": [
+"no-values:2022",
+"low-ocr:2023",
+"geometry-mismatch:2023"
+],
+"ms": 3296
+},
+{
+"id": "fade-3",
+"kind": "chart",
+"status": "review",
+"silentReason": null,
+"text": "Gráfico de barras. Aciertos del clasificador. Grupo A: Teoría 37 %, Prácticas 71 %. Grupo B: Teoría 89 %, Prácticas 8 %. Grupo C: Teoría 45 %, Prácticas 57 %.",
+"issues": [
+"geometry-mismatch:Grupo C",
+"unread-cell:"
+],
+"ms": 3078
+},
+{
+"id": "fade-4",
+"kind": "chart",
+"status": "review",
+"silentReason": null,
+"text": "Gráfico de barras. Tiempo medio de consuita Consumo por sala. Índice simple 200 300, 54 ms.",
+"issues": [
+"low-ocr:Tiempo medio de consuita Consumo por sala",
+"no-values:Sin índice 100"
+],
+"ms": 3170
+},
+{
+"id": "fade-5",
+"kind": "code",
+"status": "supported",
+"silentReason": null,
+"text": "Comparación de algoritmos. Código SQL, 6 líneas: FROM alumnos. WHERE nota >= 5 Algoritmo Tiempo Memoria. ORDER BY nota DESBurbuja 225 ms 627 MB. Mezcla 608 ms 389 MB. Rápida 260 ms 392 MB. Montículo 27 ms 476 MB.",
+"issues": [],
+"ms": 2909
+},
+{
+"id": "filmed-0",
+"kind": "chart",
+"status": "silent",
+"silentReason": "already-spoken",
+"text": "",
+"issues": [],
+"ms": 1842
+},
+{
+"id": "filmed-1",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de barras. Alumnado por turno. Mañana, 125; Tarde, 961; Noche, 651. Diferencia: 836.",
+"issues": [],
+"ms": 1991
+},
+{
+"id": "filmed-2",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de barras. Notas medias por prueba. Álgebra: Parcial 444, Final 972. Cálculo: Parcial 561, Final 310. Física: Parcial 715, Final 641.",
+"issues": [],
+"ms": 2215
+},
+{
+"id": "filmed-3",
+"kind": "table",
+"status": "supported",
+"silentReason": null,
+"text": "Resultados del experimento. Tabla, 4 filas. Columnas: Muestra, Peso, Altura. A1: peso 146 kg, altura 416 cm. A2: peso 441 kg, altura 442 cm. B1: peso 404 kg, altura 229 cm. B2: peso 131 kg, altura 12 cm.",
+"issues": [],
+"ms": 2265
+},
+{
+"id": "filmed-4",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de línea. Aciertos del clasificador. Bayes, 21 %; Árbol, 59 %; Bosque, 45 %; Red, 57 %. Diferencia: 38 puntos porcentuales.",
+"issues": [],
+"ms": 1928
+},
+{
+"id": "filmed-5",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de sectores. Participación en el foro: baja del 33 % (2021) al 32 % (2024), 1 punto porcentual menos. 2021, 33 %; 2022, 28 %; 2023, 7 %; 2024, 32 %.",
+"issues": [],
+"ms": 2414
+},
+{
+"id": "filmed-6",
+"kind": "code",
+"status": "supported",
+"silentReason": null,
+"text": "Código JavaScript, 2 líneas: const total = precios.reduce((a, b) => a + b, 0); console.log(total);.",
+"issues": [],
+"ms": 1575
+},
+{
+"id": "filmed-7",
+"kind": "code",
+"status": "supported",
+"silentReason": null,
+"text": "Consola, 3 líneas: $ python media.py. Media: 7.4. Desviación: 1.2.",
+"issues": [],
+"ms": 1615
+},
+{
+"id": "gradient-0",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de barras. Tiempo medio de consulta. Sin índice, 563 ms; Índice simple, 54 ms; Índice doble, 621 ms; Caché, 417 ms. Diferencia: 567 ms.",
+"issues": [],
+"ms": 2114
+},
+{
+"id": "gradient-1",
+"kind": "chart",
+"status": "review",
+"silentReason": null,
+"text": "Gráfico de barras. Aciertos del clasificador. Bayes, 16 %; Árbol, 15 %; Bosque, 12 %. Diferencia: 4 puntos porcentuales.",
+"issues": [
+"geometry-mismatch:Bayes"
+],
+"ms": 1802
+},
+{
+"id": "gradient-2",
+"kind": "chart",
+"status": "review",
+"silentReason": null,
+"text": "Gráfico de barras. Error por modelo. Lineal, 18 %; Lineal, 43 %; Árbol, 66 %; Árbol, 60 %; Red, 91 %; Red, 78 %. Diferencia: 73 puntos porcentuales.",
+"issues": [
+"loose-figures:Lineal"
+],
+"ms": 3124
+},
+{
+"id": "gradient-3",
+"kind": "table",
+"status": "supported",
+"silentReason": null,
+"text": "Matrícula por facultad. Tabla, 4 filas. Columnas: Facultad, 2022, 2023. Ciencias: 2022 767, 2023 259. Derecho: 2022 700, 2023 328. Letras: 2022 212, 2023 562. Medicina: 2022 153, 2023 374.",
+"issues": [],
+"ms": 2436
+},
+{
+"id": "gradient-4",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de línea. Participación en el foro. 2022, 14 %; 2023, 68 %; 2024, 56 %.",
+"issues": [],
+"ms": 2617
+},
+{
+"id": "gradient-5",
+"kind": "slide",
+"status": "review",
+"silentReason": null,
+"text": "Participación en el foro. 2021. 32 %. 33 %. 2022. 2023. 2024. 7 %. 28 %.",
+"issues": [
+"loose-figures:2021"
+],
+"ms": 1992
+},
+{
+"id": "gradient-6",
+"kind": "code",
+"status": "supported",
+"silentReason": null,
+"text": "Código JavaScript, 2 líneas: const total = precios.reduce((a, b) => a + b, 0); console.log(total);.",
+"issues": [],
+"ms": 2004
+},
+{
+"id": "gradient-7",
+"kind": "code",
+"status": "supported",
+"silentReason": null,
+"text": "Consola, 4 líneas: $ ls. datos.csv informe.txt. $ wc -l datos.csv. 128 datos.csv.",
+"issues": [],
+"ms": 1785
+},
+{
+"id": "in-words-0",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de barras. Aciertos del clasificador. Red, 88 %.",
+"issues": [],
+"ms": 1179
+},
+{
+"id": "in-words-1",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de barras. Participación en el foro. 2024, 19 %.",
+"issues": [],
+"ms": 1896
+},
+{
+"id": "in-words-2",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de barras. Aciertos del clasificador. Red, 32 %.",
+"issues": [],
+"ms": 1066
+},
+{
+"id": "in-words-3",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de línea. Aciertos del clasificador. Red, 57 %.",
+"issues": [],
+"ms": 1887
+},
+{
+"id": "in-words-4",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de línea. Participación en el foro. 2024, 56 %.",
+"issues": [],
+"ms": 2470
+},
+{
+"id": "in-words-5",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de sectores. Alumnado por turno. Noche, 11 %.",
+"issues": [],
+"ms": 1973
+},
+{
+"id": "in-words-6",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de sectores. Aciertos del clasificador. Red, 11 %.",
+"issues": [],
+"ms": 2300
+},
+{
+"id": "in-words-7",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de sectores. Consumo por sala. Laboratorio, 18 %.",
+"issues": [],
+"ms": 919
+},
+{
+"id": "laser-0",
+"kind": "chart",
+"status": "review",
+"silentReason": null,
+"text": "Gráfico de barras. Aciertos del clasificador. Árbol, 73 %; Bosque, 68 %; Red, 88 %.",
+"issues": [
+"unread-cell:"
+],
+"ms": 2220
+},
+{
+"id": "laser-1",
+"kind": "chart",
+"status": "review",
+"silentReason": null,
+"text": "Gráfico de barras. Consumo por sala. Aula 2, 626 kWh; Aula 3, 42 kWh; Laboratorio, 487 kWh.",
+"issues": [
+"unread-cell:"
+],
+"ms": 3095
+},
+{
+"id": "laser-2",
+"kind": "chart",
+"status": "review",
+"silentReason": null,
+"text": "Gráfico de barras. Error por modelo. Lineal: Entrenamiento 18 %, Prueba 43 %. Árbol: Entrenamiento 66 %, Prueba 60 %. Red: Entrenamiento 91 %, Prueba 78 %.",
+"issues": [
+"low-ocr:Lineal",
+"unread-cell:"
+],
+"ms": 3323
+},
+{
+"id": "laser-3",
+"kind": "table",
+"status": "review",
+"silentReason": null,
+"text": "Comparación de algoritmos. Tabla, 3 filas. Columnas: Algoritmo, Tiempo, Memoria. Burbuja: tiempo 288 ms, memoria 227 MB. Rápida: tiempo 323 ms, memoria 415 MB. Montículo: tiempo 32 ms, memoria 628 MB.",
+"issues": [
+"unread-cell:Algoritmo | Tiempo | Memoria"
+],
+"ms": 3317
+},
+{
+"id": "laser-4",
+"kind": "chart",
+"status": "review",
+"silentReason": null,
+"text": "Gráfico de línea. Consumo por sala. Aula 1, 80 kWh; Aula 2, 29 kWh; Aula 3, 12 kWn; Laboratorio, 230 kWh.",
+"issues": [
+"low-ocr:Aula 3"
+],
+"ms": 2443
+},
+{
+"id": "laser-5",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de sectores. Consumo por sala. Aula 1, 33 %; Aula 2, 35 %; Aula 3, 14 %; Laboratorio, 18 %. Diferencia: 21 puntos porcentuales.",
+"issues": [],
+"ms": 2570
+},
+{
+"id": "laser-6",
+"kind": "code",
+"status": "review",
+"silentReason": null,
+"text": "Código Python, 4 líneas. Define factorial. def factorial(n): if n == 0: return 1. return n * factorial(n - 1).",
+"issues": [
+"unread-cell:"
+],
+"ms": 2900
+},
+{
+"id": "laser-7",
+"kind": "code",
+"status": "review",
+"silentReason": null,
+"text": "Consola, 4 líneas: $ ls. datos.csv informe.txt. $ wc -l datos.csv. 128 datos.csv.",
+"issues": [
+"unread-cell:"
+],
+"ms": 2289
+},
+{
+"id": "pale-0",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de barras. Alumnado por turno. Mañana, 630; Tarde, 711; Noche, 304. Diferencia: 407.",
+"issues": [],
+"ms": 1558
+},
+{
+"id": "pale-1",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de barras. Aciertos del clasificador. Bayes, 16 %; Árbol, 15 %; Bosque, 12 %; Red, 32 %. Diferencia: 20 puntos porcentuales.",
+"issues": [],
+"ms": 2117
+},
+{
+"id": "pale-2",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de barras. Asistencia por grupo. Grupo A: Teoría 37 %, Prácticas 71 %. Grupo B: Teoría 89 %, Prácticas 8 %. Grupo C: Teoría 45 %, Prácticas 92 %.",
+"issues": [],
+"ms": 2082
+},
+{
+"id": "pale-3",
+"kind": "table",
+"status": "supported",
+"silentReason": null,
+"text": "Resultados del experimento. Tabla, 4 filas. Columnas: Muestra, Peso, Altura. A1: peso 169 kg, altura 267 cm. A2: peso 330 kg, altura 206 cm. B1: peso 245 kg, altura 174 cm. B2: peso 637 kg, altura 579 cm.",
+"issues": [],
+"ms": 2429
+},
+{
+"id": "pale-4",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de línea. Aciertos del clasificador. Bayes, 21 %; Árbol, 59 %; Bosque, 45 %; Red, 57 %. Diferencia: 38 puntos porcentuales.",
+"issues": [],
+"ms": 2148
+},
+{
+"id": "pale-5",
+"kind": "slide",
+"status": "review",
+"silentReason": null,
+"text": "Aciertos del clasificador. 11 %. 26 %. Bayes. Árbol. 28 %. Bosque. Red. 35 %.",
+"issues": [
+"loose-figures:11 %"
+],
+"ms": 1735
+},
+{
+"id": "pale-6",
+"kind": "code",
+"status": "supported",
+"silentReason": null,
+"text": "Código JavaScript, 2 líneas: const total = precios.reduce((a, b) => a + b, 0); console.log(total);.",
+"issues": [],
+"ms": 1781
+},
+{
+"id": "pale-7",
+"kind": "code",
+"status": "review",
+"silentReason": null,
+"text": "Consola, 4 líneas: >>> 7 11 2. 3. >>> 7 0 2. 1.",
+"issues": [
+"low-ocr:>>> 7 11 2"
+],
+"ms": 1631
+},
+{
+"id": "small-426-0",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de barras. Consumo por sala: baja de 75 kWh (Aula 1) a 25 kWh (Aula 2), una tercera parte.",
+"issues": [],
+"ms": 2616
+},
+{
+"id": "small-426-1",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de barras. Alumnado por turno. Mañana, 125; Tarde, 961; Noche, 651. Diferencia: 836.",
+"issues": [],
+"ms": 1895
+},
+{
+"id": "small-426-2",
+"kind": "chart",
+"status": "review",
+"silentReason": null,
+"text": "Gráfico de barras. Error por modelo. Lineal: Entrenamiento 18 %, Prueba 43 %. Árbol: Entrenamiento 66 %, Prueba 60 %. Red: Entrenamiento 91 %, Prueba 78 %.",
+"issues": [
+"low-ocr:Árbol",
+"unread-cell:"
+],
+"ms": 2926
+},
+{
+"id": "small-426-3",
+"kind": "table",
+"status": "supported",
+"silentReason": null,
+"text": "Resultados del experimento. Tabla, 4 filas. Columnas: Muestra, Peso, Altura. A1: peso 21 kg, altura 407 cm. A2: peso 636 kg, altura 87 cm. B1: peso 348 kg, altura 88 cm. B2: peso 315 kg, altura 104 cm.",
+"issues": [],
+"ms": 2535
+},
+{
+"id": "small-426-4",
+"kind": "chart",
+"status": "review",
+"silentReason": null,
+"text": "Gráfico de línea. Participación en el foro. 2022, 14; 2023, 68 %; 2024, 56 %.",
+"issues": [
+"low-ocr:2022"
+],
+"ms": 2820
+},
+{
+"id": "small-426-5",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de sectores. Alumnado por turno. Mañana, 12 %; Tarde, 77 %; Noche, 11 %. Diferencia: 66 puntos porcentuales.",
+"issues": [],
+"ms": 2013
+},
+{
+"id": "small-426-6",
+"kind": "code",
+"status": "supported",
+"silentReason": null,
+"text": "Código SQL, 4 líneas: SELECT nombre, nota. FROMalumnos. WHERE nota >= 5. ORDER BY nota DESC;.",
+"issues": [],
+"ms": 2064
+},
+{
+"id": "small-426-7",
+"kind": "code",
+"status": "supported",
+"silentReason": null,
+"text": "Consola, 4 líneas: >>> 7 // 2. 3. >>> 7 % 2. 1.",
+"issues": [],
+"ms": 1709
+},
+{
+"id": "small-640-0",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de barras. Consumo por sala: baja de 75 kWh (Aula 1) a 25 kWh (Aula 2), una tercera parte.",
+"issues": [],
+"ms": 2289
+},
+{
+"id": "small-640-1",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de barras. Aciertos del clasificador. Bayes, 16 %; Árbol, 15 %; Bosque, 12 %; Red, 32 %. Diferencia: 20 puntos porcentuales.",
+"issues": [],
+"ms": 1968
+},
+{
+"id": "small-640-2",
+"kind": "chart",
+"status": "review",
+"silentReason": null,
+"text": "Gráfico de barras. Error por modelo. Lineal: Entrenamiento 18 %, Prueba 43 %. Árbol: Entrenamiento 66 %, Prueba 60 %. Red: Entrenamiento 91 %, Prueba 78 %.",
+"issues": [
+"unread-cell:"
+],
+"ms": 3063
+},
+{
+"id": "small-640-3",
+"kind": "table",
+"status": "supported",
+"silentReason": null,
+"text": "Comparación de algoritmos. Tabla, 4 filas. Columnas: Algoritmo, Tiempo, Memoria. Burbuja: tiempo 288 ms, memoria 227 MB. Mezcla: tiempo 618 ms, memoria 203 MB. Rápida: tiempo 323 ms, memoria 415 MB. Montículo: tiempo 32 ms, memoria 628 MB.",
+"issues": [],
+"ms": 3094
+},
+{
+"id": "small-640-4",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de línea. Participación en el foro. 2022, 14 %; 2023, 68 %; 2024, 56 %.",
+"issues": [],
+"ms": 2461
+},
+{
+"id": "small-640-5",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de sectores. Consumo por sala. Aula 1, 33 %; Aula 2, 35 %; Aula 3, 14 %; Laboratorio, 18 %. Diferencia: 21 puntos porcentuales.",
+"issues": [],
+"ms": 2279
+},
+{
+"id": "small-640-6",
+"kind": "code",
+"status": "supported",
+"silentReason": null,
+"text": "Código Python, 4 líneas. Define factorial. def factorial(n): if n == 0: return 1. return n * factorial(n - 1).",
+"issues": [],
+"ms": 5483
+},
+{
+"id": "small-640-7",
+"kind": "code",
+"status": "supported",
+"silentReason": null,
+"text": "Consola, 4 líneas: $ ls. datos.csvinforme.txt. $ wc -l datos.csv. 128datos.csv.",
+"issues": [],
+"ms": 1725
+},
+{
+"id": "subtitles-0",
+"kind": "chart",
+"status": "review",
+"silentReason": null,
+"text": "Gráfico de barras. Aciertos del clasificador. 73 %; 68 %; Red, 88 %.",
+"issues": [
+"relation-unverified:73 %",
+"relation-unverified:68 %"
+],
+"ms": 2955
+},
+{
+"id": "subtitles-1",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de barras. Alumnado por turno. Mañana, 125; Tarde, 961; Noche, 651. Diferencia: 836.",
+"issues": [],
+"ms": 2478
+},
+{
+"id": "subtitles-2",
+"kind": "chart",
+"status": "review",
+"silentReason": null,
+"text": "Gráfico de barras. Notas medias por prueba. Álgebra, 444; Álgebra, 972; Cálculo, 561; Cálculo, 310; Física, 715; Física, 641. Diferencia: 662.",
+"issues": [
+"loose-figures:Álgebra"
+],
+"ms": 2357
+},
+{
+"id": "subtitles-3",
+"kind": "table",
+"status": "supported",
+"silentReason": null,
+"text": "Comparación de algoritmos. Tabla, 4 filas. Columnas: Algoritmo, Tiempo, Memoria. Burbuja: tiempo 225 ms, memoria 627 MB. Mezcla: tiempo 608 ms, memoria 389 MB. Rápida: tiempo 260 ms, memoria 392 MB. Montículo: tiempo 27 ms, memoria 476 MB.",
+"issues": [],
+"ms": 2619
+},
+{
+"id": "subtitles-4",
+"kind": "slide",
+"status": "review",
+"silentReason": null,
+"text": "Tiempo medio de consulta. 591 ms. 600. 500. 441 ms. 418 ms. 400. 300. 200. 6. 100. 0 -. Sin índi. Caché.",
+"issues": [
+"low-ocr:591 ms",
+"loose-figures:591 ms"
+],
+"ms": 2084
+},
+{
+"id": "subtitles-5",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de sectores. Consumo por sala. Aula 1, 33 %; Aula 2, 35 %; Aula 3, 14 %; Laboratorio, 18 %. Diferencia: 21 puntos porcentuales.",
+"issues": [],
+"ms": 1331
+},
+{
+"id": "subtitles-6",
+"kind": "code",
+"status": "supported",
+"silentReason": null,
+"text": "Código JavaScript, 2 líneas: const total = precios.reduce((a, b) => a + b, 0); console.log(total);.",
+"issues": [],
+"ms": 2045
+},
+{
+"id": "subtitles-7",
+"kind": "code",
+"status": "supported",
+"silentReason": null,
+"text": "Consola, 3 líneas: $ python media.py. Media: 7.4. Desviación: 1.2.",
+"issues": [],
+"ms": 1619
+},
+{
+"id": "webcam-0",
+"kind": "chart",
+"status": "silent",
+"silentReason": "already-spoken",
+"text": "",
+"issues": [],
+"ms": 1574
+},
+{
+"id": "webcam-1",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de barras. Consumo por sala. Aula 2, 626 kWh; Aula 3, 42 kWh; Laboratorio, 487 kWh.",
+"issues": [],
+"ms": 2584
+},
+{
+"id": "webcam-2",
+"kind": "chart",
+"status": "review",
+"silentReason": null,
+"text": "Gráfico de barras. Asistencia por grupo. Grupo A, 37 %; Grupo A, 11 %; Grupo B, 73 %; Grupo B, 16 %; Gr, 44 %. Diferencia: 62 puntos porcentuales.",
+"issues": [
+"loose-figures:Grupo A"
+],
+"ms": 2630
+},
+{
+"id": "webcam-3",
+"kind": "table",
+"status": "supported",
+"silentReason": null,
+"text": "Resultados del experimento. Tabla, 4 filas. Columnas: Muestra, Peso, Altura. A1: peso 169 kg, altura 267 cm. A2: peso 330 kg, altura 206 cm. B1: peso 245 kg, altura 174 cm. B2: peso 637 kg, altura 579 cm.",
+"issues": [],
+"ms": 3283
+},
+{
+"id": "webcam-4",
+"kind": "slide",
+"status": "review",
+"silentReason": null,
+"text": "Aciertos del clasificador. 59%. 57 %. 45 %. 21%. Bayes. Árbol. Bosque.",
+"issues": [
+"loose-figures:59%",
+"unread-area:"
+],
+"ms": 2440
+},
+{
+"id": "webcam-5",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de sectores. Alumnado por turno. Mañana, 12 %; Tarde, 77 %; Noche, 11 %. Diferencia: 66 puntos porcentuales.",
+"issues": [],
+"ms": 2345
+},
+{
+"id": "webcam-6",
+"kind": "code",
+"status": "supported",
+"silentReason": null,
+"text": "Código JavaScript, 2 líneas: const total = precios.reduce((a, b) => a + b, 0); console.log(total);.",
+"issues": [],
+"ms": 1900
+},
+{
+"id": "webcam-7",
+"kind": "code",
+"status": "review",
+"silentReason": null,
+"text": "Consola, 4 líneas: >>> 7 11 2. 3. >>> 7 % 2. 1.",
+"issues": [
+"low-ocr:>>> 7 11 2"
+],
+"ms": 1397
+}
+]
+}

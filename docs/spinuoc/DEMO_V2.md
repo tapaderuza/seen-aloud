@@ -1,6 +1,6 @@
 # Demostración, versión 2
 
-Pantalla: `#/demo`. Sin cuenta, sin instalar y sin Gemini Nano. Probada en Chromium 159. En otros navegadores no se ha probado.
+Pantalla: `#/demo`. Sin cuenta, sin instalar y sin Gemini Nano. Probada por un programa en Chromium 159, Firefox 162 y WebKitGTK 2.52. En Safari y en teléfonos no se ha probado. Hay tres ejemplos más cortos en `#/ejemplos` y lo que falla, con cifras, en `#/limites`.
 
 ## Lo que se entiende en 30 segundos
 
@@ -25,11 +25,11 @@ El profesor dice: **"Como podéis ver, la diferencia es evidente"**. Se pregunta
 
 ## Si el jurado trae un vídeo
 
-Aceptarlo si son diapositivas. Avisar antes: **más de la mitad de las escenas quedarán para revisar**. No aceptar grabaciones de un programa en uso, pizarras a mano ni vídeos sin diapositivas.
+Aceptarlo si son diapositivas. Avisar antes: **casi todas las frases necesitarán algún retoque**. No aceptar grabaciones de un programa en uso, pizarras a mano ni vídeos sin diapositivas.
 
 ## Qué no decir
 
-- "Nunca se equivoca." En clases reales, frases sin aviso resultaron falsas.
+- "Nunca se equivoca." En clases reales hay frases sin aviso incompletas y alguna falsa.
 - "Está probado con personas ciegas." No lo está.
 - "Somos los primeros."
 

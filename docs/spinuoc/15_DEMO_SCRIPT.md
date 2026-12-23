@@ -1,6 +1,6 @@
 # Guion de la demostración
 
-Pantalla: **Demostración** (`#/demo`). No hace falta cuenta, clave ni instalación. La clase es ficticia; las descripciones guardadas son la salida real de la aplicación, sin corregir, y la página lo dice.
+Pantalla: **Demostración** (`#/demo`). Para enseñar solo un ejemplo, `#/ejemplos`. Para que lo pruebe otra persona, `#/evaluar`. No hace falta cuenta, clave ni instalación. La clase es ficticia; las descripciones guardadas son la salida real de la aplicación, sin corregir, y la página lo dice.
 
 ## Versión de 30 segundos
 
@@ -23,6 +23,7 @@ Pantalla: **Demostración** (`#/demo`). No hace falta cuenta, clave ni instalaci
 
 ## Antes de empezar
 
+- [ ] Sin conexión fiable: `npm run demo` lo sirve todo desde el propio ordenador.
 - [ ] Probar en el ordenador y la red de la sala; altavoz, no auriculares.
 - [ ] Abrir la página una vez con conexión: el lector y la voz se descargan entonces.
 - [ ] Zoom del navegador al 125 %, notificaciones apagadas.

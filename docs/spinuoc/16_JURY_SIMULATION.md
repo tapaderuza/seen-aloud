@@ -1,17 +1,17 @@
 # Auditoría final: por qué este proyecto no debería ganar
 
-22/12/2026. Lecturas escritas por el mismo equipo que hizo el proyecto, para encontrar fallos. **No son opiniones de personas reales.**
+23/12/2026. Lecturas escritas por el mismo equipo que hizo el proyecto, para encontrar fallos. **No son opiniones de personas reales.**
 
 ## Siete miradas en contra
 
 | Quién | Lo que diría |
 | --- | --- |
 | Investigación que conoce AD4Edu | "Ellos tienen norma, modelo y evaluadores ciegos. Vosotros, reglas y un lector ajeno. ¿Dónde está la comparación?" |
-| Accesibilidad universitaria | "De cada cuatro frases sin aviso, una está mal en clases reales. Tengo que revisarlo todo igual." |
-| Estudiante ciego exigente | "Leer la diapositiva entera no es describir. Las fotos y las fórmulas siguen sin existir para mí." |
+| Accesibilidad universitaria | "De cada cuatro frases sin aviso, solo una sirve sin tocarla en vuestras propias clases. Tengo que revisarlo todo igual." |
+| Estudiante ciego exigente | "Leer la diapositiva entera no es describir. Las fotos y los programas siguen sin existir para mí." |
 | Docente sin tiempo | "Dos de cada tres momentos me piden trabajo. Y no me decís cuánto tardaré." |
 | Inversión | "Una persona, ningún cliente, código abierto y un nombre ocupado." |
-| Ingeniería que busca trampas | "El que programa dibuja el examen y lo corrige. Las muestras reales repiten clases." |
+| Ingeniería que busca trampas | "El que programa corrige el examen. Y cuando las clases son nuevas, la nota baja." |
 | Jurado con cien candidaturas | "La demostración se entiende. ¿A quién ha ayudado ya?" |
 
 ## Los diez argumentos más fuertes
@@ -21,8 +21,8 @@
 | 1 | Ninguna persona ciega lo ha usado | No | Protocolo listo |
 | 2 | Una sola persona | No | Plan de equipo |
 | 3 | Ningún cliente ni carta de interés | No | Guías de entrevista |
-| 4 | En clases reales, 13 de 55 frases sin aviso están mal | En parte | Era 5 de 8. Nada sale sin aprobar |
-| 5 | Resuelve solo 23 % de los momentos reales | En parte | Era 6 % en las mismas clases. Falta un modelo visual mejor |
+| 4 | En clases reales, 26 de 35 frases sin aviso necesitan retoque o sobran | En parte | Corregidos el orden de los títulos y las frases sobrantes; sin medida nueva a ciegas |
+| 5 | Resuelve sola el 14 % de los momentos reales | En parte | Falta un modelo visual mejor |
 | 6 | No se sabe si ahorra tiempo | No sin docentes | La app mide el tiempo; estudio preparado |
 | 7 | Sin subtítulos no sabía qué faltaba | **Sí** | Transcripción opcional en el mismo ordenador |
 | 8 | Alarga la clase sin avisar | **Sí** | La revisión dice cuánto se alarga |
@@ -31,20 +31,21 @@
 
 ## Antes y después
 
-| Métrica | Antes | Ahora | Diferencia | Cómo se midió | Prueba | Límite |
-| --- | ---: | ---: | ---: | --- | --- | --- |
-| Datos en frases sin aviso | 26 % | 73 % | +47 puntos | 132 momentos, a ciegas, mismo examen | Automática | Sintético |
-| Frases sin aviso ciertas | 74 % | 98 % | +24 | Ídem | Automática | Sintético |
-| Momentos reales bien sin ayuda | 6 % (3/48) | 23 % (42/180) | +17 | AD4Edu, mismas 17 clases | Asistente que mira | Momentos distintos |
-| Frases reales sin aviso, mal | 5 de 8 | 13 de 55 | −39 | Ídem | Asistente que mira | Pocas frases |
-| Cifras leídas en diapositivas | 74 % | 97 % | +23 | 143 diapositivas de la UOC | Automática | Desarrollo; a ciegas, 93 % en otras 400 |
-| Valores cambiados de sitio detectados | Pasaban sin aviso | 576/576 | – | Frases alteradas | Automática | Sintético |
-| Moodle | Sin probar | 9 de 9 pasos | – | Moodle 5.1 local | Automática | No es un campus |
-| Pruebas unitarias / de navegador | 196 / 13 | 305 / 15 | +109 / +2 | – | Automática | – |
-| Tiempo docente | Sin medir | **Sin medir** | – | – | – | Hacen falta docentes |
-| Personas ciegas | 0 | **0** | 0 | – | – | – |
+| Métrica | Versión 2 | Versión 3 | Cómo se midió | Límite |
+| --- | ---: | ---: | --- | --- |
+| **Clases reales: frases sin aviso listas para publicar** | 42 de 55 | **9 de 35** | A ciegas, mira un asistente | Otras clases y criterio más duro: no se restan |
+| Clases reales: frases sin aviso con algo falso | 6 de 55 | 1 de 35 | Ídem | Ídem |
+| Fórmulas dibujadas, bien sin ayuda | 0 de 10 | 9 de 10 | Automática | No a ciegas |
+| Datos dibujados en frases sin aviso | 329 de 448 | 342 de 448 | Automática | La segunda, no a ciegas |
+| Datos alterados detectados | 1.268 de 1.270 | 1.268 de 1.270 | Automática | Sintético |
+| Avisos en frases ciertas | 239 de 690 | 189 de 690 | Automática | Sintético |
+| Aprobaciones que sobreviven a un cambio | Sí, error | No | Automática | – |
+| Navegadores probados | 1 | 3 | Automática | Ningún Safari |
+| Pruebas unitarias / de navegador | 305 / 15 | 409 / 20 | – | – |
+| Tiempo docente | Sin medir | **Sin medir** | – | Hacen falta docentes |
+| Personas ciegas | 0 | **0** | – | – |
 
-"Antes" es la versión `3f9f8b4`, salvo en las clases reales, donde es la primera muestra (`8fa48a6`).
+Todo el detalle: [V3_BENCHMARK](V3_BENCHMARK.md).
 
 ## Nota
 
@@ -53,7 +54,7 @@ Escala oficial, de 1 a 4. Una prueba automática no da puntos de validación hum
 | Criterio | Antes | Ahora | Por qué |
 | --- | ---: | ---: | --- |
 | A. Alineamiento con la UOC | 3 | 3 | El 4 exige un vínculo real con la UOC |
-| B. Innovación | 3 | 3 | Más sólida: menos riesgo de bajar a 2. No sube |
+| B. Innovación | 3 | 3 | Fórmulas y aprobación ligada a la prueba suman; el resultado en clases reales resta. Puede quedar en 2 |
 | C. Viabilidad | 2 | 2 | Moodle ayuda; sigue sin clientes ni usuarios |
 | D. Equipo | 1 | 1 | Una persona |
 | **Media** | **2,25** | **2,25** | |

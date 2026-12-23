@@ -1,4 +1,6 @@
-# Pitch de 90 segundos
+# Pitch de 90 segundos (versión anterior)
+
+**Sustituido por [PITCH_FINAL](PITCH_FINAL.md).** Se conserva como historial; sus cifras son de la primera ronda y no deben usarse.
 
 *Vídeo de la fase 1. Las bases piden 90 segundos como máximo y que **salga en pantalla alguien del equipo**, y valoran problema, solución, valor diferencial, mercado y crecimiento (punto 11). Debe llevar subtítulos y audiodescripción: es el primer ejemplo de lo que vendemos. Se dice en 80–90 s a ritmo tranquilo. Entre corchetes, lo que se ve o se oye.*
 

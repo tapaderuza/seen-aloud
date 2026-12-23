@@ -1,0 +1,1263 @@
+{
+"meta": {
+"commit": "334b4ab",
+"uncommittedChanges": false,
+"engine": "pp-ocrv6",
+"browser": "Chromium 159.0.8154.112",
+"cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+"cores": 4,
+"requestsToOtherHosts": []
+},
+"runs": [
+{
+"id": "f-bars-00",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de barras. Concentración de nitratos. Pozo 1, 372 mg/L; Pozo 2, 76 mg/L; Pozo 3, 452 mg/L; Río, 578 mg/L. Diferencia: 502 mg/L.",
+"issues": [],
+"ms": 4371
+},
+{
+"id": "f-bars-01",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de barras. Supervivencia a cinco años. Estadio I, 66 %; Estadio II, 81 %; Estadio III, 51 %. Diferencia: 30 puntos porcentuales.",
+"issues": [],
+"ms": 4293
+},
+{
+"id": "f-bars-02",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de barras. Horas de estudio semanales. Segundo, 28,3 h; Tercero, 21,8 h; Cuarto, 22,1 h.",
+"issues": [],
+"ms": 4236
+},
+{
+"id": "f-bars-03",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de barras. Gasto en investigación: baja de 160 M (2018) a 80 M (2019), la mitad.",
+"issues": [],
+"ms": 4751
+},
+{
+"id": "f-bars-04",
+"kind": "chart",
+"status": "silent",
+"silentReason": "already-spoken",
+"text": "",
+"issues": [],
+"ms": 2226
+},
+{
+"id": "f-bars-05",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de barras. Población activa. Agricultura, 41 %; Industria, 69 %; Construcción, 77 %; Servicios, 9 %. Diferencia: 68 puntos porcentuales.",
+"issues": [],
+"ms": 2548
+},
+{
+"id": "f-bars-06",
+"kind": "chart",
+"status": "review",
+"silentReason": null,
+"text": "Gráfico de barras. Temperatura media: baja de 18,2 °C (Enero) a 14,2 °C (Abril), 4 °C menos. Enero, 18,2 °C; Febrero, 23,9 °C; Marzo, 13,8 °C; Abril, 14,2 °C.",
+"issues": [
+"low-ocr:Enero"
+],
+"ms": 1645
+},
+{
+"id": "f-bars-07",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de barras. Respuestas correctas. Pregunta 2, 55.",
+"issues": [],
+"ms": 1892
+},
+{
+"id": "f-bars-08",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de barras. Desempleo juvenil. España, 38 %; Francia, 12 %; Italia, 79 %; Portugal, 55 %. Diferencia: 67 puntos porcentuales.",
+"issues": [],
+"ms": 2023
+},
+{
+"id": "f-bars-09",
+"kind": "chart",
+"status": "silent",
+"silentReason": "already-spoken",
+"text": "",
+"issues": [],
+"ms": 2999
+},
+{
+"id": "f-bars-10",
+"kind": "chart",
+"status": "review",
+"silentReason": null,
+"text": "Gráfico de barras. Supervivencia a cinco años. Estadio I, 81 %; Estadio II, 33 %; Estadio III, 38 %. Diferencia: 48 puntos porcentuales.",
+"issues": [
+"low-ocr:Estadio III"
+],
+"ms": 2503
+},
+{
+"id": "f-bars-11",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de barras. Horas de estudio semanales. Primero, 60 h; Segundo, 30 h. Segundo, la mitad de Primero.",
+"issues": [],
+"ms": 1970
+},
+{
+"id": "f-bars-12",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de barras. Gasto en investigación. 2019, 210 M; 2020, 481 M; 2021, 702 M; 2022, 502 M.",
+"issues": [],
+"ms": 2336
+},
+{
+"id": "f-bars-13",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de barras. Tiempo de ejecución. Secuencial, 28,1 s; Dos hilos, 15 s; Cuatro hilos, 7 s; Ocho hilos, 13,7 s. Diferencia: 21,1 s.",
+"issues": [],
+"ms": 2081
+},
+{
+"id": "f-bars-14",
+"kind": "chart",
+"status": "silent",
+"silentReason": "already-spoken",
+"text": "",
+"issues": [],
+"ms": 2247
+},
+{
+"id": "f-bars-15",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de barras. Temperatura media: baja de 325 °C (Enero) a 65 °C (Febrero), una quinta parte.",
+"issues": [],
+"ms": 2660
+},
+{
+"id": "f-bars-16",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de barras. Respuestas correctas: baja de 471 (Pregunta 1) a 403 (Pregunta 3), 68 menos. Pregunta 1, 471; Pregunta 2, 801; Pregunta 3, 403.",
+"issues": [],
+"ms": 2587
+},
+{
+"id": "f-bars-17",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de barras. Desempleo juvenil. Francia, 79 %; Italia, 41 %; Portugal, 53 %.",
+"issues": [],
+"ms": 2541
+},
+{
+"id": "f-blind-00",
+"kind": "chart",
+"status": "review",
+"silentReason": null,
+"text": "Gráfico con ejes. Gasto en investigación. Eje horizontal, de 2018 a 2022. No se han podido leer los valores.",
+"issues": [
+"no-values:2018 | 2022"
+],
+"ms": 1966
+},
+{
+"id": "f-blind-01",
+"kind": "chart",
+"status": "review",
+"silentReason": null,
+"text": "Gráfico con ejes. Tiempo de ejecución. Eje horizontal, de Secuencial a Ocho hilos. No se han podido leer los valores.",
+"issues": [
+"no-values:Secuencial | Ocho hilos"
+],
+"ms": 1846
+},
+{
+"id": "f-blind-02",
+"kind": "chart",
+"status": "review",
+"silentReason": null,
+"text": "Gráfico con ejes. Población activa. Eje horizontal, de Agricultura a Servicios. No se han podido leer los valores.",
+"issues": [
+"no-values:Agricultura | Servicios"
+],
+"ms": 2099
+},
+{
+"id": "f-blind-03",
+"kind": "chart",
+"status": "review",
+"silentReason": null,
+"text": "Gráfico con ejes. Temperatura media. Eje horizontal, de Enero a Abril. No se han podido leer los valores.",
+"issues": [
+"no-values:Enero | Abril"
+],
+"ms": 1954
+},
+{
+"id": "f-blind-04",
+"kind": "chart",
+"status": "review",
+"silentReason": null,
+"text": "Gráfico con ejes. Respuestas correctas. Eje horizontal, de Pregunta 1 a Pregunta 3. No se han podido leer los valores.",
+"issues": [
+"no-values:Pregunta 1 | Pregunta 3"
+],
+"ms": 1933
+},
+{
+"id": "f-blind-05",
+"kind": "chart",
+"status": "review",
+"silentReason": null,
+"text": "Gráfico con ejes. Desempleo juvenil. Eje horizontal, de España a Portugal. No se han podido leer los valores.",
+"issues": [
+"no-values:España | Portugal"
+],
+"ms": 1828
+},
+{
+"id": "f-bullets-00",
+"kind": "slide",
+"status": "supported",
+"silentReason": null,
+"text": "Factores de riesgo. Tabaquismo. Hipertensión arterial. Vida sedentaria. Antecedentes familiares.",
+"issues": [],
+"ms": 1835
+},
+{
+"id": "f-bullets-01",
+"kind": "slide",
+"status": "supported",
+"silentReason": null,
+"text": "Requisitos del trabajo. Citas en formato APA. Entrega antes del 9 de mayo.",
+"issues": [],
+"ms": 1899
+},
+{
+"id": "f-bullets-02",
+"kind": "slide",
+"status": "supported",
+"silentReason": null,
+"text": "Etapas de la fotosíntesis. Fase luminosa. Ciclo de Calvin.",
+"issues": [],
+"ms": 1372
+},
+{
+"id": "f-bullets-03",
+"kind": "slide",
+"status": "supported",
+"silentReason": null,
+"text": "Principios contables. Devengo. Uniformidad. Prudencia.",
+"issues": [],
+"ms": 1951
+},
+{
+"id": "f-bullets-04",
+"kind": "slide",
+"status": "supported",
+"silentReason": null,
+"text": "Limitaciones del estudio. Solo participaron 48 personas. Duró 6 semanas. No hubo grupo de control.",
+"issues": [],
+"ms": 2069
+},
+{
+"id": "f-bullets-05",
+"kind": "slide",
+"status": "supported",
+"silentReason": null,
+"text": "Factores de riesgo. Hipertensión arterial. Vida sedentaria. Antecedentes familiares.",
+"issues": [],
+"ms": 1637
+},
+{
+"id": "f-bullets-06",
+"kind": "slide",
+"status": "supported",
+"silentReason": null,
+"text": "Requisitos del trabajo. Mínimo de 3 fuentes primarias. Citas en formato APA. Entrega antes del 9 de mayo.",
+"issues": [],
+"ms": 1769
+},
+{
+"id": "f-bullets-07",
+"kind": "slide",
+"status": "supported",
+"silentReason": null,
+"text": "Etapas de la fotosíntesis. Ciclo de Calvin.",
+"issues": [],
+"ms": 1785
+},
+{
+"id": "f-bullets-08",
+"kind": "slide",
+"status": "supported",
+"silentReason": null,
+"text": "Principios contables. Empresa en funcionamiento. Devengo. Uniformidad. Prudencia.",
+"issues": [],
+"ms": 1628
+},
+{
+"id": "f-bullets-09",
+"kind": "slide",
+"status": "supported",
+"silentReason": null,
+"text": "Limitaciones del estudio. Duró 6 semanas. No hubo grupo de control.",
+"issues": [],
+"ms": 1739
+},
+{
+"id": "f-bullets-10",
+"kind": "slide",
+"status": "supported",
+"silentReason": null,
+"text": "Factores de riesgo. Tabaquismo. Hipertensión arterial. Vida sedentaria. Antecedentes familiares.",
+"issues": [],
+"ms": 1840
+},
+{
+"id": "f-bullets-11",
+"kind": "slide",
+"status": "supported",
+"silentReason": null,
+"text": "Requisitos del trabajo. Citas en formato APA. Entrega antes del 9 de mayo.",
+"issues": [],
+"ms": 1591
+},
+{
+"id": "f-code-00",
+"kind": "code",
+"status": "supported",
+"silentReason": null,
+"text": "Código Python, 5 líneas. Define busca. def busca(lista, x): for i, v in enumerate(lista): if v == x: return i. return -1.",
+"issues": [],
+"ms": 2972
+},
+{
+"id": "f-code-01",
+"kind": "code",
+"status": "supported",
+"silentReason": null,
+"text": "Código JavaScript, 3 líneas. Define cuadrado. function cuadrado(n) {. return n * n; }.",
+"issues": [],
+"ms": 1578
+},
+{
+"id": "f-code-02",
+"kind": "formula",
+"status": "review",
+"silentReason": null,
+"text": "UPDATE cuentas. Fórmula en pantalla: WHERE id igual a 7; También en pantalla: SET saldo = saldo - 50.",
+"issues": [
+"formula:WHERE id = 7;"
+],
+"ms": 1536
+},
+{
+"id": "f-code-03",
+"kind": "code",
+"status": "supported",
+"silentReason": null,
+"text": "Código, 5 líneas: if (edad >= 18) {. permitir(); } else {. denegar(). }.",
+"issues": [],
+"ms": 1788
+},
+{
+"id": "f-code-04",
+"kind": "code",
+"status": "supported",
+"silentReason": null,
+"text": "Código Python, 5 líneas. Define busca. def busca(lista, x): for i, v in enumerate(lista): if ν = x: return i. return -1.",
+"issues": [],
+"ms": 3270
+},
+{
+"id": "f-code-05",
+"kind": "code",
+"status": "supported",
+"silentReason": null,
+"text": "Código JavaScript, 3 líneas. Define cuadrado. function cuadrado(n) {. return n * n; }.",
+"issues": [],
+"ms": 1259
+},
+{
+"id": "f-console-00",
+"kind": "code",
+"status": "supported",
+"silentReason": null,
+"text": "Consola, 3 líneas: $ gcc main.c -o main. $ ./main. Suma: 45.",
+"issues": [],
+"ms": 1179
+},
+{
+"id": "f-console-01",
+"kind": "code",
+"status": "supported",
+"silentReason": null,
+"text": "Consola, 4 líneas: >>> sorted([3, 1, 2]). [1, 2, 3]. >>> round(3.7). 4.",
+"issues": [],
+"ms": 1436
+},
+{
+"id": "f-console-02",
+"kind": "code",
+"status": "supported",
+"silentReason": null,
+"text": "Consola, 3 líneas: $ git log --oneline. alf3c22 Corrige el cálculo. 9be0d41 Primera versión.",
+"issues": [],
+"ms": 1579
+},
+{
+"id": "f-console-03",
+"kind": "code",
+"status": "supported",
+"silentReason": null,
+"text": "Consola, 3 líneas: $ gcc main.c -o main. $ ./main. Suma: 45.",
+"issues": [],
+"ms": 1260
+},
+{
+"id": "f-console-04",
+"kind": "code",
+"status": "supported",
+"silentReason": null,
+"text": "Consola, 4 líneas: >>> sorted([3, 1, 2]). [1, 2, 3]. >>> round(3.7). 4.",
+"issues": [],
+"ms": 928
+},
+{
+"id": "f-diagram-00",
+"kind": "diagram",
+"status": "supported",
+"silentReason": null,
+"text": "Ciclo del agua. Diagrama con 3 pasos: Evaporación; después, Condensación; después, Precipitación.",
+"issues": [],
+"ms": 1485
+},
+{
+"id": "f-diagram-01",
+"kind": "diagram",
+"status": "supported",
+"silentReason": null,
+"text": "Flujo del paciente. Diagrama con 4 pasos: Admisión; después, Triaje; después, Consulta; después, Alta.",
+"issues": [],
+"ms": 1477
+},
+{
+"id": "f-diagram-02",
+"kind": "diagram",
+"status": "supported",
+"silentReason": null,
+"text": "Arquitectura del sistema. Diagrama con 4 pasos: Cliente; después, Pasarela; después, Servicio; después, Almacén.",
+"issues": [],
+"ms": 1740
+},
+{
+"id": "f-diagram-03",
+"kind": "diagram",
+"status": "supported",
+"silentReason": null,
+"text": "Método científico. Diagrama con 4 pasos: Observación; después, Hipótesis; después, Experimento; después, Conclusión.",
+"issues": [],
+"ms": 1715
+},
+{
+"id": "f-diagram-04",
+"kind": "diagram",
+"status": "supported",
+"silentReason": null,
+"text": "Ciclo del agua. Diagrama con 3 pasos: Evaporación; después, Condensación; después, Precipitación.",
+"issues": [],
+"ms": 2047
+},
+{
+"id": "f-diagram-05",
+"kind": "diagram",
+"status": "supported",
+"silentReason": null,
+"text": "Flujo del paciente. Diagrama con 4 pasos: Admisión; después, Triaje; después, Consulta; después, Alta.",
+"issues": [],
+"ms": 1192
+},
+{
+"id": "f-diagram-06",
+"kind": "diagram",
+"status": "supported",
+"silentReason": null,
+"text": "Arquitectura del sistema. Diagrama con 4 pasos: Cliente; después, Pasarela; después, Servicio; después, Almacén.",
+"issues": [],
+"ms": 1570
+},
+{
+"id": "f-diagram-07",
+"kind": "diagram",
+"status": "supported",
+"silentReason": null,
+"text": "Método científico. Diagrama con 4 pasos: Observación; después, Hipótesis; después, Experimento; después, Conclusión.",
+"issues": [],
+"ms": 1351
+},
+{
+"id": "f-edit-00",
+"kind": "code",
+"status": "supported",
+"silentReason": null,
+"text": "El código cambia. La línea «return n % 2 == 1» pasa a «return n % 2 == 0».",
+"issues": [],
+"ms": 1272
+},
+{
+"id": "f-edit-01",
+"kind": "code",
+"status": "supported",
+"silentReason": null,
+"text": "El código cambia. La línea «if (peso ≤ limite) {» pasa a «if (peso < limite) {». Ya no está la línea «}».",
+"issues": [],
+"ms": 1695
+},
+{
+"id": "f-edit-02",
+"kind": "code",
+"status": "supported",
+"silentReason": null,
+"text": "El código cambia. El valor de contador pasa de contador + 2 a contador + 1. Nueva línea: }.",
+"issues": [],
+"ms": 1631
+},
+{
+"id": "f-edit-03",
+"kind": "code",
+"status": "supported",
+"silentReason": null,
+"text": "El código cambia. La línea «print(n * 3)» pasa a «print(n * 7)».",
+"issues": [],
+"ms": 1227
+},
+{
+"id": "f-edit-04",
+"kind": "code",
+"status": "supported",
+"silentReason": null,
+"text": "El código cambia. El valor de r pasa de 2.5 a 4.5.",
+"issues": [],
+"ms": 1890
+},
+{
+"id": "f-edit-05",
+"kind": "code",
+"status": "supported",
+"silentReason": null,
+"text": "El código cambia. En la condición, anyo mayor que 1990 pasa a anyo mayor que 2005.",
+"issues": [],
+"ms": 1452
+},
+{
+"id": "f-edit-06",
+"kind": "code",
+"status": "supported",
+"silentReason": null,
+"text": "El código cambia. La línea «pila.append(9)» pasa a «pila.append(6)».",
+"issues": [],
+"ms": 1586
+},
+{
+"id": "f-edit-07",
+"kind": "code",
+"status": "supported",
+"silentReason": null,
+"text": "El código cambia. En la condición del bucle, k mayor que 0 pasa a k mayor que 3.",
+"issues": [],
+"ms": 3141
+},
+{
+"id": "f-edit-08",
+"kind": "code",
+"status": "supported",
+"silentReason": null,
+"text": "El código cambia. La línea «return n % 2 == 1» pasa a «return n % 2 == 0».",
+"issues": [],
+"ms": 1293
+},
+{
+"id": "f-edit-09",
+"kind": "code",
+"status": "supported",
+"silentReason": null,
+"text": "El código cambia. En la condición, peso menor o igual que limite pasa a peso menor que limite.",
+"issues": [],
+"ms": 1586
+},
+{
+"id": "f-edit-10",
+"kind": "code",
+"status": "supported",
+"silentReason": null,
+"text": "El código cambia. El valor de contador pasa de contador + 2 a contador + 1.",
+"issues": [],
+"ms": 1759
+},
+{
+"id": "f-edit-11",
+"kind": "code",
+"status": "supported",
+"silentReason": null,
+"text": "El código cambia. La línea «print(n * 3)» pasa a «print(n * 7)».",
+"issues": [],
+"ms": 1021
+},
+{
+"id": "f-edit-12",
+"kind": "code",
+"status": "supported",
+"silentReason": null,
+"text": "El código cambia. El valor de r pasa de 2.5 a 4.5.",
+"issues": [],
+"ms": 1758
+},
+{
+"id": "f-formula-00",
+"kind": "formula",
+"status": "supported",
+"silentReason": null,
+"text": "Fórmula en pantalla: p V igual a n R T. También en pantalla: Definición.",
+"issues": [],
+"ms": 4941
+},
+{
+"id": "f-formula-01",
+"kind": "formula",
+"status": "supported",
+"silentReason": null,
+"text": "Fórmula en pantalla: E igual a h f. También en pantalla: Ecuación.",
+"issues": [],
+"ms": 4923
+},
+{
+"id": "f-formula-02",
+"kind": "general",
+"status": "review",
+"silentReason": null,
+"text": "",
+"issues": [
+"change-unread:"
+],
+"ms": 1709
+},
+{
+"id": "f-formula-03",
+"kind": "formula",
+"status": "supported",
+"silentReason": null,
+"text": "Fórmula en pantalla: a sub n igual a a sub 1 más 3 n. También en pantalla: Definición.",
+"issues": [],
+"ms": 5082
+},
+{
+"id": "f-formula-04",
+"kind": "formula",
+"status": "supported",
+"silentReason": null,
+"text": "Fórmula en pantalla: y igual a x al cubo menos 2 x. También en pantalla: Ecuación.",
+"issues": [],
+"ms": 4818
+},
+{
+"id": "f-formula-05",
+"kind": "formula",
+"status": "supported",
+"silentReason": null,
+"text": "Fórmula en pantalla: z igual a x menos 5, todo entre 2.",
+"issues": [],
+"ms": 3302
+},
+{
+"id": "f-formula-06",
+"kind": "formula",
+"status": "supported",
+"silentReason": null,
+"text": "Fórmula en pantalla: A igual a b h entre 2. También en pantalla: Definición.",
+"issues": [],
+"ms": 3270
+},
+{
+"id": "f-formula-07",
+"kind": "formula",
+"status": "supported",
+"silentReason": null,
+"text": "Fórmula en pantalla: q igual a m c T. También en pantalla: Ecuación.",
+"issues": [],
+"ms": 2935
+},
+{
+"id": "f-formula-08",
+"kind": "formula",
+"status": "supported",
+"silentReason": null,
+"text": "Fórmula en pantalla: e elevado a x igual a 7.",
+"issues": [],
+"ms": 2619
+},
+{
+"id": "f-formula-09",
+"kind": "formula",
+"status": "supported",
+"silentReason": null,
+"text": "Fórmula en pantalla: c igual a raíz de a al cuadrado más b al cuadrado, fin de la raíz. También en pantalla: Definición.",
+"issues": [],
+"ms": 2620
+},
+{
+"id": "f-grouped-00",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de barras. Presión arterial. Placebo: Inicio 571 mmHg, Final 386 mmHg. Fármaco: Inicio 499 mmHg, Final 45 mmHg. Dieta: Inicio 458 mmHg, Final 634 mmHg.",
+"issues": [],
+"ms": 2249
+},
+{
+"id": "f-grouped-01",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de barras. Uso de la biblioteca. Grado: Presencial 41 %, En línea 74 %. Máster: Presencial 90 %, En línea 94 %. Doctorado: Presencial 85 %, En línea 68 %.",
+"issues": [],
+"ms": 2244
+},
+{
+"id": "f-grouped-02",
+"kind": "chart",
+"status": "review",
+"silentReason": null,
+"text": "Gráfico de barras. Rendimiento por cultivo. Trigo: Secano 18,2 t/ha, Regadío 12,9 t/ha. Maíz: Secano 3,2 t/ha, Regadío 19,8 t/ha. Cebada: Secano 14,5 t/ha, Regadío 24,1 t/ha.",
+"issues": [
+"low-ocr:Trigo"
+],
+"ms": 2450
+},
+{
+"id": "f-grouped-03",
+"kind": "chart",
+"status": "review",
+"silentReason": null,
+"text": "Gráfico de barras. Satisfacción. Docencia: Curso 1 818, Curso 2 591. Recursos: Curso 1 298, Curso 2 313. Tutorías: Curso 1 290, Curso 2 240.",
+"issues": [
+"unread-cell:"
+],
+"ms": 2783
+},
+{
+"id": "f-grouped-04",
+"kind": "chart",
+"status": "review",
+"silentReason": null,
+"text": "Gráfico de barras. Presión arterial. Placebo: Inicio 112 mmHg, Final 364 mmHg. Fármaco: Inicio 151 mmHg, Final 552 mmHg. Dieta: Inicio 595 mmHg, Final 413 mmHg.",
+"issues": [
+"unread-cell:"
+],
+"ms": 2589
+},
+{
+"id": "f-grouped-05",
+"kind": "chart",
+"status": "review",
+"silentReason": null,
+"text": "Gráfico de barras. Uso de la biblioteca. Grado: Presencial 21 %, En línea 8 %. Máster: Presencial 42 %, En línea 91 %. Doctorado: Presencial 64 %, En línea 23 %.",
+"issues": [
+"unread-cell:"
+],
+"ms": 3054
+},
+{
+"id": "f-grouped-06",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de barras. Rendimiento por cultivo. Trigo: Secano 23,3 t/ha, Regadío 3,1 t/ha. Maíz: Secano 5,5 t/ha, Regadío 15,6 t/ha. Cebada: Secano 21 t/ha, Regadío 4,2 t/ha.",
+"issues": [],
+"ms": 2355
+},
+{
+"id": "f-grouped-07",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de barras. Satisfacción. Docencia: Curso 1 253, Curso 2 633. Recursos: Curso 1 295, Curso 2 965. Tutorías: Curso 1 866, Curso 2 612.",
+"issues": [],
+"ms": 2560
+},
+{
+"id": "f-grouped-08",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de barras. Presión arterial. Placebo: Inicio 217 mmHg, Final 476 mmHg. Fármaco: Inicio 518 mmHg, Final 589 mmHg. Dieta: Inicio 552 mmHg, Final 592 mmHg.",
+"issues": [],
+"ms": 1918
+},
+{
+"id": "f-grouped-09",
+"kind": "chart",
+"status": "review",
+"silentReason": null,
+"text": "Gráfico de barras. Uso de la biblioteca. Grado: Presencial 9 %, En línea 30 %. Máster: Presencial 96 %, En línea 27 %. Doctorado: Presencial 17 %, En línea 77 %.",
+"issues": [
+"unread-cell:"
+],
+"ms": 2940
+},
+{
+"id": "f-hbars-00",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de barras. Supervivencia a cinco años. Estadio I, 76 %; Estadio II, 80 %; Estadio III, 13 %. Diferencia: 67 puntos porcentuales.",
+"issues": [],
+"ms": 1559
+},
+{
+"id": "f-hbars-01",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de barras. Horas de estudio semanales. Primero, 26,8 h; Segundo, 18 h; Tercero, 22,3 h; Cuarto, 15,4 h. Diferencia: 11,4 h.",
+"issues": [],
+"ms": 2289
+},
+{
+"id": "f-hbars-02",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de barras. Gasto en investigación. 2019, 641 M; 2020, 928 M; 2021, 336 M; 2022, 730 M.",
+"issues": [],
+"ms": 2562
+},
+{
+"id": "f-hbars-03",
+"kind": "chart",
+"status": "review",
+"silentReason": null,
+"text": "Gráfico de barras. Tiempo de ejecución. Secuencial, 7,9 s; Dos hilos -, 12,7 s; Cuatro hilos, 21,5 s; Ocho hilos, 26,9 s. Diferencia: 19 s.",
+"issues": [
+"low-ocr:Dos hilos -"
+],
+"ms": 2621
+},
+{
+"id": "f-hbars-04",
+"kind": "chart",
+"status": "silent",
+"silentReason": "already-spoken",
+"text": "",
+"issues": [],
+"ms": 1982
+},
+{
+"id": "f-hbars-05",
+"kind": "chart",
+"status": "review",
+"silentReason": null,
+"text": "Gráfico de barras. Temperatura media. Enero, 24,8 °C; Fel brero, 2,8 °C; Marzo, 10,8 °C; Abril, 6,3 °C. Diferencia: 22 °C.",
+"issues": [
+"low-ocr:Marzo"
+],
+"ms": 2440
+},
+{
+"id": "f-hbars-06",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de barras. Respuestas correctas: sube de 186 (Pregunta 1) a 633 (Pregunta 3), 447 más. Pregunta 1, 186; Pregunta 2, 382; Pregunta 3, 633.",
+"issues": [],
+"ms": 1800
+},
+{
+"id": "f-line-00",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de línea. Horas de estudio semanales. Primero, 19,4 h; Segundo, 4,4 h; Tercero, 14,1 h; Cuarto, 5,2 h. Diferencia: 15 h.",
+"issues": [],
+"ms": 1946
+},
+{
+"id": "f-line-01",
+"kind": "chart",
+"status": "review",
+"silentReason": null,
+"text": "Gráfico de línea. Gasto en investigación. 2019, 236 M; 2020, 132 M; 2021, 200 MC; 2022, 419 M.",
+"issues": [
+"geometry-mismatch:2019",
+"low-ocr:2021",
+"unread-cell:"
+],
+"ms": 2193
+},
+{
+"id": "f-line-02",
+"kind": "chart",
+"status": "review",
+"silentReason": null,
+"text": "Gráfico de línea. Tiempo de ejecución. Dos hilos, 17,8 s; Cuatro hilos, 14,3 s; Ocho hilos, 9,8 s.",
+"issues": [
+"low-ocr:Dos hilos"
+],
+"ms": 1818
+},
+{
+"id": "f-line-03",
+"kind": "chart",
+"status": "review",
+"silentReason": null,
+"text": "Gráfico de línea. Población activa. Agricultura, 78 %; Industria, 82 %; Servicios, 87 %. Diferencia: 9 puntos porcentuales.",
+"issues": [
+"geometry-mismatch:Agricultura"
+],
+"ms": 2333
+},
+{
+"id": "f-line-04",
+"kind": "chart",
+"status": "silent",
+"silentReason": "already-spoken",
+"text": "",
+"issues": [],
+"ms": 2746
+},
+{
+"id": "f-line-05",
+"kind": "chart",
+"status": "review",
+"silentReason": null,
+"text": "Gráfico con ejes. Respuestas correctas. Eje horizontal, de Pregunta 1 a Pregunta 3. No se han podido leer los valores.",
+"issues": [
+"no-values:Pregunta 1 | Pregunta 3",
+"unread-cell:"
+],
+"ms": 2458
+},
+{
+"id": "f-line-06",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de línea. Desempleo juvenil. España, 53 %; Francia, 46 %; Italia, 80 %; Portugal, 70 %. Diferencia: 34 puntos porcentuales.",
+"issues": [],
+"ms": 2250
+},
+{
+"id": "f-line-07",
+"kind": "chart",
+"status": "review",
+"silentReason": null,
+"text": "Gráfico de línea. Pozo 1, 24 mg/L; Pozo 2, 155 mg/L; Pozo 3, 77 mgl; Río, 532 mg/L.",
+"issues": [
+"low-ocr:Pozo 1",
+"geometry-mismatch:Pozo 1",
+"unread-cell:"
+],
+"ms": 2034
+},
+{
+"id": "f-line-08",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de línea. Supervivencia a cinco años. Estadio I, 22 %; Estadio II, 67 %; Estadio III, 91 %. Diferencia: 69 puntos porcentuales.",
+"issues": [],
+"ms": 1919
+},
+{
+"id": "f-line-09",
+"kind": "chart",
+"status": "review",
+"silentReason": null,
+"text": "",
+"issues": [
+"change-unread:"
+],
+"ms": 2525
+},
+{
+"id": "f-pie-00",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de sectores. Supervivencia a cinco años. Estadio I, 40 %; Estadio II, 42 %; Estadio III, 18 %. Diferencia: 24 puntos porcentuales.",
+"issues": [],
+"ms": 1999
+},
+{
+"id": "f-pie-01",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de sectores. Horas de estudio semanales. Primero, 12 %; Segundo, 28 %; Tercero, 28 %; Cuarto, 32 %. Diferencia: 20 puntos porcentuales.",
+"issues": [],
+"ms": 2489
+},
+{
+"id": "f-pie-02",
+"kind": "chart",
+"status": "review",
+"silentReason": null,
+"text": "Gráfico de sectores. Gasto en investigación: sube del 19 % (2018) al 39 % (2021), 20 puntos porcentuales más. 2018, 19 %; 2019, 35 %; 2021, 39 %.",
+"issues": [
+"unit-mismatch:20 puntos",
+"geometry-mismatch:2018"
+],
+"ms": 1807
+},
+{
+"id": "f-pie-03",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de sectores. Tiempo de ejecución. Secuencial, 19 %; Dos hilos, 49 %; Cuatro hilos, 21 %; Ocho hilos, 11 %. Diferencia: 38 puntos porcentuales.",
+"issues": [],
+"ms": 1799
+},
+{
+"id": "f-pie-04",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de sectores. Población activa. Agricultura, 75 %; Industria, 7 %; Construcción, 7 %; Servicios, 11 %. Diferencia: 68 puntos porcentuales.",
+"issues": [],
+"ms": 2280
+},
+{
+"id": "f-pie-05",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de sectores. Temperatura media: baja del 47 % (Enero) al 32 % (Abril), 15 puntos porcentuales menos. Enero, 47 %; Febrero, 14 %; Marzo, 7 %; Abril, 32 %.",
+"issues": [],
+"ms": 2030
+},
+{
+"id": "f-pie-06",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de sectores. Respuestas correctas: baja del 40 % (Pregunta 1) al 25 % (Pregunta 3), 15 puntos porcentuales menos. Pregunta 1, 40 %; Pregunta 2, 35 %; Pregunta 3, 25 %.",
+"issues": [],
+"ms": 1671
+},
+{
+"id": "f-pie-07",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de sectores. Desempleo juvenil. España, 33 %; Francia, 21 %; Italía, 28 %; Portugal, 18 %. Diferencia: 15 puntos porcentuales.",
+"issues": [],
+"ms": 2464
+},
+{
+"id": "f-pie-08",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de sectores. Concentración de nitratos. Pozo 1, 19 %; Pozo 2, 63 %; Pozo 3, 7 %; Río, 11 %. Diferencia: 56 puntos porcentuales.",
+"issues": [],
+"ms": 1775
+},
+{
+"id": "f-table-00",
+"kind": "table",
+"status": "review",
+"silentReason": null,
+"text": "Constantes físicas de las muestras. Tabla, 4 filas. Columnas: Líquido, Densidad, Ebullición. Agua: densidad 7,3 g/mL, ebullición 19,1 °C. Etanol: densidad 28,3 g/mL, ebullición 20,5 °C. Acetona: densidad 17,7 g/mL, ebullición 7,6. Benceno: densidad 22,8 g/mL, ebullición 6,8 °C.",
+"issues": [
+"low-ocr:Agua | 7,3 g/mL | 19,1 °C"
+],
+"ms": 2730
+},
+{
+"id": "f-table-01",
+"kind": "table",
+"status": "supported",
+"silentReason": null,
+"text": "Resultados del ensayo clínico. Tabla, 3 filas. Columnas: Grupo, Pacientes, Mejoría. Placebo: pacientes 747, mejoría 54 %. Dosis baja: pacientes 871, mejoría 14 %. Dosis alta: pacientes 546, mejoría 52 %.",
+"issues": [],
+"ms": 2023
+},
+{
+"id": "f-table-02",
+"kind": "table",
+"status": "supported",
+"silentReason": null,
+"text": "Comparación de protocolos. Tabla, 4 filas. Columnas: Protocolo, Latencia, Pérdidas. TCP: latencia 608 ms, pérdidas 40 %. UDP: latencia 69 ms, pérdidas 34 %. QUIC: latencia 413 ms, pérdidas 45 %. SCTP: latencia 286 ms, pérdidas 67 %.",
+"issues": [],
+"ms": 2732
+},
+{
+"id": "f-table-03",
+"kind": "table",
+"status": "supported",
+"silentReason": null,
+"text": "Presupuesto del proyecto. Tabla, 4 filas. Columnas: Partida, Año 1, Año 2. Personal: año 1 787 €, año 2 565 €. Equipos: año 1 950 €, año 2 904 €. Viajes: año 1 947 €, año 2 561 €. Otros: año 1 416 €, año 2 435 €.",
+"issues": [],
+"ms": 2362
+},
+{
+"id": "f-table-04",
+"kind": "table",
+"status": "supported",
+"silentReason": null,
+"text": "Parámetros del modelo. Tabla, 3 filas. Columnas: Modelo, Capas, Precisión. Pequeño: capas 800, precisión 82 %. Mediano: capas 166, precisión 69 %. Grande: capas 269, precisión 8 %.",
+"issues": [],
+"ms": 1915
+},
+{
+"id": "f-table-05",
+"kind": "table",
+"status": "review",
+"silentReason": null,
+"text": "Constantes físicas de las muestras. Tabla, 4 filas. Columnas: Líquido, Densidad, Ebullición. Agua: densidad 3,5 g/mL, ebullición 24,5 °C. Etanol: densidad 23,7 g/mL, ebullición 15,2 °C. Acetona: densidad 25,5 g/mL, ebullición 17,1. Benceno: densidad 28,7 g/mL, ebullición 7,3 °C.",
+"issues": [
+"low-ocr:Benceno | 28,7 g/mL | 7,3 °C"
+],
+"ms": 2544
+},
+{
+"id": "f-table-06",
+"kind": "table",
+"status": "supported",
+"silentReason": null,
+"text": "Resultados del ensayo clínico. Tabla, 3 filas. Columnas: Grupo, Pacientes, Mejoría. Placebo: pacientes 420, mejoría 62 %. Dosis baja: pacientes 236, mejoría 51 %. Dosis alta: pacientes 283, mejoría 71 %.",
+"issues": [],
+"ms": 2381
+},
+{
+"id": "f-table-07",
+"kind": "table",
+"status": "supported",
+"silentReason": null,
+"text": "Comparación de protocolos. Tabla, 4 filas. Columnas: Protocolo, Latencia, Pérdidas. TCP: latencia 448 ms, pérdidas 73 %. UDP: latencia 252 ms, pérdidas 41 %. QUIC: latencia 527 ms, pérdidas 48 %. SCTP: latencia 595 ms, pérdidas 79 %.",
+"issues": [],
+"ms": 2410
+},
+{
+"id": "f-table-08",
+"kind": "table",
+"status": "supported",
+"silentReason": null,
+"text": "Presupuesto del proyecto. Tabla, 4 filas. Columnas: Partida, Año 1, Año 2. Personal: año 1 133 €, año 2 718 €. Equipos: año 1 733 €, año 2 713 €. Viajes: año 1 799 €, año 2 823 €. Otros: año 1 498 €, año 2 719 €.",
+"issues": [],
+"ms": 2358
+},
+{
+"id": "f-table-09",
+"kind": "table",
+"status": "supported",
+"silentReason": null,
+"text": "Parámetros del modelo. Tabla, 3 filas. Columnas: Modelo, Capas, Precisión. Pequeño: capas 816, precisión 86 %. Mediano: capas 748, precisión 79 %. Grande: capas 582, precisión 30 %.",
+"issues": [],
+"ms": 2192
+},
+{
+"id": "f-table-10",
+"kind": "table",
+"status": "review",
+"silentReason": null,
+"text": "Constantes físicas de las muestras. Tabla, 4 filas. Columnas: Líquido, Densidad, Ebullición. Agua: densidad 21,4 g/mL, ebullición 26,9 °C. Etanol: densidad 4,2 g/mL, ebullición 23,1 °C. Acetona: densidad 11,3 g/mL, ebullición 5,1°℃. Benceno: densidad 6,0 g/mL, ebullición 13,5 °C.",
+"issues": [
+"low-ocr:Acetona | 11,3 g/mL | 5,1°℃"
+],
+"ms": 2877
+},
+{
+"id": "f-table-11",
+"kind": "table",
+"status": "supported",
+"silentReason": null,
+"text": "Resultados del ensayo clínico. Tabla, 3 filas. Columnas: Grupo, Pacientes, Mejoría. Placebo: pacientes 582, mejoría 58 %. Dosis baja: pacientes 290, mejoría 8 %. Dosis alta: pacientes 722, mejoría 87 %.",
+"issues": [],
+"ms": 2075
+},
+{
+"id": "f-table-12",
+"kind": "table",
+"status": "supported",
+"silentReason": null,
+"text": "Comparación de protocolos. Tabla, 4 filas. Columnas: Protocolo, Latencia, Pérdidas. TCP: latencia 154 ms, pérdidas 8%. UDP: latencia 86 ms, pérdidas 57 %. QUIC: latencia 585 ms, pérdidas 71%. SCTP: latencia 410 ms, pérdidas 66 %.",
+"issues": [],
+"ms": 2173
+},
+{
+"id": "f-table-13",
+"kind": "table",
+"status": "supported",
+"silentReason": null,
+"text": "Presupuesto del proyecto. Tabla, 4 filas. Columnas: Partida, Año 1, Año 2. Personal: año 1 754 €, año 2 633 €. Equipos: año 1 492 €, año 2 520 €. Viajes: año 1 858 €, año 2 214 €. Otros: año 1 235 €, año 2 198 €.",
+"issues": [],
+"ms": 2639
+},
+{
+"id": "f-table-14",
+"kind": "table",
+"status": "supported",
+"silentReason": null,
+"text": "Parámetros del modelo. Tabla, 3 filas. Columnas: Modelo, Capas, Precisión. Pequeño: capas 918, precisión 78 %. Mediano: capas 540, precisión 21 %. Grande: capas 531, precisión 87 %.",
+"issues": [],
+"ms": 2248
+},
+{
+"id": "f-table-15",
+"kind": "table",
+"status": "review",
+"silentReason": null,
+"text": "Constantes físicas de las muestras. Tabla, 4 filas. Columnas: Líquido, Densidad, Ebullición. Agua: densidad 11,0 g/mL, ebullición 6,8 °C. Etanol: densidad 27,6 g/mL, ebullición 22,3 °C. Acetona: densidad 26,4 g/mL, ebullición 28,9 °C. Benceno: densidad 24,5 g/mL, ebullición 27,9 °C.",
+"issues": [
+"low-ocr:Agua | 11,0 g/mL | 6,8 °C"
+],
+"ms": 2452
+},
+{
+"id": "f-table-16",
+"kind": "table",
+"status": "supported",
+"silentReason": null,
+"text": "Resultados del ensayo clínico. Tabla, 3 filas. Columnas: Grupo, Pacientes, Mejoría. Placebo: pacientes 445, mejoría 33 %. Dosis baja: pacientes 552, mejoría 48 %. Dosis alta: pacientes 876, mejoría 58 %.",
+"issues": [],
+"ms": 2286
+},
+{
+"id": "f-table-17",
+"kind": "table",
+"status": "supported",
+"silentReason": null,
+"text": "Comparación de protocolos. Tabla, 4 filas. Columnas: Protocolo, Latencia, Pérdidas. TCP: latencia 88 ms, pérdidas 91 %. UDP: latencia 147 ms, pérdidas 21 %. QUIC: latencia 511 ms, pérdidas 40 %. SCTP: latencia 353 ms, pérdidas 70 %.",
+"issues": [],
+"ms": 1995
+}
+]
+}

@@ -31,8 +31,8 @@ export function limitsView(): View {
 
       h('h2', {}, t('Clases reales', 'Real lessons')),
       h('p', {}, t(
-        'Pasamos la aplicación por 14 vídeos de la UOC que no se habían usado para construirla. Juzgamos una muestra de 77 momentos. El juicio lo hizo un asistente de inteligencia artificial, no una persona experta.',
-        'We ran the app on 14 UOC videos that had not been used to build it, and judged a sample of 77 moments. The judge was an artificial intelligence assistant, not a human expert.')),
+        'Pasamos la aplicación por 14 vídeos de la UOC que no se habían usado para construirla. Juzgamos 76 momentos elegidos por sorteo. El juicio lo hizo un asistente de inteligencia artificial, no una persona experta.',
+        'We ran the app on 14 UOC videos that had not been used to build it, and judged 76 moments drawn by lot. The judge was an artificial intelligence assistant, not a human expert.')),
       table(t('Resultado de la primera pasada, sin corregir nada', 'Result of the first run, with nothing corrected'), [t('Qué se mide', 'What is measured'), t('Resultado', 'Result')], [
         [t('Frases sin aviso que decían algo falso', 'Lines without a warning that said something false'), t('1 de 35', '1 of 35')],
         [t('Frases sin aviso que se podían publicar tal cual', 'Lines without a warning that could be published as they were'), t('9 de 35', '9 of 35')],

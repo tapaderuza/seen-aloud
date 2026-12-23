@@ -31,18 +31,18 @@ No generative model is needed. Gemini Nano, or Gemini in the cloud with your per
 
 ## What has been measured
 
-On 132 new synthetic moments run once, blind: 329 of 448 visual facts in lines without warnings (115 of 448 with the previous version), 87 of 89 such lines true, 1,268 of 1,270 altered sentences caught, nothing sent to any server. Formulas always wait for a person, and a chart without written figures is not read. [Full report, with the failures (Spanish)](docs/spinuoc/REAL_WORLD_BENCHMARK_V2.md).
+On 132 slides drawn by us, 96 of the 99 lines without a warning are right and complete, none is false, and 1,268 of 1,270 altered sentences are caught. These slides are no longer blind: faults seen in them were fixed. Printed formulas are now read (9 of 10 there); line charts and charts without written figures mostly wait for a person. [Full report, with the failures (Spanish)](docs/spinuoc/V3_BENCHMARK.md).
 
-**On stills of real recorded lectures it is far weaker.** In the last three blind samples (180 moments, English), 55 gave a line without warnings: 42 were right, 6 said something false and 7 were incomplete or out of order. The rest waited for a person. The author's assistant judged them, not an independent person. This is why no line is published on its own any more. [Protocol](benchmark/real/PROTOCOL.md) and [results of version 2 (Spanish)](docs/spinuoc/REAL_WORLD_BENCHMARK_V2.md).
+**On real lessons it is far weaker.** On 14 UOC videos kept aside for the purpose and run once, 9 of 35 lines without a warning could be published as they were. One said something false; the others were incomplete, out of order or not worth saying. It solved 9 of 63 moments with no help. An AI assistant judged them, not an independent person. This is why no line is published on its own. [Protocol](benchmark/real/exam/PROTOCOL.md) and [result](benchmark/real/exam/RESULTS.md); [earlier samples (Spanish)](docs/spinuoc/REAL_WORLD_BENCHMARK_V2.md).
 
 **Not measured yet:** real lectures in Spanish against a human reference, a professional describer as reference, review time, and whether blind or low-vision students understand more. No one with a visual impairment has tried it.
 
 ## Tests
 
 ```bash
-npm test             # 305 unit and integration tests
+npm test             # 409 unit and integration tests
 npm run typecheck
-npm run build && npm run test:e2e   # 15 browser tests, axe on 17 states; needs ffmpeg, python3 and `npx playwright install chromium`
+npm run build && npm run test:e2e   # 20 browser tests, axe on 29 states; needs ffmpeg, python3 and `npx playwright install chromium`
 ```
 
 [Privacy](docs/PRIVACY.md) · [Accessibility and manual protocol](docs/ACCESSIBILITY.md) · [Exports and their limits](docs/EXPORT.md) · [Security](docs/SECURITY.md) · [Third-party notices](NOTICE.md) · [SpinUOC 2027 application (Spanish)](docs/spinuoc/PROGRESS.md)
@@ -57,7 +57,7 @@ src/player/    lecture player; the hackathon player
 src/ui/        demo, teacher and student views
 src/ai, src/media, src/track, src/firebase, src/config    hackathon version, reused where noted
 benchmark/edu/ clips, runner, scorer, raw results
-benchmark/real/ stills of real lectures: protocol, runner, counts
+benchmark/real/ real lectures: protocols, runners, counts, and the exam on reserved videos
 e2e/           browser tests
 ```
 

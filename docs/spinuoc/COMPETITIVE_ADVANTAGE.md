@@ -13,7 +13,7 @@
 ## ¿Qué pueden hacer ellos que nosotros no?
 
 - Describir fotografías, personas y acción.
-- Leer gráficos sin cifras, curvas, fórmulas complejas y letra a mano. AD4Edu y SeeHere lo intentan con modelos visuales; no conocemos su tasa de error en eso.
+- Leer gráficos sin cifras, curvas y letra a mano, o seguir un programa en uso. AD4Edu y SeeHere lo intentan con modelos visuales; no conocemos su tasa de error en eso.
 - Demostrar que personas ciegas lo prefieren (AD4Edu) o que clientes pagan por ello (los tres productos).
 - Ofrecer una persona que responde de la calidad (3Play).
 
@@ -35,7 +35,7 @@ La interfaz, la detección de lo no dicho, el enlace a la prueba y los formatos 
 ## ¿Qué tiene valor propio?
 
 1. **La comprobación** (`src/edu/verify.ts`, `claims.ts`, `order.ts`, `geometry`): contrasta cualquier frase, también la de un modelo o la de una persona, con lo medido en la imagen. Sirve detrás de cualquier modelo, incluidos los de la competencia.
-2. **Los conjuntos de prueba**: 248 momentos sintéticos, 127 adversariales y seis muestras de clases reales, con los fallos publicados.
+2. **Los conjuntos de prueba**: 248 momentos sintéticos, 127 difíciles y siete muestras de clases reales, con los fallos publicados.
 
 No hay nada patentado. Ambas cosas son una ventaja de meses.
 

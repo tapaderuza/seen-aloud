@@ -1,0 +1,590 @@
+{
+"meta": {
+"commit": "334b4ab",
+"uncommittedChanges": false,
+"engine": "pp-ocrv6",
+"browser": "Chromium 159.0.8154.112",
+"cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+"cores": 4,
+"requestsToOtherHosts": []
+},
+"runs": [
+{
+"id": "d-bars-00",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de barras. Tiempo medio de consulta. Sin índice, 475 ms; Índice simple, 585 ms; Índice doble, 488 ms; Caché, 474 ms. Diferencia: 111 ms.",
+"issues": [],
+"ms": 5077
+},
+{
+"id": "d-bars-01",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de barras. Alumnado por turno. Mañana, 630; Tarde, 711; Noche, 304. Diferencia: 407.",
+"issues": [],
+"ms": 4584
+},
+{
+"id": "d-bars-02",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de barras. Aciertos del clasificador. Árbol, 73 %; Bosque, 68 %; Red, 88 %.",
+"issues": [],
+"ms": 5582
+},
+{
+"id": "d-bars-03",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de barras. Consumo por sala: baja de 75 kWh (Aula 1) a 25 kWh (Aula 2), una tercera parte.",
+"issues": [],
+"ms": 5314
+},
+{
+"id": "d-bars-04",
+"kind": "chart",
+"status": "silent",
+"silentReason": "already-spoken",
+"text": "",
+"issues": [],
+"ms": 2053
+},
+{
+"id": "d-bars-05",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de barras. Tiempo medio de consulta. Sin índice, 563 ms; Índice simple, 54 ms; Índice doble, 621 ms; Caché, 417 ms. Diferencia: 567 ms.",
+"issues": [],
+"ms": 2272
+},
+{
+"id": "d-bars-06",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de barras. Alumnado por turno. Mañana, 573; Tarde, 779; Noche, 866. Diferencia: 293.",
+"issues": [],
+"ms": 2459
+},
+{
+"id": "d-bars-07",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de barras. Aciertos del clasificador. Árbol, 65 %.",
+"issues": [],
+"ms": 2687
+},
+{
+"id": "d-blind-00",
+"kind": "chart",
+"status": "review",
+"silentReason": null,
+"text": "Gráfico con ejes. Consumo por sala. Eje horizontal, de Aula 1 a Laboratorio. No se han podido leer los valores.",
+"issues": [
+"no-values:Aula 1 | Laboratorio"
+],
+"ms": 2450
+},
+{
+"id": "d-blind-01",
+"kind": "chart",
+"status": "review",
+"silentReason": null,
+"text": "Gráfico con ejes. Participación en el foro. Eje horizontal, de 2021 a 2024. No se han podido leer los valores.",
+"issues": [
+"no-values:2021 | 2024"
+],
+"ms": 1826
+},
+{
+"id": "d-blind-02",
+"kind": "chart",
+"status": "review",
+"silentReason": null,
+"text": "Gráfico con ejes. Tiempo medio de consulta. Eje horizontal, de Sin índice a Caché. No se han podido leer los valores.",
+"issues": [
+"no-values:Sin índice | Caché"
+],
+"ms": 2384
+},
+{
+"id": "d-bullets-00",
+"kind": "slide",
+"status": "supported",
+"silentReason": null,
+"text": "Ventajas del índice. Reduce el tiempo de búsqueda. Ocupa espacio adicional en disco. Ralentiza las inserciones.",
+"issues": [],
+"ms": 2004
+},
+{
+"id": "d-bullets-01",
+"kind": "slide",
+"status": "supported",
+"silentReason": null,
+"text": "Tipos de validación. Conjunto reservado. Remuestreo con reemplazo.",
+"issues": [],
+"ms": 1825
+},
+{
+"id": "d-bullets-02",
+"kind": "slide",
+"status": "supported",
+"silentReason": null,
+"text": "Entrega de la práctica. Fecha límite: 14 de marzo. Extensión máxima: 12 páginas. Formato: un único PDF.",
+"issues": [],
+"ms": 1512
+},
+{
+"id": "d-bullets-03",
+"kind": "slide",
+"status": "supported",
+"silentReason": null,
+"text": "Ventajas del índice. Ocupa espacio adicional en disco. Ralentiza las inserciones.",
+"issues": [],
+"ms": 1733
+},
+{
+"id": "d-bullets-04",
+"kind": "slide",
+"status": "supported",
+"silentReason": null,
+"text": "Tipos de validación. Validación cruzada. Conjunto reservado. Remuestreo con reemplazo.",
+"issues": [],
+"ms": 1352
+},
+{
+"id": "d-bullets-05",
+"kind": "slide",
+"status": "supported",
+"silentReason": null,
+"text": "Entrega de la práctica. Extensión máxima: 12 páginas. Formato: un único PDF.",
+"issues": [],
+"ms": 1482
+},
+{
+"id": "d-code-00",
+"kind": "code",
+"status": "supported",
+"silentReason": null,
+"text": "Código Python, 4 líneas. Define factorial. def factorial(n): if n == 0: return 1. return n * factorial(n - 1).",
+"issues": [],
+"ms": 2872
+},
+{
+"id": "d-code-01",
+"kind": "code",
+"status": "supported",
+"silentReason": null,
+"text": "Código JavaScript, 2 líneas: const total = precios.reduce((a, b) => a + b, 0); console.log(total);.",
+"issues": [],
+"ms": 1531
+},
+{
+"id": "d-code-02",
+"kind": "code",
+"status": "supported",
+"silentReason": null,
+"text": "Código SQL, 4 líneas: SELECT nombre, nota. FROM alumnos. WHERE nota >= 5. ORDER BY nota DESC;.",
+"issues": [],
+"ms": 1842
+},
+{
+"id": "d-console-00",
+"kind": "code",
+"status": "supported",
+"silentReason": null,
+"text": "Consola, 3 líneas: $ python media.py. Media: 7.4. Desviación: 1.2.",
+"issues": [],
+"ms": 1305
+},
+{
+"id": "d-console-01",
+"kind": "code",
+"status": "supported",
+"silentReason": null,
+"text": "Consola, 4 líneas: $ ls. datos.csv informe.txt. $ wc -l datos.csv. 128 datos.csv.",
+"issues": [],
+"ms": 1984
+},
+{
+"id": "d-console-02",
+"kind": "code",
+"status": "review",
+"silentReason": null,
+"text": "Consola, 4 líneas: >>> 7 11 2. 3. >>> 7 % 2. 1.",
+"issues": [
+"low-ocr:>>> 7 11 2"
+],
+"ms": 1724
+},
+{
+"id": "d-diagram-00",
+"kind": "diagram",
+"status": "supported",
+"silentReason": null,
+"text": "Ciclo de una petición. Diagrama con 3 pasos: Navegador; después, Servidor web; después, Base de datos.",
+"issues": [],
+"ms": 1809
+},
+{
+"id": "d-diagram-01",
+"kind": "diagram",
+"status": "supported",
+"silentReason": null,
+"text": "Fases del proyecto. Diagrama con 4 pasos: Análisis; después, Diseño; después, Desarrollo; después, Pruebas.",
+"issues": [],
+"ms": 1727
+},
+{
+"id": "d-diagram-02",
+"kind": "diagram",
+"status": "supported",
+"silentReason": null,
+"text": "Capas del modelo. Diagrama con 3 pasos: Entrada; después, Oculta; después, Salida.",
+"issues": [],
+"ms": 1209
+},
+{
+"id": "d-diagram-03",
+"kind": "diagram",
+"status": "supported",
+"silentReason": null,
+"text": "Ciclo de una petición. Diagrama con 3 pasos: Navegador; después, Servidor web; después, Base de datos.",
+"issues": [],
+"ms": 1913
+},
+{
+"id": "d-edit-00",
+"kind": "code",
+"status": "supported",
+"silentReason": null,
+"text": "El código cambia. Ya no está la línea «return total». Nueva línea: return total / len(datos).",
+"issues": [],
+"ms": 1601
+},
+{
+"id": "d-edit-01",
+"kind": "code",
+"status": "supported",
+"silentReason": null,
+"text": "El código cambia. En la condición del bucle, i menor que 5 pasa a i menor que 8.",
+"issues": [],
+"ms": 2900
+},
+{
+"id": "d-edit-02",
+"kind": "code",
+"status": "supported",
+"silentReason": null,
+"text": "El código cambia. En la condición del bucle, x mayor que 0 pasa a x mayor o igual que 0.",
+"issues": [],
+"ms": 4438
+},
+{
+"id": "d-edit-03",
+"kind": "code",
+"status": "supported",
+"silentReason": null,
+"text": "El código cambia. En la condición, n menor que 10 pasa a n menor que 20.",
+"issues": [],
+"ms": 3014
+},
+{
+"id": "d-edit-04",
+"kind": "code",
+"status": "supported",
+"silentReason": null,
+"text": "El código cambia. El valor de epocas pasa de 20 a 50.",
+"issues": [],
+"ms": 1557
+},
+{
+"id": "d-edit-05",
+"kind": "code",
+"status": "supported",
+"silentReason": null,
+"text": "El código cambia. Ya no está la línea «return total». Nueva línea: return total / len(datos).",
+"issues": [],
+"ms": 1484
+},
+{
+"id": "d-formula-00",
+"kind": "formula",
+"status": "supported",
+"silentReason": null,
+"text": "Fórmula en pantalla: y igual a m x más b. También en pantalla: Definición.",
+"issues": [],
+"ms": 4859
+},
+{
+"id": "d-formula-01",
+"kind": "formula",
+"status": "supported",
+"silentReason": null,
+"text": "Fórmula en pantalla: E igual a m c al cuadrado. También en pantalla: Ecuación.",
+"issues": [],
+"ms": 4945
+},
+{
+"id": "d-formula-02",
+"kind": "formula",
+"status": "supported",
+"silentReason": null,
+"text": "Fórmula en pantalla: a al cuadrado más b al cuadrado igual a c al cuadrado.",
+"issues": [],
+"ms": 5116
+},
+{
+"id": "d-formula-03",
+"kind": "formula",
+"status": "review",
+"silentReason": null,
+"text": "Fórmula en pantalla: v igual a d entre t. También en pantalla: Definición.",
+"issues": [
+"formula:v = d / t"
+],
+"ms": 4570
+},
+{
+"id": "d-formula-04",
+"kind": "formula",
+"status": "supported",
+"silentReason": null,
+"text": "Fórmula en pantalla: x igual a menos b entre 2 a. También en pantalla: Ecuación.",
+"issues": [],
+"ms": 3083
+},
+{
+"id": "d-grouped-00",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de barras. Notas medias por prueba. Álgebra: Parcial 444, Final 972. Cálculo: Parcial 561, Final 310. Física: Parcial 715, Final 641.",
+"issues": [],
+"ms": 2426
+},
+{
+"id": "d-grouped-01",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de barras. Asistencia por grupo. Grupo A: Teoría 37 %, Prácticas 71 %. Grupo B: Teoría 89 %, Prácticas 8 %. Grupo C: Teoría 45 %, Prácticas 92 %.",
+"issues": [],
+"ms": 2341
+},
+{
+"id": "d-grouped-02",
+"kind": "chart",
+"status": "review",
+"silentReason": null,
+"text": "Gráfico de barras. Error por modelo. Lineal: Entrenamiento 18 %, Prueba 43 %. Árbol: Entrenamiento 66 %, Prueba 60 %. Red: Entrenamiento 91 %, Prueba 78 %.",
+"issues": [
+"low-ocr:Lineal",
+"unread-cell:"
+],
+"ms": 2772
+},
+{
+"id": "d-grouped-03",
+"kind": "chart",
+"status": "review",
+"silentReason": null,
+"text": "Gráfico de barras. Notas medias por prueba. Álgebra: Parcial 970, Final 370. Cálculo: Parcial 195, Final 432. Física: Parcial 834, Final 886.",
+"issues": [
+"unread-cell:"
+],
+"ms": 3214
+},
+{
+"id": "d-grouped-04",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de barras. Asistencia por grupo. Grupo A: Teoría 37 %, Prácticas 11 %. Grupo B: Teoría 73 %, Prácticas 16 %. Grupo C: Teoría 44 %, Prácticas 80 %.",
+"issues": [],
+"ms": 2394
+},
+{
+"id": "d-hbars-00",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de barras. Alumnado por turno. Mañana, 125; Tarde, 961; Noche, 651. Diferencia: 836.",
+"issues": [],
+"ms": 2066
+},
+{
+"id": "d-hbars-01",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de barras. Aciertos del clasificador. Bayes, 16 %; Árbol, 15 %; Bosque, 12 %; Red, 32 %. Diferencia: 20 puntos porcentuales.",
+"issues": [],
+"ms": 2240
+},
+{
+"id": "d-hbars-02",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de barras. Consumo por sala. Aula 2, 626 kWh; Aula 3, 42 kWh; Laboratorio, 487 kWh.",
+"issues": [],
+"ms": 2694
+},
+{
+"id": "d-line-00",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de línea. Aciertos del clasificador. Bayes, 21 %; Árbol, 59 %; Bosque, 45 %; Red, 57 %. Diferencia: 38 puntos porcentuales.",
+"issues": [],
+"ms": 1949
+},
+{
+"id": "d-line-01",
+"kind": "chart",
+"status": "review",
+"silentReason": null,
+"text": "Gráfico de línea. Consumo por sala. Aula 1, 80 kWh; Aula 2, 29 kWh; Aula 3, 12 kWn; Laboratorio, 230 kWh.",
+"issues": [
+"low-ocr:Aula 3"
+],
+"ms": 2495
+},
+{
+"id": "d-line-02",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de línea. Participación en el foro. 2022, 14 %; 2023, 68 %; 2024, 56 %.",
+"issues": [],
+"ms": 2741
+},
+{
+"id": "d-line-03",
+"kind": "chart",
+"status": "review",
+"silentReason": null,
+"text": "Gráfico de línea. Tiempo medio de consulta. Sin índice, 418 ms; Índice simple, 441 ms; Índice doble, 6; Caché, 591 ms.",
+"issues": [
+"low-ocr:Índice doble"
+],
+"ms": 2564
+},
+{
+"id": "d-pie-00",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de sectores. Alumnado por turno. Mañana, 12 %; Tarde, 77 %; Noche, 11 %. Diferencia: 66 puntos porcentuales.",
+"issues": [],
+"ms": 1705
+},
+{
+"id": "d-pie-01",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de sectores. Aciertos del clasificador. Bayes, 26 %; Árbol, 35 %; Bosque, 28 %; Red, 11 %. Diferencia: 24 puntos porcentuales.",
+"issues": [],
+"ms": 2509
+},
+{
+"id": "d-pie-02",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de sectores. Consumo por sala. Aula 1, 33 %; Aula 2, 35 %; Aula 3, 14 %; Laboratorio, 18 %. Diferencia: 21 puntos porcentuales.",
+"issues": [],
+"ms": 2668
+},
+{
+"id": "d-pie-03",
+"kind": "chart",
+"status": "supported",
+"silentReason": null,
+"text": "Gráfico de sectores. Participación en el foro: baja del 33 % (2021) al 32 % (2024), 1 punto porcentual menos. 2021, 33 %; 2022, 28 %; 2023, 7 %; 2024, 32 %.",
+"issues": [],
+"ms": 2494
+},
+{
+"id": "d-table-00",
+"kind": "table",
+"status": "supported",
+"silentReason": null,
+"text": "Resultados del experimento. Tabla, 4 filas. Columnas: Muestra, Peso, Altura. A1: peso 146 kg, altura 416 cm. A2: peso 441 kg, altura 442 cm. B1: peso 404 kg, altura 229 cm. B2: peso 131 kg, altura 12 cm.",
+"issues": [],
+"ms": 2617
+},
+{
+"id": "d-table-01",
+"kind": "table",
+"status": "supported",
+"silentReason": null,
+"text": "Comparación de algoritmos. Tabla, 4 filas. Columnas: Algoritmo, Tiempo, Memoria. Burbuja: tiempo 288 ms, memoria 227 MB. Mezcla: tiempo 618 ms, memoria 203 MB. Rápida: tiempo 323 ms, memoria 415 MB. Montículo: tiempo 32 ms, memoria 628 MB.",
+"issues": [],
+"ms": 2150
+},
+{
+"id": "d-table-02",
+"kind": "table",
+"status": "supported",
+"silentReason": null,
+"text": "Matrícula por facultad. Tabla, 4 filas. Columnas: Facultad, 2022, 2023. Ciencias: 2022 767, 2023 259. Derecho: 2022 700, 2023 328. Letras: 2022 212, 2023 562. Medicina: 2022 153, 2023 374.",
+"issues": [],
+"ms": 2575
+},
+{
+"id": "d-table-03",
+"kind": "table",
+"status": "supported",
+"silentReason": null,
+"text": "Resultados del experimento. Tabla, 4 filas. Columnas: Muestra, Peso, Altura. A1: peso 21 kg, altura 407 cm. A2: peso 636 kg, altura 87 cm. B1: peso 348 kg, altura 88 cm. B2: peso 315 kg, altura 104 cm.",
+"issues": [],
+"ms": 2785
+},
+{
+"id": "d-table-04",
+"kind": "table",
+"status": "supported",
+"silentReason": null,
+"text": "Comparación de algoritmos. Tabla, 4 filas. Columnas: Algoritmo, Tiempo, Memoria. Burbuja: tiempo 225 ms, memoria 627 MB. Mezcla: tiempo 608 ms, memoria 389 MB. Rápida: tiempo 260 ms, memoria 392 MB. Montículo: tiempo 27 ms, memoria 476 MB.",
+"issues": [],
+"ms": 2170
+},
+{
+"id": "d-table-05",
+"kind": "table",
+"status": "supported",
+"silentReason": null,
+"text": "Matrícula por facultad. Tabla, 4 filas. Columnas: Facultad, 2022, 2023. Ciencias: 2022 240, 2023 698. Derecho: 2022 711, 2023 248. Letras: 2022 605, 2023 505. Medicina: 2022 962, 2023 297.",
+"issues": [],
+"ms": 2466
+},
+{
+"id": "d-table-06",
+"kind": "table",
+"status": "supported",
+"silentReason": null,
+"text": "Resultados del experimento. Tabla, 4 filas. Columnas: Muestra, Peso, Altura. A1: peso 169 kg, altura 267 cm. A2: peso 330 kg, altura 206 cm. B1: peso 245 kg, altura 174 cm. B2: peso 637 kg, altura 579 cm.",
+"issues": [],
+"ms": 2444
+},
+{
+"id": "d-table-07",
+"kind": "table",
+"status": "supported",
+"silentReason": null,
+"text": "Comparación de algoritmos. Tabla, 4 filas. Columnas: Algoritmo, Tiempo, Memoria. Burbuja: tiempo 213 ms, memoria 92 MB. Mezcla: tiempo 409 ms, memoria 443 MB. Rápida: tiempo 506 ms, memoria 60 MB. Montículo: tiempo 630 ms, memoria 118 MB.",
+"issues": [],
+"ms": 2874
+}
+]
+}

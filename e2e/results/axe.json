@@ -1,16 +1,16 @@
 {
- "date": "2026-12-22T23:46:25.225Z",
+ "date": "2026-12-23T00:13:00.523Z",
  "axe": "4.14.1",
  "note": "Automated checks find only part of the barriers. They do not prove conformance.",
  "states": [
   {
-   "state": "home es-ES light",
+   "state": "evaluation, none open",
    "violations": [],
    "passes": 37,
    "incomplete": []
   },
   {
-   "state": "evaluation, none open",
+   "state": "home es-ES light",
    "violations": [],
    "passes": 37,
    "incomplete": []

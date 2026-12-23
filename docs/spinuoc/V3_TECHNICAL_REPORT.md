@@ -1,6 +1,6 @@
 # Informe técnico, versión 3
 
-22/12/2026. Rama `feature/spinuoc-2027`. Punto de partida: `90c037d`. Código congelado para el examen: `1bcd3f8`. Cifras: [V3_BENCHMARK](V3_BENCHMARK.md). Arquitectura general: [TECHNICAL_V2](TECHNICAL_V2.md).
+23/12/2026. Rama `feature/spinuoc-2027`. Punto de partida: `90c037d`. Código congelado para el examen: `1bcd3f8`. Cifras: [V3_BENCHMARK](V3_BENCHMARK.md). Arquitectura general: [TECHNICAL_V2](TECHNICAL_V2.md).
 
 ## Qué ha cambiado
 
@@ -14,6 +14,10 @@
 | **Animaciones y cámara** | Cada paso o plano, una escena | Se separan solo los cambios que se quedan; las diapositivas breves no se pierden | `changes.ts`, `continuity.ts` |
 | **Avisos innecesarios** | Un aviso detenía la frase aunque no afectara a lo que dice | Tres casos informan sin detener: foto sin describir, zona pequeña sin leer, flechas sin leer | `verify.ts`, `build.ts` |
 | **Tarjeta final** | Se leían en voz alta las cuentas de redes | Silencio, con el motivo a la vista | `isFarewell` |
+| **Plantillas vacías y restos** | Se leía el logotipo, o un trozo de algo ya dicho | Silencio | `isPlate`, `src/edu/build.ts` |
+| **Títulos en dos líneas** | Partidos, con el autor en medio | Unidos y delante | `findTitle`, `src/edu/extract.ts` |
+| **Rótulos sobre vídeo** | Podían contarse como un diagrama | No se buscan diagramas sobre imagen filmada | `src/edu/extract.ts` |
+| **Vídeos con mucho texto** | Se releía entera cada pantalla | Solo se lee lo que ha cambiado | `src/edu/engines/remember.ts` |
 | **Ordenadores sin sonido** | El reproductor se quedaba parado esperando la voz | Detecta que no avanza y sigue con el texto | `src/ui/` |
 
 ## Cómo se decide que una aprobación ya no vale
@@ -30,10 +34,20 @@ La huella se calcula sobre la frase, los hechos que la sostienen (con su lugar e
 | D. Fórmulas | **Hecho** en fórmulas impresas | Pizarra, letra manuscrita, matrices |
 | E. Símbolos omitidos | **Hecho** donde hay dos lecturas | Si las dos lo pierden, nadie lo ve |
 | F. Diagramas y relaciones | En parte | Flechas rectas entre cajas, sí. Curvas, cruces y grafos, se avisa |
-| G. Programas en uso | **Sin resolver** | Demasiados avisos. Se desaconseja este tipo de vídeo |
+| G. Programas en uso | **Sin resolver** | Tarda menos, pero lee trozos sueltos. Se desaconseja este tipo de vídeo |
 | H. Menos interrupciones | Mejor en material de prueba; **no en los vídeos reales de desarrollo** | Ver V3_BENCHMARK |
 | I. Cambios y animaciones | **Hecho**, medido en vídeos comprimidos | Movimiento continuo |
 | J. Redundancia | En parte | Reconoce lo ya dicho si coinciden palabras o cifras; no si se dijo de otra manera |
+
+## Lo que dijo el examen
+
+14 vídeos reservados de la UOC, una pasada: **9 de 35 frases sin aviso listas para publicar, 1 falsa, y 9 de 63 momentos resueltos sin ayuda.** Los cuatro arreglos de «plantillas», «títulos», «rótulos» y «mucho texto» son posteriores, así que no están medidos a ciegas.
+
+Lo que enseña:
+
+1. **Evitar lo falso no basta.** Las comprobaciones miran si un dato es cierto, no si la frase está completa o merece decirse.
+2. **El orden importa tanto como la lectura.** Ocho fallos eran textos bien leídos y mal ordenados.
+3. **Las diapositivas dibujadas por nosotros ya no enseñan nada nuevo.** Hace falta material ajeno.
 
 ## Lo que se probó y se quitó
 

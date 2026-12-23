@@ -19,6 +19,7 @@ import { modeHelp, modeName, privacyReport } from './privacy';
 import { forget, keep, kept } from './recovery';
 import { reviewPanel, type ReviewPanel } from './review';
 import { isSample, sampleForReview, sampleName } from './samples';
+import { longWait } from './wait';
 
 const unsaved = (on: boolean) => (document.body.dataset.unsaved = on ? 'yes' : 'no');
 
@@ -105,7 +106,8 @@ export function teacherView(): View {
   const bar = h('progress', { max: '1', value: '0', 'aria-label': t('Progreso del análisis', 'Analysis progress') });
   const stageText = h('p', { role: 'status' });
   const cancel = h('button', { type: 'button', className: 'button', onclick: () => abort?.abort() }, t('Cancelar', 'Cancel'));
-  const working = h('div', { className: 'working', hidden: true }, stageText, bar, cancel);
+  const waitText = h('p', { role: 'status' });
+  const working = h('div', { className: 'working', hidden: true }, stageText, bar, waitText, cancel);
   const go = h('button', { type: 'button', className: 'button primary', onclick: () => void run() }, t('Buscar lo que la voz no cuenta', 'Find what the voice leaves out'));
 
   const fail = (text: string, focus?: HTMLElement) => {
@@ -165,6 +167,9 @@ export function teacherView(): View {
     try {
       const [{ analyzeLecture }, engine] = await Promise.all([import('../edu/analyze'), engineFor((granted) => consents.push({ what: 'cloud-frames', granted, at: new Date().toISOString() }))]);
       let last = '';
+      waitText.textContent = '';
+      const wait = longWait();
+      let first: { at: number; share: number } | undefined;
       const result: AnalyzeResult = await analyzeLecture(file, {
         title: file.name.replace(/\.[^.]+$/u, ''),
         fileName: file.name,
@@ -179,6 +184,11 @@ export function teacherView(): View {
           bar.value = from + share * f;
           // Said once per stage, not at every step, so a screen reader is not flooded.
           if (text && text !== last) stageText.textContent = `${(last = text)}…`;
+          if (s !== 'read' || f === 0) return;
+          // Counted from the first screen read: before it, the reader itself was being downloaded.
+          first ??= { at: performance.now(), share: f };
+          const minutes = wait((performance.now() - first.at) / 1000, (f - first.share) / (1 - first.share));
+          if (minutes) waitText.textContent = t(`Quedan unos ${minutes} minutos. Este vídeo cambia mucho de pantalla o tiene mucho texto. Si graba un programa en uso, el resultado será flojo; puedes cancelar.`, `About ${minutes} minutes left. This video changes screen often or has a lot of text. If it records a program in use, the result will be poor; you can cancel.`);
         },
       });
       result.ledger.consents.push(...consents);

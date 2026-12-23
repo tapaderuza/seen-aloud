@@ -29,9 +29,9 @@ No damos porcentajes de confianza. Damos motivos.
 
 **4. Lo que sabemos y lo que no**
 
-Escribimos treinta y seis clases de prueba, congelamos el código y lo ejecutamos una sola vez. Recuperó ochenta y cuatro de noventa y ocho datos, sin una cifra falsa.
+En diapositivas de prueba cambiamos mil doscientos setenta datos a propósito. Detectó todos menos dos.
 
-Luego hicimos lo incómodo: probarlo con clases reales. De sesenta momentos, solo diez salieron bien sin ayuda. Por eso ahora aprueba siempre una persona, y por eso lo siguiente es un modelo visual que proponga y nuestra comprobación detrás. Falta lo principal: ninguna persona ciega lo ha probado todavía. El protocolo está escrito y es lo primero que haremos.
+Luego hicimos lo incómodo: catorce vídeos reales de la UOC que no habíamos abierto, y una sola pasada. De treinta y cinco frases sin aviso, una era falsa. Pero solo nueve se podían publicar sin tocar nada. Por eso aprueba siempre una persona, y por eso lo siguiente es leer mejor las clases reales. Falta lo principal: ninguna persona ciega lo ha probado todavía. El protocolo está escrito y es lo primero que haremos.
 
 **5. Quién paga**
 
@@ -43,11 +43,11 @@ Hay competidores grandes, y todos los que hemos visto en universidades reciben e
 
 La UOC es la segunda universidad de España con más estudiantes con discapacidad. Les preguntó por su plan de inclusión. De quince acciones, la que más consideraron esencial fue que los recursos sean accesibles antes de empezar el curso. Eso es exactamente lo que hacemos.
 
-Me dedico a la ingeniería de software y al vídeo en tiempo real, y estudio aquí. Me falta quien viva el problema y quien sepa vender a una universidad. Busco a esas dos personas.
+Me dedico a la ingeniería de software y al vídeo en tiempo real, y estudio aquí. Me falta quien viva el problema y quien sepa vender a una universidad. Busco a esas dos personas. *[Cambiar si alguien ha aceptado.]*
 
 **7. Qué pedimos**
 
-Tres cosas. Dos asignaturas. Veinte estudiantes, pagados por su tiempo. Y el acompañamiento de Hubbik para llegar a tres universidades.
+Tres cosas. Dos docentes con una clase grabada. Un camino para invitar a estudiantes con discapacidad visual. Y el acompañamiento de Hubbik para llegar a tres universidades.
 
 En junio os diremos si se entiende más o no. Y lo publicaremos salga lo que salga.
 
