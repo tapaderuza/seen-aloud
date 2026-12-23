@@ -129,7 +129,9 @@ function locate(phrases: ReadonlyArray<{ p: Phrase; e: string }>, page: DeckPage
   // Slides keep their shape, so one scale does for both sides.
   const from = (scaleX: number, { p, l }: (typeof pairs)[number]) => {
     const scaleY = scaleX / page.ratio;
-    guesses.push({ scaleX, scaleY, x: centerX(p) - centerX(l) * scaleX, y: centerY(p) - centerY(l) * scaleY });
+    const y = centerY(p) - centerY(l) * scaleY;
+    // With another font the line is as long as it wants, but it starts, or is centred, where it was.
+    guesses.push({ scaleX, scaleY, x: centerX(p) - centerX(l) * scaleX, y }, { scaleX, scaleY, x: p.x0 - l.x0 * scaleX, y });
   };
   for (const [i, a] of pairs.slice(0, 12).entries()) {
     from(boxWidth(a.p) / boxWidth(a.l), a);
@@ -140,7 +142,7 @@ function locate(phrases: ReadonlyArray<{ p: Phrase; e: string }>, page: DeckPage
   }
   const fits = (g: Placement) => pairs.filter(({ p, l }) => {
     const b = place(l, g);
-    return Math.abs(centerY(b) - centerY(p)) < 0.6 * boxHeight(p) && Math.abs(b.x0 - p.x0) < 2 * boxHeight(p) && Math.abs(b.x1 - p.x1) < 2.5 * boxHeight(p);
+    return Math.abs(centerY(b) - centerY(p)) < 0.6 * boxHeight(p) && Math.min(Math.abs(b.x0 - p.x0), Math.abs(centerX(b) - centerX(p)), Math.abs(b.x1 - p.x1)) < boxHeight(p) && Math.abs(boxWidth(b) - boxWidth(p)) < 0.4 * boxWidth(p) + 2 * boxHeight(p);
   });
   // The whole slide is on the recording, or nearly: it is not larger than the frame nor a stamp in a corner.
   const possible = guesses.filter((g) => g.scaleX > 0.3 * frame.width && g.scaleX < 1.1 * frame.width && g.x > -0.1 * frame.width && g.y > -0.15 * frame.height && g.x + g.scaleX < 1.1 * frame.width && g.y + g.scaleY < 1.15 * frame.height);
@@ -152,7 +154,14 @@ function locate(phrases: ReadonlyArray<{ p: Phrase; e: string }>, page: DeckPage
   if (!best?.n) return null;
   const good = fits(best.g);
   const { scaleX, scaleY } = best.g;
-  return { scaleX, scaleY, x: middle(good.map(({ p, l }) => centerX(p) - centerX(l) * scaleX)), y: middle(good.map(({ p, l }) => centerY(p) - centerY(l) * scaleY)) };
+  // The side that agrees in most lines: the left one in a list, the middle in a cover.
+  const sides = [(b: Box) => b.x0, centerX, (b: Box) => b.x1].map((side) => {
+    const x = good.map(({ p, l }) => side(p) - side(l) * scaleX);
+    const m = middle(x);
+    return { m, off: middle(x.map((v) => Math.abs(v - m))) };
+  });
+  const x = sides.reduce((a, b) => (b.off < a.off ? b : a)).m;
+  return { scaleX, scaleY, x, y: middle(good.map(({ p, l }) => centerY(p) - centerY(l) * scaleY)) };
 }
 
 /** Which page this frame shows, or null: a demonstration, the teacher, a page changed since, or a doubt. */
