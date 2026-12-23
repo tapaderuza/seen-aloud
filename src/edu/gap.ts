@@ -100,6 +100,8 @@ interface Echo {
   /** Where that stretch is in the text, up to the end of its sentence. */
   at: number;
   end: number;
+  /** From the first to the last of the matched words. */
+  inner: { at: number; end: number };
 }
 
 /**
@@ -110,7 +112,7 @@ function echoOf(label: string, said: string): Echo {
   const wanted = [...new Set(wordsOf(label).filter((w) => carries(w) && !/^\d+$/u.test(w)))];
   const text = placed(said);
   const heard = text.map((x) => x.w);
-  const best: Echo = { share: 0, around: [], hits: [], span: 0, at: 0, end: 0 };
+  const best: Echo = { share: 0, around: [], hits: [], span: 0, at: 0, end: 0, inner: { at: 0, end: 0 } };
   if (!wanted.length) return best;
   // A word on its own has nothing beside it to confirm it: "introducción" is not said by "introducir su edad".
   const same = wanted.length > 1 ? sameRoot : (w: string, h: string) => sameRoot(w, h) && Math.max(w.length, h.length) - shared(w, h) <= 2;
@@ -132,7 +134,7 @@ function echoOf(label: string, said: string): Echo {
     let [a, b] = [Math.min(...hits), Math.max(...hits)];
     for (let k = 0; k < 6 && a > 0 && !stop(heard[a - 1]); k++) a--;
     for (let k = 0; k < 8 && b < heard.length - 1 && !stop(heard[b + 1]); k++) b++;
-    Object.assign(best, { span, share: hits.length / wanted.length, around: heard.slice(from, Math.max(...hits) + 3), hits: hits.map((i) => i - from), at: text[a].at, end: text[b].end });
+    Object.assign(best, { span, share: hits.length / wanted.length, around: heard.slice(from, Math.max(...hits) + 3), hits: hits.map((i) => i - from), at: text[a].at, end: text[b].end, inner: { at: text[Math.min(...hits)].at, end: text[Math.max(...hits)].end } });
   }
   return best;
 }
@@ -190,6 +192,7 @@ function statusOfFact(fact: Fact, said: string, language: DescriptionLanguage, h
   const echo = echoOf(bullet.words, said);
   if (!echo.around.length || echo.share < WHOLE || contradicted(bullet.words, echo)) return 'unspoken';
   if (!bullet.figures.length) return 'spoken';
+  // "The exam is 30 % of the mark and the practice 70 %": the figure among the words of the bullet comes before one said beside them.
   const told = bulletHeard(bullet.figures, said, echo, language);
   if (told.verdict === 'absent') return 'unspoken';
   heard.push({ facts: [fact.id], verdict: told.verdict, label: bullet.words.replace(/\s+/gu, ' ').trim(), seen: fact.label, heard: told.heard, quote: quoteOf(said, echo), at: secondOf(told.at) });

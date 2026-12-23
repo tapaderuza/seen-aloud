@@ -610,14 +610,16 @@ export function bulletOf(fact: Fact, language: DescriptionLanguage): { words: st
   return { words: rest + fact.label.slice(from), figures };
 }
 
-/** Compares the figures of a bullet with those said in the stretch where its words are. */
-export function bulletHeard(want: ReadonlyArray<{ value: number; unit: string }>, said: string, span: Span, language: DescriptionLanguage): { verdict: Heard['verdict'] | 'absent'; heard: string; at: number } {
-  const near = figuresIn(said, language).filter((f) => f.at >= span.at && f.end <= span.end);
-  const fits = (f: Figure, q: { unit: string }) => (q.unit ? !f.unit && !f.noun ? true : sameUnit(f.unit, q.unit) : !f.unit);
-  const same = (f: Figure, q: { value: number; unit: string }) => fits(f, q) && sameNumber(f.value, q.value);
-  if (want.every((q) => near.some((f) => same(f, q)))) return { verdict: 'same', heard: near.map((f) => f.text).join(', '), at: near[0]?.at ?? span.at };
+/** Compares the figures of a bullet with those said among its words, or right beside them. */
+export function bulletHeard(want: ReadonlyArray<{ value: number; unit: string }>, said: string, span: Span & { inner: Span }, language: DescriptionLanguage): { verdict: Heard['verdict'] | 'absent'; heard: string; at: number } {
+  const fits = (f: Figure, q: { unit: string }) => (q.unit ? (!f.unit && !f.noun) || sameUnit(f.unit, q.unit) : !f.unit);
+  const far = (f: Figure) => (f.end <= span.inner.at ? wordsBetween(said, f.end, span.inner.at) : f.at >= span.inner.end ? wordsBetween(said, span.inner.end, f.at) : -1);
+  const near = figuresIn(said, language).filter((f) => f.at >= span.at && f.end <= span.end && want.some((q) => fits(f, q))).sort((a, b) => far(a) - far(b));
+  const inside = near.filter((f) => far(f) < 0);
+  const own = inside.length >= want.length ? inside : near.slice(0, want.length);
+  if (want.every((q) => own.some((f) => fits(f, q) && sameNumber(f.value, q.value)))) return { verdict: 'same', heard: own.map((f) => f.text).join(', '), at: own[0]?.at ?? span.at };
   // One figure on the slide, one in the voice, of the same thing: that is a difference and not something left out.
-  const alike = near.filter((f) => want.some((q) => q.unit !== '' && sameUnit(f.unit, q.unit)));
+  const alike = own.filter((f) => want.some((q) => q.unit !== '' && sameUnit(f.unit, q.unit)));
   if (want.length === 1 && alike.length === 1) return { verdict: 'differs', heard: alike[0].text, at: alike[0].at };
   return { verdict: 'absent', heard: '', at: span.at };
 }
