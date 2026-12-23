@@ -31,7 +31,9 @@ No generative model is needed. Gemini Nano, or Gemini in the cloud with your per
 
 ## What has been measured
 
-On 132 slides drawn by us, 96 of the 99 lines without a warning are right and complete, none is false, and 1,268 of 1,270 altered sentences are caught. These slides are no longer blind: faults seen in them were fixed. Printed formulas are now read (9 of 10 there); line charts and charts without written figures mostly wait for a person. [Full report, with the failures (Spanish)](docs/spinuoc/V3_BENCHMARK.md).
+On 132 slides drawn by us, 96 of the 99 lines without a warning are right and complete, none is false, and 1,269 of 1,270 altered sentences are caught. These slides are no longer blind: faults seen in them were fixed. Printed formulas are now read (9 of 10 there); line charts and charts without written figures mostly wait for a person. [Full report, with the failures (Spanish)](docs/spinuoc/V3_BENCHMARK.md).
+
+**False sentences without figures** ("it is safe" when the slide says "it is not safe") used to go through: 4 of 54 were noticed. Now 54 of 54 are, in a set fixed before the change but written by the same author. The price is more warnings when a person rewords a true line. [Report (Spanish)](docs/spinuoc/V5_AUDIT.md).
 
 **On real lessons it is far weaker.** On 14 UOC videos kept aside for the purpose and run once, 9 of 35 lines without a warning could be published as they were. One said something false; the others were incomplete, out of order or not worth saying. It solved 9 of 63 moments with no help. An AI assistant judged them, not an independent person. This is why no line is published on its own. On 15 other videos with clean slides, which are easier, it was 18 of 24, and 21 of 26 when the teacher also gave the PDF of the slides (optional, experimental; the difference may be chance): [report (Spanish)](docs/spinuoc/V4_SLIDES_AND_OMISSIONS.md). [Protocol](benchmark/real/exam/PROTOCOL.md) and [result](benchmark/real/exam/RESULTS.md) of the first; [earlier samples (Spanish)](docs/spinuoc/REAL_WORLD_BENCHMARK_V2.md).
 
@@ -40,7 +42,7 @@ On 132 slides drawn by us, 96 of the 99 lines without a warning are right and co
 ## Tests
 
 ```bash
-npm test             # 455 unit and integration tests
+npm test             # 470 unit and integration tests
 npm run typecheck
 npm run build && npm run test:e2e   # 20 browser tests, axe on 29 states; needs ffmpeg, python3 and `npx playwright install chromium`
 ```

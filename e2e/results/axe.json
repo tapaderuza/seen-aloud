@@ -1,16 +1,16 @@
 {
- "date": "2026-12-23T12:20:15.035Z",
+ "date": "2026-12-23T12:27:57.780Z",
  "axe": "4.14.1",
  "note": "Automated checks find only part of the barriers. They do not prove conformance.",
  "states": [
   {
-   "state": "evaluation, none open",
+   "state": "home es-ES light",
    "violations": [],
    "passes": 37,
    "incomplete": []
   },
   {
-   "state": "home es-ES light",
+   "state": "evaluation, none open",
    "violations": [],
    "passes": 37,
    "incomplete": []
@@ -42,18 +42,18 @@
    "incomplete": []
   },
   {
+   "state": "demo, question en-GB dark",
+   "violations": [],
+   "passes": 38,
+   "incomplete": []
+  },
+  {
    "state": "examples",
    "violations": [],
    "passes": 53,
    "incomplete": [
     "video-caption"
    ]
-  },
-  {
-   "state": "demo, question en-GB dark",
-   "violations": [],
-   "passes": 38,
-   "incomplete": []
   },
   {
    "state": "limits",
@@ -90,18 +90,18 @@
    "incomplete": []
   },
   {
-   "state": "evaluation, questions",
-   "violations": [],
-   "passes": 36,
-   "incomplete": []
-  },
-  {
    "state": "evaluation, from the proposal",
    "violations": [],
    "passes": 47,
    "incomplete": [
     "video-caption"
    ]
+  },
+  {
+   "state": "evaluation, questions",
+   "violations": [],
+   "passes": 36,
+   "incomplete": []
   },
   {
    "state": "evaluation, report",
@@ -136,15 +136,15 @@
    "incomplete": []
   },
   {
-   "state": "teacher, slides field open",
-   "violations": [],
-   "passes": 39,
-   "incomplete": []
-  },
-  {
    "state": "teacher, speech option",
    "violations": [],
    "passes": 43,
+   "incomplete": []
+  },
+  {
+   "state": "teacher, slides field open",
+   "violations": [],
+   "passes": 39,
    "incomplete": []
   },
   {

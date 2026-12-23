@@ -10,7 +10,7 @@ function table(caption: string, head: [string, string], rows: Array<[string, str
     h('tbody', {}, ...rows.map(([name, value]) => h('tr', {}, h('th', { scope: 'row' }, name), h('td', {}, value)))));
 }
 
-/** The figures are those of docs/spinuoc/V3_BENCHMARK.md and V4_SLIDES_AND_OMISSIONS.md. Change them together. */
+/** The figures are those of docs/spinuoc/V3_BENCHMARK.md, V4_SLIDES_AND_OMISSIONS.md and V5_AUDIT.md. Change them together. */
 export function limitsView(): View {
   const title = t('Qué falla y qué se ha medido', 'What fails and what was measured');
   return {
@@ -64,7 +64,9 @@ export function limitsView(): View {
         [t('Frases sin aviso correctas y completas', 'Lines without a warning, right and complete'), t('96 de 99', '96 of 99')],
         [t('Frases sin aviso con algo falso', 'Lines without a warning with something false'), t('0 de 99', '0 of 99')],
         [t('Frases detenidas para que las mire alguien', 'Lines held for somebody to look at'), t('26 de 132', '26 of 132')],
-        [t('Datos cambiados a propósito que se detectan', 'Data changed on purpose that is noticed'), t('1.268 de 1.270', '1,268 of 1,270')],
+        [t('En otra prueba, también nuestra: frases que cambian el sentido sin tocar cifras y se detectan', 'In another test, also ours: sentences that change the meaning with no figure touched, and are noticed'), t('54 de 54', '54 of 54')],
+        [t('En esa prueba: frases ciertas, dichas con otras palabras, que avisan sin necesidad', 'In that test: true sentences in other words that are doubted needlessly'), t('10 de 26', '10 of 26')],
+        [t('Datos cambiados a propósito que se detectan', 'Data changed on purpose that is noticed'), t('1.269 de 1.270', '1,269 of 1,270')],
       ]),
 
       h('h2', {}, t('Lo que todavía no sabemos', 'What we do not know yet')),

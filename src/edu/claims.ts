@@ -228,7 +228,7 @@ function checkCells(
   for (const h of headings) own = own.replace(h, ' '.repeat(h.length));
 
   /** "18 % in Linear for Training and 43 % in Linear for Test": each figure goes before its own names. */
-  const figureFirst = numbers.length > 1 && numbers.length === series.length && numbers[0].at < Math.min(series[0].at, labels[0]?.at ?? Infinity) && numbers.every((n, i) => n.at < series[i].at && (i === 0 || n.at > series[i - 1].at));
+  const figureFirst = numbers.length > 1 && numbers.length === series.length && numbers[0].at < Math.min(series[0].at, labels.length === 1 ? Infinity : labels[0]?.at ?? Infinity) && numbers.every((n, i) => n.at < series[i].at && (i === 0 || n.at > series[i - 1].at));
   /** The column written right beside a name: "Algebra, Test". */
   const beside = (l: Token) => series.find((s) => s.at >= l.end && /^\s*[,:(]?\s*$/u.test(clause.slice(l.end, s.at)));
   /** Column a number or a name is said about, when the sentence names one. */

@@ -19,7 +19,7 @@ type Add = (issue: WordingIssue) => void;
 const set = (s: string) => new Set(s.split(/\s+/u).filter(Boolean));
 /** Words that hold a sentence together. */
 const FUNCTION = set(`el la los las lo un una uno unos unas de del al a ante con contra desde en entre hacia hasta para por segun sobre tras y e o u ni que quien cual cuales cuyo cuya como cuando donde si se su sus le les me nos os mi tu yo ella ello ellos ellas este esta esto estos estas ese esa eso esos esas aquel aquella
-  es son era eran fue fueron ser sido siendo sera seran esta estan estaba estaban estar ha han haber habia hay hubo muy mas menos tan tanto tambien ademas asi pero sino aunque porque pues ya aun cada otro otra otros otras mismo misma ambos ambas no lee leer podido
+  es son era eran fue fueron ser sido siendo sera seran esta estan estaba estaban estar ha han haber habia hay hubo muy mas menos tan tanto tambien ademas asi pero sino aunque porque pues ya aun cada otro otra otros otras mismo misma ambos ambas no lee leer podido salvo excepto unless except
   the an of to in on at by for from with into onto and or nor but as if than then that this these those it its is are was were be been being there here which who whose what when where while also so such very too both other another same do does did has have had not they them their we our you your more less much could he she his her one ones i`);
 /** Words used to tell what a screen shows, whoever writes the line. They state nothing about the subject. */
 const TELLING = set(`muestra muestran mostrar mostrando aparece aparecen aparecer ve ven vemos ver veis observa observan pantalla diapositiva imagen figura titulo titulado titulada subtitulo texto pone dice indica indican explica presenta presentan compara comparan incluye incluyen lista listado enumera enumeran punto puntos apartado apartados frase linea lineas llama llamado llamada llamados llamadas denomina siguiente siguientes anterior ahora luego despues primero primera segundo segunda ultimo ultima finalmente final izquierda derecha arriba abajo centro lado parte resto respectivamente decir ejemplo caso tipo tipos nuevo nueva cambia cambian cambio antes sigue siguen queda quedan pregunta respuesta opcion opciones nota resumen trata paso pasos tiene tienen general escrito escritos escrita escritas aproximadamente persona hace hacen sirve sirven
@@ -195,6 +195,7 @@ export function checkWording(text: string, facts: readonly Fact[], reading: Pick
   }
   if (unknown.length) add({ code: 'not-on-screen', excerpt: [...new Set(unknown)].slice(0, 5).join(', ') });
   checkFormulas(text, facts, language, add);
+  if (prose) checkConditions(text, written.flatMap((f) => sentences(f.label)), add);
   if (prose) checkNumbered(text, written.map((f) => f.label), reading, add);
 }
 
@@ -226,7 +227,7 @@ function backed(part: Part, known: readonly Word[], sources: readonly Part[], ti
   const most = Math.max(...sources.map(covers));
   const best = sources.filter((s) => covers(s) === most);
   if (prose) {
-    const missing = best.map((s) => known.filter((x) => !has(s.words, x.w) && !inTitle(x.w) && (!TELLING.has(x.w) || PLACE.test(x.w))));
+    const missing = best.map((s) => known.filter((x) => !has(s.words, x.w) && !inTitle(x.w) && (!TELLING.has(x.w) || PLACE.test(x.w) || /^ (?:de|del|of)\b/u.test(part.low.slice(x.at + x.w.length)))));
     if (missing.every((m) => m.length > 0) && known.filter((x) => !inTitle(x.w)).length > 1) {
       add({ code: 'mixed-lines', excerpt: part.raw });
       return;
@@ -299,6 +300,43 @@ function arrangement(mine: readonly Word[], theirs: readonly Word[]): 'kept' | '
   if (shared.length < 2) return 'unclear';
   const [a, b] = [shared.reduce((x, y) => (y.there < x.there ? y : x)), shared.reduce((x, y) => (y.there > x.there ? y : x))];
   return a.here < b.here ? 'kept' : 'unclear';
+}
+
+const ONLY_IF: Array<[string, RegExp]> = [
+  ['unless', /(?<!\p{L})(?:salvo|excepto|a menos que|a no ser que|unless|except)(?!\p{L})/u],
+  ['although', /(?<!\p{L})(?:aunque|although|even if|even though)(?!\p{L})/u],
+  ['if', /(?<!\p{L})(?:si|siempre que|solo cuando|if|provided)(?!\p{L})/u],
+];
+/** "If it rains, the match is off", in two: what has to happen and what follows from it. */
+function conditionOf(raw: string): { kind: string; when: Part; then: Part } | null {
+  // The accent tells "sí" from "si", so this looks at the letters as written.
+  const low = raw.normalize('NFC').toLowerCase();
+  for (const [kind, pattern] of ONLY_IF) {
+    const m = pattern.exec(low);
+    if (!m) continue;
+    const comma = low.indexOf(',', m.index);
+    const end = m.index < 3 && comma > 0 ? comma : low.length;
+    const [when, then] = [partOf(raw.slice(m.index + m[0].length, end)), partOf(`${raw.slice(0, m.index)} ${raw.slice(end)}`)];
+    if (when.words.length && then.words.length) return { kind, when, then };
+  }
+  return null;
+}
+
+/** An exception or a condition left out makes a rule say more than the screen does. */
+function checkConditions(text: string, sources: readonly string[], add: Add): void {
+  const all = partOf(text);
+  for (const source of sources) {
+    const rule = conditionOf(source);
+    if (!rule) continue;
+    for (const sentence of sentences(text)) {
+      const part = partOf(sentence);
+      const told = rule.then.words.filter((x) => has(part.words, x.w)).length;
+      if (told < Math.max(1, 0.8 * rule.then.words.length)) continue;
+      const mine = conditionOf(sentence);
+      const named = rule.when.words.some((x) => has(all.words, x.w));
+      if (!named || (mine && mine.kind !== rule.kind && rule.when.words.some((x) => has(mine.when.words, x.w)))) add({ code: 'wording-mismatch', excerpt: sentence.slice(0, 80), expected: source.slice(0, 90) });
+    }
+  }
 }
 
 const spokenFormulas = (facts: readonly Fact[], language: DescriptionLanguage): string[] => facts.flatMap((f) => {

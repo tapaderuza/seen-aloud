@@ -2,6 +2,8 @@
 
 La app no publica una frase porque suene bien. Compara lo que dice con lo que se ha leído en la pantalla, y una persona la aprueba. Código: `src/edu/claims.ts`, `src/edu/order.ts`, `src/edu/verify.ts`, `src/edu/gap.ts`.
 
+**Desde la versión 5 también se comprueban las palabras**, no solo las cifras: [V5_AUDIT](V5_AUDIT.md).
+
 ## Los dos errores de la auditoría
 
 | Error | Antes | Ahora |
@@ -45,7 +47,7 @@ Las cuentas las hace el código, nunca un modelo. La app da motivos, no un porce
 ## Lo que no puede hacer
 
 - **Si la lectura es errónea, la verificación se apoya en un error.** Por eso las lecturas dudosas también se detienen.
-- No juzga frases sin datos: «es un gráfico muy interesante» pasa.
+- De una frase sin datos solo sabe si sus palabras están en pantalla y si dicen lo mismo. No razona.
 - No entiende cualquier redacción. Si no sabe de qué es una cifra, lo dice y pide aclararlo.
 - El orden de los pasos solo se comprueba cuando las flechas son rectas y forman un único camino.
 - Una persona puede aprobar una frase con avisos. Queda anotado.

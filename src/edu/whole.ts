@@ -79,8 +79,12 @@ export function checkWhole(source: string, facts: readonly Fact[], reading: Pick
 
     // "The densest", "the one with most users": the column is named by its own word.
     for (const m of part.matchAll(/\b(mas|menos|mayor|menor|most|least|highest|lowest|more|fewest)\s+(\p{L}{4,})(?!\p{L})(?!\s+(?:que|than))/gu)) {
-      const series = [...new Set(cells.map((c) => c.series))].find((s) => s && plain(s).split(/\s+/u).some((w) => sameRoot(w, m[2])));
-      if (!series || !names.length) continue;
+      const about = (s?: string) => Boolean(s && plain(s).split(/\s+/u).some((w) => sameRoot(w, m[2])));
+      const every = [...new Set(cells.map((c) => c.series))];
+      const series = every.find(about);
+      // "The area with most sales": with a single series, what it counts is in the title.
+      const counted = every.length === 1 && facts.some((f) => f.kind === 'title' && about(f.label));
+      if ((!series && !counted) || !names.length) continue;
       const one = cells.filter((c) => c.series === series);
       const least = /^(?:menos|menor|least|lowest|fewest)/u.test(m[1]);
       const best = one.reduce((a, b) => ((least ? b.value < a.value : b.value > a.value) ? b : a));

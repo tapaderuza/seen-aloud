@@ -46,6 +46,7 @@ Solo para finalistas. "Mejoras **demostrables**" es la definición de impacto de
 | Recupera 342 de 448 datos en frases sin aviso; 436 tras revisar | [evidence/v3](evidence/v3/) | Sintético, no a ciegas (a ciegas, 329); autor propio |
 | Lee fórmulas impresas: 9 de 10 | [V3_BENCHMARK](V3_BENCHMARK.md) | Sintético, no a ciegas; a ciegas, 30 de 40 en otro conjunto |
 | Detecta 1268 de 1270 datos alterados | `benchmark/v2/tamper.mjs` | Frases de plantilla, sintético |
+| Detecta frases que cambian el sentido sin tocar cifras: 54 de 54 (antes 4) | [V5](V5_AUDIT.md), conjunto sellado antes del arreglo | Escrito por quien hizo el arreglo; avisa de más al parafrasear, 10 de 26 |
 | Con clases reales de la UOC, 9 de 35 frases sin aviso listas para publicar; 1 falsa; 9 de 63 momentos resueltos | [Examen](../../benchmark/real/exam/RESULTS.md), a ciegas | Juzgado por quien escribió el código |
 | Con presentaciones de diapositivas limpias, 18 de 24 frases sin aviso listas para publicar; con el PDF, 21 de 26 | [V4](V4_SLIDES_AND_OMISSIONS.md), a ciegas | Ídem; material más fácil; la diferencia puede ser casualidad |
 | De 140 datos que el docente no dijo, la app da por dicho 1 | Ídem | Ídem; repite 41 de 73 que sí dijo |
