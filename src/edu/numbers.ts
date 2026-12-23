@@ -71,22 +71,31 @@ const EN: Record<string, number> = {
   twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90,
 };
 
+/** "Five", "doscientas": alone, whatever number they are part of. */
+export const isNumberWord = (w: string) => w in ES || w in EN || /^(?:mil|thousand|hundred|millon|millones|million)$/u.test(w);
+
 export function plain(text: string): string {
   return text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 }
 
 /** Number words said aloud. "un", "una" and "a" are articles far more often than numbers, so they are not counted. */
-function saidInWords(text: string, language: DescriptionLanguage): number[] {
-  const tokens = plain(text).match(/\p{L}+|[.,;:!?]/gu) ?? [];
+const saidInWords = (text: string, language: DescriptionLanguage): number[] => spelledAt(text, language).map((n) => n.value);
+
+/** The same, with the place of each in the text. */
+export function spelledAt(text: string, language: DescriptionLanguage): Array<{ value: number; at: number; end: number }> {
+  const found = [...text.normalize('NFC').matchAll(/\p{L}+|[.,;:!?]/gu)];
+  const tokens = found.map((m) => plain(m[0]));
   const table = language === 'es' ? ES : EN;
   const and = language === 'es' ? 'y' : 'and';
-  const out: number[] = [];
+  const out: Array<{ value: number; at: number; end: number }> = [];
+  let from = 0;
+  let to = 0;
   let total = 0;
   let current = 0;
   let open = false;
   let last = 0;
   const flush = () => {
-    if (open) out.push(total + current);
+    if (open) out.push({ value: total + current, at: found[from].index, end: found[to].index + found[to][0].length });
     total = 0;
     current = 0;
     open = false;
@@ -94,6 +103,7 @@ function saidInWords(text: string, language: DescriptionLanguage): number[] {
   };
   for (let i = 0; i < tokens.length; i++) {
     const w = tokens[i];
+    const start = () => { if (!open) from = i; to = i; };
     const next = tokens[i + 1] ?? '';
     if (w in table) {
       const v = table[w];
@@ -101,19 +111,23 @@ function saidInWords(text: string, language: DescriptionLanguage): number[] {
       const joins =
         !open || (last >= 100 && v < 100) || last === 1000 || (last >= 20 && last < 100 && v < 10 && (language === 'en' || tokens[i - 1] === and));
       if (!joins) flush();
+      start();
       current += v;
       last = v;
       open = true;
     } else if (w === 'mil' || w === 'thousand') {
+      start();
       total += (open && current ? current : 1) * 1000;
       current = 0;
       last = 1000;
       open = true;
     } else if (w === 'hundred') {
+      start();
       current = (current || 1) * 100;
       last = 100;
       open = true;
     } else if (/^(millon|millones|million)$/u.test(w)) {
+      start();
       total = (total + (current || 1)) * 1_000_000;
       current = 0;
       last = 1000;
@@ -127,6 +141,7 @@ function saidInWords(text: string, language: DescriptionLanguage): number[] {
       while ((tokens[j] ?? '') in table) digits += String(table[tokens[j++]]);
       current += Number(`0.${digits}`);
       i = j - 1;
+      to = i;
       flush();
     } else flush();
   }

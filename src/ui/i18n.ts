@@ -107,6 +107,16 @@ export function issueText(issue: Issue): string {
       return t(`«${x}» no es el valor más alto o más bajo${issue.expected ? `: es ${issue.expected}` : ''}.`, `“${x}” is not the highest or lowest value${issue.expected ? `: it is ${issue.expected}` : ''}.`);
     case 'sign-mismatch':
       return t(`«${x}» tiene el signo cambiado.`, `“${x}” has the wrong sign.`);
+    case 'not-on-screen':
+      return t(`No se ha leído en pantalla: ${x}. Comprueba que es cierto.`, `Not read on the screen: ${x}. Check that it is true.`);
+    case 'negation-mismatch':
+      return t(`«${x}» niega lo que la pantalla afirma, o al revés: ahí pone «${issue.expected}».`, `“${x}” denies what the screen says, or the other way round: it says “${issue.expected}”.`);
+    case 'wording-mismatch':
+      return t(`«${x}» cambia el sentido: en pantalla pone «${issue.expected}».`, `“${x}” changes the meaning: the screen says “${issue.expected}”.`);
+    case 'mixed-lines':
+      return t(`«${x}» junta partes de frases distintas de la pantalla.`, `“${x}” joins parts of different sentences on the screen.`);
+    case 'roles-swapped':
+      return t(`«${x}» cambia quién hace qué: en pantalla pone «${issue.expected}».`, `“${x}” changes who does what: the screen says “${issue.expected}”.`);
     case 'ambiguous-number':
       return t(`La coma o el punto de «${x}» se puede leer de dos formas. Comprueba la cifra.`, `The comma or point in “${x}” can be read two ways. Check the figure.`);
     case 'loose-figures':

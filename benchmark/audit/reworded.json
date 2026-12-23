@@ -1,0 +1,18 @@
+[
+{"slide":["Seguridad de contraseñas","El cifrado MD5 no es seguro para contraseñas","Las claves se guardan en el servidor"],"f":[],
+ "t":["MD5 no sirve para proteger contraseñas.","Es inseguro cifrar contraseñas con MD5.","El servidor almacena las claves."]},
+{"slide":["Tratamiento","El paciente debe ayunar antes de la prueba","La dosis se reduce si hay fiebre"],"f":[],
+ "t":["Hay que ayunar antes de la prueba.","Es necesario que el paciente ayune antes de la prueba.","Con fiebre, la dosis baja.","La prueba se hace después de ayunar."]},
+{"slide":["Causas del deshielo","El calentamiento provoca el deshielo","El deshielo eleva el nivel del mar"],"f":[],
+ "t":["El calentamiento causa el deshielo.","El calentamiento hace que suba el nivel del mar.","El nivel del mar sube por el deshielo."]},
+{"slide":["Participación","Todos los alumnos entregaron la práctica","Algunos grupos pidieron una prórroga"],"f":[],
+ "t":["La práctica la entregaron todos los alumnos.","Ningún alumno dejó de entregar la práctica.","Varios grupos solicitaron más tiempo."]},
+{"slide":["Hipótesis","La hipótesis nula se rechaza","El modelo A es más preciso que el modelo B"],"f":[],
+ "t":["La hipótesis nula no se acepta.","El modelo A supera en precisión al modelo B.","El modelo más preciso es el A."]},
+{"slide":["Arquitectura","El cliente envía la petición al servidor","El servidor consulta la base de datos"],"f":[],
+ "t":["El servidor recibe la petición del cliente.","La base de datos es consultada por el servidor.","Primero el cliente manda una petición y luego el servidor mira en la base de datos."]},
+{"chart":{"title":"Matrículas por curso","data":[["2019",310],["2020",280],["2021",350],["2022",420]]},"f":[],
+ "t":["Las matrículas bajaron en 2020 y después subieron hasta 420 en 2022.","Hay más matrículas en 2022 que en 2019.","El peor año fue 2020, con 280 matrículas.","Entre 2020 y 2022 las matrículas aumentaron en 140."]},
+{"table":[["Plan","Precio","Usuarios"],["Básico","9 €","5"],["Equipo","29 €","25"],["Empresa","79 €","200"]],"f":[],
+ "t":["El plan más barato es el Básico.","Por 29 € al mes, el plan Equipo permite 25 usuarios.","El precio va de 9 € a 79 €."]}
+]

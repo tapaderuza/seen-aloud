@@ -172,6 +172,11 @@ export type IssueCode =
   | 'derived-unsupported'
   | 'extreme-mismatch'
   | 'sign-mismatch'
+  | 'not-on-screen'
+  | 'negation-mismatch'
+  | 'wording-mismatch'
+  | 'mixed-lines'
+  | 'roles-swapped'
   | DoubtCode;
 
 export interface Issue {

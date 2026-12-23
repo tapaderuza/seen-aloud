@@ -74,7 +74,7 @@ const wordsOf = (s: string) => plain(s).replace(/['’]/gu, '').match(/[\p{L}\p{
 const carries = (w: string) => (w.length > 2 && !STOP.has(w)) || /^\d+$/u.test(w);
 
 /** "crear" and "creación", "humano" and "humana": the same beginning, for most of the shorter one. */
-function sameRoot(a: string, b: string): boolean {
+export function sameRoot(a: string, b: string): boolean {
   if (a === b) return true;
   if (/^\d/u.test(a) || /^\d/u.test(b)) return false;
   return shared(a, b) >= Math.max(4, 0.7 * Math.min(a.length, b.length)) && Math.abs(a.length - b.length) <= 6;

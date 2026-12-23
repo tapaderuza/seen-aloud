@@ -71,11 +71,11 @@ export interface RelationIssue {
 
 type Token = { type: 'label' | 'series' | 'number'; at: number; end: number; name: string; value: number; unit: string; raw: string; bracket: boolean };
 
-const UP = /\b(?:sube|suben|subio|subida|aumenta|aumentan|aumento|crece|crecen|crecio|crecimiento|incremento|incrementa|rises?|rose|increases?|increased|grows?|grew|growth)\b/u;
-const DOWN = /\b(?:baja|bajan|bajo(?! cero)|bajada|disminuye|disminuyen|disminucion|cae|caen|cayo|caida|desciende|descienden|descenso|reduce|reduccion|falls?|fell|decreases?|decreased|drops?|dropped|decline[sd]?)\b/u;
+const UP = /\b(?:sube|suben|subio|subieron|subida|aumentaron|crecieron|aumenta|aumentan|aumento|crece|crecen|crecio|crecimiento|incremento|incrementa|rises?|rose|increases?|increased|grows?|grew|growth)\b/u;
+const DOWN = /\b(?:baja|bajan|bajaron|disminuyeron|cayeron|descendieron|bajo(?! cero)|bajada|disminuye|disminuyen|disminucion|cae|caen|cayo|caida|desciende|descienden|descenso|reduce|reduccion|falls?|fell|decreases?|decreased|drops?|dropped|decline[sd]?)\b/u;
 const MOST = /\b(?:mas alt[oa]s?|mas larg[oa]|maxim[oa]s?|el mayor|la mayor|mayor valor|highest|largest|greatest|longest|tallest|maximum|the most)\b/gu;
 const LEAST = /\b(?:mas baj[oa]s?|mas cort[oa]|minim[oa]s?|el menor|la menor|menor valor|lowest|smallest|shortest|minimum|the least)\b/gu;
-const MORE_THAN = /\b(?:mas (?:\p{L}+ )?que|mayor que|superior a|por encima de|supera a|(?:more|higher|greater|larger|longer) than|above)\b/u;
+const MORE_THAN = /\b(?:mas (?:\p{L}+ )?que|mayor que|superior a|por encima de|superan? al?|(?:more|higher|greater|larger|longer) than|above)\b/u;
 const LESS_THAN = /\b(?:menos (?:\p{L}+ )?que|menor que|inferior a|por debajo de|(?:less|lower|smaller|shorter|fewer) than|below)\b/u;
 const RELATIVE = /relativ/u;
 const RATIOS: Array<[RegExp, number]> = [
@@ -155,7 +155,7 @@ function tokensOf(clause: string, cells: readonly VisualClaim[], language: Descr
 }
 
 /** Which label each number of the clause is said about, by position: "2020, 545", "545 en 2020", "545 (2020)", "A y B: 1 y 2". */
-function bind(tokens: readonly Token[]): Map<Token, Token> {
+function bind(tokens: readonly Token[], clause = ''): Map<Token, Token> {
   const bound = new Map<Token, Token>();
   const line = tokens.filter((t) => t.type !== 'series');
   const labels = line.filter((t) => t.type === 'label');
@@ -165,6 +165,14 @@ function bind(tokens: readonly Token[]): Map<Token, Token> {
     if (t.type === 'label' && t.bracket && line[i - 1]?.type === 'number') {
       bound.set(line[i - 1], t);
       taken.add(t);
+    }
+  });
+  // "Up to 420 in 2022": the name comes right after its figure, with nothing between them but "in".
+  if (clause && labels.length !== numbers.length) line.forEach((t, i) => {
+    const next = line[i + 1];
+    if (t.type === 'number' && next?.type === 'label' && !taken.has(next) && line[i - 1]?.type !== 'number' && /^\s*\S{0,3}\s+(?:en|in|el|de)\s+(?:el |la |the )?$/u.test(plain(clause.slice(t.end, next.at)))) {
+      bound.set(t, next);
+      taken.add(next);
     }
   });
   const open = numbers.filter((n) => !bound.has(n));
@@ -210,7 +218,7 @@ function checkCells(
   const numbers = tokens.filter((t) => t.type === 'number');
   const labels = tokens.filter((t) => t.type === 'label');
   const series = tokens.filter((t) => t.type === 'series');
-  const bound = bind(tokens);
+  const bound = bind(tokens, clause);
   const inOrder = [...new Set(cells.map((c) => c.label))];
   const ordered = isOrdered(inOrder) && !cells.some((c) => c.series && c.series !== cells[0].series);
   // Titles and names can hold words such as "aumento"; only the words of the sentence itself are judged.
@@ -275,6 +283,9 @@ function checkCells(
         if (n.unit && !same.some((c) => c.unit === n.unit)) add({ code: 'unit-mismatch', excerpt: `${n.raw} ${n.unit}`, expected: written(same[0]) });
         continue;
       }
+      // "Costs 9 and takes 5 users": only the figure beside the name of a column is about that column.
+      const near = wanted && [...numbers].filter((o) => bound.get(o) === label).sort((a, b) => gapTo(a, series) - gapTo(b, series))[0];
+      if (near && near !== n && series.length === 1 && cells.some((c) => c.label === label.name && close(c.value, n.value) && (!n.unit || c.unit === n.unit))) continue;
       if (counts(n, clause, language) || words.some((c) => close(c.value, n.value))) continue;
       if (mine.some((c) => close(c.value, -n.value))) add({ code: 'sign-mismatch', excerpt: shown, expected: written(mine[0]) });
       else add({ code: 'label-mismatch', excerpt: shown, ...(mine.length === 1 && { expected: written(mine[0]) }) });
@@ -345,6 +356,8 @@ function checkCells(
   }
 }
 
+const gapTo = (n: Token, series: readonly Token[]) => Math.min(...series.map((s) => (s.at > n.at ? s.at - n.end : n.at - s.end)));
+
 const MOST_OR_LEAST = new RegExp(`${MOST.source}|${LEAST.source}`, 'u');
 
 /** "3 filas", "4 elementos": the app counting what it sees, not a figure of the chart. */
@@ -361,7 +374,7 @@ function isDerived(
 ): true | { code: 'unit-mismatch' | 'derived-unsupported'; expected?: string } | null {
   const after = own.slice(n.end, n.end + 40);
   const before = own.slice(Math.max(0, n.at - 40), n.at);
-  const talks = /\b(?:mas|menos|more|less|diferencia|difference|puntos|points|higher|lower|incremento|increase|reduccion|decrease|cae|sube|baja|aumenta|falls|rises|drops)\b/u;
+  const talks = /\b(?:mas|menos|more|less|diferencia|difference|puntos|points|higher|lower|incremento|increase|reduccion|decrease|cae|cayo|cayeron|sube|subio|subieron|baja|bajaron|aumenta|aumento|aumentaron|falls|fell|rose|rises|drops)\b/u;
   const change = n.unit === 'pp' || talks.test(before.split(/[,.(]/u).at(-1) ?? '') || /^\s*(?:%|\p{L}{1,3}|€|\$)?\s*(?:mas|menos|more|less|higher|lower|de diferencia|de incremento|en terminos relativos)\b/u.test(after) || RELATIVE.test(after);
   if (!change) return null;
   const use = ends && pairs.some(([a, b]) => a === ends[0] && b === ends[1]) ? ([[ends[0], ends[1]]] as const) : pairs;

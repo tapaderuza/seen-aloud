@@ -1,8 +1,10 @@
 import type { DescriptionLanguage } from '../core/types';
 import { checkRelations, claimsOf } from './claims';
 import { contentStems } from './gap';
-import { quantitiesIn, sameNumber } from './numbers';
+import { plain, quantitiesIn, sameNumber } from './numbers';
 import type { Fact, FrameReading, Issue, Quantity } from './types';
+import { checkWhole } from './whole';
+import { checkWording } from './wording';
 
 /**
  * Checks a line, whoever wrote it (the app, a generative model or a person),
@@ -10,12 +12,13 @@ import type { Fact, FrameReading, Issue, Quantity } from './types';
  * percentage of confidence would look precise and mean nothing.
  */
 export function verifyLine(
-  text: string,
+  line: string,
   facts: readonly Fact[],
   reading: Pick<FrameReading, 'phrases'>,
   language: DescriptionLanguage,
+  kindReasons: readonly string[] = [],
 ): Issue[] {
-  const issues: Issue[] = [];
+  const { issues, rest: text } = checkWhole(line, facts, reading, language, kindReasons);
   const evidence: Quantity[] = [
     ...facts.flatMap((f) => f.quantities),
     ...reading.phrases.flatMap((p) => quantitiesIn(p.text, language)),
@@ -25,7 +28,7 @@ export function verifyLine(
     // "−12" is also said "12 below zero"; the sign itself is checked with the relations.
     const matches = evidence.filter((e) => sameNumber(e.value, q.value) || sameNumber(e.value, -q.value));
     if (matches.length === 0) {
-      if (!isChange(q, cells)) issues.push({ code: 'number-unsupported', excerpt: q.raw });
+      if (!isChange(q, cells) && !isDifference(text, q, cells)) issues.push({ code: 'number-unsupported', excerpt: q.raw });
       continue;
     }
     const points = isPoints(text, q.raw);
@@ -41,12 +44,22 @@ export function verifyLine(
     const stems = contentStems(match[1]);
     if (stems.length && stems.filter((s) => seen.has(s)).length / stems.length < 0.7) issues.push({ code: 'quote-unsupported', excerpt: match[1] });
   }
+  checkWording(line, facts, reading, language, (issue) => {
+    if (!issues.some((i) => i.code === issue.code && i.excerpt === issue.excerpt)) issues.push(issue);
+  });
   return issues;
 }
 
 function isPoints(text: string, raw: string): boolean {
   const after = text.slice(text.indexOf(raw) + raw.length);
   return /^\s*(puntos? porcentual(es)?|percentage points?)/iu.test(after);
+}
+
+/** "Grew by 140": not written anywhere, but it is what lies between two figures. Which two is checked with the relations. */
+function isDifference(text: string, q: Quantity, cells: ReadonlyArray<{ value: number; unit: string; series?: string }>): boolean {
+  const before = plain(text.slice(0, text.indexOf(q.raw))).slice(-40);
+  if (!/\b(?:sub|baj|aument|crec|disminu|cay|cae|desc|reduj|increment|perd|gan|diferencia|rose|ris|fell|fall|grew|grow|increas|decreas|drop|difference)\p{L}*(?: \p{L}+){0,2} $/u.test(before)) return false;
+  return cells.some((a) => cells.some((b) => a !== b && a.series === b.series && a.unit === b.unit && (!q.unit || q.unit === a.unit) && sameNumber(Math.abs(a.value - b.value), Math.abs(q.value))));
 }
 
 /** A percentage that is not written anywhere but follows from two figures that are. */

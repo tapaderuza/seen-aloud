@@ -198,7 +198,7 @@ export function isFarewell(facts: readonly Fact[]): boolean {
 
 /** Doubts and failed checks for the text as it stands. Doubts only matter when the line uses that fact. */
 export function issuesFor(text: string, scene: EduScene, language: DescriptionLanguage): Issue[] {
-  const issues = verifyLine(text, scene.facts, scene.reading, language);
+  const issues = verifyLine(text, scene.facts, scene.reading, language, scene.kindReasons);
   // The picture changed, but what changed could not be read: silence here would hide it.
   if (!text && (scene.changeUnread ?? (scene.index > 0 && scene.reading.unread.length > 0 && scene.reading.flatness > 0.3))) issues.push({ code: 'change-unread', excerpt: '' });
   const lowered = text.toLowerCase();
