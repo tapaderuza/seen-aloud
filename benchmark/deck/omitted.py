@@ -14,7 +14,7 @@ for m, k in closed.items():
     seen.add((k['video'], s['id']))
     facts = [x for x in s['facts'] if x['kind'] != 'structure' and len(x['label']) > 3]
     for x in rng.sample(facts, min(4, len(facts))):
-        out.append(dict(n=len(out) + 1, moment=m, video=k['video'], fact=x['id'], kind=x['kind'], label=x['label'], said=s['gap']['said'], app=s['gap']['status'][x['id']]))
+        out.append(dict(n=len(out) + 1, moment=m, video=k['video'], fact=x['id'], kind=x['kind'], label=x['label'], quantities=x['quantities'], said=s['gap']['said'], app=s['gap']['status'][x['id']]))
 json.dump(out, open(d + '/facts.json', 'w'), ensure_ascii=False, indent=0)
 last = None
 for x in out:

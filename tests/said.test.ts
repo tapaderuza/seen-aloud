@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { compareWithSpeech } from '../src/edu/gap';
 import { quantitiesIn } from '../src/edu/numbers';
 import { buildCues, buildScenes } from '../src/edu/build';
+import { withoutFurniture } from '../src/edu/furniture';
 import type { Fact, FrameReading, Phrase } from '../src/edu/types';
 
 const said = (label: string, speech: string, language: 'es' | 'en' = 'es') => {
@@ -106,5 +107,23 @@ describe('faults seen in the exam with slides', () => {
     const logo = (x: number, y: number, h: number) => at('uOC Universitat Oberta', x, y, h, x + 10 * h);
     const [cover] = lines(page(logo(106, 27, 40), at('Aplicación de electrónica', 100, 250, 60)), ...['Motivos', 'Diseño', 'Pruebas', 'Resultados'].map((t) => page(logo(99, 33, 26), at(t, 100, 120, 40))));
     expect(cover).toBe('Aplicación de electrónica.');
+  });
+});
+
+describe('what is on every slide and what is not', () => {
+  const at = (text: string, y0: number, h: number, conf = 100): Phrase => ({ text, conf, box: { x0: 60, x1: 60 + 0.5 * h * text.length, y0, y1: y0 + h } });
+  const page = (...phrases: Phrase[]): FrameReading => ({ width: 1280, height: 720, shapes: [], unread: [], flatness: 0.9, phrases });
+  const heads = (readings: FrameReading[]) => withoutFurniture(readings).map((r) => r.phrases.filter((p) => p.box.y0 < 90).map((p) => p.text).join(' | '));
+  it('keeps the heading of a slide that is on screen for half of the lesson', () => {
+    const long = Array.from({ length: 6 }, (_, i) => page(at('Análisis del hardware', 30, 40), ...['Memoria', 'Sensores', 'Batería'].slice(0, 1 + (i >> 1)).map((t, k) => at(t, 200 + 60 * k, 30))));
+    expect(heads([...long, page(at('Resultados', 30, 40), at('Funciona', 200, 30)), page(at('Conclusiones', 30, 40), at('Es barato', 200, 30))])[0]).toBe('Análisis del hardware');
+  });
+  it('keeps headings that begin alike', () => {
+    const parts = ['Captura', 'Consulta', 'Registro', 'Envío', 'Aviso'].map((t, i) => page(at(`Diseño funcional - ${t}`, 30, 40), at(`Paso ${t} de datos`, 200 + 50 * i, 30)));
+    expect(heads(parts)).toEqual(['Captura', 'Consulta', 'Registro', 'Envío', 'Aviso'].map((t) => `Diseño funcional - ${t}`));
+  });
+  it('still takes out a course name read a little differently each time', () => {
+    const slides = ['Suma', 'Resta', 'Producto', 'División'].map((t, i) => page(at(['Grado en Matemáticas', 'Grado en Matematicas', 'Grado cn Matemáticas', 'Grado en Matemáticas.'][i], 20, 18, 90), at(t, 200, 40)));
+    expect(heads(slides)).toEqual(['', '', '', '']);
   });
 });

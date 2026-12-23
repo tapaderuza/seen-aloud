@@ -77,10 +77,14 @@ const carries = (w: string) => (w.length > 2 && !STOP.has(w)) || /^\d+$/u.test(w
 function sameRoot(a: string, b: string): boolean {
   if (a === b) return true;
   if (/^\d/u.test(a) || /^\d/u.test(b)) return false;
-  const short = Math.min(a.length, b.length);
+  return shared(a, b) >= Math.max(4, 0.7 * Math.min(a.length, b.length)) && Math.abs(a.length - b.length) <= 6;
+}
+
+/** Letters the two have in common from the start. */
+function shared(a: string, b: string): number {
   let n = 0;
-  while (n < short && a[n] === b[n]) n++;
-  return n >= Math.max(4, 0.7 * short) && Math.abs(a.length - b.length) <= 6;
+  while (n < a.length && a[n] === b[n]) n++;
+  return n;
 }
 
 interface Echo {
@@ -101,7 +105,9 @@ function echoOf(label: string, said: string): Echo {
   const heard = wordsOf(said);
   const best: Echo = { share: 0, around: [], hits: [], span: 0 };
   if (!wanted.length) return best;
-  const places = wanted.map((w) => heard.flatMap((h, i) => (sameRoot(w, h) ? [i] : [])));
+  // A word on its own has nothing beside it to confirm it: "introducción" is not said by "introducir su edad".
+  const same = wanted.length > 1 ? sameRoot : (w: string, h: string) => sameRoot(w, h) && Math.max(w.length, h.length) - shared(w, h) <= 2;
+  const places = wanted.map((w) => heard.flatMap((h, i) => (same(w, h) ? [i] : [])));
   const reach = 10 + 4 * wanted.length;
   for (const start of new Set(places.flat())) {
     const hits: number[] = [];
