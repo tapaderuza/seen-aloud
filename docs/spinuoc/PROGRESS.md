@@ -5,7 +5,8 @@
 ## Dónde estamos
 
 - **Versión 3 terminada.** Qué se hizo y qué quedó bloqueado: [V3_PROGRESS](V3_PROGRESS.md). Cifras: [V3_BENCHMARK](V3_BENCHMARK.md).
-- **Nuevo: se comprueban las palabras de cada frase, no solo sus cifras.** De 54 frases falsas selladas detecta 54; antes, 4. Los casos son propios: faltan los 46 de la auditoría externa. [V5](V5_AUDIT.md).
+- **Nuevo: se compara cada cifra de la voz con la suya en pantalla.** De los 46 intercambios de la auditoría externa se callaba en los 46; ahora avisa en todos. También cambia la puntuación del estudio docente. [V6](V6_STATUS.md).
+- **Se comprueban las palabras de cada frase, no solo sus cifras.** De 54 frases falsas selladas detecta 54; antes, 4. [V5](V5_AUDIT.md).
 - **PDF de las diapositivas (opcional, en pruebas) y datos que el docente no dice.** Examen a ciegas y cifras: [V4](V4_SLIDES_AND_OMISSIONS.md).
 - **En clases reales reservadas, solo 9 de 35 frases sin aviso se podían publicar tal cual.** Es la cifra que cuenta.
 - **Ninguna persona ciega ni ningún docente lo ha probado.**
@@ -13,11 +14,11 @@
 
 ## Pruebas
 
-| | Hackathon | Primera ronda | Versión 2 | Versión 3 | Versión 4 | Versión 5 |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Unitarias y de integración | 144 | 196 | 305 | 409 | 455 | 470 |
-| De navegador | 0 | 13 | 15 | 20 | 21 | 21 |
-| Estados revisados con axe | 0 | – | 17 | 29 | 31 | 31 |
+| | Hackathon | Primera ronda | Versión 2 | Versión 3 | Versión 4 | Versión 5 | Versión 6 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Unitarias y de integración | 144 | 196 | 305 | 409 | 455 | 470 | 671 |
+| De navegador | 0 | 13 | 15 | 20 | 21 | 21 | 24 |
+| Estados revisados con axe | 0 | – | 17 | 29 | 31 | 31 | 35 |
 
 No ejecutado: equipo de referencia con Windows, WebGPU, NVDA, JAWS, VoiceOver, teléfonos, Gemini real, otros campus (Canvas). Moodle se probó en la versión 2 y no se ha repetido.
 
@@ -48,7 +49,9 @@ Semana a semana: [ACTION_PLAN](ACTION_PLAN.md).
 
 ## Para continuar en otra sesión
 
-1. Leer este fichero, [V5](V5_AUDIT.md), [V4](V4_SLIDES_AND_OMISSIONS.md), [V3_PROGRESS](V3_PROGRESS.md) y [V3_BENCHMARK](V3_BENCHMARK.md).
+1. Leer este fichero, [V6](V6_STATUS.md), [V5](V5_AUDIT.md), [V4](V4_SLIDES_AND_OMISSIONS.md), [V3_PROGRESS](V3_PROGRESS.md) y [V3_BENCHMARK](V3_BENCHMARK.md).
 2. `npm ci && npm test && npm run build && npm run test:e2e`.
-3. Pasar los 46 casos de la auditoría externa por `benchmark/audit/run.mjs`.
+3. Son dos comprobaciones distintas, y pasar una no demuestra la otra:
+   - **Entrada:** ¿se pierde un dato al comparar la voz con la pantalla? Aquí están los 46 casos externos, que entran como subtítulos y recorren `buildScenes`, `compareWithSpeech` y `buildCues`. `node --experimental-transform-types benchmark/voice/audit_seen_aloud_v6.mjs`, con Node 24.
+   - **Salida:** ¿es cierta la frase ya escrita? `node benchmark/audit/run.mjs benchmark/audit/sealed.json`. Los 46 no van aquí: que salga 54 de 54 no dice nada de ellos.
 4. Seguir por «Siguiente trabajo técnico» de V3_PROGRESS.

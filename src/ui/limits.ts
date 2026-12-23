@@ -66,6 +66,8 @@ export function limitsView(): View {
         [t('Frases detenidas para que las mire alguien', 'Lines held for somebody to look at'), t('26 de 132', '26 of 132')],
         [t('En otra prueba, también nuestra: frases que cambian el sentido sin tocar cifras y se detectan', 'In another test, also ours: sentences that change the meaning with no figure touched, and are noticed'), t('54 de 54', '54 of 54')],
         [t('En esa prueba: frases ciertas, dichas con otras palabras, que avisan sin necesidad', 'In that test: true sentences in other words that are doubted needlessly'), t('10 de 26', '10 of 26')],
+        [t('En dos gráficos nuestros: frases de la voz con cifras cambiadas de sitio, y se avisa', 'In two charts of ours: spoken sentences with their figures swapped, and noticed'), t('1.104 de 1.104', '1,104 of 1,104')],
+        [t('En casos nuestros nuevos, la primera vez: voz y pantalla bien comparadas', 'In new cases of ours, the first time: voice and screen compared rightly'), t('72 de 75', '72 of 75')],
         [t('Datos cambiados a propósito que se detectan', 'Data changed on purpose that is noticed'), t('1.269 de 1.270', '1,269 of 1,270')],
       ]),
 
@@ -73,7 +75,7 @@ export function limitsView(): View {
       list(
         t('Si ayuda a aprender. No la ha probado ningún estudiante con discapacidad visual.', 'Whether it helps to learn. No student with a visual impairment has tried it.'),
         t('Cuánto tiempo ahorra a un docente, si lo ahorra. No la ha probado ningún docente.', 'How much time it saves a teacher, if any. No teacher has tried it.'),
-        t('Cuánto se equivoca la transcripción de la voz.', 'How often the transcript of the speech is wrong.'),
+        t('Cuánto se equivoca la transcripción de la voz. Si está mal, los avisos de que no coincide con la pantalla también.', 'How often the transcript of the speech is wrong. When it is, so are the warnings that it differs from the screen.'),
         t('Cómo se comporta con JAWS, NVDA y VoiceOver manejados por una persona. Solo se ha pasado Orca de forma automática.', 'How it behaves with JAWS, NVDA and VoiceOver in the hands of a person. Only Orca was run, automatically.')),
       h('p', {}, h('a', { href: '#/evaluar' }, t('Ayudar a probarla', 'Help to test it')))),
   };

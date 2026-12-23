@@ -1,5 +1,5 @@
 {
- "date": "2026-12-23T22:47:22.207Z",
+ "date": "2026-12-23T22:51:28.076Z",
  "axe": "4.14.1",
  "note": "Automated checks find only part of the barriers. They do not prove conformance.",
  "states": [
@@ -90,18 +90,18 @@
    "incomplete": []
   },
   {
+   "state": "evaluation, questions",
+   "violations": [],
+   "passes": 36,
+   "incomplete": []
+  },
+  {
    "state": "evaluation, from the proposal",
    "violations": [],
    "passes": 47,
    "incomplete": [
     "video-caption"
    ]
-  },
-  {
-   "state": "evaluation, questions",
-   "violations": [],
-   "passes": 36,
-   "incomplete": []
   },
   {
    "state": "evaluation, report",
@@ -205,6 +205,14 @@
    ]
   },
   {
+   "state": "demo with the three examples",
+   "violations": [],
+   "passes": 48,
+   "incomplete": [
+    "video-caption"
+   ]
+  },
+  {
    "state": "teacher, approving several",
    "violations": [],
    "passes": 22,
@@ -225,18 +233,18 @@
    "incomplete": []
   },
   {
-   "state": "hackathon version, start screen",
-   "violations": [],
-   "passes": 46,
-   "incomplete": []
-  },
-  {
    "state": "student, settings open",
    "violations": [],
    "passes": 45,
    "incomplete": [
     "video-caption"
    ]
+  },
+  {
+   "state": "hackathon version, start screen",
+   "violations": [],
+   "passes": 46,
+   "incomplete": []
   }
  ]
 }

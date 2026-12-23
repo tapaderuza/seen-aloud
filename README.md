@@ -15,6 +15,7 @@ npm ci
 npm run dev        # http://localhost:5173, no keys and no account needed
 ```
 
+- **90 seconds** (`#/voz`): one chart and three ways of telling it. The voice agrees, swaps two figures or leaves one out; see what the app does with each.
 - **Demo** (`#/demo`): the class above. First only the sound, then with description; see where each figure comes from; put a false figure in it and watch it being held.
 - **Teachers** (`#/profesor`): open a video and its captions, review the lines, download the described video, a course package, the track or the script.
 - **Students** (`#/estudiante`): open a class, choose the level of detail, repeat, move by scenes, or let your screen reader say the lines.
@@ -42,7 +43,7 @@ On 132 slides drawn by us, 96 of the 99 lines without a warning are right and co
 ## Tests
 
 ```bash
-npm test             # 470 unit and integration tests
+npm test             # 671 unit and integration tests
 npm run typecheck
 npm run build && npm run test:e2e   # 20 browser tests, axe on 29 states; needs ffmpeg, python3 and `npx playwright install chromium`
 ```
