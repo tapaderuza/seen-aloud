@@ -45,9 +45,8 @@ export function compareWithSpeech(
 ): GapReport {
   const status: Record<string, SpokenStatus> = {};
   const heard = numbersSaid(said, language);
-  const stems = new Set(contentStems(said));
   for (const fact of facts) {
-    status[fact.id] = !hasTranscript ? 'unknown' : isSpoken(fact, heard, stems) && !contradicted(fact, said) ? 'spoken' : 'unspoken';
+    status[fact.id] = !hasTranscript ? 'unknown' : isSpoken(fact, heard, said) ? 'spoken' : 'unspoken';
   }
   return {
     hasTranscript,
@@ -69,38 +68,85 @@ const OPPOSITES: Array<[RegExp, RegExp]> = [
   [/^(?:siempre|always)$/u, /^(?:nunca|jamas|never)$/u],
 ];
 const NEGATION = /^(?:no|ni|nunca|jamas|tampoco|not|never|dont|doesnt|isnt|cannot)$/u;
+/** "No es más que", "no solo": they deny nothing. */
+const NOT_A_NO = /^no (?:es mas que|son mas que|es otra cosa que|solo|solamente|only|just)\b/u;
+const wordsOf = (s: string) => plain(s).replace(/['’]/gu, '').match(/[\p{L}\p{N}]+|[.;?!](?=\s|$)/gu) ?? [];
+const carries = (w: string) => (w.length > 2 && !STOP.has(w)) || /^\d+$/u.test(w);
 
-/** The nearest sentence uses the same words to say the contrary. */
-function contradicted(fact: Fact, said: string): boolean {
-  if (fact.kind === 'value' || fact.kind === 'derived') return false;
-  const wordsOf = (s: string) => plain(s).replace(/['’]/gu, '').match(/[\p{L}]+/gu) ?? [];
-  const label = new Set(contentStems(fact.label));
-  const shown: string[] = [...wordsOf(fact.label)];
-  let nearest: string[] = [];
-  let most = 0;
-  for (const sentence of said.split(/(?<=[.;?!])\s+/u)) {
-    const n = contentStems(sentence).filter((w) => label.has(w)).length;
-    if (n >= most && n > 0) [nearest, most] = [[...wordsOf(sentence)], n];
+/** "crear" and "creación", "humano" and "humana": the same beginning, for most of the shorter one. */
+function sameRoot(a: string, b: string): boolean {
+  if (a === b) return true;
+  if (/^\d/u.test(a) || /^\d/u.test(b)) return false;
+  const short = Math.min(a.length, b.length);
+  let n = 0;
+  while (n < short && a[n] === b[n]) n++;
+  return n >= Math.max(4, 0.7 * short) && Math.abs(a.length - b.length) <= 6;
+}
+
+interface Echo {
+  /** Share of the words of the label heard close to each other. */
+  share: number;
+  /** The stretch where they were heard, with some words before it, and which of them matched. */
+  around: string[];
+  hits: number[];
+}
+
+/**
+ * Where the voice comes closest to a label. The words must be heard near each other: over two minutes of class
+ * almost any word turns up, and the transcripts made by a program hardly have full stops to cut it by.
+ */
+function echoOf(label: string, said: string): Echo {
+  const wanted = [...new Set(wordsOf(label).filter((w) => carries(w) && !/^\d+$/u.test(w)))];
+  const heard = wordsOf(said);
+  const best: Echo = { share: 0, around: [], hits: [] };
+  if (!wanted.length) return best;
+  const places = wanted.map((w) => heard.flatMap((h, i) => (sameRoot(w, h) ? [i] : [])));
+  const reach = 10 + 4 * wanted.length;
+  for (const start of new Set(places.flat())) {
+    const hits: number[] = [];
+    // One word heard does for one word of the label: "célula" is not also "celular".
+    for (const p of places) {
+      const at = p.find((i) => i >= start && i < start + reach && !hits.includes(i));
+      if (at !== undefined) hits.push(at);
+    }
+    if (hits.length / wanted.length <= best.share) continue;
+    const from = Math.max(0, start - 4);
+    Object.assign(best, { share: hits.length / wanted.length, around: heard.slice(from, Math.max(...hits) + 3), hits: hits.map((i) => i - from) });
   }
-  if (!nearest.length) return false;
-  if (shown.some((w) => NEGATION.test(w)) !== nearest.some((w) => NEGATION.test(w))) return true;
+  return best;
+}
+
+/** The same words, there, to say the contrary. */
+function contradicted(label: string, { around, hits }: Echo): boolean {
+  const shown = wordsOf(label);
+  // A denial counts when it comes right before what the label says, in the same sentence.
+  const denied = around.some((w, i) => {
+    if (!NEGATION.test(w) || NOT_A_NO.test(around.slice(i, i + 5).join(' '))) return false;
+    const next = hits.filter((h) => h > i).sort((x, y) => x - y)[0];
+    return next !== undefined && next - i <= 4 && !around.slice(i, next).some((x) => /^[.;?!]$/u.test(x));
+  });
+  if (shown.some((w) => NEGATION.test(w)) !== denied) return true;
   // "without medication" against "thanks to the medication".
-  const lacking = (list: string[]) => list.flatMap((w, i) => (/^(?:sin|without)$/u.test(w) ? contentStems(list.slice(i + 1, i + 4).join(' ')).slice(0, 1) : []));
-  const [one, other] = [lacking(shown), lacking(nearest)];
-  if (one.some((w) => !other.includes(w) && contentStems(nearest.join(' ')).includes(w)) || other.some((w) => !one.includes(w) && label.has(w))) return true;
+  const lacking = (list: string[]) => list.flatMap((w, i) => (/^(?:sin|without)$/u.test(w) ? list.slice(i + 1, i + 4).filter(carries).slice(0, 1) : []));
+  const [one, other] = [lacking(shown), lacking(around)];
+  const has = (list: string[], w: string) => list.some((x) => sameRoot(x, w));
+  if (one.some((w) => !has(other, w) && has(around, w)) || other.some((w) => !has(one, w) && has(shown, w))) return true;
   return OPPOSITES.some(([a, b]) => {
-    const has = (list: string[], r: RegExp) => list.some((w) => r.test(w));
-    return (has(shown, a) && !has(shown, b) && has(nearest, b) && !has(nearest, a)) || (has(shown, b) && !has(shown, a) && has(nearest, a) && !has(nearest, b));
+    const any = (list: string[], r: RegExp) => list.some((w) => r.test(w));
+    return (any(shown, a) && !any(shown, b) && any(around, b) && !any(around, a)) || (any(shown, b) && !any(shown, a) && any(around, a) && !any(around, b));
   });
 }
 
-function isSpoken(fact: Fact, heard: readonly number[], stems: ReadonlySet<string>): boolean {
+function isSpoken(fact: Fact, heard: readonly number[], said: string): boolean {
   if (fact.kind === 'structure') return false;
-  const numbers = fact.quantities.filter((q) => fact.kind === 'derived' || fact.kind === 'value' || q.raw.length > 0);
+  // "3. Objetivos": the number of a list is not something anybody has to say.
+  const label = fact.kind === 'text' || fact.kind === 'title' ? fact.label.replace(/^\s*\d{1,2}(?:\.\d{1,2})*[.)ºª]?\s+(?=\p{Lu}\p{L}{2})/u, '') : fact.label;
+  const counted = label === fact.label ? fact.quantities : fact.quantities.slice(1);
+  const numbers = counted.filter((q) => fact.kind === 'derived' || fact.kind === 'value' || q.raw.length > 0);
   if (numbers.some((q) => !heard.some((n) => sameNumber(n, q.value)))) return false;
   // For a chart value the number is the information; its category is usually paraphrased.
   if (fact.kind === 'value' || fact.kind === 'derived') return numbers.length > 0;
-  const words = [...new Set(contentStems(fact.label))].filter((w) => !/^\d+$/u.test(w));
-  if (words.length === 0) return numbers.length > 0;
-  return words.filter((w) => stems.has(w)).length / words.length >= 0.8;
+  const echo = echoOf(label, said);
+  if (!echo.around.length) return numbers.length > 0 && !wordsOf(label).some((w) => carries(w) && !/^\d+$/u.test(w));
+  return echo.share >= 0.8 && !contradicted(label, echo);
 }
