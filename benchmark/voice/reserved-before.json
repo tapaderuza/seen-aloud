@@ -237,12 +237,12 @@
   "id": "r19",
   "group": "clear",
   "about": "two series, faithful",
-  "ok": false,
+  "ok": true,
   "seen": {
-   "Norte/Mañana": "not-read",
-   "Norte/Tarde": "not-read",
-   "Sur/Mañana": "not-read",
-   "Sur/Tarde": "not-read"
+   "Norte/Mañana": "spoken",
+   "Norte/Tarde": "spoken",
+   "Sur/Mañana": "spoken",
+   "Sur/Tarde": "spoken"
   },
   "silent": true,
   "issues": []
@@ -253,15 +253,13 @@
   "about": "two series, crossed",
   "ok": false,
   "seen": {
-   "Norte/Mañana": "not-read",
-   "Norte/Tarde": "not-read",
-   "Sur/Mañana": "not-read",
-   "Sur/Tarde": "not-read"
+   "Norte/Mañana": "spoken",
+   "Norte/Tarde": "spoken",
+   "Sur/Mañana": "open",
+   "Sur/Tarde": "open"
   },
   "silent": false,
-  "issues": [
-   "loose-figures"
-  ]
+  "issues": []
  },
  {
   "id": "r21",
@@ -269,15 +267,13 @@
   "about": "series first",
   "ok": false,
   "seen": {
-   "Norte/Mañana": "not-read",
-   "Norte/Tarde": "not-read",
-   "Sur/Mañana": "not-read",
-   "Sur/Tarde": "not-read"
+   "Norte/Mañana": "open",
+   "Norte/Tarde": "spoken",
+   "Sur/Mañana": "spoken",
+   "Sur/Tarde": "open"
   },
   "silent": false,
-  "issues": [
-   "loose-figures"
-  ]
+  "issues": []
  },
  {
   "id": "r22",
@@ -537,15 +533,13 @@
   "about": "series not named",
   "ok": false,
   "seen": {
-   "Norte/Mañana": "not-read",
-   "Norte/Tarde": "not-read",
-   "Sur/Mañana": "not-read",
-   "Sur/Tarde": "not-read"
+   "Norte/Mañana": "open",
+   "Norte/Tarde": "spoken",
+   "Sur/Mañana": "open",
+   "Sur/Tarde": "open"
   },
   "silent": false,
-  "issues": [
-   "loose-figures"
-  ]
+  "issues": []
  },
  {
   "id": "r43",

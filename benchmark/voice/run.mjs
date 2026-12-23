@@ -33,7 +33,7 @@ export function chart(title, unit, names, rows, series, lang) {
   }));
   names.forEach((n, i) => phrases.push(phrase(n, 140 + i * step + (rows[0].length * (w + 8)) / 2 - 7 * n.length, 620)));
   series?.forEach((s, k) => {
-    phrases.push({ ...phrase(s, 500 + k * 260, 680, 24), key: PALETTE[k] }); // the key of the colour, as the reader notes it
+    phrases.push({ ...phrase(s, 500 + k * 260, 650, 24), key: PALETTE[k] }); // the key of the colour, as the reader notes it
   });
   return page(phrases, shapes);
 }
