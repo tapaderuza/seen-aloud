@@ -6,7 +6,7 @@ import { compose } from './compose';
 import { alike as lettersShared } from './deck';
 import { extract } from './extract';
 import { contains } from './layout';
-import { compareWithSpeech, pointsAtScreen, saidDuring } from './gap';
+import { captionsDuring, compareWithSpeech, pointsAtScreen, saidDuring } from './gap';
 import type { StableScene } from './changes';
 import {
   DETAIL_LEVELS,
@@ -70,7 +70,7 @@ export function buildScenes(inputs: readonly SceneInput[], options: BuildOptions
       kindReasons: found.reasons,
       reading,
       facts: found.facts,
-      gap: compareWithSpeech(found.facts, saidDuring(range, options.captions), hasTranscript, options.language),
+      gap: compareWithSpeech(found.facts, saidDuring(range, options.captions), hasTranscript, options.language, captionsDuring(range, options.captions)),
       changeUnread: !reading.camera && reading.flatness > 0.3 && (index > 0 ? newUnread(reading, readings[index - 1]).length : reading.unread.length) > 0,
       producers: [reading.engine ?? 'tesseract', 'pixels', 'rules'],
     };
@@ -145,7 +145,9 @@ export function buildCues(scenes: readonly EduScene[], options: BuildOptions): E
     const scrap = (f: Fact) => f.kind === 'text' && squashed(f.label).length >= 8 && told.some((o) => o.kind !== 'code' && (!heads(f) || sameHeight(o, f)) && squashed(o.label).includes(squashed(f.label)) && squashed(f.label).length >= 0.5 * squashed(o.label).length);
     const leftovers = !scene.changeUnread && news.every((f) => f.kind === 'structure' || scrap(f));
     const fresh = leftovers ? news.filter((f) => f.kind === 'structure') : news;
-    const worthy = fresh.filter((f) => scene.gap.status[f.id] !== 'spoken');
+    // What the voice tells otherwise is told again even if an earlier scene did, and even if the voice got part of it right.
+    const disputed = new Set(clashes(scene).flatMap((x) => x.facts));
+    const worthy = scene.facts.filter((f) => disputed.has(f.id) || (fresh.includes(f) && scene.gap.status[f.id] !== 'spoken'));
     // "It has three parts:" followed by the only one the voice left out would say that there is just that one.
     const content = scene.facts.filter((f) => f.kind !== 'structure');
     const intro = (f: Fact) => f.kind === 'text' && /:$/u.test(f.label);
@@ -196,9 +198,18 @@ export function isFarewell(facts: readonly Fact[]): boolean {
   return words.filter((w) => /^@\w/u.test(w)).length >= 2 && plain.length <= 6;
 }
 
+/** Where the voice and the screen do not say the same of the same thing. */
+export const clashes = (scene: Pick<EduScene, 'gap'>) => (scene.gap.heard ?? []).filter((x) => x.verdict === 'differs');
+
+/** Belongs to the scene and not to the words of the line: writing another sentence, or none, does not make it go away. */
+export function voiceIssues(scene: EduScene): Issue[] {
+  const items = clashes(scene);
+  return items.length ? [{ code: 'voice-differs', excerpt: items.map((x) => `${x.label}: ${x.seen}`).join('; '), expected: items.map((x) => `${x.label}: ${x.heard}`).join('; '), items }] : [];
+}
+
 /** Doubts and failed checks for the text as it stands. Doubts only matter when the line uses that fact. */
 export function issuesFor(text: string, scene: EduScene, language: DescriptionLanguage): Issue[] {
-  const issues = verifyLine(text, scene.facts, scene.reading, language, scene.kindReasons);
+  const issues = [...voiceIssues(scene), ...verifyLine(text, scene.facts, scene.reading, language, scene.kindReasons)];
   // The picture changed, but what changed could not be read: silence here would hide it.
   if (!text && (scene.changeUnread ?? (scene.index > 0 && scene.reading.unread.length > 0 && scene.reading.flatness > 0.3))) issues.push({ code: 'change-unread', excerpt: '' });
   const lowered = text.toLowerCase();
@@ -239,7 +250,7 @@ function placeCue(
 ): EduCue {
   const text = levels[options.level];
   const issues = issuesFor(text, scene, options.language);
-  const silent = !issues.some((i) => i.code === 'change-unread') && (silentReason !== undefined || (!text && issues.length === 0));
+  const silent = !issues.some((i) => i.code === 'change-unread' || i.code === 'voice-differs') && (silentReason !== undefined || (!text && issues.length === 0));
   return {
     sceneId: scene.id,
     ...timing(scene, text, options),
@@ -291,8 +302,8 @@ export function spokenSeconds(text: string, wordsPerSecond: number): number {
 /** Applies a person's edit and checks the new words at once. Writing a line is not approving it. */
 export function editCue(cue: EduCue, text: string, scene: EduScene, language: DescriptionLanguage): EduCue {
   if (sameWords(text, cue.text)) return cue;
-  const issues = text.trim() ? issuesFor(text, scene, language) : [];
-  return { ...changed(cue, 'person'), text, issues, status: text.trim() ? statusOf(issues) : 'silent' };
+  const issues = text.trim() ? issuesFor(text, scene, language) : voiceIssues(scene);
+  return { ...changed(cue, 'person'), text, issues, status: text.trim() || issues.length ? statusOf(issues) : 'silent' };
 }
 
 export function changeLevel(cue: EduCue, level: DetailLevel, scene: EduScene, options: BuildOptions): EduCue {

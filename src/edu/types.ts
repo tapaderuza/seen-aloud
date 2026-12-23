@@ -146,7 +146,32 @@ export type DoubtCode =
 /** Things the teacher should know that do not make the line wrong. Every other issue waits for a person. */
 export const NOTICES: ReadonlySet<string> = new Set(['arrows-unread', 'unread-area', 'picture-untold']);
 
-export type SpokenStatus = 'spoken' | 'unspoken' | 'unknown';
+/**
+ * - `spoken`: the voice says it, of the same thing and in the same unit.
+ * - `unspoken`: the voice does not say it.
+ * - `contradicted`: the voice says something else of the same thing.
+ * - `unclear`: the voice may be speaking of it, and there is no telling what it says.
+ * - `unknown`: there is no transcript.
+ * Only the first one lets the app keep quiet about it.
+ */
+export type SpokenStatus = 'spoken' | 'unspoken' | 'contradicted' | 'unclear' | 'unknown';
+
+/** What the voice says of one datum, and the words it says it with: the reason for its status. */
+export interface Heard {
+  /** The facts it is about. */
+  facts: string[];
+  /** The exact figure, when a fact has several (a row), or the pair a comparison is about. */
+  cell?: string;
+  verdict: 'same' | 'differs' | 'unclear';
+  label: string;
+  seen: string;
+  heard: string;
+  quote: string;
+  /** Second of the video of the caption that says it. */
+  at?: number;
+  /** About how far apart two figures are, and not about either of them. */
+  relation?: true;
+}
 
 /** What the lecture says and what it leaves on the screen, for one scene. */
 export interface GapReport {
@@ -156,6 +181,8 @@ export interface GapReport {
   /** Phrases such as "as you can see" that point at the screen instead of explaining it. */
   pointers: string[];
   status: Record<string, SpokenStatus>;
+  /** Absent in projects saved before each figure was tied to its name. */
+  heard?: Heard[];
 }
 
 export type DetailLevel = 'essential' | 'detailed' | 'academic' | 'extended';
@@ -177,6 +204,7 @@ export type IssueCode =
   | 'wording-mismatch'
   | 'mixed-lines'
   | 'roles-swapped'
+  | 'voice-differs'
   | DoubtCode;
 
 export interface Issue {
@@ -185,6 +213,8 @@ export interface Issue {
   excerpt: string;
   /** What the screen has instead, when that is known. */
   expected?: string;
+  /** For 'voice-differs': every datum the voice tells otherwise. One warning for the scene, and nothing left out of it. */
+  items?: Heard[];
 }
 
 /**

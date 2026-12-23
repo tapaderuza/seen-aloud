@@ -1,0 +1,8 @@
+r30 figure in a sentence of a slide, other owner
+   said El examen vale un 30 por ciento de la nota y la práctica vale un 70 por ciento de la nota.
+   want {"El examen vale un 70 % de la nota":"conflict","La práctica vale un 30 % de la nota":"conflict"}
+   got  {"El examen vale un 70 % de la nota":"spoken","La práctica vale un 30 % de la nota":"spoken"}
+clear: 34/35 cases, 99/101 data; taken as said and it was not: 2; warned without reason: 0
+
+review: 9/9 cases, 27/27 data; taken as said and it was not: 0; warned without reason: 0
+

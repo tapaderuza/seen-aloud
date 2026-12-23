@@ -1,6 +1,7 @@
 import type { CaptionCue, DescriptionLanguage, TimeRange } from '../core/types';
-import { numbersSaid, plain, sameNumber } from './numbers';
-import type { Fact, GapReport, SpokenStatus } from './types';
+import { plain } from './numbers';
+import type { Fact, GapReport, Heard, SpokenStatus } from './types';
+import { bulletHeard, bulletOf, clockOf, figuresIn, hear, quoteOf } from './voice';
 
 /**
  * Compares what is on screen with what the teacher says. Only what is missing
@@ -22,37 +23,37 @@ export function contentStems(text: string): string[] {
 }
 
 /** Screen changes are found on samples, up to half a second late, so a line belongs to the scene that holds most of it. */
-export function saidDuring(range: TimeRange, captions: readonly CaptionCue[]): string {
-  return captions
-    .filter((c) => {
-      const shared = Math.min(c.end, range.end) - Math.max(c.start, range.start);
-      return shared > 0 && (shared >= 2 || shared >= 0.4 * (c.end - c.start));
-    })
-    .map((c) => c.text)
-    .join(' ');
+export function captionsDuring(range: TimeRange, captions: readonly CaptionCue[]): CaptionCue[] {
+  return captions.filter((c) => {
+    const shared = Math.min(c.end, range.end) - Math.max(c.start, range.start);
+    return shared > 0 && (shared >= 2 || shared >= 0.4 * (c.end - c.start));
+  });
 }
+export const saidDuring = (range: TimeRange, captions: readonly CaptionCue[]) => captionsDuring(range, captions).map((c) => c.text).join(' ');
 
 /** "As you can see…": the teacher points at the screen instead of saying what is there. */
 export function pointsAtScreen(text: string, language: DescriptionLanguage): boolean {
   return plain(text).match(POINTERS[language]) !== null;
 }
 
+/** `captions` are the ones `said` was put together from; with them, each finding has its second. */
 export function compareWithSpeech(
   facts: readonly Fact[],
   said: string,
   hasTranscript: boolean,
   language: DescriptionLanguage,
+  captions: readonly CaptionCue[] = [],
 ): GapReport {
   const status: Record<string, SpokenStatus> = {};
-  const heard = numbersSaid(said, language);
-  for (const fact of facts) {
-    status[fact.id] = !hasTranscript ? 'unknown' : isSpoken(fact, heard, said) ? 'spoken' : 'unspoken';
-  }
+  const heard = hasTranscript ? hear(facts, said, language, captions) : [];
+  const secondOf = clockOf(said, captions);
+  for (const fact of facts) status[fact.id] = !hasTranscript ? 'unknown' : statusOfFact(fact, said, language, heard, secondOf);
   return {
     hasTranscript,
     said,
     pointers: hasTranscript ? [...new Set(plain(said).match(POINTERS[language]) ?? [])] : [],
     status,
+    ...(hasTranscript && { heard }),
   };
 }
 
@@ -70,7 +71,9 @@ const OPPOSITES: Array<[RegExp, RegExp]> = [
 const NEGATION = /^(?:no|ni|nunca|jamas|tampoco|not|never|dont|doesnt|isnt|cannot)$/u;
 /** "No es más que", "no solo": they deny nothing. */
 const NOT_A_NO = /^no (?:es mas que|son mas que|es otra cosa que|solo|solamente|only|just)\b/u;
-const wordsOf = (s: string) => plain(s).replace(/['’]/gu, '').match(/[\p{L}\p{N}]+|[.;?!](?=\s|$)/gu) ?? [];
+const PIECE = /[\p{L}\p{N}]+(?:['’]\p{L}+)*|[.;?!](?=\s|$)/gu;
+const placed = (s: string) => [...plain(s.normalize('NFC')).matchAll(PIECE)].map((m) => ({ w: m[0].replace(/['’]/gu, ''), at: m.index, end: m.index + m[0].length }));
+const wordsOf = (s: string) => placed(s).map((x) => x.w);
 const carries = (w: string) => (w.length > 2 && !STOP.has(w)) || /^\d+$/u.test(w);
 
 /** "crear" and "creación", "humano" and "humana": the same beginning, for most of the shorter one. */
@@ -94,6 +97,9 @@ interface Echo {
   around: string[];
   hits: number[];
   span: number;
+  /** Where that stretch is in the text, up to the end of its sentence. */
+  at: number;
+  end: number;
 }
 
 /**
@@ -102,8 +108,9 @@ interface Echo {
  */
 function echoOf(label: string, said: string): Echo {
   const wanted = [...new Set(wordsOf(label).filter((w) => carries(w) && !/^\d+$/u.test(w)))];
-  const heard = wordsOf(said);
-  const best: Echo = { share: 0, around: [], hits: [], span: 0 };
+  const text = placed(said);
+  const heard = text.map((x) => x.w);
+  const best: Echo = { share: 0, around: [], hits: [], span: 0, at: 0, end: 0 };
   if (!wanted.length) return best;
   // A word on its own has nothing beside it to confirm it: "introducción" is not said by "introducir su edad".
   const same = wanted.length > 1 ? sameRoot : (w: string, h: string) => sameRoot(w, h) && Math.max(w.length, h.length) - shared(w, h) <= 2;
@@ -120,7 +127,12 @@ function echoOf(label: string, said: string): Echo {
     // As many words in less room is closer: what was said just before is another sentence.
     if (hits.length < best.hits.length || (hits.length === best.hits.length && span >= best.span)) continue;
     const from = Math.max(0, start - 4);
-    Object.assign(best, { span, share: hits.length / wanted.length, around: heard.slice(from, Math.max(...hits) + 3), hits: hits.map((i) => i - from) });
+    // A figure may come some words before or after them, never in another sentence.
+    const stop = (w: string) => /^[.;?!]$/u.test(w);
+    let [a, b] = [Math.min(...hits), Math.max(...hits)];
+    for (let k = 0; k < 6 && a > 0 && !stop(heard[a - 1]); k++) a--;
+    for (let k = 0; k < 8 && b < heard.length - 1 && !stop(heard[b + 1]); k++) b++;
+    Object.assign(best, { span, share: hits.length / wanted.length, around: heard.slice(from, Math.max(...hits) + 3), hits: hits.map((i) => i - from), at: text[a].at, end: text[b].end });
   }
   return best;
 }
@@ -146,16 +158,47 @@ function contradicted(label: string, { around, hits }: Echo): boolean {
   });
 }
 
-function isSpoken(fact: Fact, heard: readonly number[], said: string): boolean {
-  if (fact.kind === 'structure') return false;
+const WHOLE = 0.8;
+
+/** Every figure of a chart or a table comes already tied to its name; the words of a slide are looked for here. */
+function statusOfFact(fact: Fact, said: string, language: DescriptionLanguage, heard: Heard[], secondOf: (place: number) => number | undefined): SpokenStatus {
+  if (fact.kind === 'structure') return 'unspoken';
+  const own = heard.filter((x) => x.facts.includes(fact.id));
+  const figures = own.filter((x) => !x.relation);
+  if (fact.kind === 'value') return verdictOf(figures, 1);
+  if (fact.kind === 'derived' && !fact.label) return verdictOf(own.filter((x) => x.relation && x.facts[0] === fact.id), 1);
+  if (fact.kind === 'row') {
+    const cells = fact.label.split(' | ');
+    const amounts = cells.slice(1).filter((c) => /\d/u.test(c)).length;
+    if (figures.some((x) => x.verdict === 'differs')) return 'contradicted';
+    if (amounts && verdictOf(figures, amounts) !== 'spoken') return verdictOf(figures, amounts);
+    const words = cells.filter((c, i) => i === 0 || !/\d/u.test(c)).join(' ');
+    const echo = echoOf(words, said);
+    return echo.share >= WHOLE && !contradicted(words, echo) ? 'spoken' : 'unspoken';
+  }
   // "3. Objetivos": the number of a list is not something anybody has to say.
   const label = fact.kind === 'text' || fact.kind === 'title' ? fact.label.replace(/^\s*\d{1,2}(?:\.\d{1,2})*[.)ºª]?\s+(?=\p{Lu}\p{L}{2})/u, '') : fact.label;
-  const counted = label === fact.label ? fact.quantities : fact.quantities.slice(1);
-  const numbers = counted.filter((q) => fact.kind === 'derived' || fact.kind === 'value' || q.raw.length > 0);
-  if (numbers.some((q) => !heard.some((n) => sameNumber(n, q.value)))) return false;
-  // For a chart value the number is the information; its category is usually paraphrased.
-  if (fact.kind === 'value' || fact.kind === 'derived') return numbers.length > 0;
-  const echo = echoOf(label, said);
-  if (!echo.around.length) return numbers.length > 0 && !wordsOf(label).some((w) => carries(w) && !/^\d+$/u.test(w));
-  return echo.share >= 0.8 && !contradicted(label, echo);
+  const bullet = bulletOf({ ...fact, label }, language);
+  const worded = wordsOf(bullet.words).some((w) => carries(w) && !/^\d+$/u.test(w));
+  if (!worded) {
+    // A figure alone on a slide: the same number may be said of anything. With its unit it is hardly by chance.
+    if (!bullet.figures.length) return 'unspoken';
+    const there = figuresIn(said, language);
+    const all = (same: (f: (typeof there)[number], q: (typeof bullet.figures)[number]) => boolean) => bullet.figures.every((q) => there.some((f) => Math.abs(f.value - q.value) < 1e-6 * Math.max(1, Math.abs(q.value)) && same(f, q)));
+    return all((f, q) => q.unit !== '' && f.unit === q.unit) ? 'spoken' : all(() => true) ? 'unclear' : 'unspoken';
+  }
+  const echo = echoOf(bullet.words, said);
+  if (!echo.around.length || echo.share < WHOLE || contradicted(bullet.words, echo)) return 'unspoken';
+  if (!bullet.figures.length) return 'spoken';
+  const told = bulletHeard(bullet.figures, said, echo, language);
+  if (told.verdict === 'absent') return 'unspoken';
+  heard.push({ facts: [fact.id], verdict: told.verdict, label: bullet.words.replace(/\s+/gu, ' ').trim(), seen: fact.label, heard: told.heard, quote: quoteOf(said, echo), at: secondOf(told.at) });
+  return told.verdict === 'same' ? 'spoken' : told.verdict === 'differs' ? 'contradicted' : 'unclear';
+}
+
+/** Spoken only when every figure it has was heard as it is; one heard otherwise is enough to say so. */
+function verdictOf(heard: readonly Heard[], wanted: number): SpokenStatus {
+  if (heard.some((x) => x.verdict === 'differs')) return 'contradicted';
+  if (heard.filter((x) => x.verdict === 'same').length >= wanted) return 'spoken';
+  return heard.some((x) => x.verdict === 'unclear') ? 'unclear' : 'unspoken';
 }

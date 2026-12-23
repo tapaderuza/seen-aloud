@@ -1,0 +1,600 @@
+[
+ {
+  "id": "r01",
+  "group": "clear",
+  "about": "unseen labels, faithful",
+  "ok": true,
+  "seen": {
+   "Física": "spoken",
+   "Química": "spoken",
+   "Historia": "spoken"
+  },
+  "silent": true,
+  "issues": []
+ },
+ {
+  "id": "r02",
+  "group": "clear",
+  "about": "unseen labels, two swapped",
+  "ok": true,
+  "seen": {
+   "Física": "conflict",
+   "Química": "conflict",
+   "Historia": "spoken"
+  },
+  "silent": false,
+  "issues": [
+   "voice-differs"
+  ]
+ },
+ {
+  "id": "r03",
+  "group": "clear",
+  "about": "figure before its name",
+  "ok": true,
+  "seen": {
+   "Física": "spoken",
+   "Química": "conflict",
+   "Historia": "conflict"
+  },
+  "silent": false,
+  "issues": [
+   "voice-differs"
+  ]
+ },
+ {
+  "id": "r04",
+  "group": "clear",
+  "about": "names first, then figures",
+  "ok": true,
+  "seen": {
+   "Física": "spoken",
+   "Química": "spoken",
+   "Historia": "spoken"
+  },
+  "silent": true,
+  "issues": []
+ },
+ {
+  "id": "r05",
+  "group": "clear",
+  "about": "names first, figures in another order",
+  "ok": true,
+  "seen": {
+   "Física": "conflict",
+   "Química": "conflict",
+   "Historia": "spoken"
+  },
+  "silent": false,
+  "issues": [
+   "voice-differs"
+  ]
+ },
+ {
+  "id": "r06",
+  "group": "clear",
+  "about": "only one of three is said",
+  "ok": true,
+  "seen": {
+   "Física": "open",
+   "Química": "spoken",
+   "Historia": "open"
+  },
+  "silent": false,
+  "issues": []
+ },
+ {
+  "id": "r07",
+  "group": "clear",
+  "about": "same figure for two names, one said",
+  "ok": true,
+  "seen": {
+   "Tigres": "spoken",
+   "Halcones": "open",
+   "Lobos": "open"
+  },
+  "silent": false,
+  "issues": []
+ },
+ {
+  "id": "r08",
+  "group": "clear",
+  "about": "one figure shared by two names",
+  "ok": true,
+  "seen": {
+   "Tigres": "spoken",
+   "Halcones": "open",
+   "Lobos": "spoken"
+  },
+  "silent": false,
+  "issues": []
+ },
+ {
+  "id": "r09",
+  "group": "clear",
+  "about": "decimals",
+  "ok": true,
+  "seen": {
+   "Gorrión": "open",
+   "Mirlo": "spoken",
+   "Urraca": "spoken"
+  },
+  "silent": false,
+  "issues": []
+ },
+ {
+  "id": "r10",
+  "group": "clear",
+  "about": "decimals, wrong tenth",
+  "ok": true,
+  "seen": {
+   "Gorrión": "open",
+   "Mirlo": "conflict",
+   "Urraca": "open"
+  },
+  "silent": false,
+  "issues": [
+   "voice-differs"
+  ]
+ },
+ {
+  "id": "r11",
+  "group": "clear",
+  "about": "spelled figures",
+  "ok": true,
+  "seen": {
+   "Biblioteca": "spoken",
+   "Gimnasio": "spoken",
+   "Comedor": "open"
+  },
+  "silent": false,
+  "issues": []
+ },
+ {
+  "id": "r12",
+  "group": "clear",
+  "about": "spelled figures, wrong",
+  "ok": true,
+  "seen": {
+   "Biblioteca": "conflict",
+   "Gimnasio": "open",
+   "Comedor": "open"
+  },
+  "silent": false,
+  "issues": [
+   "voice-differs"
+  ]
+ },
+ {
+  "id": "r13",
+  "group": "clear",
+  "about": "one sentence over three captions",
+  "ok": true,
+  "seen": {
+   "Biblioteca": "spoken",
+   "Gimnasio": "open",
+   "Comedor": "spoken"
+  },
+  "silent": false,
+  "issues": []
+ },
+ {
+  "id": "r14",
+  "group": "clear",
+  "about": "denied figure",
+  "ok": true,
+  "seen": {
+   "Biblioteca": "open",
+   "Gimnasio": "conflict",
+   "Comedor": "open"
+  },
+  "silent": false,
+  "issues": [
+   "voice-differs"
+  ]
+ },
+ {
+  "id": "r15",
+  "group": "clear",
+  "about": "not that but this",
+  "ok": true,
+  "seen": {
+   "Biblioteca": "open",
+   "Gimnasio": "spoken",
+   "Comedor": "open"
+  },
+  "silent": false,
+  "issues": []
+ },
+ {
+  "id": "r16",
+  "group": "clear",
+  "about": "corrects itself, ends right",
+  "ok": true,
+  "seen": {
+   "Biblioteca": "open",
+   "Gimnasio": "open",
+   "Comedor": "spoken"
+  },
+  "silent": false,
+  "issues": []
+ },
+ {
+  "id": "r17",
+  "group": "clear",
+  "about": "corrects itself, ends wrong",
+  "ok": true,
+  "seen": {
+   "Biblioteca": "open",
+   "Gimnasio": "open",
+   "Comedor": "conflict"
+  },
+  "silent": false,
+  "issues": [
+   "voice-differs"
+  ]
+ },
+ {
+  "id": "r18",
+  "group": "clear",
+  "about": "other unit",
+  "ok": true,
+  "seen": {
+   "Biblioteca": "open",
+   "Gimnasio": "open",
+   "Comedor": "open"
+  },
+  "silent": false,
+  "issues": []
+ },
+ {
+  "id": "r19",
+  "group": "clear",
+  "about": "two series, faithful",
+  "ok": true,
+  "seen": {
+   "Norte/Mañana": "spoken",
+   "Norte/Tarde": "spoken",
+   "Sur/Mañana": "spoken",
+   "Sur/Tarde": "spoken"
+  },
+  "silent": true,
+  "issues": []
+ },
+ {
+  "id": "r20",
+  "group": "clear",
+  "about": "two series, crossed",
+  "ok": true,
+  "seen": {
+   "Norte/Mañana": "conflict",
+   "Norte/Tarde": "conflict",
+   "Sur/Mañana": "open",
+   "Sur/Tarde": "open"
+  },
+  "silent": false,
+  "issues": [
+   "voice-differs"
+  ]
+ },
+ {
+  "id": "r21",
+  "group": "clear",
+  "about": "series first",
+  "ok": true,
+  "seen": {
+   "Norte/Mañana": "open",
+   "Norte/Tarde": "spoken",
+   "Sur/Mañana": "open",
+   "Sur/Tarde": "conflict"
+  },
+  "silent": false,
+  "issues": [
+   "voice-differs"
+  ]
+ },
+ {
+  "id": "r22",
+  "group": "clear",
+  "about": "years as names",
+  "ok": true,
+  "seen": {
+   "2021": "spoken",
+   "2022": "conflict",
+   "2023": "open"
+  },
+  "silent": false,
+  "issues": [
+   "voice-differs"
+  ]
+ },
+ {
+  "id": "r23",
+  "group": "clear",
+  "about": "another year",
+  "ok": true,
+  "seen": {
+   "2021": "open",
+   "2022": "open",
+   "2023": "open"
+  },
+  "silent": false,
+  "issues": []
+ },
+ {
+  "id": "r24",
+  "group": "clear",
+  "about": "English, faithful",
+  "ok": true,
+  "seen": {
+   "Tablet": "spoken",
+   "Laptop": "spoken",
+   "Phone": "spoken"
+  },
+  "silent": true,
+  "issues": []
+ },
+ {
+  "id": "r25",
+  "group": "clear",
+  "about": "English, swapped",
+  "ok": true,
+  "seen": {
+   "Tablet": "conflict",
+   "Laptop": "open",
+   "Phone": "conflict"
+  },
+  "silent": false,
+  "issues": [
+   "voice-differs"
+  ]
+ },
+ {
+  "id": "r26",
+  "group": "clear",
+  "about": "English, corrects itself",
+  "ok": true,
+  "seen": {
+   "Tablet": "open",
+   "Laptop": "spoken",
+   "Phone": "open"
+  },
+  "silent": false,
+  "issues": []
+ },
+ {
+  "id": "r27",
+  "group": "clear",
+  "about": "English, denied",
+  "ok": true,
+  "seen": {
+   "Tablet": "open",
+   "Laptop": "open",
+   "Phone": "conflict"
+  },
+  "silent": false,
+  "issues": [
+   "voice-differs"
+  ]
+ },
+ {
+  "id": "r28",
+  "group": "clear",
+  "about": "from one to the other, no names",
+  "ok": true,
+  "seen": {
+   "Antes": "spoken",
+   "Después": "spoken"
+  },
+  "silent": true,
+  "issues": []
+ },
+ {
+  "id": "r29",
+  "group": "clear",
+  "about": "the way back",
+  "ok": true,
+  "seen": {
+   "Antes": "conflict",
+   "Después": "conflict"
+  },
+  "silent": false,
+  "issues": [
+   "voice-differs"
+  ]
+ },
+ {
+  "id": "r30",
+  "group": "clear",
+  "about": "figure in a sentence of a slide, other owner",
+  "ok": false,
+  "seen": {
+   "El examen vale un 70 % de la nota": "spoken",
+   "La práctica vale un 30 % de la nota": "spoken"
+  },
+  "silent": false,
+  "issues": []
+ },
+ {
+  "id": "r31",
+  "group": "clear",
+  "about": "figure in a sentence of a slide, faithful",
+  "ok": true,
+  "seen": {
+   "El examen vale un 70 % de la nota": "spoken",
+   "La práctica vale un 30 % de la nota": "spoken"
+  },
+  "silent": false,
+  "issues": []
+ },
+ {
+  "id": "r32",
+  "group": "clear",
+  "about": "table row, faithful",
+  "ok": true,
+  "seen": {
+   "Bosque": "spoken",
+   "Costa": "open"
+  },
+  "silent": false,
+  "issues": []
+ },
+ {
+  "id": "r33",
+  "group": "clear",
+  "about": "table row, other cell",
+  "ok": true,
+  "seen": {
+   "Bosque": "open",
+   "Costa": "conflict"
+  },
+  "silent": false,
+  "issues": [
+   "voice-differs"
+  ]
+ },
+ {
+  "id": "r34",
+  "group": "clear",
+  "about": "names of two words",
+  "ok": true,
+  "seen": {
+   "Página vieja": "conflict",
+   "Página nueva": "conflict"
+  },
+  "silent": false,
+  "issues": [
+   "voice-differs"
+  ]
+ },
+ {
+  "id": "r35",
+  "group": "clear",
+  "about": "plural and article",
+  "ok": true,
+  "seen": {
+   "Tomate": "spoken",
+   "Pepino": "spoken",
+   "Calabaza": "spoken"
+  },
+  "silent": true,
+  "issues": []
+ },
+ {
+  "id": "r36",
+  "group": "review",
+  "about": "figures with no owner",
+  "ok": true,
+  "seen": {
+   "Tigres": "open",
+   "Halcones": "open",
+   "Lobos": "open"
+  },
+  "silent": false,
+  "issues": []
+ },
+ {
+  "id": "r37",
+  "group": "review",
+  "about": "a question",
+  "ok": true,
+  "seen": {
+   "Tigres": "open",
+   "Halcones": "open",
+   "Lobos": "open"
+  },
+  "silent": false,
+  "issues": []
+ },
+ {
+  "id": "r38",
+  "group": "review",
+  "about": "a supposition",
+  "ok": true,
+  "seen": {
+   "Tigres": "open",
+   "Halcones": "open",
+   "Lobos": "open"
+  },
+  "silent": false,
+  "issues": []
+ },
+ {
+  "id": "r39",
+  "group": "review",
+  "about": "a total",
+  "ok": true,
+  "seen": {
+   "Tigres": "open",
+   "Halcones": "open",
+   "Lobos": "open"
+  },
+  "silent": false,
+  "issues": []
+ },
+ {
+  "id": "r40",
+  "group": "review",
+  "about": "a difference",
+  "ok": true,
+  "seen": {
+   "Tigres": "open",
+   "Halcones": "open",
+   "Lobos": "open"
+  },
+  "silent": false,
+  "issues": []
+ },
+ {
+  "id": "r41",
+  "group": "review",
+  "about": "rounded",
+  "ok": true,
+  "seen": {
+   "Lista azul": "open",
+   "Lista verde": "open"
+  },
+  "silent": false,
+  "issues": []
+ },
+ {
+  "id": "r42",
+  "group": "review",
+  "about": "series not named",
+  "ok": true,
+  "seen": {
+   "Norte/Mañana": "open",
+   "Norte/Tarde": "open",
+   "Sur/Mañana": "open",
+   "Sur/Tarde": "open"
+  },
+  "silent": false,
+  "issues": []
+ },
+ {
+  "id": "r43",
+  "group": "review",
+  "about": "another study",
+  "ok": true,
+  "seen": {
+   "Tigres": "open",
+   "Halcones": "open",
+   "Lobos": "open"
+  },
+  "silent": false,
+  "issues": []
+ },
+ {
+  "id": "r44",
+  "group": "review",
+  "about": "name and figure far apart",
+  "ok": true,
+  "seen": {
+   "Tigres": "open",
+   "Halcones": "open",
+   "Lobos": "open"
+  },
+  "silent": false,
+  "issues": []
+ }
+]

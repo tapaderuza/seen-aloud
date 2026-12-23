@@ -24,7 +24,7 @@ const tidy = (s: string) => s.normalize('NFC').replace(/\s+/gu, ' ').trim();
  * Everything else counts, also what is added to the scene in the future: the first version listed what to look at
  * instead, and an approval outlived two series that swapped their names.
  */
-const IRRELEVANT = new Set(['index', 'kindReasons', 'producers', 'said', 'pointers', 'conf', 'line', 'ground', 'key', 'color', 'fill', 'flatness', 'engine', 'raw', 'corrected', 'confirmed', 'recovered']);
+const IRRELEVANT = new Set(['index', 'kindReasons', 'producers', 'said', 'pointers', 'quote', 'conf', 'line', 'ground', 'key', 'color', 'fill', 'flatness', 'engine', 'raw', 'corrected', 'confirmed', 'recovered']);
 
 /** The whole of what the picture was read to contain. It notices changes; it is not a signature against forgery. */
 export function evidenceOf(scene: EduScene): string {
