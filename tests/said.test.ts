@@ -72,3 +72,39 @@ describe('what is left once the voice has said the rest', () => {
     expect(second).toContain('Compartir el código');
   });
 });
+
+describe('faults seen in the exam with slides', () => {
+  const at = (text: string, x0: number, y0: number, h = 28, x1 = x0 + text.length * 14): Phrase => ({ text, conf: 98, box: { x0, x1, y0, y1: y0 + h } });
+  const page = (...phrases: Phrase[]): FrameReading => ({ width: 1280, height: 720, shapes: [], unread: [], flatness: 0.9, phrases });
+  const lines = (...readings: FrameReading[]) => {
+    const options = { language: 'es' as const, level: 'academic' as const, captions: [], gaps: [], wordsPerSecond: 2.6 };
+    return buildCues(buildScenes(readings.map((reading, i) => ({ reading, range: { start: i * 30, end: i * 30 + 30, keyframeTime: i * 30 + 20 } })), options), options).map((c) => c.text);
+  };
+  it('puts the large number of a paragraph before it and not in its middle', () => {
+    const [apart] = lines(page(at('Proceso', 400, 40, 46), at('Un usuario crea una nueva orden de', 95, 190), at('1.', 30, 222, 34), at('traslado y se almacena en base de', 95, 224), at('datos', 95, 258)));
+    expect(apart).toContain('1. Un usuario crea una nueva orden de traslado y se almacena en base de datos.');
+    const [joined] = lines(page(at('Proceso', 400, 40, 46), at('Un usuario crea una nueva orden de', 95, 190), at('1. traslado y se almacena en base de', 30, 224), at('datos', 95, 258)));
+    expect(joined).toContain('1. Un usuario crea una nueva orden de traslado y se almacena en base de datos.');
+  });
+  it('says the heading when the lesson gets to a section of the index, and once', () => {
+    const [, section, points] = lines(
+      page(at('Índice', 100, 40, 46), at('1. Introducción', 100, 180), at('2. Justificación', 100, 260), at('3. Conclusiones', 100, 340)),
+      page(at('Justificación', 100, 60, 40)),
+      page(at('Justificación', 100, 60, 40), at('El material de electrónica suele ser plano', 100, 200)),
+    );
+    expect(section).toBe('Justificación.');
+    expect(points).toBe('El material de electrónica suele ser plano.');
+  });
+  it('tells a word written over a sentence that was already up, and not one read badly', () => {
+    const before = page(at('Los estados modernos se preparan para la guerra sin conocer al enemigo', 100, 200));
+    const [, added] = lines(before, page(at('Los estados modernos se preparan para la ciber guerra sin conocer al enemigo', 100, 200)));
+    expect(added).toContain('ciber guerra');
+    const [, slip] = lines(before, page(at('Los estados modernos se preparan para la guerrra sin conocer al enemigo', 100, 200)));
+    expect(slip).toBe('');
+  });
+  it('takes the logo out of the cover too, where it is larger', () => {
+    const logo = (x: number, y: number, h: number) => at('uOC Universitat Oberta', x, y, h, x + 10 * h);
+    const [cover] = lines(page(logo(106, 27, 40), at('Aplicación de electrónica', 100, 250, 60)), ...['Motivos', 'Diseño', 'Pruebas', 'Resultados'].map((t) => page(logo(99, 33, 26), at(t, 100, 120, 40))));
+    expect(cover).toBe('Aplicación de electrónica.');
+  });
+});

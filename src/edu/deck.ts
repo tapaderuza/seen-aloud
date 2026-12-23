@@ -52,7 +52,7 @@ const tidy = (s: string) => s.normalize('NFC').replace(/[\uFB00-\uFB06]/gu, (c) 
 
 /** Letters, figures and the signs that change what a line says. A minus counts; a hyphen or a bullet does not. */
 export function essence(text: string): string {
-  return tidy(text).toLowerCase().replace(DASHES, '-').normalize('NFD').replace(/\p{M}/gu, '')
+  return tidy(text).replace(/[①-⑳]/gu, (n) => n.normalize('NFKC')).toLowerCase().replace(DASHES, '-').normalize('NFD').replace(/\p{M}/gu, '')
     .replace(/(^|[\s(=])-(?=\s?\d)/gu, '$1¬').replace(/^\s*¬\s/u, '').replace(/[^\p{L}\p{N}%€$<>=≤≥≠±×÷¬+]/gu, '');
 }
 const STRICT = /[\d%€$<>=≤≥≠±×÷¬+]/u;
@@ -174,7 +174,7 @@ export function findPage(reading: FrameReading, deck: Deck, last = 0, everywhere
     const at = locate(phrases, page, reading);
     if (!at) continue;
     const slide = place({ x0: 0, y0: 0, x1: 1, y1: 1 }, at);
-    let [read, known, all] = [0, 0, 0];
+    let [read, known, all, exact] = [0, 0, 0, 0];
     const used = new Set<DeckLine>();
     for (const { p, e } of phrases) {
       all += e.length;
@@ -182,12 +182,17 @@ export function findPage(reading: FrameReading, deck: Deck, last = 0, everywhere
       read += e.length;
       const near: DeckLine[] = page.lines.filter((l) => touching(place(l.box, at), p.box));
       const text = essence(near.map((l) => l.text).join(' '));
-      if (near.length && (alike(e, text) >= 0.7 || near.some((l) => alike(e, essence(l.text)) >= 0.7))) (known += e.length), near.forEach((l) => used.add(l));
+      const like = near.length ? Math.max(alike(e, text), ...near.map((l) => alike(e, essence(l.text)))) : 0;
+      if (like < 0.7) continue;
+      known += e.length;
+      exact += like * e.length;
+      near.forEach((l) => used.add(l));
     }
     if (known < 8 || known < 0.6 * read || known < 0.4 * all) continue;
     const letters = (list: Iterable<DeckLine>) => [...list].reduce((n, l) => n + (everywhere.has(essence(l.text)) ? 0 : essence(l.text).length), 0);
     // A slide that builds up is several pages: the one with least still to appear. Between equals, the next one.
-    const rank = known / read + 0.3 * (letters(used) / Math.max(1, letters(page.lines))) - 0.0001 * Math.abs(page.number - last - 0.5);
+    // Two results on the same template differ in a word or two of each line: the page with these words comes first.
+    const rank = exact / read + 0.3 * (letters(used) / Math.max(1, letters(page.lines))) - 0.0001 * Math.abs(page.number - last - 0.5);
     if (!best || rank > best.rank) best = { page, place: at, share: known / read, rank };
   }
   if (!best) return null;
@@ -246,7 +251,12 @@ export function withPage(reading: FrameReading, match: PageMatch, source: string
       // As many pieces as the reader saw: columns stay columns.
       else if (written.length === seen.length) out.push(...seen.map((p, i) => ({ ...p, text: tidy(written[i].l.text), conf: 100, turn: written[i].turn })));
       else if (seen.length === 1) out.push({ ...seen[0], text: tidy(b), conf: 100, turn: written[0].turn });
-      else out.push(...written.map(({ l, box, turn }) => ({ ...seen[0], text: tidy(l.text), conf: 100, turn, box: { x0: box.x0, x1: box.x1, y0: union(seen.map((p) => p.box)).y0, y1: union(seen.map((p) => p.box)).y1 } })));
+      else {
+        const { y0, y1 } = union(seen.map((p) => p.box));
+        // The reader took two lines for one: each has its own height, or they would look like two columns.
+        const rows = written.some((x) => written.some((o) => centerY(x.box) - centerY(o.box) > 0.6 * boxHeight(o.box)));
+        out.push(...written.map(({ l, box, turn }) => ({ ...seen[0], text: tidy(l.text), conf: 100, turn, box: { x0: box.x0, x1: box.x1, y0: rows ? box.y0 + 0.1 * boxHeight(box) : y0, y1: rows ? box.y1 - 0.05 * boxHeight(box) : y1 } })));
+      }
     } else {
       pending.push({ seen, written: written.map((l) => ({ turn: l.turn, text: tidy(l.l.text) })), text: a, verdict });
       out.push(...seen);

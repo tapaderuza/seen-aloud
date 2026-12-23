@@ -278,5 +278,5 @@ function join(text: string): string {
     .replace(/(\.\s*)+$/u, '.')
     .trim();
   if (!s || s === '.') return '';
-  return /[.!?]$/u.test(s) ? s : `${s}.`;
+  return /[.!?]$/u.test(s) ? s : `${s.replace(/\s*[:;,]$/u, '')}.`;
 }

@@ -265,6 +265,8 @@ function mainPhrases(reading: FrameReading): Phrase[] {
   });
 }
 
+/** Each point of a list is one thing, however close it stands to the one above. */
+const LISTED = /^\s*(?:\d{1,2}\s?[.)]|[①-⑳•●▪■◦‣])\s*\p{L}/u;
 /** No title ends in one of these: the next line goes with it. */
 const LINKS = /\s(?:a|al|con|de|del|e|el|en|la|las|los|o|para|por|sin|sobre|un|una|y|an|and|for|from|in|of|on|or|the|to|with)$/iu;
 
@@ -288,7 +290,7 @@ function findTitle(phrases: readonly Phrase[], reading: FrameReading): Phrase[] 
     const last = lines[lines.length - 1];
     const gap = p.box.y0 - last.box.y1;
     const next = follows(last, p);
-    if (p === last || gap < -2 || gap >= (next || (/^\p{Ll}/u.test(p.text) && large) ? 1.2 : 0.8) * tall || !alike(p)) continue;
+    if (p === last || LISTED.test(p.text) || gap < -2 || gap >= (next || (/^\p{Ll}/u.test(p.text) && large) ? 1.2 : 0.8) * tall || !alike(p)) continue;
     const aligned = Math.abs(p.box.x0 - last.box.x0) < 0.5 * tall || Math.abs(centerX(p.box) - centerX(last.box)) < 0.5 * tall;
     const goesOn = /^\p{Ll}/u.test(p.text) && (tall >= 1.15 * median || (large && aligned && few));
     const hanging = LINKS.test(last.text) && large;
@@ -322,7 +324,7 @@ function textFact(id: string, kind: 'title' | 'text', phrases: readonly Phrase[]
 }
 
 function stripBullet(text: string): string {
-  return text.replace(/^(?:[•·●▪◦*+\-–—»>«✓✔➢►]|[√Λ](?=\s*\p{Lu}\p{Ll}))\s*/u, '').replace(/^[eo°]\s+(?=\p{Lu})/u, '').trim();
+  return text.replace(/^([①-⑳])\s*/u, (_, n: string) => `${n.normalize('NFKC')}. `).replace(/^(?:[•·●▪◦*+\-–—»>«✓✔➢►]|[√Λ](?=\s*\p{Lu}\p{Ll}))\s*/u, '').replace(/^[eo°]\s+(?=\p{Lu})/u, '').trim();
 }
 
 /** The teacher's PDF writes one right after the other. */
@@ -345,10 +347,42 @@ function byBlocks(phrases: readonly Phrase[]): Phrase[] {
   return readingOrder(blocks.map((b) => ({ items: readingOrder(b), box: union(b.map((p) => p.box)) }))).flatMap((b) => b.items);
 }
 
+/** A large "2." beside the middle of a paragraph is its number, and not something between its second line and its third. */
+function numbered(phrases: readonly Phrase[]): Phrase[] {
+  const out = [...phrases];
+  // The reader can join it to that middle line: "…a new order of / 1. transfer and is stored".
+  for (const p of phrases) {
+    const [, n, line] = /^(\d{1,2}[.)])\s+(\p{Ll}.*)$/u.exec(p.text) ?? [];
+    if (!n || p.tex) continue;
+    const over = (b: Phrase) => out.filter((a) => a !== b && !a.tex && a.box.x0 > p.box.x0 + 0.5 * boxHeight(a.box) && a.box.x0 < p.box.x0 + 6 * boxHeight(a.box) && a.box.y0 < b.box.y0 && b.box.y0 - a.box.y1 < 0.7 * boxHeight(a.box)).sort((a, b) => b.box.y0 - a.box.y0)[0];
+    let head = over(p);
+    if (!head || /[.:;]$/u.test(head.text)) continue;
+    for (let up = over(head); up && !/[.:;]$/u.test(up.text); up = over(head)) head = up;
+    out[out.indexOf(p)] = { ...p, text: line, box: { ...p.box, x0: head.box.x0 } };
+    out[out.indexOf(head)] = { ...head, text: `${n} ${head.text}`, box: { ...head.box, x0: p.box.x0 } };
+  }
+  for (const n of phrases) {
+    if (!/^\d{1,2}\s?[.)]$/u.test(n.text)) continue;
+    const beside = out.filter((p) => p !== n && !p.tex && p.box.x0 > n.box.x0 && p.box.x0 - n.box.x1 < 3 * boxHeight(n.box) && /\p{L}{2}/u.test(p.text)).sort((a, b) => a.box.y0 - b.box.y0);
+    const at = beside.findIndex((p, i) => p.box.y1 >= centerY(n.box) || beside[i + 1]?.box.y0 >= centerY(n.box));
+    if (at < 0) continue;
+    let [from, to] = [at, at];
+    const together = (a: Phrase, b: Phrase) => b.box.y0 - a.box.y1 < 0.7 * boxHeight(a.box) && Math.abs(a.box.x0 - b.box.x0) < boxHeight(a.box);
+    while (from > 0 && together(beside[from - 1], beside[from])) from--;
+    while (to < beside.length - 1 && together(beside[to], beside[to + 1])) to++;
+    const middle = (beside[from].box.y0 + beside[to].box.y1) / 2;
+    if (from === to || Math.abs(middle - centerY(n.box)) > 0.8 * boxHeight(beside[from].box)) continue;
+    const head = beside[from];
+    out[out.indexOf(head)] = { ...head, text: `${n.text} ${head.text}`, box: union([n.box, head.box]), conf: Math.min(n.conf, head.conf) };
+    out.splice(out.indexOf(n), 1);
+  }
+  return out;
+}
+
 /** Bullets and paragraphs. A line that starts in lower case under the same margin continues the one above. */
 function otherText(phrases: readonly Phrase[], facts: Fact[], language: DescriptionLanguage = 'es'): void {
   const groups: Phrase[][] = [];
-  for (const p of phrases) {
+  for (const p of numbered(phrases)) {
     if (p.tex) {
       groups.push([p]);
       continue;
@@ -369,7 +403,7 @@ function otherText(phrases: readonly Phrase[], facts: Fact[], language: Descript
       /^[\p{Ll}(]/u.test(p.text) &&
       !/^[eo]\s+\p{Lu}/u.test(p.text) &&
       !/[.:;]$/u.test(above.text) &&
-      Math.abs(p.box.x0 - last[0].box.x0) < 4 * boxHeight(p.box) &&
+      Math.abs(p.box.x0 - last[0].box.x0) < 4 * Math.max(boxHeight(p.box), /^\d/u.test(last[0].text) ? boxHeight(last[0].box) : 0) &&
       // A sentence in small print with airy lines goes on as well: it has several words and no full stop.
       p.box.y0 - above.box.y1 < (above.text.split(/\s+/u).length >= 3 ? 1.9 : 1.2) * boxHeight(p.box) &&
       p.box.y0 > above.box.y0;

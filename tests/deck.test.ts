@@ -157,3 +157,27 @@ describe('from the pieces of a PDF to lines', () => {
     expect(toLines([piece('Antes', 0.1, 0.2), piece('Después', 0.6, 0.7), piece('Eje', 0.02, 0.03, 0.3, false), piece('Otra fila', 0.1, 0.2, 0.6)], W / H).map((l) => l.text)).toEqual(['Antes', 'Después', 'Otra fila']);
   });
 });
+
+describe('faults seen in the exam with slides', () => {
+  it('chooses the page with these very words among two on the same template', () => {
+    const chart = (n: number, what: string) => page(n, line(`Límites de recursos: ${what}`, 0.05, 0.08, 0.09), line(`Estado de la ${what} antes de la prueba:`, 0.2), line(`Estado de la ${what} durante el análisis:`, 0.45), line(`Estado de la ${what} después de asegurar:`, 0.7));
+    const [memory, cpu] = [chart(4, 'memoria'), chart(5, 'CPU')];
+    const pages = deck(...others, page(2, line('Plan de trabajo', 0.05)), memory, cpu);
+    expect(findPage(reading(cpu.lines.map((l) => seen(l))), pages, 3)?.page.number).toBe(5);
+    expect(findPage(reading(memory.lines.map((l) => seen(l))), pages, 4)?.page.number).toBe(4);
+  });
+  it('takes a number in a circle for the same number', () => {
+    expect(compareLines('① Planificación del trabajo', '1 Planificación del trabajo')).toBe('same');
+    expect(compareLines('② Planificación del trabajo', '1 Planificación del trabajo')).toBe('differs');
+  });
+  it('gives each line its height when the reader took two for one', () => {
+    const [a, b] = [line('Evitar las llamadas que reciben los camilleros porque impiden hacer', 0.3), line('traslados con unas mínimas garantías de seguridad', 0.36)];
+    const number = line('2.', 0.33, 0.03);
+    const both = { x0: 0.08 * W, x1: a.box.x1 * W, y0: 0.3 * H, y1: 0.41 * H };
+    const p = page(2, title, one, number, a, b);
+    const r = reading([seen(title), seen(one), { ...seen(number), box: { ...seen(number).box, x1: 0.06 * W } }, { text: `${a.text} ${b.text}`, conf: 95, box: both }]);
+    const mended = withPage(r, findPage(r, deck(others[0], p, others[1]))!, 'file');
+    const [x, y] = [a, b].map((l) => mended.phrases.find((q) => q.text === l.text));
+    expect(y!.box.y0).toBeGreaterThan(x!.box.y0 + 10);
+  });
+});

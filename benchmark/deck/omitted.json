@@ -1,0 +1,1146 @@
+[
+{
+"n": 1,
+"moment": "m08",
+"video": "44ad78b7",
+"fact": "title",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 2,
+"moment": "m08",
+"video": "44ad78b7",
+"fact": "text-1",
+"judge": "said",
+"app": "unspoken"
+},
+{
+"n": 3,
+"moment": "m08",
+"video": "44ad78b7",
+"fact": "text-2",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 4,
+"moment": "m09",
+"video": "44ad78b7",
+"fact": "text-13",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 5,
+"moment": "m09",
+"video": "44ad78b7",
+"fact": "text-2",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 6,
+"moment": "m09",
+"video": "44ad78b7",
+"fact": "text-7",
+"judge": "said",
+"app": "spoken"
+},
+{
+"n": 7,
+"moment": "m09",
+"video": "44ad78b7",
+"fact": "text-3",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 8,
+"moment": "m10",
+"video": "44ad78b7",
+"fact": "text-1",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 9,
+"moment": "m10",
+"video": "44ad78b7",
+"fact": "text-8",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 10,
+"moment": "m10",
+"video": "44ad78b7",
+"fact": "text-2",
+"judge": "said",
+"app": "unspoken"
+},
+{
+"n": 11,
+"moment": "m10",
+"video": "44ad78b7",
+"fact": "text-4",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 12,
+"moment": "m11",
+"video": "44ad78b7",
+"fact": "text-6",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 13,
+"moment": "m11",
+"video": "44ad78b7",
+"fact": "text-5",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 14,
+"moment": "m11",
+"video": "44ad78b7",
+"fact": "text-4",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 15,
+"moment": "m11",
+"video": "44ad78b7",
+"fact": "title",
+"judge": "scrap",
+"app": "unspoken"
+},
+{
+"n": 16,
+"moment": "m12",
+"video": "63b3bf08",
+"fact": "text-4",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 17,
+"moment": "m12",
+"video": "63b3bf08",
+"fact": "text-2",
+"judge": "said",
+"app": "unspoken"
+},
+{
+"n": 18,
+"moment": "m12",
+"video": "63b3bf08",
+"fact": "text-1",
+"judge": "said",
+"app": "spoken"
+},
+{
+"n": 19,
+"moment": "m12",
+"video": "63b3bf08",
+"fact": "text-3",
+"judge": "said",
+"app": "spoken"
+},
+{
+"n": 20,
+"moment": "m13",
+"video": "63b3bf08",
+"fact": "text-4",
+"judge": "said",
+"app": "unspoken"
+},
+{
+"n": 21,
+"moment": "m13",
+"video": "63b3bf08",
+"fact": "text-11",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 22,
+"moment": "m13",
+"video": "63b3bf08",
+"fact": "text-1",
+"judge": "said",
+"app": "spoken"
+},
+{
+"n": 23,
+"moment": "m13",
+"video": "63b3bf08",
+"fact": "text-8",
+"judge": "said",
+"app": "spoken"
+},
+{
+"n": 24,
+"moment": "m14",
+"video": "63b3bf08",
+"fact": "text-3",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 25,
+"moment": "m14",
+"video": "63b3bf08",
+"fact": "text-10",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 26,
+"moment": "m14",
+"video": "63b3bf08",
+"fact": "text-4",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 27,
+"moment": "m14",
+"video": "63b3bf08",
+"fact": "text-2",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 28,
+"moment": "m15",
+"video": "63b3bf08",
+"fact": "text-1",
+"judge": "said",
+"app": "spoken"
+},
+{
+"n": 29,
+"moment": "m16",
+"video": "63b3bf08",
+"fact": "text-1",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 30,
+"moment": "m16",
+"video": "63b3bf08",
+"fact": "text-4",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 31,
+"moment": "m16",
+"video": "63b3bf08",
+"fact": "text-6",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 32,
+"moment": "m16",
+"video": "63b3bf08",
+"fact": "text-5",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 33,
+"moment": "m17",
+"video": "63b3bf08",
+"fact": "text-5",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 34,
+"moment": "m17",
+"video": "63b3bf08",
+"fact": "text-10",
+"judge": "said",
+"app": "spoken"
+},
+{
+"n": 35,
+"moment": "m17",
+"video": "63b3bf08",
+"fact": "text-3",
+"judge": "said",
+"app": "spoken"
+},
+{
+"n": 36,
+"moment": "m17",
+"video": "63b3bf08",
+"fact": "text-4",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 37,
+"moment": "m18",
+"video": "6a1f40c9",
+"fact": "text-8",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 38,
+"moment": "m18",
+"video": "6a1f40c9",
+"fact": "row-1",
+"judge": "said",
+"app": "unspoken"
+},
+{
+"n": 39,
+"moment": "m18",
+"video": "6a1f40c9",
+"fact": "text-31",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 40,
+"moment": "m18",
+"video": "6a1f40c9",
+"fact": "row-3",
+"judge": "said",
+"app": "unspoken"
+},
+{
+"n": 41,
+"moment": "m19",
+"video": "6a1f40c9",
+"fact": "text-5",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 42,
+"moment": "m19",
+"video": "6a1f40c9",
+"fact": "text-4",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 43,
+"moment": "m19",
+"video": "6a1f40c9",
+"fact": "text-1",
+"judge": "said",
+"app": "spoken"
+},
+{
+"n": 44,
+"moment": "m19",
+"video": "6a1f40c9",
+"fact": "text-3",
+"judge": "said",
+"app": "spoken"
+},
+{
+"n": 45,
+"moment": "m20",
+"video": "6a1f40c9",
+"fact": "title",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 46,
+"moment": "m20",
+"video": "6a1f40c9",
+"fact": "text-1",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 47,
+"moment": "m20",
+"video": "6a1f40c9",
+"fact": "row-3",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 48,
+"moment": "m20",
+"video": "6a1f40c9",
+"fact": "text-12",
+"judge": "scrap",
+"app": "unspoken"
+},
+{
+"n": 49,
+"moment": "m21",
+"video": "6a1f40c9",
+"fact": "text-6",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 50,
+"moment": "m21",
+"video": "6a1f40c9",
+"fact": "row-6",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 51,
+"moment": "m21",
+"video": "6a1f40c9",
+"fact": "row-5",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 52,
+"moment": "m21",
+"video": "6a1f40c9",
+"fact": "row-3",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 53,
+"moment": "m22",
+"video": "6a1f40c9",
+"fact": "text-5",
+"judge": "said",
+"app": "spoken"
+},
+{
+"n": 54,
+"moment": "m22",
+"video": "6a1f40c9",
+"fact": "text-2",
+"judge": "said",
+"app": "unspoken"
+},
+{
+"n": 55,
+"moment": "m22",
+"video": "6a1f40c9",
+"fact": "text-4",
+"judge": "said",
+"app": "unspoken"
+},
+{
+"n": 56,
+"moment": "m22",
+"video": "6a1f40c9",
+"fact": "text-3",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 57,
+"moment": "m23",
+"video": "6a1f40c9",
+"fact": "text-4",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 58,
+"moment": "m23",
+"video": "6a1f40c9",
+"fact": "text-7",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 59,
+"moment": "m23",
+"video": "6a1f40c9",
+"fact": "text-3",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 60,
+"moment": "m23",
+"video": "6a1f40c9",
+"fact": "title",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 61,
+"moment": "m24",
+"video": "90bda6d0",
+"fact": "text-3",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 62,
+"moment": "m24",
+"video": "90bda6d0",
+"fact": "text-4",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 63,
+"moment": "m24",
+"video": "90bda6d0",
+"fact": "text-2",
+"judge": "said",
+"app": "unspoken"
+},
+{
+"n": 64,
+"moment": "m24",
+"video": "90bda6d0",
+"fact": "text-1",
+"judge": "said",
+"app": "unspoken"
+},
+{
+"n": 65,
+"moment": "m25",
+"video": "90bda6d0",
+"fact": "title",
+"judge": "said",
+"app": "unspoken"
+},
+{
+"n": 66,
+"moment": "m25",
+"video": "90bda6d0",
+"fact": "text-1",
+"judge": "said",
+"app": "spoken"
+},
+{
+"n": 67,
+"moment": "m25",
+"video": "90bda6d0",
+"fact": "text-3",
+"judge": "said",
+"app": "unspoken"
+},
+{
+"n": 68,
+"moment": "m25",
+"video": "90bda6d0",
+"fact": "text-2",
+"judge": "said",
+"app": "spoken"
+},
+{
+"n": 69,
+"moment": "m26",
+"video": "90bda6d0",
+"fact": "text-3",
+"judge": "said",
+"app": "unspoken"
+},
+{
+"n": 70,
+"moment": "m26",
+"video": "90bda6d0",
+"fact": "text-2",
+"judge": "said",
+"app": "unspoken"
+},
+{
+"n": 71,
+"moment": "m26",
+"video": "90bda6d0",
+"fact": "text-4",
+"judge": "said",
+"app": "unspoken"
+},
+{
+"n": 72,
+"moment": "m26",
+"video": "90bda6d0",
+"fact": "text-1",
+"judge": "said",
+"app": "unspoken"
+},
+{
+"n": 73,
+"moment": "m27",
+"video": "90bda6d0",
+"fact": "text-1",
+"judge": "said",
+"app": "unspoken"
+},
+{
+"n": 74,
+"moment": "m27",
+"video": "90bda6d0",
+"fact": "text-2",
+"judge": "said",
+"app": "spoken"
+},
+{
+"n": 75,
+"moment": "m28",
+"video": "90bda6d0",
+"fact": "text-1",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 76,
+"moment": "m28",
+"video": "90bda6d0",
+"fact": "text-2",
+"judge": "said",
+"app": "unspoken"
+},
+{
+"n": 77,
+"moment": "m28",
+"video": "90bda6d0",
+"fact": "title",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 78,
+"moment": "m29",
+"video": "90bda6d0",
+"fact": "text-1",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 79,
+"moment": "m29",
+"video": "90bda6d0",
+"fact": "text-2",
+"judge": "said",
+"app": "unspoken"
+},
+{
+"n": 80,
+"moment": "m29",
+"video": "90bda6d0",
+"fact": "title",
+"judge": "said",
+"app": "unspoken"
+},
+{
+"n": 81,
+"moment": "m29",
+"video": "90bda6d0",
+"fact": "text-3",
+"judge": "said",
+"app": "spoken"
+},
+{
+"n": 82,
+"moment": "m36",
+"video": "b8cc7ca0",
+"fact": "text-14",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 83,
+"moment": "m36",
+"video": "b8cc7ca0",
+"fact": "text-9",
+"judge": "said",
+"app": "spoken"
+},
+{
+"n": 84,
+"moment": "m36",
+"video": "b8cc7ca0",
+"fact": "text-8",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 85,
+"moment": "m36",
+"video": "b8cc7ca0",
+"fact": "text-13",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 86,
+"moment": "m37",
+"video": "b8cc7ca0",
+"fact": "text-1",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 87,
+"moment": "m37",
+"video": "b8cc7ca0",
+"fact": "text-3",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 88,
+"moment": "m37",
+"video": "b8cc7ca0",
+"fact": "text-2",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 89,
+"moment": "m38",
+"video": "b8cc7ca0",
+"fact": "text-3",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 90,
+"moment": "m38",
+"video": "b8cc7ca0",
+"fact": "text-1",
+"judge": "unsaid",
+"app": "spoken"
+},
+{
+"n": 91,
+"moment": "m38",
+"video": "b8cc7ca0",
+"fact": "text-2",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 92,
+"moment": "m39",
+"video": "b8cc7ca0",
+"fact": "title",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 93,
+"moment": "m39",
+"video": "b8cc7ca0",
+"fact": "text-3",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 94,
+"moment": "m39",
+"video": "b8cc7ca0",
+"fact": "text-1",
+"judge": "said",
+"app": "spoken"
+},
+{
+"n": 95,
+"moment": "m39",
+"video": "b8cc7ca0",
+"fact": "text-2",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 96,
+"moment": "m40",
+"video": "b8cc7ca0",
+"fact": "text-7",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 97,
+"moment": "m40",
+"video": "b8cc7ca0",
+"fact": "text-8",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 98,
+"moment": "m40",
+"video": "b8cc7ca0",
+"fact": "text-5",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 99,
+"moment": "m40",
+"video": "b8cc7ca0",
+"fact": "text-3",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 100,
+"moment": "m41",
+"video": "b8cc7ca0",
+"fact": "text-6",
+"judge": "said",
+"app": "spoken"
+},
+{
+"n": 101,
+"moment": "m41",
+"video": "b8cc7ca0",
+"fact": "text-3",
+"judge": "said",
+"app": "spoken"
+},
+{
+"n": 102,
+"moment": "m41",
+"video": "b8cc7ca0",
+"fact": "text-7",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 103,
+"moment": "m41",
+"video": "b8cc7ca0",
+"fact": "text-4",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 104,
+"moment": "m42",
+"video": "c0901113",
+"fact": "text-5",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 105,
+"moment": "m42",
+"video": "c0901113",
+"fact": "title",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 106,
+"moment": "m42",
+"video": "c0901113",
+"fact": "text-6",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 107,
+"moment": "m42",
+"video": "c0901113",
+"fact": "text-1",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 108,
+"moment": "m43",
+"video": "c0901113",
+"fact": "text-5",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 109,
+"moment": "m43",
+"video": "c0901113",
+"fact": "text-1",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 110,
+"moment": "m43",
+"video": "c0901113",
+"fact": "text-6",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 111,
+"moment": "m43",
+"video": "c0901113",
+"fact": "text-3",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 112,
+"moment": "m44",
+"video": "c0901113",
+"fact": "text-4",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 113,
+"moment": "m44",
+"video": "c0901113",
+"fact": "text-5",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 114,
+"moment": "m44",
+"video": "c0901113",
+"fact": "text-3",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 115,
+"moment": "m44",
+"video": "c0901113",
+"fact": "title",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 116,
+"moment": "m45",
+"video": "c0901113",
+"fact": "text-3",
+"judge": "said",
+"app": "unspoken"
+},
+{
+"n": 117,
+"moment": "m45",
+"video": "c0901113",
+"fact": "text-2",
+"judge": "said",
+"app": "unspoken"
+},
+{
+"n": 118,
+"moment": "m45",
+"video": "c0901113",
+"fact": "text-1",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 119,
+"moment": "m45",
+"video": "c0901113",
+"fact": "title",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 120,
+"moment": "m46",
+"video": "c0901113",
+"fact": "text-5",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 121,
+"moment": "m46",
+"video": "c0901113",
+"fact": "text-8",
+"judge": "said",
+"app": "unspoken"
+},
+{
+"n": 122,
+"moment": "m46",
+"video": "c0901113",
+"fact": "text-1",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 123,
+"moment": "m46",
+"video": "c0901113",
+"fact": "title",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 124,
+"moment": "m47",
+"video": "c0901113",
+"fact": "text-9",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 125,
+"moment": "m47",
+"video": "c0901113",
+"fact": "title",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 126,
+"moment": "m47",
+"video": "c0901113",
+"fact": "text-12",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 127,
+"moment": "m47",
+"video": "c0901113",
+"fact": "text-8",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 128,
+"moment": "m60",
+"video": "f5bdafcc",
+"fact": "title",
+"judge": "said",
+"app": "unspoken"
+},
+{
+"n": 129,
+"moment": "m60",
+"video": "f5bdafcc",
+"fact": "text-9",
+"judge": "said",
+"app": "unspoken"
+},
+{
+"n": 130,
+"moment": "m60",
+"video": "f5bdafcc",
+"fact": "text-2",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 131,
+"moment": "m60",
+"video": "f5bdafcc",
+"fact": "text-4",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 132,
+"moment": "m61",
+"video": "f5bdafcc",
+"fact": "text-1",
+"judge": "said",
+"app": "spoken"
+},
+{
+"n": 133,
+"moment": "m61",
+"video": "f5bdafcc",
+"fact": "text-2",
+"judge": "said",
+"app": "spoken"
+},
+{
+"n": 134,
+"moment": "m61",
+"video": "f5bdafcc",
+"fact": "text-3",
+"judge": "said",
+"app": "spoken"
+},
+{
+"n": 135,
+"moment": "m61",
+"video": "f5bdafcc",
+"fact": "title",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 136,
+"moment": "m62",
+"video": "f5bdafcc",
+"fact": "text-25",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 137,
+"moment": "m62",
+"video": "f5bdafcc",
+"fact": "text-22",
+"judge": "said",
+"app": "unspoken"
+},
+{
+"n": 138,
+"moment": "m62",
+"video": "f5bdafcc",
+"fact": "text-17",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 139,
+"moment": "m62",
+"video": "f5bdafcc",
+"fact": "text-7",
+"judge": "scrap",
+"app": "unspoken"
+},
+{
+"n": 140,
+"moment": "m63",
+"video": "f5bdafcc",
+"fact": "text-26",
+"judge": "unsaid",
+"app": "unspoken"
+},
+{
+"n": 141,
+"moment": "m63",
+"video": "f5bdafcc",
+"fact": "text-1",
+"judge": "scrap",
+"app": "unspoken"
+},
+{
+"n": 142,
+"moment": "m63",
+"video": "f5bdafcc",
+"fact": "text-5",
+"judge": "scrap",
+"app": "unspoken"
+},
+{
+"n": 143,
+"moment": "m63",
+"video": "f5bdafcc",
+"fact": "text-12",
+"judge": "scrap",
+"app": "unspoken"
+}
+]

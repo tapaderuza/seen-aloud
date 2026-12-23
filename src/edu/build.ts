@@ -3,6 +3,7 @@ import { wordOverlap } from '../ai/engine';
 import { speechSeconds } from '../track/budget';
 import { codeChanges } from './code';
 import { compose } from './compose';
+import { alike as lettersShared } from './deck';
 import { extract } from './extract';
 import { contains } from './layout';
 import { compareWithSpeech, pointsAtScreen, saidDuring } from './gap';
@@ -107,27 +108,41 @@ const withoutPart = (label: string) => label.replace(/\s*\(\s*\d{1,2}(?:\s*(?:\/
 
 const squashed = (label: string) => label.toLowerCase().replace(/[^\p{L}\p{N}%€$.,=<>+-]|[.,]$/gu, '');
 
+const sameHeight = ({ boxes: [a] }: Fact, { boxes: [b] }: Fact) => a !== undefined && b !== undefined && Math.abs(a.y0 - b.y0) < 2 * (b.y1 - b.y0);
+
 /** The same bullet read twice can differ by a letter; the same number cannot. */
-function alreadyTold(fact: Fact, told: readonly Fact[]): boolean {
+function alreadyTold(fact: Fact, told: readonly Fact[], heading = false): boolean {
   if (fact.kind === 'structure') return true; // never a reason to speak on its own
   return told.some((o) => {
+    // The section announced in the index is news when the lesson gets there; the heading that stays on the page is not.
+    if (heading && o.kind !== 'title' && !sameHeight(o, fact)) return false;
     if (factKey(o) === factKey(fact)) return true;
     if (/^(?:title|text)$/u.test(fact.kind) && withoutPart(fact.label) !== fact.label.toLowerCase() && withoutPart(o.label) !== o.label.toLowerCase() && withoutPart(o.label) === withoutPart(fact.label)) return true;
     // One symbol is a whole change in code: "x > 0" and "x >= 0".
     if (fact.kind === 'code') return o.kind === 'code' && o.label.replace(/\s+/gu, '') === fact.label.replace(/\s+/gu, '');
     if (o.quantities.length !== fact.quantities.length) return false;
     if (!o.quantities.every((q, i) => q.value === fact.quantities[i].value && q.unit === fact.quantities[i].unit)) return false;
-    return fact.kind !== 'derived' && fact.label.length > 6 && wordOverlap(o.label, fact.label) >= 0.75;
+    return fact.kind !== 'derived' && fact.label.length > 6 && wordOverlap(o.label, fact.label) >= 0.75 && !addsWord(o.label, fact.label);
   });
+}
+
+/** "Cyber" written over "war" once the sentence was up: all the words are there, and one more that is not a bad reading. */
+function addsWord(before: string, after: string): boolean {
+  const words = (s: string): string[] => s.toLowerCase().match(/\p{L}{4,}/gu) ?? [];
+  const [a, b] = [words(before), words(after)];
+  const near = (x: string, list: string[]) => list.some((y) => x.includes(y) || y.includes(x) || lettersShared(x, y) >= 0.6);
+  return a.every((x) => b.includes(x)) && b.some((x) => !near(x, a)) && b.length > a.length;
 }
 
 /** Writes one cue per scene, saying only what is new and what the teacher did not say. */
 export function buildCues(scenes: readonly EduScene[], options: BuildOptions): EduCue[] {
   const told: Fact[] = [];
   return scenes.map((scene) => {
-    const news = scene.facts.filter((f) => !alreadyTold(f, told));
+    const alone = scene.facts.filter((f) => f.kind !== 'structure').length === 1;
+    const heads = (f: Fact) => f.kind === 'title' || (alone && f.kind === 'text' && !f.quantities.length);
+    const news = scene.facts.filter((f) => !alreadyTold(f, told, heads(f)));
     // All that is left is something told before, read again with a blank lost or cut short by what moves over it.
-    const scrap = (f: Fact) => f.kind === 'text' && squashed(f.label).length >= 8 && told.some((o) => o.kind !== 'code' && squashed(o.label).includes(squashed(f.label)) && squashed(f.label).length >= 0.5 * squashed(o.label).length);
+    const scrap = (f: Fact) => f.kind === 'text' && squashed(f.label).length >= 8 && told.some((o) => o.kind !== 'code' && (!heads(f) || sameHeight(o, f)) && squashed(o.label).includes(squashed(f.label)) && squashed(f.label).length >= 0.5 * squashed(o.label).length);
     const leftovers = !scene.changeUnread && news.every((f) => f.kind === 'structure' || scrap(f));
     const fresh = leftovers ? news.filter((f) => f.kind === 'structure') : news;
     const worthy = fresh.filter((f) => scene.gap.status[f.id] !== 'spoken');

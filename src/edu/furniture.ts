@@ -11,7 +11,8 @@ const LOGO = /^[\p{L}0]{1,4}\.?$/u;
 export function withoutFurniture(readings: readonly FrameReading[]): FrameReading[] {
   if (readings.length < 4) return [...readings];
   const need = Math.max(3, Math.ceil(readings.length / 2));
-  return readings.map((r) => {
+  const near = (a: Box, b: Box, r: FrameReading) => Math.abs(a.x0 + a.x1 - b.x0 - b.x1) < 0.2 * r.width && Math.abs(a.y0 + a.y1 - b.y0 - b.y1) < 0.2 * r.height;
+  const first = readings.map((r) => {
     const edge = (b: Box) => b.y1 < 0.14 * r.height || b.y0 > 0.86 * r.height || b.x1 < 0.12 * r.width || b.x0 > 0.88 * r.width;
     const everywhere = (p: Phrase) => readings.filter((o) => o.phrases.some((q) => sameplace(p.box, q.box) && (/^\d+$/u.test(p.text) ? /^\d+$/u.test(q.text) : alike(p.text, q.text)))).length >= need;
     // The logo of a channel over the picture: a few letters in a corner, read in a different way each time.
@@ -24,6 +25,13 @@ export function withoutFurniture(readings: readonly FrameReading[]): FrameReadin
     const pictures = r.pictures?.filter((b) => readings.filter((o) => o.pictures?.some((q) => sameplace(b, q))).length < need);
     return { ...r, phrases, pictures, unread: r.unread.filter((b) => !marks(b)) };
   });
+  // On the cover the same logo is a little larger, or a little lower.
+  const frame = readings.flatMap((r, i) => r.phrases.filter((p) => !/\d/u.test(p.text) && p.text.length >= 8 && !first[i].phrases.includes(p)));
+  if (!frame.length) return first;
+  return first.map((r) => {
+    const cover = (p: Phrase) => !/\d/u.test(p.text) && p.text.length >= 8 && p.box.y1 < 0.2 * r.height && frame.some((f) => near(f.box, p.box, r) && alike(f.text, p.text, 0.7));
+    return r.phrases.some(cover) ? { ...r, phrases: r.phrases.filter((p) => !cover(p)) } : r;
+  });
 }
 
 function sameplace(a: Box, b: Box): boolean {
@@ -35,11 +43,11 @@ function sameplace(a: Box, b: Box): boolean {
 }
 
 /** Small print changes by a letter or two from slide to slide; two different titles do not share most of theirs. */
-function alike(a: string, b: string): boolean {
+function alike(a: string, b: string, least = 0.4): boolean {
   const pairs = (s: string) => { const t = s.toLowerCase().replace(/[^\p{L}\p{N}]/gu, ''); return Array.from({ length: Math.max(1, t.length - 1) }, (_, i) => t.slice(i, i + 2)); };
   const [x, y] = [pairs(a), pairs(b)];
   const left = [...y];
   let shared = 0;
   for (const p of x) { const i = left.indexOf(p); if (i >= 0) { shared++; left.splice(i, 1); } }
-  return (2 * shared) / (x.length + y.length) >= 0.4;
+  return (2 * shared) / (x.length + y.length) >= least;
 }
