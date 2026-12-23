@@ -299,11 +299,18 @@ export function withPage(reading: FrameReading, match: PageMatch, source: string
 export function withDeck(readings: readonly FrameReading[], deck: Deck, looks: ReadonlyArray<readonly Look[] | undefined> = []): FrameReading[] {
   const everywhere = repeated(deck);
   let last = 0;
-  return readings.map((r, i) => {
+  const out = readings.map((r, i) => {
     const match = findPage(r, deck, last, everywhere);
     if (!match) return r;
     last = match.page.number;
     return withPage(r, match, deck.source, looks[i]);
+  });
+  // What was found to be a logo on one slide is the same logo on the others, also where it was read well.
+  const gone = readings.flatMap((r, i) => (out[i] === r ? [] : r.phrases.filter((p) => out[i].unread.includes(p.box)).map((p) => essence(p.text)))).filter((e) => e.length >= 8);
+  if (!gone.length) return out;
+  return out.map((r) => {
+    const logo = (p: Phrase) => p.turn === undefined && !p.tex && !/\d/u.test(p.text) && gone.some((g) => alike(essence(p.text), g) >= 0.6);
+    return r.phrases.some(logo) ? { ...r, phrases: r.phrases.filter((p) => !logo(p)) } : r;
   });
 }
 

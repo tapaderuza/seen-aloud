@@ -89,6 +89,7 @@ interface Echo {
   /** The stretch where they were heard, with some words before it, and which of them matched. */
   around: string[];
   hits: number[];
+  span: number;
 }
 
 /**
@@ -98,7 +99,7 @@ interface Echo {
 function echoOf(label: string, said: string): Echo {
   const wanted = [...new Set(wordsOf(label).filter((w) => carries(w) && !/^\d+$/u.test(w)))];
   const heard = wordsOf(said);
-  const best: Echo = { share: 0, around: [], hits: [] };
+  const best: Echo = { share: 0, around: [], hits: [], span: 0 };
   if (!wanted.length) return best;
   const places = wanted.map((w) => heard.flatMap((h, i) => (sameRoot(w, h) ? [i] : [])));
   const reach = 10 + 4 * wanted.length;
@@ -109,9 +110,11 @@ function echoOf(label: string, said: string): Echo {
       const at = p.find((i) => i >= start && i < start + reach && !hits.includes(i));
       if (at !== undefined) hits.push(at);
     }
-    if (hits.length / wanted.length <= best.share) continue;
+    const span = Math.max(...hits) - Math.min(...hits);
+    // As many words in less room is closer: what was said just before is another sentence.
+    if (hits.length < best.hits.length || (hits.length === best.hits.length && span >= best.span)) continue;
     const from = Math.max(0, start - 4);
-    Object.assign(best, { share: hits.length / wanted.length, around: heard.slice(from, Math.max(...hits) + 3), hits: hits.map((i) => i - from) });
+    Object.assign(best, { span, share: hits.length / wanted.length, around: heard.slice(from, Math.max(...hits) + 3), hits: hits.map((i) => i - from) });
   }
   return best;
 }

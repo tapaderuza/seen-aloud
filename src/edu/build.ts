@@ -102,6 +102,9 @@ function addEdits(facts: Fact[], before: { lines: string[]; facts: Fact[] }, now
 
 const factKey = (f: Fact) => `${f.kind === 'title' ? 'text' : f.kind}|${f.label.toLowerCase()}|${f.quantities.map((q) => q.value + q.unit).join(',')}`;
 
+/** "Motivation (2/5)" goes on with "Motivation (1/5)": the heading is not news. */
+const withoutPart = (label: string) => label.replace(/\s*\(\s*\d{1,2}(?:\s*(?:\/|de|of|-)\s*\d{1,2})?\s*\)\s*$/u, '').toLowerCase();
+
 const squashed = (label: string) => label.toLowerCase().replace(/[^\p{L}\p{N}%€$.,=<>+-]|[.,]$/gu, '');
 
 /** The same bullet read twice can differ by a letter; the same number cannot. */
@@ -109,6 +112,7 @@ function alreadyTold(fact: Fact, told: readonly Fact[]): boolean {
   if (fact.kind === 'structure') return true; // never a reason to speak on its own
   return told.some((o) => {
     if (factKey(o) === factKey(fact)) return true;
+    if (/^(?:title|text)$/u.test(fact.kind) && withoutPart(fact.label) !== fact.label.toLowerCase() && withoutPart(o.label) !== o.label.toLowerCase() && withoutPart(o.label) === withoutPart(fact.label)) return true;
     // One symbol is a whole change in code: "x > 0" and "x >= 0".
     if (fact.kind === 'code') return o.kind === 'code' && o.label.replace(/\s+/gu, '') === fact.label.replace(/\s+/gu, '');
     if (o.quantities.length !== fact.quantities.length) return false;
@@ -127,7 +131,19 @@ export function buildCues(scenes: readonly EduScene[], options: BuildOptions): E
     const leftovers = !scene.changeUnread && news.every((f) => f.kind === 'structure' || scrap(f));
     const fresh = leftovers ? news.filter((f) => f.kind === 'structure') : news;
     const worthy = fresh.filter((f) => scene.gap.status[f.id] !== 'spoken');
-    const worth = new Set(worthy.map((f) => f.id));
+    // "It has three parts:" followed by the only one the voice left out would say that there is just that one.
+    const content = scene.facts.filter((f) => f.kind !== 'structure');
+    const intro = (f: Fact) => f.kind === 'text' && /:$/u.test(f.label);
+    const idle = (f: Fact) => {
+      if (!intro(f)) return false;
+      const rest = content.slice(content.indexOf(f) + 1);
+      const end = rest.findIndex((x) => intro(x) || x.kind !== 'text');
+      const list = end < 0 ? rest : rest.slice(0, end);
+      return list.length > 0 && list.some((x) => scene.gap.status[x.id] === 'spoken');
+    };
+    // The heading repeated as the first point of the page is said once.
+    const twice = (f: Fact, i: number) => f.kind === 'text' && worthy.slice(0, i).some((o) => factKey(o) === factKey(f));
+    const worth = new Set(worthy.filter((f, i) => !idle(f) && !twice(f, i)).map((f) => f.id));
     const levels = compose({
       kind: scene.kind,
       facts: scene.facts,
