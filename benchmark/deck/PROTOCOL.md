@@ -35,3 +35,11 @@ Written on 23/12/2026, before any of the fifteen exam lessons was opened.
 ## Limits, decided beforehand
 
 The judge is the AI assistant that wrote the code, not an outsider. These are presentations of final projects, not lectures. No person who is blind takes part, so nothing here says whether the lines help.
+
+## Notes written afterwards
+
+- Code frozen at `1a9339e`. The key was fixed at `00e4424` (`key.sha256`), before any line was read, and the verdicts committed at `8480bc1`, before any fix.
+- Two pictures per lesson, and one page of its PDF, were looked at while the run was under way.
+- Lesson `43d22abe` lasts 12 seconds. In `f5bdafcc` the PDF is made of pictures: with it and without it are counted as the same.
+- Question 2 was done on the eleven lessons that show slides. The first seven, in Spanish, were labelled after the fixes to the lines had begun; the decisions judged are those of the frozen code.
+- `m67` has no verdict: a wait for a person, counted as such.

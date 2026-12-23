@@ -126,7 +126,7 @@ function alreadyTold(fact: Fact, told: readonly Fact[], heading = false): boolea
   });
 }
 
-/** "Cyber" written over "war" once the sentence was up: all the words are there, and one more that is not a bad reading. */
+/** A word written over a sentence that was already up: all the words are there, and one more that is not a bad reading. */
 function addsWord(before: string, after: string): boolean {
   const words = (s: string): string[] => s.toLowerCase().match(/\p{L}{4,}/gu) ?? [];
   const [a, b] = [words(before), words(after)];

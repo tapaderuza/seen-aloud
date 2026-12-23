@@ -32,7 +32,7 @@ Porque sería inventado. Damos el motivo por el que dudamos.
 Programas en uso, gráficos de líneas, flechas curvas, pizarras, letra a mano, fotos y vídeo con movimiento. Las fórmulas impresas, ya sí. Y solo español e inglés.
 
 **10. ¿Funciona con clases reales?**
-Como borrador, sí. Sola, no. En 14 vídeos de la UOC que no habíamos abierto, 9 de 35 frases sin aviso se podían publicar tal cual, y resolvió sola 9 de 63 momentos. Casi nada era falso: faltaban cosas, estaban desordenadas o sobraban. Con diapositivas limpias va bien; con programas en uso, mal, y lo decimos en la propia aplicación.
+Como borrador, sí. Sola, no. En 14 vídeos de la UOC que no habíamos abierto, 9 de 35 frases sin aviso se podían publicar tal cual, y resolvió sola 9 de 63 momentos. Casi nada era falso: faltaban cosas, estaban desordenadas o sobraban. Con diapositivas limpias va mejor: en otros 15 vídeos, 18 de 24. Con programas en uso, mal, y lo decimos en la propia aplicación.
 
 **11. ¿El benchmark no está hecho a vuestra medida?**
 Es la crítica correcta: el mismo autor escribió clips y reglas. Por eso el último examen usa clases ajenas, elegidas antes de abrirlas, con el código congelado y una sola pasada. Salió mal y está publicado. Aun así lo corrigió quien lo programó: hace falta que lo repita alguien de fuera.

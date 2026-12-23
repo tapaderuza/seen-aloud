@@ -33,14 +33,14 @@ No generative model is needed. Gemini Nano, or Gemini in the cloud with your per
 
 On 132 slides drawn by us, 96 of the 99 lines without a warning are right and complete, none is false, and 1,268 of 1,270 altered sentences are caught. These slides are no longer blind: faults seen in them were fixed. Printed formulas are now read (9 of 10 there); line charts and charts without written figures mostly wait for a person. [Full report, with the failures (Spanish)](docs/spinuoc/V3_BENCHMARK.md).
 
-**On real lessons it is far weaker.** On 14 UOC videos kept aside for the purpose and run once, 9 of 35 lines without a warning could be published as they were. One said something false; the others were incomplete, out of order or not worth saying. It solved 9 of 63 moments with no help. An AI assistant judged them, not an independent person. This is why no line is published on its own. [Protocol](benchmark/real/exam/PROTOCOL.md) and [result](benchmark/real/exam/RESULTS.md); [earlier samples (Spanish)](docs/spinuoc/REAL_WORLD_BENCHMARK_V2.md).
+**On real lessons it is far weaker.** On 14 UOC videos kept aside for the purpose and run once, 9 of 35 lines without a warning could be published as they were. One said something false; the others were incomplete, out of order or not worth saying. It solved 9 of 63 moments with no help. An AI assistant judged them, not an independent person. This is why no line is published on its own. On 15 other videos with clean slides, which are easier, it was 18 of 24, and 21 of 26 when the teacher also gave the PDF of the slides (optional, experimental; the difference may be chance): [report (Spanish)](docs/spinuoc/V4_SLIDES_AND_OMISSIONS.md). [Protocol](benchmark/real/exam/PROTOCOL.md) and [result](benchmark/real/exam/RESULTS.md) of the first; [earlier samples (Spanish)](docs/spinuoc/REAL_WORLD_BENCHMARK_V2.md).
 
 **Not measured yet:** real lectures in Spanish against a human reference, a professional describer as reference, review time, and whether blind or low-vision students understand more. No one with a visual impairment has tried it.
 
 ## Tests
 
 ```bash
-npm test             # 409 unit and integration tests
+npm test             # 455 unit and integration tests
 npm run typecheck
 npm run build && npm run test:e2e   # 20 browser tests, axe on 29 states; needs ffmpeg, python3 and `npx playwright install chromium`
 ```

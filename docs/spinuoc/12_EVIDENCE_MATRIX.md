@@ -47,13 +47,15 @@ Solo para finalistas. "Mejoras **demostrables**" es la definición de impacto de
 | Lee fórmulas impresas: 9 de 10 | [V3_BENCHMARK](V3_BENCHMARK.md) | Sintético, no a ciegas; a ciegas, 30 de 40 en otro conjunto |
 | Detecta 1268 de 1270 datos alterados | `benchmark/v2/tamper.mjs` | Frases de plantilla, sintético |
 | Con clases reales de la UOC, 9 de 35 frases sin aviso listas para publicar; 1 falsa; 9 de 63 momentos resueltos | [Examen](../../benchmark/real/exam/RESULTS.md), a ciegas | Juzgado por quien escribió el código |
+| Con presentaciones de diapositivas limpias, 18 de 24 frases sin aviso listas para publicar; con el PDF, 21 de 26 | [V4](V4_SLIDES_AND_OMISSIONS.md), a ciegas | Ídem; material más fácil; la diferencia puede ser casualidad |
+| De 140 datos que el docente no dijo, la app da por dicho 1 | Ídem | Ídem; repite 41 de 73 que sí dijo |
 | Con clases en inglés, 42 de 180 momentos bien sin ayuda | `benchmark/real/summary.json`, a ciegas | Ídem; fotogramas sueltos, versión 2 |
 | Una aprobación no sobrevive a un cambio en su prueba | `tests/`, `e2e/run.mjs` | – |
 | Nada se publica sin una persona | `tests/real-slides.test.ts`, `e2e/run.mjs` | Aprobar sin leer sigue siendo posible |
 | La clase no sale del ordenador en modo privado | `e2e/run.mjs` | Medido en Chromium; sin auditoría |
 | Funciona sin Gemini Nano, y si desaparece | `tests/analyze.test.ts`, `e2e/run.mjs` | Con un sustituto de Nano, no el real |
 | Se entiende la demostración en 30 segundos | – | **Sin probar con personas** |
-| Accesible | axe sin infracciones en 29 estados; Orca manejado por un programa | **Ninguna persona lo ha probado** |
+| Accesible | axe sin infracciones en 31 estados; Orca manejado por un programa | **Ninguna persona lo ha probado** |
 | Exporta para el campus virtual | [Nueve pasos en Moodle 5.1](MOODLE_VALIDATION.md) | Instalación propia, no un campus |
 | Resuelve un problema real | CHI 2021; encuesta UOC 2025 | La encuesta no pregunta por la audiodescripción |
 | Las universidades pagarían 9.000 € | – | **Hipótesis** |

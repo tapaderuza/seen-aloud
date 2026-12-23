@@ -5,17 +5,18 @@
 ## Dónde estamos
 
 - **Versión 3 terminada.** Qué se hizo y qué quedó bloqueado: [V3_PROGRESS](V3_PROGRESS.md). Cifras: [V3_BENCHMARK](V3_BENCHMARK.md).
+- **Nuevo: PDF de las diapositivas (opcional, en pruebas) y datos que el docente no dice.** Examen a ciegas y cifras: [V4](V4_SLIDES_AND_OMISSIONS.md).
 - **En clases reales reservadas, solo 9 de 35 frases sin aviso se podían publicar tal cual.** Es la cifra que cuenta.
 - **Ninguna persona ciega ni ningún docente lo ha probado.**
 - Veredicto: **GO CONDICIONADO** ([16](16_JURY_SIMULATION.md)).
 
 ## Pruebas
 
-| | Hackathon | Primera ronda | Versión 2 | Versión 3 |
-| --- | ---: | ---: | ---: | ---: |
-| Unitarias y de integración | 144 | 196 | 305 | 409 |
-| De navegador | 0 | 13 | 15 | 20 |
-| Estados revisados con axe | 0 | – | 17 | 29 |
+| | Hackathon | Primera ronda | Versión 2 | Versión 3 | Versión 4 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Unitarias y de integración | 144 | 196 | 305 | 409 | 455 |
+| De navegador | 0 | 13 | 15 | 20 | 21 |
+| Estados revisados con axe | 0 | – | 17 | 29 | 31 |
 
 No ejecutado: equipo de referencia con Windows, WebGPU, NVDA, JAWS, VoiceOver, teléfonos, Gemini real, otros campus (Canvas). Moodle se probó en la versión 2 y no se ha repetido.
 
@@ -46,6 +47,6 @@ Semana a semana: [ACTION_PLAN](ACTION_PLAN.md).
 
 ## Para continuar en otra sesión
 
-1. Leer este fichero, [V3_PROGRESS](V3_PROGRESS.md) y [V3_BENCHMARK](V3_BENCHMARK.md).
+1. Leer este fichero, [V4](V4_SLIDES_AND_OMISSIONS.md), [V3_PROGRESS](V3_PROGRESS.md) y [V3_BENCHMARK](V3_BENCHMARK.md).
 2. `npm ci && npm test && npm run build && npm run test:e2e`.
 3. Seguir por «Siguiente trabajo técnico» de V3_PROGRESS.

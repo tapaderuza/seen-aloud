@@ -54,23 +54,23 @@ describe('what is left once the voice has said the rest', () => {
     const scenes = buildScenes(readings.map((reading, i) => ({ reading, range: { start: i * 30, end: i * 30 + 30, keyframeTime: i * 30 + 20 } })), options);
     return buildCues(scenes, options).map((c) => c.text);
   };
-  const users = page('Tipos de usuario', 'Existirán tres tipos de usuario:', 'Administrador del sitio', 'Vendedor de bicicletas', 'Comprador particular');
+  const users = page('Clases de rocas', 'Hay tres clases de rocas:', 'Rocas ígneas del volcán', 'Rocas sedimentarias del río', 'Rocas metamórficas');
   it('does not announce a list that has already been told', () => {
-    expect(lines([users], 'los tipos de usuario son el administrador del sitio el vendedor de bicicletas y el comprador particular')[0]).toBe('');
+    expect(lines([users], 'las clases de rocas son las rocas ígneas del volcán las rocas sedimentarias del río y las rocas metamórficas')[0]).toBe('');
   });
   it('does not make the missing one look like the only one', () => {
-    const [text] = lines([users], 'los tipos de usuario son el administrador del sitio y el vendedor de bicicletas');
-    expect(text).toContain('Comprador particular');
-    expect(text).not.toMatch(/tres tipos/u);
+    const [text] = lines([users], 'las clases de rocas son las rocas ígneas del volcán y las rocas sedimentarias del río');
+    expect(text).toContain('Rocas metamórficas');
+    expect(text).not.toMatch(/tres clases/u);
   });
   it('announces it when all of it is missing', () => {
-    expect(lines([users], 'los tipos de usuario son varios')[0]).toMatch(/tres tipos de usuario.*Administrador/u);
+    expect(lines([users], 'las clases de rocas son varias')[0]).toMatch(/tres clases de rocas.*ígneas/u);
   });
   it('does not stop for the second part of a heading', () => {
-    const [first, second] = lines([page('Motivación (1/2)', 'Mejorar la salud de las personas'), page('Motivación (2/2)', 'Compartir el código')], 'bueno pues seguimos');
+    const [first, second] = lines([page('Motivación (1/2)', 'Mejorar la salud de las personas'), page('Motivación (2/2)', 'Plantar más árboles')], 'bueno pues seguimos');
     expect(first).toContain('Motivación');
     expect(second).not.toMatch(/^Motivación/u);
-    expect(second).toContain('Compartir el código');
+    expect(second).toContain('Plantar más árboles');
   });
 });
 
@@ -82,31 +82,31 @@ describe('faults seen in the exam with slides', () => {
     return buildCues(buildScenes(readings.map((reading, i) => ({ reading, range: { start: i * 30, end: i * 30 + 30, keyframeTime: i * 30 + 20 } })), options), options).map((c) => c.text);
   };
   it('puts the large number of a paragraph before it and not in its middle', () => {
-    const [apart] = lines(page(at('Proceso', 400, 40, 46), at('Un usuario crea una nueva orden de', 95, 190), at('1.', 30, 222, 34), at('traslado y se almacena en base de', 95, 224), at('datos', 95, 258)));
-    expect(apart).toContain('1. Un usuario crea una nueva orden de traslado y se almacena en base de datos.');
-    const [joined] = lines(page(at('Proceso', 400, 40, 46), at('Un usuario crea una nueva orden de', 95, 190), at('1. traslado y se almacena en base de', 30, 224), at('datos', 95, 258)));
-    expect(joined).toContain('1. Un usuario crea una nueva orden de traslado y se almacena en base de datos.');
+    const [apart] = lines(page(at('Proceso', 400, 40, 46), at('Cada alumno entrega una copia nueva de', 95, 190), at('1.', 30, 222, 34), at('su trabajo y la guarda en la carpeta del', 95, 224), at('curso', 95, 258)));
+    expect(apart).toContain('1. Cada alumno entrega una copia nueva de su trabajo y la guarda en la carpeta del curso.');
+    const [joined] = lines(page(at('Proceso', 400, 40, 46), at('Cada alumno entrega una copia nueva de', 95, 190), at('1. su trabajo y la guarda en la carpeta del', 30, 224), at('curso', 95, 258)));
+    expect(joined).toContain('1. Cada alumno entrega una copia nueva de su trabajo y la guarda en la carpeta del curso.');
   });
   it('says the heading when the lesson gets to a section of the index, and once', () => {
     const [, section, points] = lines(
       page(at('Índice', 100, 40, 46), at('1. Introducción', 100, 180), at('2. Justificación', 100, 260), at('3. Conclusiones', 100, 340)),
       page(at('Justificación', 100, 60, 40)),
-      page(at('Justificación', 100, 60, 40), at('El material de electrónica suele ser plano', 100, 200)),
+      page(at('Justificación', 100, 60, 40), at('El mapa antiguo suele ser plano', 100, 200)),
     );
     expect(section).toBe('Justificación.');
-    expect(points).toBe('El material de electrónica suele ser plano.');
+    expect(points).toBe('El mapa antiguo suele ser plano.');
   });
   it('tells a word written over a sentence that was already up, and not one read badly', () => {
-    const before = page(at('Los estados modernos se preparan para la guerra sin conocer al enemigo', 100, 200));
-    const [, added] = lines(before, page(at('Los estados modernos se preparan para la ciber guerra sin conocer al enemigo', 100, 200)));
-    expect(added).toContain('ciber guerra');
-    const [, slip] = lines(before, page(at('Los estados modernos se preparan para la guerrra sin conocer al enemigo', 100, 200)));
+    const before = page(at('Las ciudades antiguas levantaban murallas para frenar al rival', 100, 200));
+    const [, added] = lines(before, page(at('Las ciudades antiguas levantaban murallas dobles para frenar al rival', 100, 200)));
+    expect(added).toContain('murallas dobles');
+    const [, slip] = lines(before, page(at('Las ciudades antiguas levantaban muralllas para frenar al rival', 100, 200)));
     expect(slip).toBe('');
   });
   it('takes the logo out of the cover too, where it is larger', () => {
-    const logo = (x: number, y: number, h: number) => at('uOC Universitat Oberta', x, y, h, x + 10 * h);
-    const [cover] = lines(page(logo(106, 27, 40), at('Aplicación de electrónica', 100, 250, 60)), ...['Motivos', 'Diseño', 'Pruebas', 'Resultados'].map((t) => page(logo(99, 33, 26), at(t, 100, 120, 40))));
-    expect(cover).toBe('Aplicación de electrónica.');
+    const logo = (x: number, y: number, h: number) => at('uDX Universidad Demo', x, y, h, x + 10 * h);
+    const [cover] = lines(page(logo(106, 27, 40), at('Mapas del siglo pasado', 100, 250, 60)), ...['Motivos', 'Diseño', 'Pruebas', 'Resultados'].map((t) => page(logo(99, 33, 26), at(t, 100, 120, 40))));
+    expect(cover).toBe('Mapas del siglo pasado.');
   });
 });
 

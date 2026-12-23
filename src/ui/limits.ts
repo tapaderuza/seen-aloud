@@ -10,7 +10,7 @@ function table(caption: string, head: [string, string], rows: Array<[string, str
     h('tbody', {}, ...rows.map(([name, value]) => h('tr', {}, h('th', { scope: 'row' }, name), h('td', {}, value)))));
 }
 
-/** The figures are those of docs/spinuoc/V3_BENCHMARK.md. Change both together. */
+/** The figures are those of docs/spinuoc/V3_BENCHMARK.md and V4_SLIDES_AND_OMISSIONS.md. Change them together. */
 export function limitsView(): View {
   const title = t('Qué falla y qué se ha medido', 'What fails and what was measured');
   return {
@@ -42,8 +42,19 @@ export function limitsView(): View {
         [t('Frases detenidas que ya estaban bien', 'Lines held back that were already right'), t('3 de 27', '3 of 27')],
       ]),
       h('p', {}, t(
-        'Después corregimos parte de los fallos de orden y de las frases sobrantes. Aún no hay una medida nueva con vídeos que no hayamos visto.',
-        'Afterwards we fixed some of the ordering faults and needless lines. There is no new measure yet on videos we have not seen.')),
+        'Después corregimos parte de los fallos de orden y de las frases sobrantes. Aún no hay una medida nueva con clases como estas que no hayamos visto.',
+        'Afterwards we fixed some of the ordering faults and needless lines. There is no new measure yet on lessons like these that we have not seen.')),
+
+      h('h2', {}, t('Con el PDF de las diapositivas', 'With the PDF of the slides')),
+      h('p', {}, t(
+        'Otros 15 vídeos, de trabajos finales de la UOC con diapositivas limpias. No se comparan con los anteriores: son más fáciles. Juzgó el mismo asistente.',
+        'Another 15 videos, of UOC final projects with clean slides. They are not comparable with the ones above: they are easier. The judge was the same assistant.')),
+      table(t('Primera pasada, sin corregir nada', 'First run, with nothing corrected'), [t('Qué se mide', 'What is measured'), t('Resultado', 'Result')], [
+        [t('Frases sin aviso listas para publicar, solo con el vídeo', 'Lines without a warning ready to publish, from the video alone'), t('18 de 24', '18 of 24')],
+        [t('Las mismas, con el PDF. La diferencia puede ser casualidad', 'The same, with the PDF. The difference may be chance'), t('21 de 26', '21 of 26')],
+        [t('Datos que el docente no dijo y la app dio por dichos', 'Facts the teacher did not say and the app took as said'), t('1 de 140', '1 of 140')],
+        [t('Datos que el docente sí dijo y la app repetiría', 'Facts the teacher did say and the app would repeat'), t('41 de 73', '41 of 73')],
+      ]),
 
       h('h2', {}, t('Diapositivas de prueba', 'Test slides')),
       h('p', {}, t(

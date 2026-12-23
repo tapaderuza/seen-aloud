@@ -171,7 +171,7 @@ describe('faults seen in the exam with slides', () => {
     expect(compareLines('② Planificación del trabajo', '1 Planificación del trabajo')).toBe('differs');
   });
   it('gives each line its height when the reader took two for one', () => {
-    const [a, b] = [line('Evitar las llamadas que reciben los camilleros porque impiden hacer', 0.3), line('traslados con unas mínimas garantías de seguridad', 0.36)];
+    const [a, b] = [line('Regar los árboles del patio cada tarde cuando el sol deja de dar', 0.3), line('en el muro para que el agua no se pierda', 0.36)];
     const number = line('2.', 0.33, 0.03);
     const both = { x0: 0.08 * W, x1: a.box.x1 * W, y0: 0.3 * H, y1: 0.41 * H };
     const p = page(2, title, one, number, a, b);

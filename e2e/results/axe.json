@@ -1,5 +1,5 @@
 {
- "date": "2026-12-23T08:07:01.550Z",
+ "date": "2026-12-23T08:23:17.624Z",
  "axe": "4.14.1",
  "note": "Automated checks find only part of the barriers. They do not prove conformance.",
  "states": [
@@ -36,23 +36,9 @@
    ]
   },
   {
-   "state": "examples",
-   "violations": [],
-   "passes": 53,
-   "incomplete": [
-    "video-caption"
-   ]
-  },
-  {
    "state": "home en-GB dark",
    "violations": [],
    "passes": 37,
-   "incomplete": []
-  },
-  {
-   "state": "limits",
-   "violations": [],
-   "passes": 43,
    "incomplete": []
   },
   {
@@ -62,10 +48,12 @@
    "incomplete": []
   },
   {
-   "state": "evaluation, whoever runs it",
+   "state": "examples",
    "violations": [],
-   "passes": 42,
-   "incomplete": []
+   "passes": 53,
+   "incomplete": [
+    "video-caption"
+   ]
   },
   {
    "state": "demo en-GB dark",
@@ -76,15 +64,15 @@
    ]
   },
   {
-   "state": "evaluation, practice",
+   "state": "limits",
    "violations": [],
-   "passes": 42,
+   "passes": 43,
    "incomplete": []
   },
   {
-   "state": "evaluation, questions",
+   "state": "evaluation, whoever runs it",
    "violations": [],
-   "passes": 36,
+   "passes": 42,
    "incomplete": []
   },
   {
@@ -96,6 +84,12 @@
    ]
   },
   {
+   "state": "evaluation, practice",
+   "violations": [],
+   "passes": 42,
+   "incomplete": []
+  },
+  {
    "state": "evaluation, from the proposal",
    "violations": [],
    "passes": 47,
@@ -104,15 +98,21 @@
    ]
   },
   {
-   "state": "evaluation, end",
+   "state": "evaluation, questions",
    "violations": [],
-   "passes": 39,
+   "passes": 36,
    "incomplete": []
   },
   {
    "state": "evaluation, report",
    "violations": [],
    "passes": 42,
+   "incomplete": []
+  },
+  {
+   "state": "evaluation, end",
+   "violations": [],
+   "passes": 39,
    "incomplete": []
   },
   {
@@ -148,22 +148,6 @@
    "incomplete": []
   },
   {
-   "state": "demo with a caught mistake",
-   "violations": [],
-   "passes": 48,
-   "incomplete": [
-    "video-caption"
-   ]
-  },
-  {
-   "state": "demo with the three examples",
-   "violations": [],
-   "passes": 48,
-   "incomplete": [
-    "video-caption"
-   ]
-  },
-  {
    "state": "teacher, results",
    "violations": [],
    "passes": 55,
@@ -181,15 +165,25 @@
    ]
   },
   {
+   "state": "demo with a caught mistake",
+   "violations": [],
+   "passes": 48,
+   "incomplete": [
+    "video-caption"
+   ]
+  },
+  {
+   "state": "demo with the three examples",
+   "violations": [],
+   "passes": 48,
+   "incomplete": [
+    "video-caption"
+   ]
+  },
+  {
    "state": "teacher, approving several",
    "violations": [],
    "passes": 22,
-   "incomplete": []
-  },
-  {
-   "state": "teacher, unfinished review",
-   "violations": [],
-   "passes": 39,
    "incomplete": []
   },
   {
@@ -199,6 +193,12 @@
    "incomplete": [
     "video-caption"
    ]
+  },
+  {
+   "state": "teacher, unfinished review",
+   "violations": [],
+   "passes": 39,
+   "incomplete": []
   },
   {
    "state": "student, settings open",

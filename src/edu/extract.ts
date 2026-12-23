@@ -350,7 +350,7 @@ function byBlocks(phrases: readonly Phrase[]): Phrase[] {
 /** A large "2." beside the middle of a paragraph is its number, and not something between its second line and its third. */
 function numbered(phrases: readonly Phrase[]): Phrase[] {
   const out = [...phrases];
-  // The reader can join it to that middle line: "…a new order of / 1. transfer and is stored".
+  // The reader can join it to that middle line: "…hands in a new copy of / 1. the work and keeps it".
   for (const p of phrases) {
     const [, n, line] = /^(\d{1,2}[.)])\s+(\p{Ll}.*)$/u.exec(p.text) ?? [];
     if (!n || p.tex) continue;
