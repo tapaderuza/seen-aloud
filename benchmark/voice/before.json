@@ -1,0 +1,150 @@
+{
+  "clip": "a",
+  "cases": 23,
+  "hidden": 23,
+  "missed": 23,
+  "badNoWarning": 23,
+  "matrix": {
+    "valid": 24,
+    "correctlySilent": 24,
+    "invalid": 552,
+    "hidden": 552,
+    "noWarning": 552,
+    "wrongSpoken": 552,
+    "wrongSubset": 0
+  },
+  "control": {
+    "silent": true,
+    "status": "silent",
+    "issues": [],
+    "text": "",
+    "spoken": [
+      "Ducha",
+      "Inodoro",
+      "Cocina",
+      "Lavadora"
+    ]
+  },
+  "controlsReordered": {
+    "silent": true,
+    "status": "silent",
+    "issues": [],
+    "text": "",
+    "spoken": [
+      "Ducha",
+      "Inodoro",
+      "Cocina",
+      "Lavadora"
+    ]
+  },
+  "wrongUnit": {
+    "silent": true,
+    "status": "silent",
+    "issues": [],
+    "text": "",
+    "spoken": [
+      "Ducha",
+      "Inodoro",
+      "Cocina",
+      "Lavadora"
+    ]
+  },
+  "unrelated": {
+    "silent": false,
+    "status": "supported",
+    "issues": [],
+    "text": "Gráfico de barras. Litros por persona y día. Cocina, 20 L; Lavadora, 15 L.",
+    "spoken": [
+      "Ducha",
+      "Inodoro"
+    ]
+  },
+  "allEmpty": 2,
+  "corrected": 2,
+  "stillWrong": 2,
+  "good": {
+    "momentsComplete": 5,
+    "moments": 5,
+    "strangeFigures": 0
+  },
+  "wrongOrder": {
+    "momentsComplete": 5,
+    "moments": 5,
+    "strangeFigures": 0
+  }
+}
+{
+  "clip": "b",
+  "cases": 23,
+  "hidden": 23,
+  "missed": 23,
+  "badNoWarning": 23,
+  "matrix": {
+    "valid": 24,
+    "correctlySilent": 24,
+    "invalid": 552,
+    "hidden": 552,
+    "noWarning": 552,
+    "wrongSpoken": 552,
+    "wrongSubset": 0
+  },
+  "control": {
+    "silent": true,
+    "status": "silent",
+    "issues": [],
+    "text": "",
+    "spoken": [
+      "Coche",
+      "Autobús",
+      "Metro",
+      "Bicicleta"
+    ]
+  },
+  "controlsReordered": {
+    "silent": true,
+    "status": "silent",
+    "issues": [],
+    "text": "",
+    "spoken": [
+      "Coche",
+      "Autobús",
+      "Metro",
+      "Bicicleta"
+    ]
+  },
+  "wrongUnit": {
+    "silent": true,
+    "status": "silent",
+    "issues": [],
+    "text": "",
+    "spoken": [
+      "Coche",
+      "Autobús",
+      "Metro",
+      "Bicicleta"
+    ]
+  },
+  "unrelated": {
+    "silent": false,
+    "status": "supported",
+    "issues": [],
+    "text": "Gráfico de barras. Minutos de viaje según el medio. Metro, 48 min; Bicicleta, 22 min.",
+    "spoken": [
+      "Coche",
+      "Autobús"
+    ]
+  },
+  "allEmpty": 2,
+  "corrected": 2,
+  "stillWrong": 2,
+  "good": {
+    "momentsComplete": 5,
+    "moments": 5,
+    "strangeFigures": 0
+  },
+  "wrongOrder": {
+    "momentsComplete": 5,
+    "moments": 5,
+    "strangeFigures": 0
+  }
+}
