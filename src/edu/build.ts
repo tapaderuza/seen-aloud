@@ -4,6 +4,7 @@ import { speechSeconds } from '../track/budget';
 import { codeChanges } from './code';
 import { compose } from './compose';
 import { extract } from './extract';
+import { contains } from './layout';
 import { compareWithSpeech, pointsAtScreen, saidDuring } from './gap';
 import type { StableScene } from './changes';
 import {
@@ -176,6 +177,11 @@ export function issuesFor(text: string, scene: EduScene, language: DescriptionLa
       fact.quantities.some((q) => text.includes(q.raw));
     if (!used) continue;
     for (const code of fact.doubts) {
+      if (code === 'deck-differs') {
+        // One notice for each place, with what the PDF says there.
+        for (const d of scene.reading.deck?.differs ?? []) if (d.boxes.some((b) => fact.boxes.some((x) => contains(x, b, 2) || contains(b, x, 2))) && !issues.some((i) => i.code === code && i.expected === d.written)) issues.push({ code, excerpt: d.seen, expected: d.written });
+        continue;
+      }
       if (!issues.some((i) => i.code === code)) issues.push({ code, excerpt: fact.label || fact.quantities[0]?.raw || '' });
     }
   }

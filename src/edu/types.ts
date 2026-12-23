@@ -49,8 +49,22 @@ export interface Shape {
   color: [number, number, number];
 }
 
+/** What the PDF of the slides added to a reading. See deck.ts. */
+export interface DeckNote {
+  /** Which file, as with the video. */
+  source: string;
+  page: number;
+  /** Lines the page spells better than the reader, and lines both have alike. */
+  corrected: number;
+  confirmed: number;
+  /** The page and the picture do not say the same there. Empty `seen`: there is something and it could not be read. */
+  differs: Array<{ seen: string; written: string; boxes: Box[] }>;
+}
+
 /** Everything read from one key frame, on this computer, with no language model. */
 export interface FrameReading {
+  /** The page of the teacher's slides this frame shows, when there is a PDF and it was recognised. */
+  deck?: DeckNote;
   /** Arrows between two boxes, with their direction. */
   arrows?: Array<{ from: Box; to: Box }>;
   /** A camera shot of a person or a room, and not a screen. */
@@ -122,7 +136,8 @@ export type DoubtCode =
   | 'unread-area'
   | 'unread-cell'
   | 'ambiguous-number'
-  | 'loose-figures';
+  | 'loose-figures'
+  | 'deck-differs';
 
 /** Things the teacher should know that do not make the line wrong. Every other issue waits for a person. */
 export const NOTICES: ReadonlySet<string> = new Set(['arrows-unread', 'unread-area', 'picture-untold']);

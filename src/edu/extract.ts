@@ -63,6 +63,9 @@ export function extract(source: FrameReading, language: DescriptionLanguage): Ex
   // Notation is one for the whole frame: "1.5" beside "1,250" says that the comma groups thousands, and both need a person.
   for (const f of found.facts) if (f.kind !== 'code' && f.quantities.some((q) => isAmbiguous(q.raw, language))) f.doubts.push('ambiguous-number');
   for (const f of found.facts) if (FRACTION.test(f.label) && !f.doubts.includes('low-ocr')) f.doubts.push('low-ocr');
+  // The teacher's PDF and the picture do not say the same there: one of the two is an older slide, or was read badly.
+  const differ = reading.deck?.differs.flatMap((d) => d.boxes) ?? [];
+  if (differ.length) for (const f of found.facts) if (f.boxes.some((b) => differ.some((d) => contains(d, b, 2) || contains(b, d, 2)))) f.doubts.push('deck-differs');
   // Every name of the chart has its figure and they agree with the drawing: what is left between them is the drawing.
   const plot = found.facts.filter((f) => f.kind === 'value');
   const drawn = found.facts.some((f) => f.id === 'pie' || f.id === 'line') && plot.every((f) => !f.doubts.includes('geometry-mismatch'));

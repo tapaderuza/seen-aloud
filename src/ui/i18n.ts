@@ -111,6 +111,10 @@ export function issueText(issue: Issue): string {
       return t(`La coma o el punto de «${x}» se puede leer de dos formas. Comprueba la cifra.`, `The comma or point in “${x}” can be read two ways. Check the figure.`);
     case 'loose-figures':
       return t(`«${x}» se lee bien, pero no se sabe de qué es. Une cada cifra con su nombre.`, `“${x}” is read well, but not whose it is. Join each figure to its name.`);
+    case 'deck-differs':
+      return x
+        ? t(`En la grabación se lee «${x}» y en tu PDF pone «${issue.expected}». Decide cuál vale.`, `The recording reads “${x}” and your PDF says “${issue.expected}”. Decide which one is right.`)
+        : t(`En la grabación no se lee bien; en tu PDF pone «${issue.expected}». Comprueba que es lo que se ve.`, `It cannot be read well in the recording; your PDF says “${issue.expected}”. Check that it is what is shown.`);
     case 'low-ocr':
       return t(`Lectura dudosa${x ? `: «${x}»` : ''}. Compáralo con la imagen.`, `Doubtful reading${x ? `: “${x}”` : ''}. Compare it with the picture.`);
     case 'geometry-mismatch':

@@ -3,8 +3,9 @@ import { analyzeVideo } from '../app/pipeline';
 import { DEFAULT_SETTINGS } from '../config/settings';
 import type { CaptionCue, DescriptionLanguage } from '../core/types';
 import { parseCaptions } from '../track/vtt';
-import { analyzeLecture } from './analyze';
+import { analyzeLecture, writeLecture } from './analyze';
 import { buildCues, buildScenes, editCue, type BuildOptions, type SceneInput } from './build';
+import { readDeck } from './deckfile';
 import { filmedPart, movingRegions, stableScenes } from './changes';
 import { openFrames } from './frames';
 import { FrameReader, READ_WIDTH, sampleGray, type EngineChoice } from './reader';
@@ -62,7 +63,15 @@ async function run(video: string, captionsUrl: string | null, language: Descript
     { title: video, fileName: video, language, level: 'academic', captions, onStage: (stage, share) => { document.title = `${stage} ${share.toFixed(3)}`; } },
     reader,
   );
-  return { track: result.track, ledger: result.ledger, milliseconds: result.milliseconds };
+  return { track: result.track, inputs: result.inputs, gaps: result.build.gaps, ledger: result.ledger, milliseconds: result.milliseconds };
+}
+
+/** The same readings written again, with the PDF of the slides or without it: whatever changes is due to the PDF. */
+async function rewrite(inputs: SceneInput[], deckUrl: string | null, captions: CaptionCue[], gaps: BuildOptions['gaps'], language: DescriptionLanguage) {
+  const deck = deckUrl ? await readDeck(await (await fetch(deckUrl)).blob()) : undefined;
+  const started = performance.now();
+  const { scenes, cues } = writeLecture(inputs, { language, level: 'academic', captions, gaps, wordsPerSecond: 2.6 }, deck);
+  return { scenes, cues, pages: deck?.pages, milliseconds: Math.round(performance.now() - started) };
 }
 
 /**
@@ -106,4 +115,4 @@ async function whenItChanges(video: string, interval = 0.5) {
   return stableScenes(samples, width, height, source.duration).map((s) => ({ ...s, filmed: filmedPart(samples, width, height, s.start, s.end, s.keyframeTime), moving: movingRegions(samples, width, height, s.start, s.end) }));
 }
 
-Object.assign(globalThis, { whenItChanges, describeStill, describeDeck, checkTexts, analyzeClip: run, analyzeClipPrevious: runPrevious });
+Object.assign(globalThis, { rewrite, whenItChanges, describeStill, describeDeck, checkTexts, analyzeClip: run, analyzeClipPrevious: runPrevious });

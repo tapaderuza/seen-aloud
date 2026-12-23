@@ -435,6 +435,7 @@ function stateText(s: ReviewState, c: EduCue): string {
 export function regionOf(issue: Issue, scene: EduScene): Box | null {
   if (issue.code === 'unread-cell' || issue.code === 'unread-area' || issue.code === 'change-unread') return scene.reading.unread.length ? union(scene.reading.unread) : null;
   if (issue.code === 'picture-untold') return scene.reading.pictures?.length ? union(scene.reading.pictures) : null;
+  if (issue.code === 'deck-differs') return union(scene.reading.deck?.differs.find((d) => d.written === issue.expected)?.boxes ?? [{ x0: 0, y0: 0, x1: scene.reading.width, y1: scene.reading.height }]);
   const x = issue.excerpt.toLowerCase();
   if (!x) return null;
   const doubted = scene.facts.filter((f) => f.boxes.length && f.kind !== 'structure' && (f.doubts as string[]).includes(issue.code));

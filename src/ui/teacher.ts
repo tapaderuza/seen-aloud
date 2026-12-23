@@ -1,4 +1,5 @@
 import { BRAND } from '../brand';
+import type { Deck } from '../edu/deck';
 import type { AppMode } from '../ai/engine';
 import type { AnalyzeResult, EduStage } from '../edu/analyze';
 import type { BuildOptions } from '../edu/build';
@@ -52,12 +53,15 @@ export function teacherView(): View {
   let abort: AbortController | null = null;
   /** The words come from the program on this computer, not from captions made by a person. */
   let heard = false;
+  /** Moments in which a page of the teacher's PDF was recognised. */
+  let paged: { of: number; found: number } | null = null;
 
   const cloudReady = readFirebaseEnv() !== null;
   const error = h('p', { role: 'alert', className: 'error' });
   const results = h('div', {});
   const videoInput = h('input', { type: 'file', id: 'te-video', accept: 'video/*' });
   const captionsInput = h('input', { type: 'file', id: 'te-captions', accept: '.vtt,.srt,text/vtt' , 'aria-describedby': 'te-captions-help' });
+  const deckInput = h('input', { type: 'file', id: 'te-deck', accept: '.pdf,application/pdf', 'aria-describedby': 'te-deck-help' });
   const projectInput = h('input', { type: 'file', id: 'te-project', accept: '.json,application/json' });
   const language = h('select', { id: 'te-language' }, h('option', { value: 'es', selected: lang === 'es' }, 'Español'), h('option', { value: 'en', selected: lang === 'en' }, 'English'));
   const level = h('select', { id: 'te-level' }, DETAIL_LEVELS.map((l) => h('option', { value: l, selected: l === 'academic' }, levelName(l))));
@@ -148,6 +152,22 @@ export function teacherView(): View {
       captions = parseCaptions(await captionsFile.text());
       if (!captions.length) return fail(t('El fichero de subtítulos no contiene ninguna frase con tiempos. Usa WebVTT o SRT.', 'The caption file has no timed lines. Use WebVTT or SRT.'), captionsInput);
     }
+    let deck: Deck | undefined;
+    const deckFile = deckInput.files?.[0];
+    if (deckFile) {
+      try {
+        deck = await (await import('../edu/deckfile')).readDeck(deckFile);
+      } catch (e) {
+        const code = (e as { code?: string }).code;
+        console.warn(e);
+        return fail(
+          code === 'locked' ? t('Ese PDF tiene contraseña. Guarda una copia sin ella o quítalo.', 'That PDF has a password. Save a copy without it or remove it.')
+          : code === 'no-text' ? t('Ese PDF son solo imágenes, sin texto que copiar. Quítalo: la clase se lee igual desde el vídeo.', 'That PDF is only pictures, with no text to copy. Remove it: the lecture is read from the video all the same.')
+          : t('No se ha podido abrir ese PDF. Expórtalo otra vez desde tu programa de presentaciones o quítalo.', 'That PDF could not be opened. Export it again from your slides program or remove it.'),
+          deckInput,
+        );
+      }
+    }
     const hear = listen.checked && !captions.length;
     if (hear) {
       try {
@@ -158,6 +178,7 @@ export function teacherView(): View {
     }
     clear();
     heard = false;
+    paged = null;
     abort = new AbortController();
     go.disabled = true;
     working.hidden = false;
@@ -176,6 +197,7 @@ export function teacherView(): View {
         language: language.value as 'es' | 'en',
         level: level.value as DetailLevel,
         captions,
+        ...(deck && { deck }),
         ...(hear && { transcribe: (sound: Float32Array, onProgress: (f: number) => void) => transcribe(sound, language.value as 'es' | 'en', localService, abort?.signal, onProgress).catch((e: Error) => Promise.reject(new SpeechError(e.message))) }),
         engine,
         signal: abort.signal,
@@ -193,6 +215,7 @@ export function teacherView(): View {
       });
       result.ledger.consents.push(...consents);
       ({ track, build, frames, ledger } = result);
+      paged = deck ? { of: track.scenes.length, found: track.scenes.filter((x) => x.reading.deck).length } : null;
       heard = hear && result.build.captions.length > 0;
       video = file;
       unsaved(true);
@@ -252,6 +275,7 @@ export function teacherView(): View {
     const next = await matched(opened, file);
     clear();
     heard = false;
+    paged = null;
     track = next;
     language.value = opened.language;
     video = file;
@@ -320,6 +344,9 @@ export function teacherView(): View {
         h('p', {}, t('Lo que se dice lo ha escrito un programa y puede tener errores, sobre todo en nombres y cifras. Puedes descargarlo como borrador de subtítulos y corregirlo.', 'What is said was written down by a program and may have mistakes, above all in names and figures. You can download it as a draft of captions and correct it.')),
         h('button', { type: 'button', className: 'button', onclick: () => download(new Blob([captionsVtt(build!.captions)], { type: 'text/vtt' }), `${baseName(track!.fileName)}${t('-subtitulos-sin-revisar.vtt', '-captions-unchecked.vtt')}`) }, t('Descargar el borrador de subtítulos (.vtt)', 'Download the draft captions (.vtt)')),
       ) : null,
+      paged ? h('p', { className: 'note' }, paged.found
+        ? t(`Tu PDF se ha reconocido en ${paged.found} de ${paged.of} momentos. Solo se usa para corregir lo que también se ve en el vídeo.`, `Your PDF was recognised in ${paged.found} of ${paged.of} moments. It is used only to correct what is also seen in the video.`)
+        : t('Ninguna página de tu PDF coincide con lo que se ve en el vídeo, así que no se ha usado.', 'No page of your PDF matches what is seen in the video, so it was not used.')) : null,
       review.element,
       panel ? h('section', {}, h('h2', {}, t('Escúchala como un estudiante', 'Listen to it as a student')), h('p', { className: 'help' }, t('Aquí suenan también las descripciones pendientes, para que puedas juzgarlas.', 'Descriptions still to review are also played here, so you can judge them.')), panel.element) : null,
       h('section', {}, h('h2', {}, t('Descárgala', 'Download it')), exportsBox),
@@ -399,6 +426,11 @@ export function teacherView(): View {
         h('div', { className: 'field' }, h('label', { for: 'te-captions' }, t('Subtítulos (.vtt o .srt), recomendados', 'Captions (.vtt or .srt), recommended')), captionsInput, h('p', { className: 'help', id: 'te-captions-help' }, t('Con ellos la aplicación sabe qué dice el profesor y evita repetirlo.', 'They tell the app what the teacher says, so it is not repeated.'))),
         h('div', { className: 'field' }, h('label', { for: 'te-language' }, t('Idioma de la clase', 'Language of the lecture')), language),
         h('div', { className: 'field' }, h('label', { for: 'te-level' }, t('Nivel de detalle', 'Level of detail')), level),
+      ),
+      h('details', {},
+        h('summary', {}, t('¿Tienes las diapositivas en PDF? (opcional, en pruebas)', 'Do you have the slides as a PDF? (optional, experimental)')),
+        h('div', { className: 'field' }, h('label', { for: 'te-deck' }, t('Diapositivas (.pdf)', 'Slides (.pdf)')), deckInput),
+        h('p', { className: 'help', id: 'te-deck-help' }, t('Sirve para corregir letras mal leídas. Si el PDF y el vídeo no dicen lo mismo, te lo pregunta. Las notas y lo que no salga en el vídeo no se usan. El fichero no sale de este ordenador.', 'It is used to correct letters that were read badly. If the PDF and the video do not say the same, it asks you. Notes and anything not shown in the video are not used. The file does not leave this computer.')),
       ),
       h('details', {},
         h('summary', {}, t('¿No tienes subtítulos? (opcional, en pruebas)', 'No captions? (optional, experimental)')),

@@ -11,6 +11,7 @@ import { clearest, doubtful, greyOf, samePixels, withoutLabels, withoutWindow, t
 import { emptyPrivacyLedger, type PrivacyLedger } from './ledger';
 import { openFrames } from './frames';
 import { FrameReader, READ_WIDTH, sampleGray } from './reader';
+import { withDeck, type Deck } from './deck';
 import { settle } from './settle';
 import type { DetailLevel, EduTrack, FrameReading } from './types';
 
@@ -28,6 +29,8 @@ export interface AnalyzeOptions {
   engine?: Pick<DescriptionEngine, 'describeFrame' | 'startVideo' | 'ledger'> | null;
   /** Writes down what is said when there are no captions. The pauses are still measured on the sound. */
   transcribe?: (samples: Float32Array, onProgress: (fraction: number) => void) => Promise<CaptionCue[]>;
+  /** The slides as the teacher wrote them, to correct what is read from the picture. Experimental. */
+  deck?: Deck;
   signal?: AbortSignal;
   onStage?: (stage: EduStage, fraction: number) => void;
 }
@@ -36,12 +39,22 @@ export interface AnalyzeResult {
   track: EduTrack;
   /** The key frame of each scene, kept in memory only. */
   frames: Map<string, string>;
+  /** Every picture as it was read, before the PDF and before joining neighbours. */
+  inputs: SceneInput[];
   build: BuildOptions;
   ledger: PrivacyLedger;
   milliseconds: number;
 }
 
 export const DEFAULT_WORDS_PER_SECOND = 2.6;
+
+/** From what was read to what is said. It reads nothing, so it can be done again with another PDF or without it. */
+export function writeLecture(inputs: readonly SceneInput[], build: BuildOptions, deck?: Deck) {
+  const readings = deck ? withDeck(inputs.map((x) => x.reading), deck) : null;
+  const settled = settle(readings ? inputs.map((x, k) => ({ ...x, reading: readings[k] })) : inputs);
+  const scenes = buildScenes(settled, build);
+  return { settled, scenes, cues: buildCues(scenes, build) };
+}
 
 export async function analyzeLecture(file: Blob, options: AnalyzeOptions, reader = new FrameReader()): Promise<AnalyzeResult> {
   const started = performance.now();
@@ -148,12 +161,10 @@ export async function analyzeLecture(file: Blob, options: AnalyzeOptions, reader
       gaps,
       wordsPerSecond: options.wordsPerSecond ?? DEFAULT_WORDS_PER_SECOND,
     };
-    const settled = settle(inputs);
+    const { settled, scenes, cues } = writeLecture(inputs, build, options.deck);
     const taken = new Map(inputs.map((x, k) => [x.range.keyframeTime, frames.get(`s${k + 1}`)]));
     frames.clear();
     settled.forEach((x, k) => frames.set(`s${k + 1}`, taken.get(x.range.keyframeTime)!));
-    const scenes = buildScenes(settled, build);
-    const cues = buildCues(scenes, build);
     if (options.engine) {
       const l = options.engine.ledger;
       ledger.framesNano = l.framesOnDevice;
@@ -178,6 +189,7 @@ export async function analyzeLecture(file: Blob, options: AnalyzeOptions, reader
         gaps,
       },
       frames,
+      inputs,
       build,
       ledger,
       milliseconds: Math.round(performance.now() - started),
