@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { buildCues, buildScenes, type BuildOptions } from '../src/edu/build';
-import { coloursAt } from '../src/edu/pixels';
+import { coloursAt, withoutPatch } from '../src/edu/pixels';
 import type { FrameReading, Phrase, Shape } from '../src/edu/types';
 
 type Rgb = [number, number, number];
@@ -82,4 +82,8 @@ it('sees the patch of colour before a name and what a figure is written on', () 
   paint(70, 24, 74, 36, [0, 0, 0]);
   expect(coloursAt(px, w, h, { x0: 60, y0: 18, x1: 140, y1: 42 })).toEqual({ ground: WHITE, key: ORANGE });
   expect(coloursAt(px, w, h, { x0: 150, y0: 18, x1: 190, y1: 42 }).key).toBeUndefined();
+  // The edge of the patch read as a letter goes; a letter that is there stays.
+  expect(withoutPatch(px, w, h, { text: 'I Test', box: { x0: 42, y0: 18, x1: 140, y1: 42 } }, ORANGE)).toMatchObject({ text: 'Test', box: { x0: 44 } });
+  expect(withoutPatch(px, w, h, { text: 'I trimestre', box: { x0: 60, y0: 18, x1: 140, y1: 42 } }, ORANGE).text).toBe('I trimestre');
+  expect(withoutPatch(px, w, h, { text: 'I trimestre', box: { x0: 42, y0: 18, x1: 140, y1: 42 } }).text).toBe('I trimestre');
 });

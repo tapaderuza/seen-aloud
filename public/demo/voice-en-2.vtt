@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:02.090
+Let us compare two models.
+
+00:00:02.590 --> 00:00:06.885
+The tree gets 96 percent in training and 71 percent in test.
+
+00:00:07.385 --> 00:00:11.620
+The network gets 84 percent in training and 93 percent in test.

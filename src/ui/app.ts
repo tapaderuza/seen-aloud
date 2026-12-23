@@ -20,6 +20,7 @@ const ROUTES: Record<string, () => View | Promise<View>> = {
   limites: () => import('./limits').then((m) => m.limitsView()),
   evaluar: () => import('./study').then((m) => m.studyView()),
   demo: () => import('./demo').then((m) => m.demoView()),
+  voz: () => import('./voiceDemo').then((m) => m.voiceDemoView()),
   profesor: () => import('./teacher').then((m) => m.teacherView()),
   estudiante: () => import('./student').then((m) => m.studentView()),
 };

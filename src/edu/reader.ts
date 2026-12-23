@@ -9,7 +9,7 @@ import { isStatement, parseTex, sameMarks, unseenSigns } from './formula';
 import { lookOf } from './continuity';
 import { findFractions, formulaAreas } from './fractions';
 import { cleanWords, droppedBeside, toPhrases, union } from './layout';
-import { coloursAt, findShapes, scaleShapes, slideArea, unreadInk, findArrows, findPictures } from './pixels';
+import { coloursAt, withoutPatch, findShapes, scaleShapes, slideArea, unreadInk, findArrows, findPictures } from './pixels';
 import type { Box, FrameReading, OcrWord } from './types';
 
 const SAMPLE_WIDTH = 320;
@@ -159,7 +159,10 @@ export class FrameReader {
 
 function withColours(canvas: HTMLCanvasElement, reading: FrameReading): FrameReading {
   const { data } = canvas.getContext('2d', { willReadFrequently: true })!.getImageData(0, 0, canvas.width, canvas.height);
-  const phrases = reading.phrases.map((p) => ({ ...p, ...coloursAt(data, canvas.width, canvas.height, p.box) }));
+  const phrases = reading.phrases.map((p) => {
+    const colours = coloursAt(data, canvas.width, canvas.height, p.box);
+    return { ...withoutPatch(data, canvas.width, canvas.height, p, colours.key), ...colours };
+  });
   // The patch of colour of a legend entry is understood, so it is not something left to read.
   const patch = (b: Box) => {
     const beside = phrases.filter(({ key, box }) => key && b.x1 <= box.x0 + 4 && b.x0 > box.x0 - 3 * (box.y1 - box.y0) && b.y0 < box.y1 && b.y1 > box.y0);

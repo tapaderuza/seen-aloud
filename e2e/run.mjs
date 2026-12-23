@@ -35,6 +35,8 @@ async function open(path, { locale = 'es-ES', viewport = { width: 1200, height: 
 
 async function axe(page, state) {
   if (!(await page.evaluate(() => 'axe' in window))) await page.evaluate(axeSource);
+  // The buttons change colour in 150 ms: what is measured is how they end.
+  await page.evaluate(() => Promise.race([Promise.allSettled(document.getAnimations().map((a) => a.finished)), new Promise((r) => setTimeout(r, 1000))]));
   const r = await page.evaluate(() => window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'] }));
   axeResults.push({ state, violations: r.violations.map((v) => ({ id: v.id, impact: v.impact, nodes: v.nodes.map((n) => n.target.join(' ')) })), passes: r.passes.length, incomplete: r.incomplete.map((v) => v.id) });
   assert.deepEqual(r.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`), [], state);
@@ -224,9 +226,11 @@ const tests = {
     const [hand, proposal] = data.parts;
     assert.deepEqual([hand.condition, hand.momentsComplete, hand.planted], ['without', 1, null]);
     assert.deepEqual([proposal.condition, proposal.planted, proposal.plantedCaught, proposal.changed, proposal.unchanged], ['with', 2, 1, 1, 4]);
+    assert.deepEqual([hand.outcomes, proposal.outcomes, proposal.scoring, proposal.momentsComplete], [null, ['corrected', 'kept'], 2, 4], 'the steps were left the wrong way round');
     assert.ok(proposal.activeSeconds > 0 && proposal.totalSeconds >= proposal.activeSeconds);
     await page.getByText('Ver mis resultados').click();
-    assert.deepEqual(await page.locator('caption').allInnerTexts(), ['Tiempo', 'Resultado', 'Facilidad y satisfacción, de 1 a 5']);
+    assert.deepEqual(await page.locator('caption').allInnerTexts(), ['Tiempo', 'Cobertura', 'Los dos errores puestos a propósito', 'Cómo has trabajado', 'Facilidad y satisfacción, de 1 a 5']);
+    assert.match(await page.locator('table', { hasText: 'errores puestos a propósito' }).innerText(), /Corregidos con el dato bueno\s+no había\s+1 de 2[^]*Siguen en la descripción\s+no había\s+1 de 2/u);
     await axe(page, 'evaluation, report');
     clean(page);
   },
@@ -266,6 +270,125 @@ const tests = {
       clean(page);
       await page.context().close();
     }
+  },
+  async 'evaluation: a trial run by a teacher who deletes everything corrects nothing, and never joins the real sessions'() {
+    const page = await open('/#/evaluar', { acceptDownloads: true });
+    await page.getByRole('button', { name: 'Ensayar la de docentes' }).click();
+    for (const c of await page.locator('main input[type=checkbox]').all()) await c.check();
+    await page.getByRole('button', { name: 'Empezar' }).click();
+    await page.getByRole('button', { name: 'Empezar con la primera clase' }).click();
+    const rate = async () => {
+      for (const f of await page.locator('main fieldset').all()) await f.locator('input').nth(2).check();
+      await page.getByRole('button', { name: /Seguir|Terminar/u }).click();
+    };
+    for (let i = 0; i < 2; i++) {
+      await page.getByRole('heading', { name: `Clase ${i + 1} de 2` }).waitFor();
+      if (await page.locator('.scene').count()) {
+        assert.doesNotMatch(await page.locator('main').innerText(), /puesto a propósito|puestos a propósito/u, 'the participant is not told');
+        for (let k = 0; k < 5; k++) await page.locator('.scene').getByRole('button', { name: 'Descartar', exact: true }).first().click();
+      }
+      await page.getByRole('button', { name: 'He terminado esta clase' }).click();
+      await rate();
+    }
+    await rate();
+    await page.getByRole('heading', { name: 'Hemos terminado' }).waitFor();
+    const [data] = JSON.parse(await page.evaluate(() => localStorage.getItem('seen-aloud-study')));
+    const assisted = data.parts.find((p) => p.condition === 'with');
+    assert.deepEqual([data.rehearsal, assisted.outcomes, assisted.plantedCaught, assisted.momentsComplete, assisted.leftOut], [true, ['omitted', 'omitted'], 0, 0, 5]);
+    await page.goto(`${url}/#/`);
+    await page.goto(`${url}/#/evaluar`);
+    await page.getByText('Dirijo una evaluación').click();
+    await page.getByText('Sirven para sacar conclusiones: 0. No cuentan: 1 de ensayo.').waitFor();
+    clean(page);
+  },
+  async 'demo of 90 seconds, from the keyboard: a true voice, a crossed one, a decision, a missing figure, and the same project again'() {
+    const page = await open('/#/voz', { acceptDownloads: true });
+    await page.waitForSelector('.scene');
+    const press = async (target) => {
+      await target.focus();
+      await page.keyboard.press('Enter');
+    };
+    const button = (name) => page.getByRole('button', { name });
+    const status = page.locator('section[aria-labelledby=v1] [role=status]');
+    const focused = () => page.evaluate(() => document.activeElement.textContent);
+    // 1. The voice says it all: nothing is added.
+    assert.match(await status.textContent(), /La voz ya lo dice todo/u);
+    assert.equal(await page.locator('.clash').count(), 0);
+    await axe(page, '90 seconds, faithful');
+    // 2. The same words and the same figures, two of them crossed.
+    await press(button('2. Cambia de sitio dos cifras'));
+    assert.match(await status.textContent(), /no coinciden en 2 datos/u);
+    assert.equal(await focused(), '2. Cambia de sitio dos cifras', 'the focus stays where it was');
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Tab');
+    assert.equal(await focused(), 'Ir a la revisión');
+    await page.keyboard.press('Enter');
+    assert.match(await focused(), /Escena 1/u);
+    const clash = page.locator('.clash');
+    assert.match(await clash.innerText(), /En pantalla, Red, Entrenamiento 93 %\. En la transcripción, Red, Entrenamiento 84 %[^]*En pantalla, Red, Prueba 84 %\. En la transcripción, Red, Prueba 93 %/u);
+    assert.doesNotMatch(await clash.innerText(), /Árbol, /u, 'only what the voice changed');
+    await axe(page, '90 seconds, crossed');
+    // 3. It cannot be published, it can be kept, and a person decides.
+    await press(button('Pista de descripciones (WebVTT)'));
+    await page.getByText('Falta decidir una cosa: en la escena 1, la voz y la pantalla no coinciden').waitFor();
+    const draft = await save(page, 'Proyecto editable');
+    assert.equal(JSON.parse(readFileSync(draft, 'utf8')).cues[0].review === 'approved', false);
+    await press(button('Ir a la escena 1'));
+    assert.match(await focused(), /Escena 1/u);
+    await press(clash.getByRole('button').first());
+    const at = await page.evaluate(() => document.querySelector('.lecture video').currentTime);
+    assert.ok(at > 8 && at < 10, `at ${at}`);
+    assert.equal(await page.evaluate(() => document.activeElement.tagName), 'VIDEO');
+    await page.locator('#scene-1-text').focus();
+    await page.keyboard.press('Control+A');
+    await page.keyboard.type('Ojo: en el gráfico, la red acierta un 93 % en entrenamiento y un 84 % en prueba.');
+    await page.locator('.scene').getByText('No se ha leído en pantalla: Ojo').waitFor(); // a new warning can be read before anything is approved
+    await press(button(/^Aprobar pese a/u));
+    await page.locator('.scene').getByText('Aprobada por ti, con avisos.').waitFor();
+    assert.match(readFileSync(await save(page, 'Pista de descripciones (WebVTT)'), 'utf8'), /la red acierta un 93 % en entrenamiento/u);
+    // Kept, closed and opened: the decision is still there.
+    await press(button('Guardar, cerrar y volver a abrir'));
+    await page.getByText('Tu decisión sigue ahí y se puede publicar').waitFor();
+    await page.locator('.scene').getByText('Aprobada por ti, con avisos.').waitFor();
+    // 4. Another voice: that approval was about the other one.
+    await press(button('3. Se deja una cifra'));
+    assert.match(await status.textContent(), /La aprobación anterior ya no vale[^]*Falta esto en la voz/u);
+    await press(button(/^Aprobar/u).first());
+    await page.locator('.scene').getByText('Aprobada por ti').waitFor();
+    await axe(page, '90 seconds, missing and approved');
+    await page.locator('.lecture video').focus();
+    await page.keyboard.press('Space');
+    await page.waitForFunction(() => /Prueba 84 %|93 % en entrenamiento/u.test(document.querySelector('.line').textContent), null, { timeout: 40_000 });
+    assert.match(await page.locator('.line').textContent(), /84 %/u, 'the student hears the figure the voice left out');
+    const kept = await save(page, 'Proyecto editable');
+    await press(button('1. Dice lo mismo que la pantalla'));
+    await page.setInputFiles('#voice-project', draft);
+    await page.getByText(/Abierto de nuevo\./u).waitFor();
+    await press(button('3. Se deja una cifra'));
+    await page.setInputFiles('#voice-project', kept);
+    await page.getByText('Tu decisión sigue ahí y se puede publicar').waitFor();
+    clean(page);
+  },
+  async 'teacher: a voice that contradicts the chart is shown with both readings and stops the exports, not the draft'() {
+    const page = await open('/#/profesor', { acceptDownloads: true });
+    await page.setInputFiles('#te-video', join(demo, 'voice-es-2.mp4'));
+    await page.setInputFiles('#te-captions', join(demo, 'voice-es-2.vtt'));
+    await page.selectOption('#te-language', 'es');
+    await page.getByRole('button', { name: 'Buscar lo que la voz no cuenta' }).click();
+    await page.waitForSelector('.clash', { timeout: 40_000 });
+    assert.match(await page.locator('.clash').innerText(), /En pantalla, Red, Entrenamiento 93 %\. En la transcripción, Red, Entrenamiento 84 %/u);
+    await page.locator('#scene-1-text').fill('');
+    await page.waitForTimeout(400);
+    assert.equal(await page.locator('.clash').count(), 1, 'an empty text does not take the warning away');
+    await page.getByRole('button', { name: 'Vídeo con audiodescripción' }).click();
+    await page.getByText('Falta decidir una cosa: en la escena 1').waitFor();
+    await axe(page, 'teacher, voice and screen differ');
+    const path = await save(page, 'Proyecto editable');
+    const second = await open('/#/profesor');
+    await second.setInputFiles('#te-video', join(demo, 'voice-es-2.mp4'));
+    await second.setInputFiles('input[type=file][accept*=json]', path);
+    await second.waitForSelector('.clash', { timeout: 40_000 });
+    clean(page);
   },
   async 'demo: the figure is missing, then heard, then a false one is caught'() {
     const page = await open('/#/demo');

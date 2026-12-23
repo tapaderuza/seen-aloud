@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:02.515
+Vamos a comparar dos modelos.
+
+00:00:03.015 --> 00:00:09.260
+El árbol acierta un 96 por ciento en entrenamiento y un 71 por ciento en prueba.
+
+00:00:09.760 --> 00:00:15.890
+La red acierta un 84 por ciento en entrenamiento y un 93 por ciento en prueba.

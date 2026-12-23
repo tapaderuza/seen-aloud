@@ -287,6 +287,27 @@ export function coloursAt(rgba: Uint8ClampedArray, width: number, height: number
 }
 
 /**
+ * The edge of a legend's patch is sometimes read as a letter: "I Test". It goes only when the pixels where that
+ * letter should be are those of the patch.
+ */
+export function withoutPatch<P extends { text: string; box: Box }>(rgba: Uint8ClampedArray, width: number, height: number, phrase: P, key?: Rgb): P {
+  const mark = /^[Il1i|!\[\]■▪]\s+(?=\p{L}{2})/u.exec(phrase.text);
+  if (!key || !mark) return phrase;
+  const { box } = phrase;
+  const y = Math.min(height - 1, Math.round((box.y0 + box.y1) / 2));
+  const isKey = (x: number) => {
+    const o = (y * width + Math.min(width - 1, Math.max(0, x))) * 4;
+    return apart([rgba[o], rgba[o + 1], rgba[o + 2]], key) < 24;
+  };
+  let x = Math.round(box.x0);
+  const h = box.y1 - box.y0;
+  // The patch goes on to the left of the text, as no letter does.
+  if (![0, 1, 2].some((d) => isKey(x + d)) || !isKey(x - Math.round(0.3 * h))) return phrase;
+  while (x < box.x1 && [0, 1, 2].some((d) => isKey(x + d))) x++;
+  return { ...phrase, text: phrase.text.slice(mark[0].length), box: { ...box, x0: x } };
+}
+
+/**
  * Photographs and detailed drawings: shades that change little by little from one pixel to the next, over a wide
  * area. Flat slides, charts and text change all at once or not at all. What is already read does not count.
  */

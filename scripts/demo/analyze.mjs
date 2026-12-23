@@ -11,6 +11,8 @@ const root = fileURLToPath(new URL('../..', import.meta.url));
 const TITLES = { lecture: ['Clase de ejemplo', 'Example lecture'], code: ['Un cambio en un programa', 'A change in a program'], formula: ['Una fórmula', 'A formula'], a: ['El agua que usamos en casa'], b: ['Cómo vamos al trabajo'], practice: ['Clase de práctica'] };
 const jobs = [
   ...['lecture', 'code', 'formula'].flatMap((n) => ['es', 'en'].map((lang, i) => ({ file: `demo/${n}-${lang}`, lang, title: TITLES[n][i], shot: (s) => `demo/${n === 'lecture' ? '' : `${n}-`}${lang}-${s}.jpg` }))),
+  // One reading of the picture for the three versions of the voice: the page compares each of them when it is chosen.
+  ...['es', 'en'].map((lang, i) => ({ file: `demo/voice-${lang}-1`, out: `demo/voice-${lang}`, lang, title: ['Acierto de dos modelos', 'Accuracy of two models'][i], shot: (s) => `demo/voice-${lang}-${s}.jpg` })),
   ...['a', 'b', 'practice'].map((n) => ({ file: `study/${n}`, out: `study/${n}-track`, lang: 'es', title: TITLES[n][0], shot: (s) => `study/${n}-${s}.jpg` })),
 ].filter((j) => process.argv.length < 3 || process.argv.slice(2).some((w) => j.file.includes(w)));
 const { url, close } = await serve([`${root}dist-bench`]);

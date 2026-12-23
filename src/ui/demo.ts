@@ -232,6 +232,7 @@ export async function demoView(): Promise<View> {
     'div',
     { className: 'demo' },
     h('h1', { tabindex: '-1' }, t('Escucha esta clase sin mirarla', 'Listen to this lecture without looking')),
+    h('p', {}, h('a', { href: '#/voz' }, t('En 90 segundos: qué pasa cuando la voz y la pantalla no coinciden', 'In 90 seconds: what happens when the voice and the screen do not agree'))),
     h(
       'section',
       { 'aria-labelledby': 'd1' },
